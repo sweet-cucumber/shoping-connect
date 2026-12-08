@@ -102,6 +102,13 @@
       </div>
     </section>
 
+    <!-- 분석 중 모션 -->
+    <section id="loadingBox" class="hidden bg-gradient-to-b from-[#131C2E] to-slate-900 border border-amber-400/50 rounded-3xl p-10 text-center space-y-4 shadow-2xl">
+      <div class="text-5xl animate-bounce">⚔️</div>
+      <div id="loadingMsg" class="text-lg font-extrabold text-amber-300 animate-pulse">소환사의 소비 패턴 분석 중...</div>
+      <div class="text-xs text-slate-400">잠시만 기다려 주세요</div>
+    </section>
+
     <!-- 결과 화면 -->
     <section id="resultBox" class="hidden bg-gradient-to-b from-[#131C2E] to-slate-900 border border-amber-400/50 rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-2xl"></section>
 
@@ -249,6 +256,20 @@
     }
 
     function showResult() {
+      document.getElementById("quizBox").classList.add("hidden");
+      const lb = document.getElementById("loadingBox");
+      const lm = document.getElementById("loadingMsg");
+      lb.classList.remove("hidden");
+      lm.textContent = "소환사의 소비 패턴 분석 중...";
+      setTimeout(() => { lm.textContent = "173명 챔피언 중 찰떡 매칭 찾는 중..."; }, 950);
+      setTimeout(() => { lm.textContent = "과연… 어떤 챔피언이 나올까요? 👀"; }, 1900);
+      setTimeout(() => {
+        lb.classList.add("hidden");
+        renderChampResult();
+      }, 2800);
+    }
+
+    function renderChampResult() {
       // Scale userVec slightly to [-3.5, +3.5] range and pick closest among top candidates
       const scaled = userVec.map(v => Math.max(-3.5, Math.min(3.5, v * 0.45)));
       const scored = CHAMPS.map((c, idx) => {

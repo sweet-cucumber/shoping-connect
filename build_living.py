@@ -84,6 +84,12 @@ html = f"""<!DOCTYPE html>
       <div id="qOpts" class="space-y-2.5"></div>
     </section>
 
+    <section id="loadingBox" class="hidden rounded-2xl bg-slate-900/90 border border-emerald-500/40 p-10 text-center shadow-2xl">
+      <div class="text-5xl animate-bounce mb-4">🏠</div>
+      <div id="loadingMsg" class="text-lg font-extrabold text-emerald-300 animate-pulse">자취방 생존력 채점 중...</div>
+      <div class="text-xs text-slate-400 mt-2">잠시만 기다려 주세요</div>
+    </section>
+
     <section id="resultBox" class="hidden space-y-5">
       <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border-2 border-emerald-500/50 p-6 text-center shadow-2xl">
         <div id="resBadge" class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-extrabold mb-2"></div>
@@ -206,7 +212,20 @@ html = f"""<!DOCTYPE html>
 
     function showResult() {{
       document.getElementById("quizBox").classList.add("hidden");
-      document.getElementById("resultBox").classList.remove("hidden");
+      const lb = document.getElementById("loadingBox");
+      const lm = document.getElementById("loadingMsg");
+      lb.classList.remove("hidden");
+      lm.textContent = "자취방 생존력 채점 중...";
+      setTimeout(() => {{ lm.textContent = "1인 가구 티어 계산하는 중..."; }}, 950);
+      setTimeout(() => {{ lm.textContent = "과연… 몇 티어가 나올까요? 👀"; }}, 1900);
+      setTimeout(() => {{
+        lb.classList.add("hidden");
+        document.getElementById("resultBox").classList.remove("hidden");
+        renderResultContent();
+      }}, 2800);
+    }}
+
+    function renderResultContent() {{
 
       const total = answers.reduce((a, b) => a + b.s, 0);
       const tier = TIERS.find(t => total >= t.min) || TIERS[TIERS.length - 1];
