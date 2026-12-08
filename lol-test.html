@@ -290,7 +290,7 @@
             ${chosen.name} 추천 템 3개 보러가기 →
           </a>
           <button onclick="copyShare()" class="px-5 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-sm border border-slate-700 cursor-pointer">
-            결과 복사하기
+            SNS에 공유하기
           </button>
         </div>
         <button onclick="startQuiz()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">
@@ -301,7 +301,13 @@
     }
 
     function copyShare() {
-      if (navigator.clipboard && window._shareText) {
+      if (navigator.share && window._shareText) {
+        navigator.share({
+          title: "내 소비, 생활습관과 잘 맞는 롤 챔피언은?",
+          text: window._shareText,
+          url: location.href
+        }).catch(() => {});
+      } else if (navigator.clipboard && window._shareText) {
         navigator.clipboard.writeText(window._shareText).then(() => {
           alert("스레드·인스타 공유 문구가 복사됐습니다!");
         });
