@@ -34,16 +34,17 @@ for p in products:
     n = p["n"]
     if any(bad in n for bad in ["음식물처리기", "음식물 처리기", "주방세제리필", "변기", "배수구"]):
         continue
-    d_val = int(re.sub(r"[^0-9]", "", str(p.get("d") or "0")) or 0)
+    orig_num = parse_price(p.get("o"))
+    d_val = round((1 - price_num / orig_num) * 100) if orig_num > price_num > 0 else 0
     gift_items.append({
         "n": n,
         "s": p.get("s", ""),
-        "p": p.get("p", ""),
+        "p": f"{price_num:,}원",
         "pn": price_num,
         "d": d_val,
         "u": p["u"],
-        "i": p.get("i", ""),
-        "t": classify_gift_tags(n, p.get("g", "")),
+        "i": p.get("g", ""),
+        "t": classify_gift_tags(n, ""),
     })
 
 html = f"""<!DOCTYPE html>
@@ -146,7 +147,7 @@ html = f"""<!DOCTYPE html>
         <a href="${{x.u}}" target="_blank" rel="noopener" onclick="trackGiftClick()"
            class="flex flex-col rounded-xl bg-slate-900/90 border border-slate-800 hover:border-rose-400/50 overflow-hidden transition">
           <div class="aspect-square bg-slate-800 overflow-hidden">
-            <img src="${{x.i}}" alt="" loading="lazy" class="w-full h-full object-cover" />
+            <img src="${{x.i}}" alt="" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-cover" />
           </div>
           <div class="p-3 flex-1 flex flex-col justify-between gap-1.5">
             <div>
@@ -209,4 +210,3 @@ html = f"""<!DOCTYPE html>
 with open("work/selectnote/gift-picker.html", "w", encoding="utf-8") as f:
     f.write(html)
 print(f"Generated gift-picker.html with {len(gift_items)} giftable items")
-PY
