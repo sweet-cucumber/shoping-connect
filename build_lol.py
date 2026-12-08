@@ -61,12 +61,14 @@ THEME_KEYWORDS = {
     "grip": ["악력기","그립","장갑","보호대","손목","폼롤러","마사지볼","도마"],
     "medic": ["비타민","오메가","홍삼","유산균","찜질","보호대","마사지","안마","영양제","단백질"],
     "solo": ["1인용","1인분","혼밥","1인 가구"],
+    "stock": ["대용량","한박스","박스","물티슈","세제","화장지","휴지","라면","쌀","생수","롤","고양이 모래"],
     
     
 }
 
 CONCEPT_RULES = [
     ("solo", ["혼자 쓰는"]),
+    ("stock", ["먹을수록"]),
     ("cave", ["동굴"]),
     ("grip", ["손에 착"]),
     ("mirror", ["관종","시선","플렉스","럭셔리","화려한"]),
@@ -195,6 +197,9 @@ THEME_EXCLUDE = {
     "fragrance": ["워시","샴푸","트리트먼트","로션","에센스","세트","미스트 토너"],
     "stress": ["워시","샴푸","크림"],
     "medic": ["크림","로션","세럼","토너","샴푸","아이크림","립"],
+    "bulk": ["로션","크림","크림","세럼","토너","샴푸","샴푸","아이크림","화장품","립스틱","앰플"],
+    "stock": ["로션","크림","세럼","토너","샴푸","트리트먼트","아이크림","화장품","립스틱","앰플"],
+    "food": ["트리트먼트","샴푸","로션","크림","크림","강아지","고양이","고양이","애견"],
     "dessert": ["토너","크림","세럼","앰플","샴푸"],
     "bag": ["마사지","안마","종아리","파우치 쇼핑백"],
     "tools": ["가위눌림"],
@@ -218,6 +223,8 @@ def theme_order_for(title, theme_key, primary_role):
         hay = title if t == "plant" else title.replace("반려식물", "")
         if any(k in hay for k in kws) and t not in concept:
             concept.append(t)
+    if "먹을수록" in title:
+        concept = ["food", "stock"] + [c for c in concept if c not in ("food", "stock")]
     if "부쉬" in title:
         concept = ["outdoor", "workout"] + [c for c in concept if c not in ("outdoor", "workout")]
     return concept, list(concept)
