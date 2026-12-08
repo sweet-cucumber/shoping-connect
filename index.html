@@ -222,6 +222,9 @@
           <option value="recommended">추천순</option>
           <option value="popular">클릭 인기순</option>
           <option value="newest">최신 등록순</option>
+          <option value="discount_desc">높은 할인순</option>
+          <option value="price_asc">낮은 가격순</option>
+          <option value="price_desc">높은 가격순</option>
         </select>
         </div>
       </div>
@@ -19763,10 +19766,22 @@
         return searchableText.includes(q);
       });
 
+      const parseNum = (v) => parseInt(String(v || '').replace(/[^0-9]/g, ''), 10) || 0;
+      const parseDiscount = (v) => {
+        const m = String(v || '').match(/(\d+)\s*%/);
+        return m ? parseInt(m[1], 10) : 0;
+      };
+
       if (sortBy === 'popular') {
         filtered.sort((a, b) => (b.clicks || 0) - (a.clicks || 0));
       } else if (sortBy === 'newest') {
         filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      } else if (sortBy === 'discount_desc') {
+        filtered.sort((a, b) => parseDiscount(b.badge) - parseDiscount(a.badge));
+      } else if (sortBy === 'price_asc') {
+        filtered.sort((a, b) => (parseNum(a.price) || 999999999) - (parseNum(b.price) || 999999999));
+      } else if (sortBy === 'price_desc') {
+        filtered.sort((a, b) => parseNum(b.price) - parseNum(a.price));
       }
       // 'recommended'는 기본 등록/큐레이션 순서 유지
       return filtered;
