@@ -621,7 +621,7 @@ html = open(os.path.join(BASE, 'index.html'), encoding='utf-8').read()
 
 # 1) STORAGE_KEY 버전업 (기존 방문자 브라우저에 저장된 옛 목록 무시)
 html = re.sub(r"const STORAGE_KEY = 'selectnote_naver_connect_products_v\d+';",
-              "const STORAGE_KEY = 'selectnote_naver_connect_products_v22';", html)
+              "const STORAGE_KEY = 'selectnote_naver_connect_products_v23';", html)
 
 # 2) CATEGORIES 교체
 html = re.sub(r"const CATEGORIES = \[.*?\];", "const CATEGORIES = " + cats_js + ";", html, flags=re.S)
