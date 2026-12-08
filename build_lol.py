@@ -1,0 +1,523 @@
+import json
+
+with open("work/selectnote/data/champions_ko.json", "r", encoding="utf-8") as f:
+    champ_raw = json.load(f)
+
+with open("work/selectnote/data/products.json", "r", encoding="utf-8") as f:
+    products = json.load(f)
+
+try:
+    with open("work/selectnote/data/custom_champs.json", "r", encoding="utf-8") as f:
+        USER_CUSTOM = json.load(f)
+except FileNotFoundError:
+    USER_CUSTOM = {}
+
+ver = champ_raw["version"]
+champs = list(champ_raw["data"].values())
+
+ROLE_KO = {
+    "Fighter": "전사",
+    "Mage": "마법사",
+    "Assassin": "암살자",
+    "Marksman": "원거리",
+    "Support": "서포터",
+    "Tank": "탱커",
+}
+
+# ---- 상품 테마 분류 (키워드 기반, 한 상품이 여러 테마에 속할 수 있음) ----
+THEME_KEYWORDS = {
+    "warm": ["온열","난방","히터","난로","온풍","탄소매트","전기매트","전기요","장판","찜질","핫팩","보온","발열","전기장판","오방난로"],
+    "humid": ["가습","공기청정","제습","정수기","필터"],
+    "clean": ["청소기","세제","세탁","탈취","물티슈","수세미","브러시","살균","먼지","보풀","걸레","청소","음식물처리","건조기","방향제"],
+    "kitchen": ["에어프라이어","프라이팬","냄비","주방","식기","텀블러","커피","도마","칼","수저","머그","그라인더","전기포트","밥솥","계란찜","초퍼","이유식","인덕션","와인","밀폐"],
+    "food": ["우유","과자","닭","만두","라면","음료","초코","젤리","간식","프로틴","두유","조미김","감귤","귤","초콜릿","밀키트","닭꼬치","부대찌개","해장국","마라탕","갈비탕","곰탕","사골","샐러드","삼겹살","쿠키","디저트","어묵","떡볶이","한우","식품","먹거리","육회"],
+    "beauty": ["크림","로션","샴푸","워시","마스크","선크림","바디","영양제","비타민","치약","칫솔","세럼","클렌징","폼","에센스","토너","컨실러","쿠션","립","헤어","염색","미용","제모","고데기","드라이기","면도","구강","가글","앰플","스킨"],
+    "sleep": ["베개","이불","침구","매트리스","슬리퍼","수면","수면등","침실","커튼","침대","파자마","잠옷","안대"],
+    "camp": ["캠핑","텐트","아웃도어","등산","낚시","랜턴","버너","백패킹","침낭"],
+    "fitness": ["요가","헬스","단백질","철봉","밴드","운동","러닝","자전거","보호대","스트레칭","홈트","덤벨","층간소음","양말","풀업"],
+    "digital": ["에어팟","충전","거치","마우스","키보드","케이블","스피커","블루투스","워치","보조배터리","모니터","노트북","태블릿","이어폰","버즈","USB","SSD","공유기","프린터","허브"],
+    "car": ["차량","자동차","와이퍼","디퓨저","세차","타이어","카매트","컵홀더","안티포그","방향제","핸들"],
+    "pet": ["강아지","고양이","반려","사료","펫","배변","캣","스크래쳐","노즈워크"],
+    "living": ["인테리어","조명","수납","선반","책상","의자","러그","소품","화분","시계","거울","옷장","행거","매트","독서대","스탠드"],
+    "health": ["영양제","비타민","유산균","오메가","칼슘","마사지","안마","찜질","보호대","건강","홍삼","콜라겐","프로바이오틱스","마그네슘"],
+}
+
+theme_buckets = {t: [] for t in THEME_KEYWORDS}
+PROD_THEMES = []
+for pi, p in enumerate(products):
+    ts = [t for t, kws in THEME_KEYWORDS.items() if any(k in p["n"] for k in kws)]
+    if not ts:
+        ts = ["living"]
+    PROD_THEMES.append(ts)
+    for t in ts:
+        theme_buckets[t].append(pi)
+
+# 챔피언 설명 문구(custom_champs.json) 키워드 -> 테마 (설명이 있으면 최우선)
+CONCEPT_RULES = [
+    ("sleep", ["꿀잠","수면","침대","이불","뒹굴","잠","휴식","휴양"]),
+    ("camp", ["캠핑","야생","아웃도어","낚시","등산","자연","모험","원정"]),
+    ("food", ["먹","미식","간식","야식","음료","술","배 터지","대식","비타민","귤","요리","집밥","먹거리","국밥","밥상","산해진미","포식","고기"]),
+    ("beauty", ["뷰티","피부","화장","예쁘","꾸미","관리","미용","샴푸","향","매력","우아","꽃","가꾸","단장","화려","눈부시"]),
+    ("digital", ["기계","포탑","진화","장비","디지털","과학","효율","자동화","기술","해킹","발명","실험"]),
+    ("warm", ["온열","화염","불","한파","겨울","추위","눈보라","칼바람","뜨겁","햇빛","소각","불꽃","타오르"]),
+    ("clean", ["청소","집안일","정리","깔끔","쓸","묵묵","집사","정돈"]),
+    ("health", ["체력","회복","힐","재생","치유","컨디션","튼튼","보양"]),
+    ("fitness", ["운동","근육","헬스","단백질","달리","질주","뛰","주먹","복싱"]),
+    ("pet", ["고양이","강아지","반려","펫","사육"]),
+    ("car", ["차","드라이브","도로","질주"]),
+    ("living", ["책","독서","공부","글","마법","연주","음악","춤","그림","집콕","전시","감성","분위기"]),
+]
+
+ROLE_THEMES = {
+    "Fighter": ["kitchen", "food", "warm"],
+    "Mage": ["digital", "living", "beauty"],
+    "Assassin": ["digital", "clean", "food"],
+    "Marksman": ["digital", "living", "kitchen"],
+    "Support": ["beauty", "health", "sleep"],
+    "Tank": ["kitchen", "warm", "clean"],
+}
+
+CUSTOM_SHOPS = {
+    "브랜드": ("브랜드처럼 한겨울 나는 상점", "warm", "불꽃처럼 뜨겁고 포근하게 겨울 버티는 온열·난방 모음"),
+    "브라이어": ("브라이어처럼 빠꾸 없이 사는 상점", "food", "고민은 사치, 보자마자 바로 결제 버튼 누르는 도파민 픽"),
+    "티모": ("티모처럼 방 안에 숨겨두는 상점", "clean", "버섯 대신 자취방 구석구석 깔아두면 기분 좋아지는 꿀템"),
+    "문도 박사": ("문도처럼 아무 데나 들이박고 바르는 상점", "beauty", "라인전 맞고 튼 피부·체력 한 방에 복구하는 관리템"),
+    "야스오": ("야스오처럼 과학적으로 지르는 상점", "tech", "0킬 10데스 해도 장비빨과 방 환경은 챌린저급으로"),
+    "진": ("진처럼 4번 고민하고 사는 상점", "living", "완벽주의자 감성 채워 주는 깔끔한 리빙·수면 큐레이션"),
+    "탐 켄치": ("탐 켄치처럼 배 터지게 먹는 상점", "kitchen", "집밥·야식 퀄리티 2배로 올려 주는 주방·간식 창고"),
+    "하이머딩거": ("하이머딩거처럼 효율로 도배한 상점", "tech", "포탑 대신 집 안 자동화해 주는 가성비 테크·가전"),
+    "소라카": ("소라카처럼 체력·멘탈 회복하는 상점", "beauty", "바나나 대신 내 컨디션 풀피 채워 주는 힐링·수면템"),
+    "오른": ("오른처럼 평생 쓸 걸로 깎아 파는 상점", "kitchen", "한 번 사면 10년 쓰는 묵직한 내구성 위주 엄선템"),
+    "애니비아": ("애니비아처럼 냉기 싹 잡는 상점", "warm", "칼바람 부는 원룸 외풍 차단하고 습도 지키는 겨울템"),
+    "징크스": ("징크스처럼 신나게 쟁여두는 상점", "tech", "심심할 틈 없이 방 안 분위기 뒤집어 놓는 취향 저격템"),
+    "가렌": ("가렌처럼 우직하게 하나만 패는 상점", "clean", "복잡한 거 없이 기본에 제일 충실한 생활 필수품"),
+    "아리": ("아리처럼 홀린 듯 장바구니 담는 상점", "beauty", "보는 순간 예뻐서 바로 담게 되는 뷰티·리빙 셀렉션"),
+    "블리츠크랭크": ("블리츠처럼 필요한 것만 땡겨오는 상점", "clean", "청소·정리 귀찮은 자취생 손 대신 해 주는 효자템"),
+    "유미": ("유미처럼 이불 밖 안 나가는 상점", "living", "침대에 딱 붙어서 하루 종일 뒹굴기 좋은 집콕 세트"),
+    "럭스": ("럭스처럼 방 안이 환해지는 상점", "living", "칙칙한 자취방 분위기 화사하게 살려 주는 감성템"),
+    "리 신": ("리 신처럼 감각으로 고르는 상점", "beauty", "굳이 설명 길게 안 봐도 딱 보면 각 나오는 베스트 픽"),
+}
+
+SHOP_PATTERNS = {
+    "Fighter": [
+        ("{name}처럼 뚝심 있게 쟁여두는 상점", "kitchen", "맞다이 이기고 집 와서 바로 쓰는 실전 자취템"),
+        ("{name}처럼 후회 없이 결제하는 상점", "clean", "고민할 시간에 하나 사서 편해지는 가성비 픽"),
+        ("{name}처럼 묵직하게 오래 쓰는 상점", "warm", "내구성 하나로 끝까지 버티는 든든한 생활템"),
+    ],
+    "Mage": [
+        ("{name}처럼 방 안 분위기 바꾸는 상점", "warm", "마법처럼 원룸 온도·공기 싹 갈아엎는 큐레이션"),
+        ("{name}처럼 센스 있게 채워두는 상점", "living", "디테일 하나 차이로 삶의 질 올라가는 마법템"),
+        ("{name}처럼 차분하게 챙겨두는 상점", "beauty", "마나 회복하듯 집에서 쉬기 좋은 힐링 셀렉션"),
+    ],
+    "Assassin": [
+        ("{name}처럼 필요한 것만 쏙 집어가는 상점", "tech", "군더더기 없이 딱 효율만 챙기는 스마트 아이템"),
+        ("{name}처럼 빠르게 생활 퀄리티 올리는 상점", "clean", "은신하듯 조용하게 집안일 끝내는 치트키 모음"),
+        ("{name}처럼 눈치 안 보고 지르는 상점", "food", "꽂히면 바로 장바구니 직행하는 취향 저격 상점"),
+    ],
+    "Marksman": [
+        ("{name}처럼 칼같이 가성비 따지는 상점", "tech", "CS 챙기듯 가격·스펙 꼼꼼히 따져 고른 실속템"),
+        ("{name}처럼 정확하게 골라 담는 상점", "living", "후반 캐리하려면 집 컨디션부터 챙겨야 하는 법"),
+        ("{name}처럼 야무지게 쟁여두는 상점", "kitchen", "원거리에서도 한눈에 들어오는 베스트셀러 모음"),
+    ],
+    "Support": [
+        ("{name}처럼 나부터 챙기고 케어하는 상점", "beauty", "팀원 대신 내 피부·수면·컨디션 서포팅하는 픽"),
+        ("{name}처럼 따뜻하게 감싸주는 상점", "warm", "집에 돌아왔을 때 제일 먼저 위로되는 포근한 템"),
+        ("{name}처럼 든든하게 채워두는 상점", "living", "와드 박듯 방 안 곳곳에 두면 안심되는 생활템"),
+    ],
+    "Tank": [
+        ("{name}처럼 든든하게 버텨주는 상점", "kitchen", "한 번 들여놓으면 집안이 편해지는 묵직한 구성"),
+        ("{name}처럼 빈틈없이 막아주는 상점", "warm", "추위·건조함·먼지 앞라인에서 다 막아주는 방어템"),
+        ("{name}처럼 넉넉하게 쟁여두는 상점", "food", "체력 바 꽉 채워 주는 먹거리·생활 대용량 픽"),
+    ],
+}
+
+# Champion theme colors
+SPECIAL_COLORS = {
+    "브랜드": "#FF5722", "애니": "#FF4500", "럼블": "#F97316", "오른": "#EA580C", "브라이어": "#E11D48",
+    "다리우스": "#DC2626", "스웨인": "#B91C1C", "아트록스": "#EF4444", "블라디미르": "#BE123C", "케인": "#E11D48",
+    "애니비아": "#38BDF8", "리산드라": "#0EA5E9", "애쉬": "#60A5FA", "세주아니": "#0284C7", "나미": "#06B6D4", "피즈": "#22D3EE",
+    "티모": "#22C55E", "아이번": "#4ADE80", "자이라": "#16A34A", "마오카이": "#15803D", "니달리": "#10B981", "릴리아": "#34D399",
+    "가렌": "#F59E0B", "럭스": "#FBBF24", "자르반 4세": "#D97706", "레오나": "#F59E0B", "케일": "#FACC15", "아지르": "#EAB308",
+    "아리": "#EC4899", "세라핀": "#F472B6", "소나": "#38BDF8", "소라카": "#C084FC", "유미": "#F472B6", "룰루": "#A855F7",
+    "야스오": "#38BDF8", "요네": "#F43F5E", "제드": "#EF4444", "탈론": "#6366F1", "이블린": "#D946EF", "카이사": "#A855F7",
+    "징크스": "#EC4899", "바이": "#F43F5E", "제이스": "#3B82F6", "빅토르": "#F59E0B", "하이머딩거": "#EAB308", "에코": "#2DD4BF",
+    "진": "#E11D48", "쓰레쉬": "#10B981", "비에고": "#2DD4BF", "칼리스타": "#34D399", "모데카이저": "#14B8A6",
+}
+ROLE_COLORS = {
+    "Fighter": "#F97316",
+    "Mage": "#8B5CF6",
+    "Assassin": "#EC4899",
+    "Marksman": "#06B6D4",
+    "Support": "#10B981",
+    "Tank": "#3B82F6",
+}
+
+# 챔피언마다 3개, 한 상점 안에서 중복 없음.
+# 같은 상품이 여러 챔피언에게 돌아가되, 사용 횟수가 가장 적은 상품부터 배정해
+# 전체 상품이 최대한 고르게 퍼지도록 한다 (113개 상품 / 519칸).
+usage = {pi: 0 for pi in range(len(products))}
+
+def theme_order_for(title, theme_key, primary_role):
+    concept = []
+    for t, kws in CONCEPT_RULES:
+        if any(k in title for k in kws) and t not in concept:
+            concept.append(t)
+    order = []
+    if concept:
+        order.append(concept[0])
+        order.append(concept[0])
+        for t in concept[1:]:
+            order.append(t)
+    for t in [theme_key] + ROLE_THEMES.get(primary_role, ["kitchen", "warm", "clean"]):
+        if t not in order:
+            order.append(t)
+    for t in THEME_KEYWORDS:
+        if t not in order:
+            order.append(t)
+    return concept, order
+
+
+SHOP_THEMES = []  # (shop_idx, concept_themes, order) 재배치 패스에서 사용
+
+
+def pick_for(title, theme_key, primary_role, seed_idx, chosen, shop_themes):
+    concept, order = theme_order_for(title, theme_key, primary_role)
+    best = None
+    for rank, t in enumerate(order):
+        pool = [pi for pi in theme_buckets.get(t, []) if pi not in chosen]
+        if not pool:
+            continue
+        pool.sort(key=lambda pi: (usage[pi], (pi * 13 + seed_idx) % 97))
+        cand = pool[0]
+        score = usage[cand] + rank * 0.6 + (1.0 if t in shop_themes else 0)
+        if best is None or score < best[0]:
+            best = (score, cand, t)
+    if best is None:
+        return None
+    shop_themes.add(best[2])
+    return best[1]
+
+
+def get_shop_products(title, theme_key, primary_role, seed_idx, count=3):
+    """챔피언 설명 문구 키워드(컨셉)를 최우선으로, 사용 횟수가 적은 상품부터 3개 배정."""
+    chosen = []
+    shop_themes = set()
+    for _ in range(count):
+        pick = pick_for(title, theme_key, primary_role, seed_idx, chosen, shop_themes)
+        if pick is None:
+            break
+        chosen.append(pick)
+        usage[pick] += 1
+    if len(chosen) < count:
+        rest = [pi for pi in range(len(products)) if pi not in chosen]
+        rest.sort(key=lambda pi: (usage[pi], (pi * 13 + seed_idx) % 97))
+        for pi in rest[: count - len(chosen)]:
+            chosen.append(pi)
+            usage[pi] += 1
+    return chosen
+
+shops = []
+for idx, c in enumerate(sorted(champs, key=lambda x: x["name"])):
+    name = c["name"]
+    tags = c.get("tags", ["Fighter"])
+    primary = tags[0]
+    color = SPECIAL_COLORS.get(name, ROLE_COLORS.get(primary, "#F59E0B"))
+
+    if name in USER_CUSTOM:
+        shop_title = USER_CUSTOM[name]
+        pats = SHOP_PATTERNS.get(primary, SHOP_PATTERNS["Fighter"])
+        _, theme_key, _ = pats[idx % len(pats)]
+        shop_desc = f"{name} 전용 맞춤 큐레이션"
+    elif name in CUSTOM_SHOPS:
+        shop_title, theme_key, shop_desc = CUSTOM_SHOPS[name]
+    else:
+        pats = SHOP_PATTERNS.get(primary, SHOP_PATTERNS["Fighter"])
+        tpl_title, theme_key, shop_desc = pats[idx % len(pats)]
+        shop_title = tpl_title.format(name=name)
+
+    prod_indices = get_shop_products(shop_title, theme_key, primary, idx, count=3)
+    shops.append({
+        "id": c["id"],
+        "name": name,
+        "title": c["title"],
+        "roles": [ROLE_KO.get(t, t) for t in tags],
+        "color": color,
+        "img": f"https://ddragon.leagueoflegends.com/cdn/{ver}/img/champion/{c['id']}.png",
+        "shop_title": shop_title,
+        "shop_desc": shop_desc,
+        "prods": prod_indices,
+    })
+
+def make_prod_drip(name):
+    if any(k in name for k in ["가습", "히터", "온풍", "전기", "선풍", "온열", "난방", "청정", "매트", "보온", "핫팩", "이불"]):
+        return "방 안 온도·습도 1티어로 맞춰 놔야 겨울 솔랭 손이 안 굳음."
+    if any(k in name for k in ["에어프라이", "프라이", "냄비", "주방", "식기", "텀블러", "커피", "도마", "칼", "건조", "수저", "머그"]):
+        return "배달비 아껴서 스킨 하나 더 사는 실속 자취생의 주방 치트키."
+    if any(k in name for k in ["청소", "세제", "세탁", "탈취", "물티슈", "수세미", "브러시", "살균", "먼지", "발매트"]):
+        return "귀찮은 집안일 Q 한 방에 싹 정리하고 겜 한 판 더 돌리는 효율템."
+    if any(k in name for k in ["크림", "로션", "샴푸", "워시", "마스크", "선크림", "바디", "영양제", "비타민", "치약", "칫솔"]):
+        return "밤새고 푸석해진 컨디션, 한 방에 풀피 복구해 주는 관리템."
+    if any(k in name for k in ["에어팟", "충전", "거치", "마우스", "키보드", "차량", "케이블", "스피커", "블루투스", "워치", "보조배터리"]):
+        return "장비빨 세우는 소환사 필수 픽. 한 번 써 보면 역체감 바로 옴."
+    if any(k in name for k in ["우유", "과자", "닭", "만두", "라면", "음료", "초코", "젤리", "간식", "프로틴", "두유"]):
+        return "큐 잡히는 30초 사이에 후딱 꺼내 먹기 딱 좋은 당 충전 간식."
+    return "막상 집에 없으면 아쉽고, 하나 들여놓으면 매일 손 가는 생활템."
+
+prod_slim = [
+    {
+        "n": p["n"],
+        "s": p["s"],
+        "p": p["p"],
+        "o": p.get("o", ""),
+        "u": p["u"],
+        "g": p["g"],
+        "w": make_prod_drip(p["n"]),
+    }
+    for p in products
+]
+
+html = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>롤 현실상점 | 전 챔피언 {len(shops)}명 맞춤 상점</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {{ font-family: 'Noto Sans KR', sans-serif; background: #0B101B; color: #F4F6FA; -webkit-font-smoothing: antialiased; }}
+    .no-scrollbar::-webkit-scrollbar {{ display: none; }}
+    .no-scrollbar {{ -ms-overflow-style: none; scrollbar-width: none; }}
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div class="bg-[#060911] text-slate-300 text-xs py-2 px-4 text-center border-b border-slate-800">
+    본 페이지는 <strong class="text-white">네이버 쇼핑커넥트</strong> 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다.
+  </div>
+
+  <header class="sticky top-0 z-30 bg-[#0B101B]/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" onclick="closeShop(); return false;" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black flex items-center justify-center shadow">
+          R
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-lg font-extrabold tracking-tight text-white">롤 현실상점</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">{len(shops)}개 챔프 상점</span>
+          </div>
+          <p class="text-[11px] text-slate-400">챔피언을 고르면 전용 상점이 열립니다</p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button id="gachaBtn" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition cursor-pointer">
+          🎲 랜덤 상점 들어가기
+        </button>
+        <a href="./index.html" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700">
+          Buying sense →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto w-full px-4 py-6 space-y-5 flex-1">
+
+    <!-- 선택된 챔피언 상점 뷰 -->
+    <section id="shopView" class="hidden rounded-2xl p-5 sm:p-6 shadow-2xl space-y-5 border"></section>
+
+    <!-- 검색 & 포지션 필터 -->
+    <section class="space-y-3">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="챔피언 이름 또는 상점명 검색 (예: 브랜드, 브라이어, 티모)"
+        class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-amber-400"
+      />
+      <div id="roleTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="countText" class="text-xs text-slate-400"></div>
+    </section>
+
+    <!-- 챔피언 상점 그리드 -->
+    <section id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto w-full px-4 py-6 text-center text-[11px] text-slate-500 border-t border-slate-800/80">
+    롤 현실상점 · Buying sense 특별 기획전 · 모든 상품 링크는 네이버 쇼핑커넥트 제휴 링크로 연결됩니다.
+  </footer>
+
+  <script>
+    const PRODUCTS = {json.dumps(prod_slim, ensure_ascii=False)};
+    const SHOPS = {json.dumps(shops, ensure_ascii=False)};
+    const ROLES = ["전체", "전사", "마법사", "암살자", "원거리", "서포터", "탱커"];
+    let activeRole = "전체";
+    let query = "";
+
+    function openShop(champId) {{
+      const s = SHOPS.find(x => x.id === champId);
+      if (!s) return;
+      if (location.hash !== "#champ=" + encodeURIComponent(s.id)) {{
+        history.replaceState(null, "", "#champ=" + encodeURIComponent(s.id));
+      }}
+      const box = document.getElementById("shopView");
+      box.classList.remove("hidden");
+      box.style.background = `linear-gradient(160deg, ${{s.color}}22 0%, #0f172a 55%)`;
+      box.style.borderColor = s.color + "88";
+      box.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+          <div class="flex items-center gap-3.5">
+            <img src="${{s.img}}" alt="${{s.name}}" style="border-color:${{s.color}}" class="w-16 h-16 rounded-2xl border-2 object-cover shrink-0" />
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-bold" style="color:${{s.color}}">${{s.name}} · ${{s.title}}</span>
+                ${{s.roles.map(r => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">${{r}}</span>`).join("")}}
+              </div>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">${{s.shop_title}}</h1>
+              
+            </div>
+          </div>
+          <button onclick="closeShop()" class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 cursor-pointer">
+            닫기 ✕
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          ${{s.prods.map(pi => {{
+            const p = PRODUCTS[pi];
+            return `
+              <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3.5 flex flex-col justify-between gap-3">
+                <div class="flex gap-3">
+                  <img src="${{p.g}}" alt="${{p.n}}" loading="lazy" class="w-16 h-16 rounded-lg object-cover shrink-0 bg-slate-800" />
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[11px] text-slate-400 truncate">${{p.s}}</div>
+                    <div class="text-xs font-bold text-white line-clamp-2 leading-snug mt-0.5">${{p.n}}</div>
+                    <div class="text-sm font-extrabold text-[#03C75A] mt-1">${{p.p}}원</div>
+                  </div>
+                </div>
+                <p class="text-[11px] text-slate-300 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-2 leading-relaxed">💬 ${{s.name}} 픽: ${{p.w}}</p>
+                <a href="${{p.u}}" target="_blank" rel="noopener" class="block text-center py-2 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-extrabold transition">
+                  네이버 쇼핑에서 보기 ↗
+                </a>
+              </div>
+            `;
+          }}).join("")}}
+        </div>
+      `;
+      box.scrollIntoView({{ behavior: "smooth", block: "start" }});
+    }}
+
+    function closeShop() {{
+      document.getElementById("shopView").classList.add("hidden");
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    }}
+
+    function renderTabs() {{
+      const el = document.getElementById("roleTabs");
+      el.innerHTML = ROLES.map(r => {{
+        const cnt = r === "전체" ? SHOPS.length : SHOPS.filter(x => x.roles.includes(r)).length;
+        const on = activeRole === r;
+        return `<button data-role="${{r}}" class="role-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${{
+          on ? "bg-amber-400 text-slate-950 border-amber-400" : "bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500"
+        }}">${{r}} (${{cnt}})</button>`;
+      }}).join("");
+    }}
+
+    function renderGrid() {{
+      const q = query.trim().toLowerCase();
+      const filtered = SHOPS.filter(s => {{
+        const roleOk = activeRole === "전체" || s.roles.includes(activeRole);
+        if (!roleOk) return false;
+        if (!q) return true;
+        return (s.name + " " + s.title + " " + s.shop_title + " " + s.shop_desc).toLowerCase().includes(q);
+      }});
+
+      document.getElementById("countText").textContent = `상점 ${{filtered.length}}곳`;
+      document.getElementById("grid").innerHTML = filtered.map(s => `
+        <article onclick="openShop('${{s.id}}')" style="border-color:${{s.color}}44; background:linear-gradient(155deg, ${{s.color}}18 0%, #0f172a 60%)" class="border rounded-2xl p-4 flex flex-col justify-between gap-3 cursor-pointer hover:brightness-110 transition">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <img src="${{s.img}}" alt="${{s.name}}" loading="lazy" style="border-color:${{s.color}}" class="w-12 h-12 rounded-xl border-2 object-cover shrink-0" />
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-bold" style="color:${{s.color}}">${{s.name}}</span>
+                  ${{s.roles.map(r => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-200 font-semibold">${{r}}</span>`).join("")}}
+                </div>
+                <h2 class="text-sm font-extrabold text-white leading-snug mt-0.5">${{s.shop_title}}</h2>
+              </div>
+            </div>
+            
+          </div>
+          <div style="background:${{s.color}}26; color:${{s.color}}; border-color:${{s.color}}55" class="text-center py-2 rounded-xl border text-xs font-extrabold">
+            상점 들어가기 →
+          </div>
+        </article>
+      `).join("");
+    }}
+
+    document.getElementById("roleTabs").addEventListener("click", e => {{
+      const btn = e.target.closest(".role-btn");
+      if (!btn) return;
+      activeRole = btn.dataset.role;
+      renderTabs();
+      renderGrid();
+    }});
+
+    document.getElementById("searchInput").addEventListener("input", e => {{
+      query = e.target.value;
+      renderGrid();
+    }});
+
+    document.getElementById("gachaBtn").addEventListener("click", () => {{
+      const s = SHOPS[Math.floor(Math.random() * SHOPS.length)];
+      openShop(s.id);
+    }});
+
+    renderTabs();
+    renderGrid();
+
+    if (location.hash.startsWith("#champ=")) {{
+      const cid = decodeURIComponent(location.hash.slice(7));
+      openShop(cid);
+    }}
+  </script>
+<script>
+(function(){
+  try {
+    var NS = "sweet-cucumber-shoping-v1";
+    var BASE = "https://abacus.jasoncameron.dev/hit/" + NS + "/";
+    var kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    function ping(k) {
+      fetch(BASE + k, { mode: "cors", keepalive: true }).catch(function(){});
+    }
+    if (!sessionStorage.getItem("sc_pv_lol_pick_" + kst)) {
+      sessionStorage.setItem("sc_pv_lol_pick_" + kst, "1");
+      ping("total_views");
+      ping("views_lol_pick");
+      ping("day_" + kst);
+      ping("day_" + kst + "_lol_pick");
+    }
+    if (!localStorage.getItem("sc_uv_v1")) {
+      localStorage.setItem("sc_uv_v1", "1");
+      ping("unique_visitors");
+    }
+    document.addEventListener("click", function(e) {
+      var a = e.target && e.target.closest ? e.target.closest("a") : null;
+      if (a && a.href && a.href.indexOf("naver.me") !== -1) {
+        ping("product_clicks");
+        ping("clicks_" + kst);
+      }
+    }, true);
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
+"""
+
+with open("work/selectnote/lol-pick.html", "w", encoding="utf-8") as f:
+    f.write(html)
+
+print("Generated themed lol-pick.html without previews!")
