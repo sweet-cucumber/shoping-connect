@@ -622,7 +622,8 @@ for k, v in themes.items():
     theme_lines.append("      '%s': { bg: '%s', accent: '%s', tagBg: '%s' }" % (k, v['bg'], v['accent'], v['tagBg']))
 themes_js = '{\n' + ',\n'.join(theme_lines) + "\n    }"
 
-html = open(os.path.join(BASE, 'index.html'), encoding='utf-8').read()
+STORE = os.path.join(BASE, 'store.html')
+html = open(STORE, encoding='utf-8').read()
 
 # 1) STORAGE_KEY 버전업 (기존 방문자 브라우저에 저장된 옛 목록 무시)
 html = re.sub(r"const STORAGE_KEY = 'selectnote_naver_connect_products_v\d+';",
@@ -658,7 +659,8 @@ html = html.replace('상품 6 · 클릭 0', '상품 %d · 클릭 0' % len(items)
 html = re.sub(r'상품 \d+ · 클릭 0', '상품 %d · 클릭 0' % len(items), html)
 html = html.replace('카테고리별로 가장 만족도가 높았던 제품들의 핵심 선택 기준과 추천 대상을 정리했습니다.',
                     '실제로 제휴 링크를 발급받은 생활·가전·뷰티 제품 %d개를 카테고리별로 정리했습니다.' % len(items))
-html = re.sub(r'생활·가전·뷰티 제품 \d+개', '생활·가전·뷰티 제품 %d개' % len(items), html)
+html = re.sub(r'(생활·가전·뷰티 (?:제품|상품) )[\d,]+개', lambda m: m.group(1) + f'{len(items):,}개', html)
+html = re.sub(r'(생활·가전·뷰티 제품 )\d+개', '생활·가전·뷰티 제품 %d개' % len(items), html)
 html = re.sub(r'기본 데이터 \d+개', '기본 데이터 %d개' % len(items), html)
 
 # 6) 관리자 폼 카테고리 옵션 갱신
@@ -666,23 +668,18 @@ opts = '\n'.join('                  <option value="%s">%s</option>' % (c, c) for
 html = re.sub(r'(<select\s+id="inputCategory"\s+required\s+class="[^"]*">).*?(</select>)',
               lambda m: m.group(1) + '\n' + opts + '\n                ' + m.group(2), html, flags=re.S)
 
-# 7) 치이카와 굿즈 기획전 배너 보장 (이미 있으면 건드리지 않음)
-if './chiikawa.html' not in html:
-    _anchor = '<a href="./gift-picker.html" class="flex items-center justify-between gap-3 bg-emerald-700'
-    _banner = ('<a href="./chiikawa.html" class="sm:col-span-2 lg:col-span-3 flex items-center justify-between gap-3 '
-               'bg-gradient-to-r from-orange-100 via-amber-50 to-rose-100 hover:from-orange-200 hover:via-amber-100 '
-               'hover:to-rose-200 text-zinc-900 rounded-2xl px-5 py-4 border border-orange-200 shadow-sm transition">\n'
-               '        <div>\n'
-               '          <div class="text-[11px] font-bold text-orange-700">GOODS EXHIBITION</div>\n'
-               '          <div class="text-sm font-bold mt-0.5">🐹 치이카와(먼작귀) 굿즈 기획전</div>\n'
-               '          <div class="text-xs text-zinc-600 mt-0.5">인형·키링·문구·홈웨어 모아보기 — 캐릭터별 · 종류별 필터</div>\n'
-               '        </div>\n'
-               '        <span class="text-orange-700 font-bold text-sm shrink-0">구경 →</span>\n'
-               '      </a>\n      ')
-    html = html.replace(_anchor, _banner + _anchor, 1)
+open(STORE, 'w', encoding='utf-8').write(html)
 
-open(os.path.join(BASE, 'index.html'), 'w', encoding='utf-8').write(html)
+# 7) 메인 홈(index.html) 배너 숫자 갱신 — 배너만 있는 랜딩 페이지
+HOME = os.path.join(BASE, 'index.html')
+home = open(HOME, encoding='utf-8').read()
+home = re.sub(r'<span id="homeProductCount">[\d,]+</span>',
+              '<span id="homeProductCount">%s</span>' % f'{len(items):,}', home)
+home = re.sub(r'(전체 특가 상품관[^(\n]{0,40}?)[\d,]+개 상품',
+              lambda m: m.group(1) + f'{len(items):,}개 상품', home)
+open(HOME, 'w', encoding='utf-8').write(home)
 print('products:', len(items))
 print('categories:', len(CATEGORIES) - 1)
 print('theme keys ok:', all(k in html for k in themes))
 print('storage key:', 'v3' in html)
+print('store items:', html.count('"id": "prod-'))
