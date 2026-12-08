@@ -164,10 +164,7 @@ html = f"""<!DOCTYPE html>
       <div id="pickedGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
     </section>
 
-    <section>
-      <h2 class="text-sm font-bold text-slate-300 mb-2.5">📋 조건에 맞는 전체 후보</h2>
-      <div id="allGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
-    </section>
+
   </main>
 
   <script>
@@ -215,14 +212,13 @@ html = f"""<!DOCTYPE html>
       document.getElementById("poolCount").textContent = `후보 ${{pool.length}}개`;
       if (pool.length === 0) {{
         document.getElementById("pickedGrid").innerHTML = '<div class="col-span-full text-center py-8 text-xs text-slate-400 bg-slate-900/60 rounded-xl border border-slate-800">이 조건에 맞는 상품이 없어요! 다른 예산이나 대상을 눌러 보세요.</div>';
-        document.getElementById("allGrid").innerHTML = "";
-        return;
+                return;
       }}
       const copy = [...pool];
       if (shuffle) copy.sort(() => Math.random() - 0.5);
       const top3 = copy.slice(0, 3);
       document.getElementById("pickedGrid").innerHTML = top3.map(x => cardHtml(x, true)).join("");
-      document.getElementById("allGrid").innerHTML = pool.slice(0, 30).map(x => cardHtml(x, false)).join("");
+      
     }}
 
     document.querySelectorAll(".b-btn").forEach(btn => {{
