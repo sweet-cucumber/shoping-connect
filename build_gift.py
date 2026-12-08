@@ -152,9 +152,14 @@ html = f"""<!DOCTYPE html>
         </div>
       </div>
 
-      <button id="spinBtn" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold text-base shadow-lg active:scale-95 transition">
-        🎰 선물 3개 뽑기!
-      </button>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+        <button id="spinBtn" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold text-base shadow-lg active:scale-95 transition">
+          🎰 선물 3개 뽑기!
+        </button>
+        <button id="shareBtn" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-sm active:scale-95 transition">
+          🔗 링크 공유하기
+        </button>
+      </div>
     </section>
 
     <section class="mb-7">
@@ -252,7 +257,25 @@ html = f"""<!DOCTYPE html>
         document.querySelectorAll(".b-btn").forEach(b => b.classList.remove("chip-active"));
         btn.classList.add("chip-active");
         curBudget = btn.dataset.b;
-        resetIdle();
+    
+    document.getElementById("shareBtn").addEventListener("click", async () => {{
+      const shareData = {{
+        title: "🎁 연말·크리스마스 선물 자판기 | Buying sense",
+        text: "예산이랑 받을 사람 고르면 3초 만에 선물 3개 뽑아줌! 너도 뽑아 봐 ㅋㅋ",
+        url: "https://sweet-cucumber.github.io/shoping-connect/gift-picker.html"
+      }};
+      if (navigator.share) {{
+        try {{ await navigator.share(shareData); return; }} catch (e) {{}}
+      }}
+      try {{
+        await navigator.clipboard.writeText(shareData.url);
+        const btn = document.getElementById("shareBtn");
+        const orig = btn.textContent;
+        btn.textContent = "✅ 링크 복사 완료!";
+        setTimeout(() => {{ btn.textContent = orig; }}, 2000);
+      }} catch (e) {{}}
+    }});
+    resetIdle();
       }});
     }});
     document.querySelectorAll(".t-btn").forEach(btn => {{
