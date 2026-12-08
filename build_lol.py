@@ -151,12 +151,21 @@ ROLE_COLORS = {
 # 챔피언마다 3개, 한 상점 안에서 중복 없음.
 # 519칸(173상점×3)을 519개 이상의 상품으로 채우므로, 사용 횟수가 0인 상품을
 # 최우선으로 배정해 상점 간 중복도 0에 가깝게 만든다(usage 가중치 100).
+
+theme_buckets = {t: [] for t in THEME_KEYWORDS}
+for _pi, _p in enumerate(products):
+    _pname = _p["n"]
+    for _t, _kws in THEME_KEYWORDS.items():
+        if any(_k in _pname for _k in _kws):
+            theme_buckets[_t].append(_pi)
+
 usage = {pi: 0 for pi in range(len(products))}
 
 def theme_order_for(title, theme_key, primary_role):
     concept = []
     for t, kws in CONCEPT_RULES:
-        if any(k in title.replace("반려식물", "") for k in kws) and t not in concept:
+        hay = title if t == "plant" else title.replace("반려식물", "")
+        if any(k in hay for k in kws) and t not in concept:
             concept.append(t)
     return concept, list(concept)
 
