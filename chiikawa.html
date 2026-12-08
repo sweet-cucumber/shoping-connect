@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐹 치이카와(먼작귀) 굿즈 기획전 | Buying sense</title>
+  <meta name="description" content="치이카와·하치와레·우사기·모몽가 굿즈를 인형·키링·문구·홈웨어로 모아 봤습니다. 캐릭터별·종류별로 골라보세요." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; background: #FFF9F5; color: #18181B; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .chip { white-space: nowrap; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="bg-zinc-900 text-zinc-300 text-[11px] py-2 px-4 text-center leading-relaxed">
+    본 페이지는 네이버 쇼핑커넥트 및 쿠팡 파트너스 활동의 일환으로 판매 발생 시 일정액의 수수료를 제공받습니다.
+  </div>
+
+  <header class="bg-white/95 backdrop-blur border-b border-orange-100 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2 text-zinc-900 hover:opacity-80 transition shrink-0">
+        <img src="./logo.png" alt="Buying sense" class="w-8 h-8 rounded-xl object-cover border border-stone-200" />
+        <span class="text-xs sm:text-sm font-extrabold tracking-tight">← Buying sense 홈</span>
+      </a>
+      <a href="./gift-picker.html" class="px-3 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] sm:text-xs font-extrabold transition shrink-0">
+        🎁 선물 자판기 →
+      </a>
+    </div>
+  </header>
+
+  <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-5 pb-3">
+    <div class="rounded-3xl bg-gradient-to-br from-orange-100 via-amber-50 to-rose-100 border border-orange-200/70 p-5 sm:p-7 shadow-sm">
+      <div class="inline-block px-2.5 py-0.5 rounded-md bg-white/80 text-[11px] font-extrabold text-orange-700 mb-2">CHIIKAWA GOODS EXHIBITION</div>
+      <h1 class="text-xl sm:text-3xl font-black tracking-tight text-zinc-900">🐹 치이카와(먼작귀) 굿즈 기획전</h1>
+      <p class="text-xs sm:text-sm text-zinc-600 mt-1.5 leading-relaxed">
+        치이카와·하치와레·우사기·모몽가·쿠리만쥬 굿즈를 인형·키링·문구·홈웨어로 모았습니다.<br class="hidden sm:block" />
+        캐릭터와 종류로 골라 담고, 할인율 높은 순으로도 볼 수 있어요.
+      </p>
+      <div class="flex flex-wrap items-center gap-2 mt-3">
+        <span class="px-3 py-1 rounded-full bg-white text-zinc-900 text-[11px] sm:text-xs font-extrabold border border-orange-200">전체 <span id="totalCount">42</span>개</span>
+        <span class="px-3 py-1 rounded-full bg-orange-600 text-white text-[11px] sm:text-xs font-extrabold">50%↑ <span id="hotCount">2</span>개</span>
+        <span class="px-3 py-1 rounded-full bg-white text-zinc-600 text-[11px] sm:text-xs font-bold border border-orange-200">쿠팡·네이버 최저가 링크</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 pb-4">
+    <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm space-y-3">
+      <div>
+        <div class="text-[11px] font-extrabold text-zinc-500 mb-1.5">캐릭터</div>
+        <div id="charChips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div>
+        <div class="text-[11px] font-extrabold text-zinc-500 mb-1.5">종류</div>
+        <div id="kindChips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2 pt-1 border-t border-stone-100">
+        <input id="qInput" type="search" oninput="render()" placeholder="상품명 검색..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-xs font-medium placeholder-zinc-400 focus:outline-none focus:border-orange-300" />
+        <div class="flex items-center gap-2 sm:ml-auto">
+          <span id="resultCount" class="text-[11px] font-bold text-zinc-500"></span>
+          <select id="sortSelect" onchange="render()" class="px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-xs font-bold text-zinc-800 focus:outline-none">
+            <option value="default">기본순</option>
+            <option value="disc">높은 할인순</option>
+            <option value="priceAsc">낮은 가격순</option>
+            <option value="priceDesc">높은 가격순</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 pb-12 flex-1">
+    <div id="grid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+    <div id="empty" class="hidden text-center py-16 text-sm text-zinc-500">조건에 맞는 상품이 없습니다. 필터를 바꿔 보세요.</div>
+  </main>
+
+  <footer class="bg-white border-t border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="./index.html" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-zinc-700 transition">← Buying sense 홈</a>
+        <a href="./gift-picker.html" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[11px] font-bold text-emerald-800 transition">🎁 선물 자판기</a>
+        <a href="./hot-deals.html" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-[11px] font-bold text-red-700 transition">🔥 50%↑ 반값 특가</a>
+      </div>
+      <p class="text-[11px] text-zinc-500 leading-relaxed">
+        본 페이지는 네이버 쇼핑커넥트 및 쿠팡 파트너스 활동의 일환으로 판매 발생 시 일정액의 수수료를 제공받습니다.<br />
+        상품 가격·재고·배송 조건은 판매처 사정에 따라 달라질 수 있으니, 구매 전 판매처 페이지에서 확인해 주세요.
+      </p>
+      <p class="text-[11px] text-zinc-400">© Buying sense · 치이카와 굿즈 기획전</p>
+    </div>
+  </footer>
+
+  <script>
+    const ITEMS = [{"i":34,"n":"치이카와 모니터인형 히퍼 아코노 모몽가 쿠리만쥬 데스크테리어 장식","s":"도토리우체국","p":39700,"o":56700,"disc":30,"u":"https://naver.me/xQJhN8eA","g":"https://shop-phinf.pstatic.net/20260914_84/1789375935724h3HXm_JPEG/123508776952405916_1017680680.jpeg","c":"etc","k":"doll","cta":"네이버 쇼핑에서 보기","cc":"#03C75A","hit":"naver"},{"i":42,"n":"우사기 슬리퍼 치이카와 먼작귀 하치와레 쿠션 따뜻한 털슬리퍼 양털 실내 층간소음","s":"도토리우체국","p":21900,"o":31300,"disc":30,"u":"https://naver.me/GGGbpLD0","g":"https://shop-phinf.pstatic.net/20260917_48/1789637427788xynin_JPEG/36629243981612817_1528755231.jpeg","c":"usagi","k":"home","cta":"네이버 쇼핑에서 보기","cc":"#03C75A","hit":"naver"},{"i":44,"n":"치이카와 고기 만두 먹어요 인형 우사기 하치와레 모몽가","s":"도토리우체국","p":35800,"o":51100,"disc":30,"u":"https://naver.me/G5kYsAwv","g":"https://shop-phinf.pstatic.net/20261005_235/1791168671713OLm1K_JPEG/125301574850490410_1837010894.jpeg","c":"etc","k":"doll","cta":"네이버 쇼핑에서 보기","cc":"#03C75A","hit":"naver"},{"i":45,"n":"[예약] 넨도로이드 시사 l 먼작귀 치이카와","s":"굿스마일컴퍼니 by PW","p":53100,"o":0,"disc":0,"u":"https://naver.me/5nhgE1g1","g":"https://shop-phinf.pstatic.net/20261013_208/1791855272321vbPaK_JPEG/125988100472985406_602642763.jpg","c":"chiikawa","k":"doll","cta":"네이버 쇼핑에서 보기","cc":"#03C75A","hit":"naver"},{"i":51,"n":"뉴 먼작귀 치이카와 미니 파우치 입체 화장품 소품 캐릭터 굿즈","s":"덕질메이트","p":6900,"o":8500,"disc":19,"u":"https://naver.me/5o0zn2tG","g":"https://shop-phinf.pstatic.net/20260806_132/1786001625520AY5eM_JPEG/2334762408006043_2072252863.jpg","c":"chiikawa","k":"key","cta":"네이버 쇼핑에서 보기","cc":"#03C75A","hit":"naver"},{"i":563,"n":"[먼작귀] 스파오 수면 파자마 SPPPG4VU06","s":"스파오 스토어","p":49900,"o":0,"disc":0,"u":"https://naver.me/xqblUyXc","g":"https://shop-phinf.pstatic.net/20261202_139/1796177080474DLYK1_JPEG/52592309597743659_315184038.jpg","c":"chiikawa","k":"home","cta":"네이버 쇼핑에서 보기","cc":"#03C75A","hit":"naver"},{"i":1051,"n":"치이카와 먼작귀 하치와레 카메라 라이트 피규어 일본내수용, 기본","s":"치이카와","p":39900,"o":0,"disc":0,"u":"https://link.coupang.com/a/jkgriaNoho","g":"https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/2e6e/37fbbcca3e960f9ebc4e69bd9815a85ba2e5b33a2b6b09f7817f8df3b041.jpg","c":"chiikawa","k":"doll","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1052,"n":"치이카와 먼작귀 극장판 굿즈 인어섬 세이렌 피규어 GPSBOX 피규어 세트 일본내수용, 기본","s":"치이카와","p":215900,"o":0,"disc":0,"u":"https://link.coupang.com/a/jkgs28aiMS","g":"https://t1a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/e96e/14d135201faf920c73259c30f24f170668769f9e76556029e2393d219763.jpg","c":"chiikawa","k":"doll","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1053,"n":"치이카와 마켓 2026 크리스마스 리스 인형 하치와레 우사기 먼작귀 굿즈, 1개, 26cm","s":"치이카와","p":149000,"o":0,"disc":0,"u":"https://link.coupang.com/a/jkgtJ6Q0gm","g":"https://thumbnail7.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/cf57/4a850a1d8596ce55649ced1d34076200f3d054f9d5e8a4c8ea844eb40559.jpg","c":"hachiware","k":"doll","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1054,"n":"치이카와데스크탑인형 먼작귀인어섬굿즈 인어섬마스코트 세이렌, 1개, 기본, 140mm","s":"치이카와","p":59900,"o":0,"disc":0,"u":"https://link.coupang.com/a/jkguQGoUuG","g":"https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/33d1/778174ec52a3f84ced660f3f0fda8f6ba0133c35972634a68572b05f64f8.jpg","c":"chiikawa","k":"doll","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1055,"n":"치치카와 하치와레 우사기 빅사이즈 인형쿠션 빅사이즈 봉제인형 40cm 60cm 80cm, 치이카와","s":"먼작귀","p":28900,"o":0,"disc":0,"u":"https://link.coupang.com/a/jkgvGS3pkq","g":"https://thumbnail14.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/9f1b/9aff640ffede10d2ae062883c3f0f310d56a7f82ff663660afa3a9647428.png","c":"chiikawa","k":"doll","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1056,"n":"말랑말한 먼가 작고 귀여운 녀석 머리큰 대두 말랑이, 1개, 108g, 치이카와","s":"먼작귀","p":13360,"o":24500,"disc":45,"u":"https://link.coupang.com/a/jkgwABu2dE","g":"https://thumbnail11.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/e5fc/6dfc8937261fd7d59f30272b290b2a2592775d8b54abff0ba6061ab9893f.png","c":"chiikawa","k":"doll","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1057,"n":"먼작귀 우산 피규어 공식라이선스 정품 확정상품 5종 선택1 치이카와 우사기 하치와레 모몽가 밤만쥬","s":"치이카와","p":11300,"o":19900,"disc":43,"u":"https://link.coupang.com/a/jkgxyaq5dI","g":"https://t2a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/7c0b/477bd41ab86f05a958fbac9c5c19d480544c87ad0ca3dd588995279f2b21.png","c":"etc","k":"doll","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1058,"n":"먼작귀 페이스체인지 피규어 5종 치이카와 하치와레 우사기 밤만쥬 모몽가, 1개, 하치와레(가르마)","s":"치이카와","p":8500,"o":0,"disc":0,"u":"https://link.coupang.com/a/jkgyqIOwpM","g":"https://thumbnail3.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1ada/71480ba5e2734ee799f246f1e2346eb2249ae711922afa7eea27545801b3.jpg","c":"hachiware","k":"doll","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1059,"n":"먼작귀 마카롱 디저트 가챠 피규어, 1개","s":"치이카와","p":13260,"o":20000,"disc":34,"u":"https://link.coupang.com/a/jkgzsRlLHw","g":"https://t5a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/ab53/00b82e8b0ff38b9ad5abcfb2f2fa6d7ace2c13f7d2ea2d143dbec4c1a792.png","c":"etc","k":"doll","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1060,"n":"먼작귀 치이카와 아크릴 키링 굿즈","s":"치이카와","p":3910,"o":6900,"disc":43,"u":"https://link.coupang.com/a/jkgAgT67bw","g":"https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/prod/3621cf9be2568b07b5021370d5986c2c_1796622624685.png","c":"chiikawa","k":"key","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1061,"n":"치이카와 우사기 하치와레 입체 키링 3종 세트 가방 장식","s":"먼작귀","p":12700,"o":15800,"disc":20,"u":"https://link.coupang.com/a/jkgA40BaHA","g":"https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/21c6/7633be607780d63a32a2a8fbb88f81906ed767d5262b2e5d6515c3995f0f.jpg","c":"etc","k":"key","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1062,"n":"캐릭터 치이카와 3구 LED 키캡 키링, 1개, 치이카외","s":"메이크","p":7280,"o":11800,"disc":38,"u":"https://link.coupang.com/a/jkgBYU2wuG","g":"https://t5c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/stage/manual/52f07f4aa2a3182b303deb612d9ce720563c70b5eb24f0468c3fb61bc26d_1792048550865.jpg","c":"chiikawa","k":"key","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1063,"n":"먼작귀 인형 키링 3종 택1 치이카와 하치와레 우사기 스트레스볼, 우사기(토끼), 1개, 10cm","s":"치이카와","p":11230,"o":0,"disc":0,"u":"https://link.coupang.com/a/jkgCPyCckm","g":"https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/41c6/7c756887c884825dd43dfdaff0a2ec7f4c309e83ac7d0fdced506ea89e9b.png","c":"usagi","k":"key","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1064,"n":"먼작귀 플로킹 키링 3종세트 치이카와 가르마 우사기 키링, 1세트, 혼합","s":"먼작귀","p":18200,"o":20000,"disc":9,"u":"https://link.coupang.com/a/jkgDVcO8hE","g":"https://t3c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/4341/136e9645e8c154cbfd1e784274da6e5788ee3f43f1eb50c43a54c6819f9e.png","c":"etc","k":"key","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1065,"n":"귀여운 햄냥토 하치와레 투명 큐브 파우치 키링 백참, 1개, 핑크치이","s":"먼작귀","p":8900,"o":9900,"disc":10,"u":"https://link.coupang.com/a/jkgEPDrsPI","g":"https://t4c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/b35c/15e8518095e92ed81671ec4893b2cc370aedb19884b5f67272c6445b6511.png","c":"hachiware","k":"key","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1066,"n":"정품 먼작귀 치이카와 키링 누르면 소리나는 키링","s":"치이카와","p":17900,"o":21900,"disc":18,"u":"https://link.coupang.com/a/jkgFIpsm1A","g":"https://thumbnail6.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/51cf/422d35e2f7e00dfd635a9775af94293fe712ebfd5935484d8920474c3f48.png","c":"chiikawa","k":"key","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1067,"n":"정품 치이카와 먼작귀 토일렛 피규어 사운드 키링 우사기 하치와레 가방고리 굿즈","s":"치이카와","p":9800,"o":13000,"disc":25,"u":"https://link.coupang.com/a/jkgGICIIPA","g":"https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/fa61/86927365047d15ccebfe0fa3c20a4a5289c56bb5a2b6806de3a011d5f155.jpg","c":"usagi","k":"key","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1068,"n":"귀여운 Chiikawa 필통 봉제 파우치 대용량 필통 학생 문구 보관 파우치 XQ, 1개, 노란색","s":"치이카와","p":8400,"o":9800,"disc":14,"u":"https://link.coupang.com/a/jkgHEJxHci","g":"https://thumbnail4.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/9a59/c5d91c7b8c43644ef9588d3418984252b0de8d03f36ece666fa5fb73c122.jpg","c":"chiikawa","k":"key","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1069,"n":"치이카와 3D 입체 스티커 먼작귀 우사기 하치와레 치이카와 다꾸 폰꾸, 1개","s":"먼작귀","p":7400,"o":14900,"disc":50,"u":"https://link.coupang.com/a/jkgID9qy7M","g":"https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/6061/9e84921ee5ce5aaacf648680243b8a1bd65e4c33a20f4d030b0f6cda359a.png","c":"chiikawa","k":"stationery","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1070,"n":"치이카와 3D 입체 스티커 먼작귀 우사기 하치와레 치이카와 다꾸 폰꾸, 1개, 4종세트","s":"먼작귀","p":13900,"o":0,"disc":0,"u":"https://link.coupang.com/a/jkgJGUnfhc","g":"https://t5c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/f1fa/645df949a5eb528e8744a9db6a6ea46f4f1f482192a78485c92981a8c573.jpg","c":"etc","k":"stationery","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1071,"n":"Jtem 귀여운 캐릭터 폰꾸미기 장식 먼작귀 치이카와 방수 스티커 101장 수납함 포함, 1세트, 혼합","s":"먼작귀","p":8900,"o":12900,"disc":31,"u":"https://link.coupang.com/a/jkgK4TrAv6","g":"https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/dbfc/d1792cf5c5d2516a3a56d789d56810b822d9878266f295d84d2943c4774d.png","c":"etc","k":"stationery","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1072,"n":"치이카와 500ea 롤스티커 먼작귀 우사기 다꾸 스티커, 1세트, mix","s":"먼작귀","p":6840,"o":9000,"disc":24,"u":"https://link.coupang.com/a/jkgL00n4w0","g":"https://t1a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/c5cd/f8786f1427a964323c987e7a7774e59762fa7fad17f012e533b9498f264a.jpg","c":"chiikawa","k":"stationery","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1073,"n":"치이카와 스티커 미니북 (개정판), 대원앤북, 대원앤북 먼작귀(치이카와) 시리즈","s":"대원앤북","p":4000,"o":5000,"disc":20,"u":"https://link.coupang.com/a/jkgMSskf2i","g":"https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2023/10/18/13/5/d9bafefe-4404-41d9-a09b-de893b8508bd.jpg","c":"chiikawa","k":"stationery","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1074,"n":"먼작귀 치이카와 스탬프 1개(2개입), 혼합색상, 1개","s":"먼작귀","p":4350,"o":0,"disc":0,"u":"https://link.coupang.com/a/jkgNMbXEiq","g":"https://t4c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/3e72/f47655eabb608f44ceda69e1fa041495e6b1a6e72f6486c948e8b0af25a9.jpg","c":"chiikawa","k":"stationery","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1075,"n":"주영 먼작귀 치이카와 만년형 다이어리, 아이보리, 1개","s":"주영","p":13900,"o":15000,"disc":7,"u":"https://link.coupang.com/a/jkgOC8RYjI","g":"https://thumbnail14.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2025/10/11/11/5/57517359-1f45-4851-8f99-08ee32c3f7ed.jpg","c":"chiikawa","k":"stationery","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1076,"n":"치이카와 먼작귀 2027 미니 캘린더, 2개, 혼합색상","s":"치이카와","p":8400,"o":0,"disc":0,"u":"https://link.coupang.com/a/jkgPu1WcVg","g":"https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/85007115493108-af91f40b-143c-4977-aa2f-cd4f636dd0b4.png","c":"chiikawa","k":"stationery","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1077,"n":"치이카와 2027년 미니 탁상달력 캐릭터 일력 뜯어쓰는 데일리 캘린더 귀여운 책상 달력 인테리어 소품, 1세트, Chiikawa","s":"Kennye","p":15980,"o":40890,"disc":61,"u":"https://link.coupang.com/a/jkgQpBvteu","g":"https://t4c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/0619/80e86f975696b3df05518d0a09685bdae6fc2f576fe94ac555acb923229e.jpg","c":"chiikawa","k":"stationery","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1078,"n":"먼작귀 치이카와 하치와레 우사치 털신발 슬리퍼 털 실내화 거실화 남녀공용 캐릭터 사무실 학생 귀여운 거실실내화 방한 학생실내화 겨울 입체 털슬리퍼","s":"swygsqql","p":15700,"o":25700,"disc":39,"u":"https://link.coupang.com/a/jkgRz9tQsK","g":"https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/6f47/721a39b3785b9b2a6166ded7e3b92b633d139982a160d9885d6a0dc71b11.jpg","c":"etc","k":"home","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1079,"n":"GOYES 치이카와 귀여운 여성 털 슬리퍼 겨울 편하게 슬리퍼","s":"GOYES","p":17360,"o":29900,"disc":42,"u":"https://link.coupang.com/a/jkgSsUml8m","g":"https://thumbnail7.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/bf56/7b53d4bf719bc576d75c82cba8aa497f509cc0baedbde8703dd588bf2090.jpg","c":"chiikawa","k":"home","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1080,"n":"치이카와 먼작귀 우사기 하치와레 캐릭터 후드 목도리 일체형 겨울 방한 털 모자 넥워머","s":"치이카와","p":28900,"o":0,"disc":0,"u":"https://link.coupang.com/a/jkgURgy924","g":"https://thumbnail4.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/153f/011f8417b531d47a09ea6c13060c9999e2dc100c8ef396eda1c67bd55423.jpg","c":"etc","k":"home","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1081,"n":"먼작귀 캐릭터 털 귀마개 겨울 귀덮개 방한 귀도리","s":"너스키니","p":14920,"o":19900,"disc":25,"u":"https://link.coupang.com/a/jkgVCRnwDA","g":"https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/78f4/95540b04b2c0eff56adeba9679ca01c19a23cbefd26cf7d89d486fe871f8.png","c":"etc","k":"home","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1082,"n":"먼작귀 니트손가락장갑-치이카와 30249 (S0552)","s":"먼작귀","p":16500,"o":17000,"disc":3,"u":"https://link.coupang.com/a/jkgWwPTzjg","g":"https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/9e3d/f3dc8d0df374153b4f4ffd0bde8df4928938d29ee04ef8e59b69ddcad14c.jpg","c":"chiikawa","k":"home","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1083,"n":"먼작귀 치이카와 고양이 캐릭터 현관 거실 논슬립 발매트","s":"먼작귀","p":12900,"o":0,"disc":0,"u":"https://link.coupang.com/a/jkgXfT0Dls","g":"https://thumbnail6.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/811b/ea7ead50664400fe55cb9520715212504d90926e345777cd785b60fba4df.png","c":"chiikawa","k":"home","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1084,"n":"치이카와 먼작귀 무드등, 하치와레 무드등","s":"먼작귀","p":9990,"o":16000,"disc":38,"u":"https://link.coupang.com/a/jkgX7zMmVU","g":"https://thumbnail15.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/95cf/278a743051542bc71d332dbcf71397aa7c26b5a74dbf8d5f5ac65de928d1.png","c":"hachiware","k":"home","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1085,"n":"릴팡 먼작귀 블링 투명 점보컵, 혼합색상, 1개, 500ml","s":"릴팡","p":5600,"o":7000,"disc":20,"u":"https://link.coupang.com/a/jkgYTgVuGO","g":"https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/313d/ba1b35478ed66e2ed1326681a22d4b772c0f3f64ae0a84ab93e78883d130.jpg","c":"etc","k":"home","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"},{"i":1086,"n":"마르튜브 노래하는 캐릭터 블루투스 스피커, 하치와레, MG25-04","s":"마르튜브","p":34860,"o":58100,"disc":40,"u":"https://link.coupang.com/a/jkg09Y0A4O","g":"https://thumbnail2.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/b9f1/7a2b413c5b993fbe7d238c0f0d6750f4bc7d333e46b9881052cfe64de5c4.jpg","c":"hachiware","k":"home","cta":"쿠팡에서 보기","cc":"#E52528","hit":"coupang"}];
+    const CHARACTERS = [{"k": "all", "n": "전체"}, {"k": "chiikawa", "n": "🐹 치이카와"}, {"k": "hachiware", "n": "🐱 하치와레"}, {"k": "usagi", "n": "🐰 우사기"}, {"k": "etc", "n": "😈 모몽가·기타"}];
+    const KINDS = [{"k": "all", "n": "전체"}, {"k": "doll", "n": "🧸 인형·피규어"}, {"k": "key", "n": "🔑 키링·파우치"}, {"k": "stationery", "n": "✏️ 문구·스티커"}, {"k": "home", "n": "🏠 홈웨어·생활"}];
+    const CHAR_LABEL = Object.fromEntries(CHARACTERS.map(c => [c.k, c.n]));
+    const KIND_LABEL = Object.fromEntries(KINDS.map(c => [c.k, c.n]));
+    let curChar = 'all', curKind = 'all';
+
+    function fmt(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function chipRow(target, list, cur, onPick) {
+      const box = document.getElementById(target);
+      box.innerHTML = list.map(c => {
+        const active = c.k === cur;
+        const cnt = c.k === 'all' ? ITEMS.length : ITEMS.filter(x => (target === 'charChips' ? x.c : x.k) === c.k).length;
+        const cls = active
+          ? 'bg-orange-600 text-white border-orange-600'
+          : 'bg-white text-zinc-700 border-stone-200 hover:border-orange-300';
+        return `<button type="button" data-k="${c.k}" class="chip px-3 py-1.5 rounded-full border text-[11px] sm:text-xs font-bold transition ${cls}">${esc(c.n)} <span class="opacity-70">${cnt}</span></button>`;
+      }).join('');
+      box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => onPick(b.dataset.k)));
+    }
+
+    function paintChips() {
+      chipRow('charChips', CHARACTERS, curChar, k => { curChar = k; paintChips(); render(); });
+      chipRow('kindChips', KINDS, curKind, k => { curKind = k; paintChips(); render(); });
+    }
+
+    function render() {
+      const q = (document.getElementById('qInput').value || '').trim().toLowerCase();
+      const sort = document.getElementById('sortSelect').value;
+      let list = ITEMS.filter(x => (curChar === 'all' || x.c === curChar) && (curKind === 'all' || x.k === curKind));
+      if (q) list = list.filter(x => (x.n + ' ' + x.s).toLowerCase().includes(q));
+      if (sort === 'disc') list = list.slice().sort((a,b) => b.disc - a.disc || a.p - b.p);
+      else if (sort === 'priceAsc') list = list.slice().sort((a,b) => a.p - b.p);
+      else if (sort === 'priceDesc') list = list.slice().sort((a,b) => b.p - a.p);
+
+      document.getElementById('resultCount').textContent = list.length + '개 상품';
+      const grid = document.getElementById('grid');
+      const empty = document.getElementById('empty');
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(d => {
+        const badge = d.disc >= 50
+          ? `<span style="background:#dc2626;color:#ffffff;" class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[11px] font-extrabold shadow-sm">🔥 ${d.disc}% 할인</span>`
+          : (d.disc > 0 ? `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-white/95 text-rose-600 border border-rose-200 text-[11px] font-extrabold shadow-sm">${d.disc}% 할인</span>` : '');
+        const orig = d.o ? `<div class="text-[11px] text-zinc-400 line-through">${fmt(d.o)}원</div>` : `<div class="text-[11px] text-zinc-400">&nbsp;</div>`;
+        return `
+        <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+          <a href="${esc(d.u)}" target="_blank" rel="noopener" class="relative block w-full aspect-square bg-stone-100 overflow-hidden">
+            <img src="${esc(d.g)}" alt="${esc(d.n)}" loading="lazy" class="w-full h-full object-cover" />
+            ${badge}
+          </a>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="flex items-center gap-1 text-[10px] font-bold text-zinc-500 mb-1">
+                <span class="px-1.5 py-0.5 rounded bg-orange-50 text-orange-700">${esc(CHAR_LABEL[d.c] || '')}</span>
+                <span class="px-1.5 py-0.5 rounded bg-stone-100 text-zinc-600">${esc(KIND_LABEL[d.k] || '')}</span>
+              </div>
+              <h2 class="text-[12.5px] sm:text-sm font-bold text-zinc-900 line-clamp-2 leading-snug">${esc(d.n)}</h2>
+            </div>
+            <div>
+              <div class="flex items-end justify-between gap-2">
+                <div>
+                  ${orig}
+                  <div class="text-base sm:text-lg font-black text-zinc-900">${fmt(d.p)}원</div>
+                </div>
+              </div>
+              <a href="${esc(d.u)}" target="_blank" rel="noopener" style="background:${d.cc};" class="mt-2 block text-center px-3 py-2 rounded-xl text-white text-[11px] sm:text-xs font-extrabold hover:opacity-90 transition">
+                ${esc(d.cta)} →
+              </a>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    paintChips();
+    render();
+  </script>
+
+  <script>
+  (function(){
+    try {
+      try {
+        var qp = new URLSearchParams(location.search);
+        if (qp.get("me") === "1") {
+          localStorage.setItem("sc_ignore_me", "1");
+          var t = document.createElement("div");
+          t.textContent = "✅ 내 기기 방문·클릭 집계 제외 완료!";
+          t.style.cssText = "position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#03c75a;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.25)";
+          document.body.appendChild(t);
+          setTimeout(function(){ t.remove(); }, 3500);
+        } else if (qp.get("me") === "0") {
+          localStorage.removeItem("sc_ignore_me");
+        }
+        if (localStorage.getItem("sc_ignore_me") === "1") return;
+      } catch (e) {}
+      var NS = "sweet-cucumber-shoping-v1";
+      var BASE = "https://abacus.jasoncameron.dev/hit/" + NS + "/";
+      var kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+      function ping(k) { fetch(BASE + k, { mode: "no-cors", keepalive: true }).catch(function(){}); }
+      if (!sessionStorage.getItem("sc_pv_chiikawa_" + kst)) {
+        sessionStorage.setItem("sc_pv_chiikawa_" + kst, "1");
+        ping("total_views");
+        ping("views_chiikawa");
+        ping("day_" + kst);
+        ping("day_" + kst + "_chiikawa");
+      }
+      if (!localStorage.getItem("sc_uv_v1")) {
+        localStorage.setItem("sc_uv_v1", "1");
+        ping("unique_visitors");
+      }
+      var _lastHit = 0;
+      function _hit(e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (a && a.href && (a.href.indexOf("naver.me") !== -1 || a.href.indexOf("coupa.ng") !== -1 || a.href.indexOf("link.coupang.com") !== -1)) {
+          var now = Date.now();
+          if (now - _lastHit < 700) return;
+          _lastHit = now;
+          ping("product_clicks");
+          ping("clicks_" + kst);
+        }
+      }
+      document.addEventListener("pointerdown", _hit, true);
+      document.addEventListener("click", _hit, true);
+    } catch (e) {}
+  })();
+  </script>
+</body>
+</html>

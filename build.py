@@ -534,6 +534,8 @@ CAT_OVERRIDE = {
  # 쿠팡 파트너스 50개(1001~1050) 카테고리 보정
  1005:'리빙·수면',1007:'식품·간식',1008:'식품·간식',1011:'식품·간식',1012:'식품·간식',
  1035:'리빙·수면',1036:'리빙·수면',1046:'뷰티·헬스',1049:'리빙·수면',1050:'리빙·수면',
+ # 치이카와 굿즈 기획전 36개(1051~1086) 카테고리 보정 — 자동분류가 식품·간식 등으로 흘러가는 것 방지
+ **{i:'반려·취미' for i in range(1051,1087)},
 }
 
 KIND_OVERRIDE = {
@@ -663,6 +665,21 @@ html = re.sub(r'기본 데이터 \d+개', '기본 데이터 %d개' % len(items),
 opts = '\n'.join('                  <option value="%s">%s</option>' % (c, c) for c in CATEGORIES[1:])
 html = re.sub(r'(<select\s+id="inputCategory"\s+required\s+class="[^"]*">).*?(</select>)',
               lambda m: m.group(1) + '\n' + opts + '\n                ' + m.group(2), html, flags=re.S)
+
+# 7) 치이카와 굿즈 기획전 배너 보장 (이미 있으면 건드리지 않음)
+if './chiikawa.html' not in html:
+    _anchor = '<a href="./gift-picker.html" class="flex items-center justify-between gap-3 bg-emerald-700'
+    _banner = ('<a href="./chiikawa.html" class="sm:col-span-2 lg:col-span-3 flex items-center justify-between gap-3 '
+               'bg-gradient-to-r from-orange-100 via-amber-50 to-rose-100 hover:from-orange-200 hover:via-amber-100 '
+               'hover:to-rose-200 text-zinc-900 rounded-2xl px-5 py-4 border border-orange-200 shadow-sm transition">\n'
+               '        <div>\n'
+               '          <div class="text-[11px] font-bold text-orange-700">GOODS EXHIBITION</div>\n'
+               '          <div class="text-sm font-bold mt-0.5">🐹 치이카와(먼작귀) 굿즈 기획전</div>\n'
+               '          <div class="text-xs text-zinc-600 mt-0.5">인형·키링·문구·홈웨어 모아보기 — 캐릭터별 · 종류별 필터</div>\n'
+               '        </div>\n'
+               '        <span class="text-orange-700 font-bold text-sm shrink-0">구경 →</span>\n'
+               '      </a>\n      ')
+    html = html.replace(_anchor, _banner + _anchor, 1)
 
 open(os.path.join(BASE, 'index.html'), 'w', encoding='utf-8').write(html)
 print('products:', len(items))
