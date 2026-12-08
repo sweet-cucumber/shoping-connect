@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔥 50% 이상 반값 특가 기획전 | Buying sense</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; background: #FAF9F6; color: #18181B; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="bg-zinc-900 text-zinc-300 text-[11px] py-2 px-4 text-center">
+    이 페이지는 네이버 브랜드커넥트(쇼핑커넥트) 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다.
+  </div>
+
+  <header class="bg-white border-b border-stone-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2.5 text-zinc-900 hover:opacity-80 transition">
+        <img src="./logo.png" alt="Buying sense" class="w-9 h-9 rounded-xl object-cover border border-stone-200" />
+        <div>
+          <div class="text-sm sm:text-base font-extrabold tracking-tight">Buying sense</div>
+          <div class="text-[11px] text-zinc-500">← 전체 스토어로 돌아가기</div>
+        </div>
+      </a>
+      <span class="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold">
+        🔥 50%↑ 특가 <span id="dealCount">70</span>개
+      </span>
+    </div>
+  </header>
+
+  <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-6 pb-4">
+    <div class="rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 text-white p-5 sm:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <div class="inline-block px-2.5 py-0.5 rounded-md bg-white/20 text-[11px] font-extrabold mb-2">HOT DEAL EXHIBITION</div>
+        <h1 class="text-xl sm:text-2xl font-black tracking-tight">🔥 50% 이상 반값 특가 기획전</h1>
+        <p class="text-xs sm:text-sm text-rose-100 mt-1">정가 대비 50% 이상 할인 중인 상품만 할인율 높은 순으로 모았습니다.</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <input id="qInput" type="search" oninput="render()" placeholder="상품·브랜드 검색..." class="w-full sm:w-56 px-3.5 py-2 rounded-xl bg-white text-zinc-900 text-xs font-medium placeholder-zinc-400 focus:outline-none" />
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 pb-12 flex-1">
+    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </main>
+
+  <script>
+    const DEALS = [{"i": 271, "n": "크리스마스트리 나무 장식 풀세트 에델린레드 1.2M", "s": "조아트", "p": 29900, "o": 259000, "disc": 88, "u": "https://naver.me/52aH7dWr", "g": "https://shop-phinf.pstatic.net/20251015_61/1760511203462GhyXw_JPEG/4755177962313032_434956830.jpg"}, {"i": 163, "n": "024홈 국민토퍼 매트리스 푹신한 접이식 손님용 바닥 침대 토퍼 5cm 멀티싱글", "s": "024홈", "p": 27900, "o": 206000, "disc": 86, "u": "https://naver.me/G8f2poDr", "g": "https://shop-phinf.pstatic.net/20260803_27/1785739657094b22Qv_JPEG/41559588190751335_2118017014.jpg"}, {"i": 181, "n": "K2 Safety 듀얼 방한 귀마개 등산 귀도리 러닝 귀마개 이어워머", "s": "힐링스토리샵", "p": 5980, "o": 37400, "disc": 84, "u": "https://naver.me/x8kmOmfu", "g": "https://shop-phinf.pstatic.net/20241215_284/1734267529571DUehs_JPEG/49283194158515755_1600264274.jpg"}, {"i": 146, "n": "포레스트유 총알팩 15cm 극 동계용 단조팩 핑거팩 겨울 캠핑 텐트 팩", "s": "포레스트유", "p": 3000, "o": 18000, "disc": 83, "u": "https://naver.me/FLErqv2b", "g": "https://shop-phinf.pstatic.net/20261126_90/1795646092328OOuIs_JPEG/129778912482364798_2052315176.jpg"}, {"i": 158, "n": "[ 안주미 Pick ] ZIP 탄탄한 3단 접이식 매트리스 8cm MS", "s": "센스맘 SENSEMOM", "p": 59000, "o": 328000, "disc": 82, "u": "https://naver.me/FiPwf0ae", "g": "https://shop-phinf.pstatic.net/20260811_221/1786422311128YB4Hz_JPEG/1633147165815468_1631649195.jpg"}, {"i": 59, "n": "미라클뮤즈아하바하메디크림 [약국보습 재생기미미백 착색색소침착스티바a 멜라논멜라토닌멜라토닝]", "s": "미라클뮤즈", "p": 28900, "o": 149800, "disc": 81, "u": "https://naver.me/5c868RQG", "g": "https://shop-phinf.pstatic.net/20240910_209/1725933555363hwA9h_JPEG/60066400658776356_98057.jpg"}, {"i": 361, "n": "[갯벌낙지] 최상급 자연산 뻘낙지 목포 무안 신안 세발낙지 산낙지 국산 탕탕이", "s": "목포낙지촌", "p": 5000, "o": 24000, "disc": 79, "u": "https://naver.me/FORO5mOD", "g": "https://shop-phinf.pstatic.net/20250214_267/1739514921491NOhDB_JPEG/73647764614688775_599260207.jpg"}, {"i": 209, "n": "UV 초장축 롱 메탈리나 방어지그 풀크롬 고추장 지깅훅 풀세트 150g 대구겸용", "s": "유앤아이피싱", "p": 4980, "o": 22990, "disc": 78, "u": "https://naver.me/FAA4HStX", "g": "https://shop-phinf.pstatic.net/20261207_292/1796636498396k0Hrz_PNG/123992686386681863_1399724246.png"}, {"i": 49, "n": "호박팥차 물 붓기만 하면 땀 빠지는 빼는 카페인 없는 차 임산부 늙은 호박팥차 TEA효능", "s": "청년차농원", "p": 12900, "o": 57600, "disc": 78, "u": "https://naver.me/5l23L8h1", "g": "https://shop-phinf.pstatic.net/20241129_158/1732880707864XWgFL_JPEG/14953488915876553_1459565514.jpg"}, {"i": 342, "n": "[본사] [유통기한 임박] 아스토니쉬 멀티 찌든때 클리너 배스룸샤인 욕실 찌든때 물때 제거", "s": "아스토니쉬", "p": 3100, "o": 12800, "disc": 76, "u": "https://naver.me/G8f2BaF0", "g": "https://shop-phinf.pstatic.net/20261204_95/1796374527665N6EOV_JPEG/110310208616923204_817794608.jpg"}, {"i": 33, "n": "다룸 스마트 자동 센서 미니 쓰레기통 10L 냄새차단 인테리어 휴지통", "s": "다룸 스토어", "p": 34500, "o": 129000, "disc": 73, "u": "https://naver.me/GuCJ0Fo8", "g": "https://shop-phinf.pstatic.net/20250530_266/1748571227598dvkfl_JPEG/11549755250344056_580408847.jpg"}, {"i": 287, "n": "투뿔 숙성한우 골라담기 갈비살 구이용 소고기 선물세트", "s": "화려한우", "p": 31900, "o": 109900, "disc": 71, "u": "https://naver.me/GvWEV4Ts", "g": "https://shop-phinf.pstatic.net/20260806_144/1785975766910Hcs4f_JPEG/62200740763415746_1786699978.jpg"}, {"i": 88, "n": "에어르 차량용 청소기 에어건 무선 자동차 휴대용 강력 진공 핸디 차 미니 베놈", "s": "에어르", "p": 89900, "o": 299000, "disc": 70, "u": "https://naver.me/GbysIWpR", "g": "https://shop-phinf.pstatic.net/20260609_216/1780987290983kAcPl_PNG/61186904873572126_69801588.png"}, {"i": 154, "n": "집앤콕 베개 거북목 일자목 목디스크 경추베개 원형 메밀 면", "s": "집앤콕", "p": 9900, "o": 31900, "disc": 69, "u": "https://naver.me/FTdlsiif", "g": "https://shop-phinf.pstatic.net/20241205_2/1733373162361WxMr4_JPEG/5973008090090502_789664028.jpg"}, {"i": 156, "n": "체어스코 네이처 국산 허리편한 메쉬 컴퓨터의자 사무용 사무실 학생 공부 책상의자 기본세트", "s": "체어스코", "p": 39900, "o": 112000, "disc": 64, "u": "https://naver.me/x1uWjyV3", "g": "https://shop-phinf.pstatic.net/20260930_38/1790760854820aMRi4_JPEG/41121127853003487_1481428084.jpg"}, {"i": 55, "n": "[12/10 예약배송]필립스 면도기 S3000 전기면도기 S3243/12+NT1650/16", "s": "필립스", "p": 74000, "o": 201000, "disc": 63, "u": "https://naver.me/GDQf6aUe", "g": "https://shop-phinf.pstatic.net/20250418_298/1744960149705XKOVD_JPEG/24899296547726833_1681094580.jpg"}, {"i": 39, "n": "곰표한일 탄소매트 EMF 카본 전자파없는 전기요 캠핑 심플블랙그레이 미니싱글", "s": "친구사이", "p": 42900, "o": 114000, "disc": 62, "u": "https://naver.me/F5sl2ZWb", "g": "https://shop-phinf.pstatic.net/20241028_240/1730095964249IYOgi_JPEG/64228769335911225_887665719.jpg"}, {"i": 106, "n": "이지앤프리 국내생산 이유식용기 튼튼이웨이브킵 3칸 1700ml 1+1 나눔용기", "s": "이지앤프리몰", "p": 10900, "o": 28000, "disc": 61, "u": "https://naver.me/FIcuydKs", "g": "https://shop-phinf.pstatic.net/20261012_144/1791768487972cBzOI_JPEG/21768941069348854_560091783.jpg"}, {"i": 471, "n": "[젤리 토너 50ml 단독 증정] [김정문알로에] 큐어 알로에 워터 젤리토너 500ml, 1개", "s": "김정문알로에", "p": 12900, "o": 32000, "disc": 60, "u": "https://naver.me/xxovhtDd", "g": "https://shop-phinf.pstatic.net/20261130_226/1796002820847XGdwU_JPEG/17194236345801920_1631272280.jpg"}, {"i": 227, "n": "[1+1] 아우라 스킨 세럼 멀티밤 스틱(주름 탄력 케어) 10ml, 2개", "s": "더블유랩 공식스토어", "p": 19800, "o": 49000, "disc": 60, "u": "https://naver.me/G1pqaTow", "g": "https://shop-phinf.pstatic.net/20250930_164/1759197634477hftPS_JPEG/76524566015260701_1027300980.jpg"}, {"i": 463, "n": "인버브 케라틴 풋케어 패치 12매 1세트 나이트케어 손톱 발톱 영양제 손발톱 강화제", "s": "인버브", "p": 19900, "o": 50000, "disc": 60, "u": "https://naver.me/GUT4VlHt", "g": "https://shop-phinf.pstatic.net/20260226_207/17720883759604Hkkn_JPEG/3790091807425269_1996404452.jpg"}, {"i": 346, "n": "핸즈핏 니트릴장갑 100매 요리용 식품용", "s": "핸즈핏", "p": 6500, "o": 15900, "disc": 59, "u": "https://naver.me/F7FB6wOb", "g": "https://shop-phinf.pstatic.net/20220730_139/1659144767533Oznsg_JPEG/60280601354182158_811523087.jpg"}, {"i": 193, "n": "햄킷 마라탕 밀키트 1인분 즉석조리 300g 매콤 로제 냉동 훠궈 간편조리 야식 캠핑", "s": "극소수", "p": 3990, "o": 9500, "disc": 58, "u": "https://naver.me/FwGocLjf", "g": "https://shop-phinf.pstatic.net/20260707_155/1783402978466TpUsM_JPEG/7775461673342429_1670991039.jpg"}, {"i": 85, "n": "[불스원] 쿨링핏 간편 설치 접이식 우산형 차량 햇빛가리개 앞유리창", "s": "Bullsone공식몰", "p": 21000, "o": 50000, "disc": 58, "u": "https://naver.me/xNp5ktb4", "g": "https://shop-phinf.pstatic.net/20260605_212/1780626900350J2qV8_JPEG/114380098842725993_618445660.jpg"}, {"i": 73, "n": "벤딕트 차량용 청소기 무선 에어건 자동차 휴대용 진공 미니 실내 핸디 더스트픽", "s": "벤딕트 공식몰", "p": 49900, "o": 119000, "disc": 58, "u": "https://naver.me/GzdRR7NU", "g": "https://shop-phinf.pstatic.net/20250711_279/1752194958524Xuech_JPEG/72819887541534607_1709386944.jpg"}, {"i": 417, "n": "헤트라스 프리미엄 대용량 디퓨저 500mlx2개 선물세트 실내방향제", "s": "헤트라스", "p": 18800, "o": 43800, "disc": 57, "u": "https://naver.me/G8f2Bh0N", "g": "https://shop-phinf.pstatic.net/20260108_142/1767849543396zSb03_JPEG/81338801770110221_516238256.jpg"}, {"i": 210, "n": "[1+1/수지세럼] 아누아 PDRN 히알루론산 캡슐 주름케어 보습 세럼 30ml, 2개", "s": "아누아", "p": 33900, "o": 78000, "disc": 57, "u": "https://naver.me/xxov8Sr8", "g": "https://shop-phinf.pstatic.net/20261127_229/17957445411305fkBQ_PNG/6042369217295544_290946590.png"}, {"i": 48, "n": "듀플렉스 이지클린 복합식 가습기 6L DP-AG60WH", "s": "듀플렉스몰", "p": 59800, "o": 139800, "disc": 57, "u": "https://naver.me/GUTqMLsi", "g": "https://shop-phinf.pstatic.net/20241029_140/1730163445057CYJqr_JPEG/14618805826627247_516603747.jpg"}, {"i": 448, "n": "바이아우어 약산성 퍼퓸 아로마 바디워시 민트라벤더향, 1.02L, 2개", "s": "바이아우어 공식스토어", "p": 23900, "o": 54000, "disc": 56, "u": "https://naver.me/xXnj8ebQ", "g": "https://shop-phinf.pstatic.net/20260706_90/17833248399317uDnJ_JPEG/23343623771516353_1799070248.jpg"}, {"i": 401, "n": "[2개] 달바 비건 워터풀 에센스 선크림 50mlX2개", "s": "달바 공식스토어", "p": 29900, "o": 68000, "disc": 56, "u": "https://naver.me/FG3cN3mE", "g": "https://shop-phinf.pstatic.net/20260807_32/1786090712207zPWgK_PNG/40617044557641298_252870789.png"}, {"i": 32, "n": "자일렉 오븐형 에어프라이어 대용량 18L 광파오븐 에어프라이기 ZL-2514AF", "s": "자일렉 코리아", "p": 69900, "o": 159000, "disc": 56, "u": "https://naver.me/FAA8JXNS", "g": "https://shop-phinf.pstatic.net/20241206_267/1733448085531QujYs_PNG/67580921429832061_1939092258.png"}, {"i": 440, "n": "[슈퍼적립/대용량]+크림2개,팩2매) 아누아 PDRN 히알루론산 캡슐 주름케어 보습 세럼 50ml, 3개", "s": "아누아", "p": 79900, "o": 179700, "disc": 56, "u": "https://naver.me/5UVuAso9", "g": "https://shop-phinf.pstatic.net/20261001_194/1790821444118Uv2fl_JPEG/63753575400407001_744980048.jpg"}, {"i": 355, "n": "국내산 껍질째 먹는 사과 간편한 햇 부사 세척사과 가정용 2kg", "s": "더싱싱", "p": 8900, "o": 20000, "disc": 55, "u": "https://naver.me/5T0r53SQ", "g": "https://shop-phinf.pstatic.net/20241114_35/17315608199302HNX0_JPEG/49337461528587452_708791408.jpg"}, {"i": 353, "n": "다얼유 A104 MASTER 8K 유 무선 기계식 키보드 풀배열 라떼축", "s": "다얼유 게이밍샵", "p": 62000, "o": 139000, "disc": 55, "u": "https://naver.me/FiPwkN7f", "g": "https://shop-phinf.pstatic.net/20260202_48/17700228869915Vwg7_JPEG/104155794125716618_1321444624.jpg"}, {"i": 72, "n": "다룸 음식물 처리기 가정용 분쇄기 건조기 분쇄건조형 음식물처리기", "s": "다룸 스토어", "p": 270500, "o": 599000, "disc": 55, "u": "https://naver.me/Faeoo3ac", "g": "https://shop-phinf.pstatic.net/20261202_294/1796191080463vD5rl_JPEG/59105169603722988_1989356866.jpg"}, {"i": 444, "n": "[네이버 PICK] 그라펜 오리지널 다운펌 100ml, 1개", "s": "그라펜 GRAFEN", "p": 12900, "o": 28000, "disc": 54, "u": "https://naver.me/x1uWPOlD", "g": "https://shop-phinf.pstatic.net/20261130_59/1796023910850qnW02_JPEG/5189603956515444_1696892973.jpg"}, {"i": 52, "n": "뜨숨 1인용 전기매트 싱글 전기장판 캠핑 탄소매트 카본 전기요 차콜", "s": "뜨숨 DESOOM", "p": 45900, "o": 99000, "disc": 54, "u": "https://naver.me/xD8XHBlO", "g": "https://shop-phinf.pstatic.net/20261123_300/1795427953837SkdHK_PNG/1464417889664590_79683357.png"}, {"i": 324, "n": "극소수 순살 닭볶음탕 밀키트 다리살 닭도리탕 1인분 캠핑 곱도리 혼밥 야식 간편조리 안주", "s": "극소수", "p": 4690, "o": 9900, "disc": 53, "u": "https://naver.me/xM5p49cO", "g": "https://shop-phinf.pstatic.net/20261127_225/1795742488874rTWQh_PNG/129875380360649859_906988873.png"}, {"i": 111, "n": "[에너자이저] 에버레디 알카라인 건전지 AA20입+AAA20입 (총40입)", "s": "Energizer본사직영몰", "p": 14900, "o": 31960, "disc": 53, "u": "https://naver.me/GprV22cA", "g": "https://shop-phinf.pstatic.net/20261028_180/1793167075154DY04P_JPEG/127299888441554127_1209978613.jpg"}, {"i": 161, "n": "1+1 빨아쓰는 경추베개 경추 목베개 일자목 목디스크 거북목베개 40x60 화이트", "s": "집앤콕", "p": 32900, "o": 69900, "disc": 53, "u": "https://naver.me/x9VPRXgD", "g": "https://shop-phinf.pstatic.net/20250218_42/17398628201576DcKa_JPEG/92634782421752171_386595760.jpeg"}, {"i": 211, "n": "쿤달 대용량 네이처 샴푸 1058ml+리필 1000ml 세트 베이비파우더 약산성 미용실", "s": "쿤달 KUNDAL", "p": 25900, "o": 54500, "disc": 52, "u": "https://naver.me/x1uWjkWP", "g": "https://shop-phinf.pstatic.net/20260907_23/17887672010219I2Md_JPEG/34086380963437545_337798766.jpg"}, {"i": 302, "n": "쿤달 대용량 단백질 헤어 트리트먼트 1058ml+리필 1000ml 베이비파우더 헤어팩", "s": "쿤달 KUNDAL", "p": 25900, "o": 54500, "disc": 52, "u": "https://naver.me/x3crmN3X", "g": "https://shop-phinf.pstatic.net/20260907_83/1788767160545G1DeT_JPEG/15324828525369575_1465897727.jpg"}, {"i": 465, "n": "쿤달 대용량 퓨어 바디워시 1058ml+리필 1000ml 세트 베이비파우더", "s": "쿤달 KUNDAL", "p": 25900, "o": 54500, "disc": 52, "u": "https://naver.me/GEd0zmtX", "g": "https://shop-phinf.pstatic.net/20260907_224/178876713889643uXn_JPEG/1304631831298871_105127724.jpg"}, {"i": 452, "n": "[듀오] 닥터지 브라이트닝 업 선 플러스 50mL X2개 톤업 선크림(SPF50+ PA+++)", "s": "닥터지", "p": 31000, "o": 64000, "disc": 52, "u": "https://naver.me/Gi03vzeC", "g": "https://shop-phinf.pstatic.net/20260902_31/1788313415622aLblw_JPEG/61300268758303909_375580154.jpg"}, {"i": 185, "n": "코노피 LED EMS 복코 콧볼 축소 마사지기 900샷", "s": "뷰티영", "p": 71000, "o": 149000, "disc": 52, "u": "https://naver.me/5l2rDJGf", "g": "https://shop-phinf.pstatic.net/20260408_276/1775640168113Wm9di_JPEG/109773091065519829_1789158836.jpg"}, {"i": 235, "n": "다룸 퓨어 가열식 가습기 3L 대용량 올 스텐 밥솥형 신생아 아기 미니 통세척 가습기", "s": "다룸 스토어", "p": 143000, "o": 299000, "disc": 52, "u": "https://naver.me/GmpPrDaS", "g": "https://shop-phinf.pstatic.net/20261028_101/1793175379534UUD2T_JPEG/14717727337946412_1264598001.jpg"}, {"i": 244, "n": "쿠쿠 DC 카본매트 온열매트 싱글 CHM-CA10S", "s": "쿠쿠전자", "p": 200000, "o": 419000, "disc": 52, "u": "https://naver.me/FyArEkB8", "g": "https://shop-phinf.pstatic.net/20230915_85/1694736842306swlGk_JPEG/8625700110203923_484966611.jpg"}, {"i": 390, "n": "사진 강아지 아기얼굴 이지 그립톡텐드 제작 탈부착 자유형 아크릴 스마트톡 투명그립 1개", "s": "플랫레이", "p": 4900, "o": 9900, "disc": 51, "u": "https://naver.me/xbKeywqm", "g": "https://shop-phinf.pstatic.net/20241211_141/1733881166993ubaGD_PNG/67264778831598884_1507345193.png"}, {"i": 295, "n": "✨신규향 출시 헤트라스 호텔테라피 퍼퓸 바디 워시 로션 세트 대용량 1013ml 향좋은 약산성 고보습 어메니티 호텔우드", "s": "헤트라스", "p": 18700, "o": 38000, "disc": 51, "u": "https://naver.me/Fkaoy8D2", "g": "https://shop-phinf.pstatic.net/20260814_108/1786698861220iyV5R_JPEG/62467163307275717_726522846.jpg"}, {"i": 60, "n": "헤트라스 프리미엄 대용량 디퓨저 500mlx3개 선물세트 실내방향제", "s": "헤트라스", "p": 25800, "o": 52500, "disc": 51, "u": "https://naver.me/FBMXdAbU", "g": "https://shop-phinf.pstatic.net/20260108_293/1767851278752jlc72_JPEG/47437196183963075_158421702.jpg"}, {"i": 102, "n": "아누아 나이아신아마이드 10% TXA 트라넥삼산 다크스팟 미백 세럼 30ml, 2개", "s": "아누아", "p": 31500, "o": 64000, "disc": 51, "u": "https://naver.me/x1uWjPCE", "g": "https://shop-phinf.pstatic.net/20261127_174/1795745187209raSgn_PNG/129878050281678081_422723354.png"}, {"i": 118, "n": "극소수 햄폭탄 부대찌개 밀키트 국내산 소세지 전골 1인분 혼밥 야식 캠핑 수제 간편식", "s": "극소수", "p": 3990, "o": 7970, "disc": 50, "u": "https://naver.me/xiLRjf7r", "g": "https://shop-phinf.pstatic.net/20260427_103/1777260426133RLh7X_JPEG/2299647120314577_1397156785.jpg"}, {"i": 194, "n": "극소수 순살 뼈해장국 우거지 뼈없는 감자탕 1인분 밀키트 국밥 간편 레토르트 시래기 캠핑", "s": "극소수", "p": 3990, "o": 7970, "disc": 50, "u": "https://naver.me/xxov8mpq", "g": "https://shop-phinf.pstatic.net/20250415_296/1744685124408YIiAS_PNG/47323956354432436_1260017254.png"}, {"i": 322, "n": "극소수 육개장 밀키트 소고기 국밥 건더기 폭탄 가마솥 우사골 1인분 혼밥 야식 간편식", "s": "극소수", "p": 3990, "o": 7990, "disc": 50, "u": "https://naver.me/FwGof0wk", "g": "https://shop-phinf.pstatic.net/20260903_30/1788430338898Fux14_PNG/15844192927291823_1358415524.png"}, {"i": 192, "n": "극소수 순살 소 갈비탕 1팩 뼈없는 보양식 맑은 사골 소고기 밀키트 간편조리 국밥 우사골", "s": "극소수", "p": 4990, "o": 9900, "disc": 50, "u": "https://naver.me/5kPSVbpn", "g": "https://shop-phinf.pstatic.net/20250917_120/1758067435559PlJoq_PNG/12724784425256199_1384942866.png"}, {"i": 363, "n": "극소수 소곱창전골 국내산 밀키트 술안주 간단 국물요리 레토르트 홈파티", "s": "극소수", "p": 4990, "o": 9900, "disc": 50, "u": "https://naver.me/xYN8uUFi", "g": "https://shop-phinf.pstatic.net/20231204_192/1701667293618WhLOu_JPEG/7574985443380093_1663054537.jpg"}, {"i": 190, "n": "삼겹살 소포장 대패 구이용 수육용 벌집 오겹살 목살 갈매기살 항정살", "s": "미트포테이블", "p": 6400, "o": 12700, "disc": 50, "u": "https://naver.me/xSBXvKwk", "g": "https://shop-phinf.pstatic.net/20231026_220/16983177731945BlQw_JPEG/31725983191424506_417125531.jpg"}, {"i": 395, "n": "더 리더스 노트 퍼퓸 고보습 핸드크림 여자 남자 향기 좋은 시어버터 핸드로션 원더링갤러리", "s": "더리더스노트", "p": 7500, "o": 15000, "disc": 50, "u": "https://naver.me/5t7pQ7QS", "g": "https://shop-phinf.pstatic.net/20260805_233/1785914514381sAoyu_JPEG/40497256038922813_165328985.jpg"}, {"i": 340, "n": "올챌린지 도톰한 3겹 뽑아쓰는 키친타올 100매 4개+4개+1개 천연펄프", "s": "올챌린지", "p": 10000, "o": 20000, "disc": 50, "u": "https://naver.me/xTyoMr2r", "g": "https://shop-phinf.pstatic.net/20230130_20/1675048856586sjMAs_JPEG/76184752315991388_1308974584.jpg"}, {"i": 108, "n": "1+1 더클래스 차량용 방향제 피치바흐 20g 자동차 디퓨저 걸이형 퍼퓸 사쉐 새차선물", "s": "THECLASS 더 클래스", "p": 10900, "o": 21800, "disc": 50, "u": "https://naver.me/xnO7ppVZ", "g": "https://shop-phinf.pstatic.net/20260813_127/1786607874243a5RgU_JPEG/114814013035371313_1026029394.jpg"}, {"i": 183, "n": "네파 겨울 목토시 방한 넥워머 골프 러닝 자전거 목도리 야구 멀티스카프 넥게이터", "s": "힐링스토리샵", "p": 14900, "o": 30000, "disc": 50, "u": "https://naver.me/xJcK6KDS", "g": "https://shop-phinf.pstatic.net/20241111_260/1731308325684dNEl2_JPEG/11390297410402845_1069816326.jpg"}, {"i": 341, "n": "인버브 근육 관절 패치 24매 1세트 종아리 손가락 손목 목 어깨 허리 발목 붙이는 무릎 다리 동전 원적외선 패치", "s": "인버브", "p": 14900, "o": 30000, "disc": 50, "u": "https://naver.me/IGsgnWNH", "g": "https://shop-phinf.pstatic.net/20250227_80/1740630254721bA7j4_JPEG/16401160828141105_297809683.jpg"}, {"i": 41, "n": "온열장패드 마우스패드 키보드 마우스 테이블 마우스온열패드 발열 온열 장패드 데스크 온열매트", "s": "미니어처몰", "p": 18100, "o": 36200, "disc": 50, "u": "https://naver.me/FCZ0TQOt", "g": "https://shop-phinf.pstatic.net/20251020_145/1760968553360LKhKw_JPEG/6925627168604899_702614252.jpg"}, {"i": 104, "n": "비트 캡슐세제 울트라콤팩트 실내건조 40입 2개+5개 더", "s": "라이온코리아 브랜드스토어", "p": 19800, "o": 39500, "disc": 50, "u": "https://naver.me/5l2rDz6y", "g": "https://shop-phinf.pstatic.net/20261107_247/1794015241772FLQmL_JPEG/19508571887308404_1503511431.jpg"}, {"i": 396, "n": "엔텔로라 리뉴51 재생크림 판테놀 세라마이드 EGF 병풀 보습 수분 장벽 강화", "s": "엔텔로라", "p": 22400, "o": 45000, "disc": 50, "u": "https://naver.me/xeFM8FEj", "g": "https://shop-phinf.pstatic.net/20260305_3/1772637310133a0xKO_PNG/106770194254703915_1022495893.png"}, {"i": 40, "n": "온열데스크매트 키보드 히팅 데스크 발열 책상 사무실 데스크패드 온열매트 온열장패드", "s": "미니어처몰", "p": 25200, "o": 50400, "disc": 50, "u": "https://naver.me/GCJp4FCV", "g": "https://shop-phinf.pstatic.net/20251113_31/1763037109620TDYUq_JPEG/97170086816780274_1683306818.jpg"}, {"i": 470, "n": "[듀오] 닥터지 그린 마일드 업 선 플러스 50mL X2개 (SPF50+ PA++++)", "s": "닥터지", "p": 29000, "o": 58000, "disc": 50, "u": "https://naver.me/5T0r5TqK", "g": "https://shop-phinf.pstatic.net/20260902_29/17883134299441IHLv_JPEG/122446258086913421_1254494581.jpg"}, {"i": 339, "n": "스마이즈 그래핀모 미세모 칫솔 16개입 세트", "s": "스마이즈 스토어", "p": 39800, "o": 80000, "disc": 50, "u": "https://naver.me/GkISe6vE", "g": "https://shop-phinf.pstatic.net/20260523_70/1779467292627gJqz0_PNG/5373969786108848_1589771023.png"}, {"i": 241, "n": "한일 미니온풍기 가정용 욕실 난방기 캠핑 사무실 ptc히터 101", "s": "한일공식몰", "p": 54900, "o": 109000, "disc": 50, "u": "https://naver.me/FkaoOQvL", "g": "https://shop-phinf.pstatic.net/20260625_136/1782384255753oqkMu_JPEG/25754034692908544_308226989.jpeg"}, {"i": 418, "n": "올인홈 침대 매트리스 메모리폼 포켓 스프링 바닥매트 22cm, SS 슈퍼싱글", "s": "올인홈 스탠다드", "p": 119000, "o": 236000, "disc": 50, "u": "https://naver.me/GIIgXGl7", "g": "https://shop-phinf.pstatic.net/20260713_169/1783935621551u6f1M_JPEG/118068453675913504_585845494.jpg"}];
+    function fmt(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function render() {
+      const q = (document.getElementById('qInput').value || '').trim().toLowerCase();
+      const list = q ? DEALS.filter(d => (d.n + ' ' + d.s).toLowerCase().includes(q)) : DEALS;
+      document.getElementById('dealCount').textContent = list.length;
+      const grid = document.getElementById('grid');
+      if (!list.length) {
+        grid.innerHTML = '<div class="col-span-full text-center py-16 text-sm text-zinc-500">검색 결과가 없습니다.</div>';
+        return;
+      }
+      grid.innerHTML = list.map(d => `
+        <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
+          <div class="relative w-full h-52 bg-stone-100 overflow-hidden border-b border-stone-100">
+            <img src="${esc(d.g)}" alt="${esc(d.n)}" loading="lazy" class="w-full h-full object-cover" />
+            <span style="background:#dc2626;color:#ffffff;" class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-xs font-extrabold shadow-xs">
+              🔥 ${d.disc}% 할인
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-semibold text-zinc-500">${esc(d.s)}</div>
+              <h2 class="text-sm font-bold text-zinc-900 mt-0.5 line-clamp-2 leading-snug">${esc(d.n)}</h2>
+            </div>
+            <div class="flex items-end justify-between gap-2 pt-2 border-t border-stone-100">
+              <div>
+                <div class="text-[11px] text-zinc-400 line-through">${fmt(d.o)}원</div>
+                <div class="text-lg font-black text-red-600">${fmt(d.p)}원</div>
+              </div>
+              <a href="${esc(d.u)}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-extrabold transition shrink-0">
+                최저가 보기 →
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+    render();
+  </script>
+  <script>
+  (function(){
+    try {
+      var NS = "sweet-cucumber-shoping-v1";
+      var BASE = "https://abacus.jasoncameron.dev/hit/" + NS + "/";
+      var kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+      function ping(k) { fetch(BASE + k, { mode: "cors", keepalive: true }).catch(function(){}); }
+      if (!sessionStorage.getItem("sc_pv_hot_deals_" + kst)) {
+        sessionStorage.setItem("sc_pv_hot_deals_" + kst, "1");
+        ping("total_views");
+        ping("views_hot_deals");
+        ping("day_" + kst);
+        ping("day_" + kst + "_hot_deals");
+      }
+      if (!localStorage.getItem("sc_uv_v1")) {
+        localStorage.setItem("sc_uv_v1", "1");
+        ping("unique_visitors");
+      }
+      document.addEventListener("click", function(e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (a && a.href && a.href.indexOf("naver.me") !== -1) {
+          ping("product_clicks");
+          ping("clicks_" + kst);
+        }
+      }, true);
+    } catch (e) {}
+  })();
+  </script>
+</body>
+</html>
