@@ -30,6 +30,7 @@ def build():
                     "disc": disc,
                     "u": p["u"],
                     "g": p["g"],
+                    "pi": p["i"],
                 })
     deals.sort(key=lambda x: (-x["disc"], x["p"]))
 
@@ -119,7 +120,7 @@ def build():
                 <div class="text-[11px] text-zinc-400 line-through">${{fmt(d.o)}}원</div>
                 <div class="text-lg font-black text-red-600">${{fmt(d.p)}}원</div>
               </div>
-              <a href="${{esc(d.u)}}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-extrabold transition shrink-0">
+              <a href="${{esc(d.u)}}" data-pi="${{d.i}}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-extrabold transition shrink-0">
                 최저가 보기 →
               </a>
             </div>
@@ -170,6 +171,9 @@ def build():
         _lastNaverHit = now;
         ping("product_clicks");
         ping("clicks_" + kst);
+        ping("clicks_page_hot_deals");
+        var pi2 = a.getAttribute("data-pi");
+        if (pi2 !== null && pi2 !== "") ping("prod_" + pi2);
       }}
     }}
     document.addEventListener("pointerdown", _hitNaver, true);

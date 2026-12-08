@@ -902,7 +902,7 @@ html = f"""<!DOCTYPE html>
                   </div>
                 </div>
                 <p class="text-[11px] text-slate-300 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-2 leading-relaxed">💬 ${{s.name}} 픽: ${{(s.w && s.w[idx]) || p.w}}</p>
-                <a href="${{p.u}}" target="_blank" rel="noopener" class="block text-center py-2 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-extrabold transition">
+                <a href="${{p.u}}" data-pi="${{pi}}" target="_blank" rel="noopener" class="block text-center py-2 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-extrabold transition">
                   ${{p.u && (p.u.indexOf('link.coupang.com') !== -1 || p.u.indexOf('coupa.ng') !== -1) ? '쿠팡에서 보기' : '네이버 쇼핑에서 보기'}} ↗
                 </a>
               </div>
@@ -1030,6 +1030,9 @@ html = f"""<!DOCTYPE html>
         _lastNaverHit = now;
         ping("product_clicks");
         ping("clicks_" + kst);
+        ping("clicks_page_lol_pick");
+        var pi2 = a.getAttribute("data-pi");
+        if (pi2 !== null && pi2 !== "") ping("prod_" + pi2);
       }}
     }}
     document.addEventListener("pointerdown", _hitNaver, true);

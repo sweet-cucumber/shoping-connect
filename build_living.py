@@ -20,6 +20,7 @@ for p in products:
         "d": d_val,
         "u": p["u"],
         "i": p.get("g", ""),
+        "pi": p["i"],
     }
     n = p["n"]
     if any(k in n for k in ["탄소매트","전기매트","온풍기","난방","히터","가습기","이불","담요","수면"]):
@@ -253,7 +254,7 @@ html = f"""<!DOCTYPE html>
           ? `<span style="background:#dc2626;color:#fff;" class="px-1.5 py-0.5 rounded text-[10px] font-bold">🔥 ${{x.d}}%</span>`
           : (x.d > 0 ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">${{x.d}}%</span>` : "");
         return `
-          <a href="${{x.u}}" target="_blank" rel="noopener" onclick="trackClick()"
+          <a href="${{x.u}}" data-pi="${{x.pi}}" target="_blank" rel="noopener" onclick="trackClick(this)"
              class="flex flex-col rounded-xl bg-slate-900/90 border border-slate-800 hover:border-emerald-400/50 overflow-hidden transition">
             <div class="aspect-square bg-slate-800 overflow-hidden">
               <img src="${{x.i}}" alt="" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-cover" />
@@ -313,16 +314,19 @@ html = f"""<!DOCTYPE html>
     const _isMe = localStorage.getItem("sc_ignore_me") === "1";
     function hit(k) {{ if (_isMe) return; fetch(`https://abacus.jasoncameron.dev/hit/${{NS}}/${{k}}`, {{ mode: "no-cors", keepalive: true }}).catch(() => {{}}); }}
     let _lastLivHit = 0;
-    function trackClick() {{
+    function trackClick(el) {{
       const now = Date.now();
       if (now - _lastLivHit < 700) return;
       _lastLivHit = now;
       hit("product_clicks");
       hit(`clicks_${{todayStr}}`);
+      hit("clicks_page_living_test");
+      const pi = el && el.getAttribute ? el.getAttribute("data-pi") : null;
+      if (pi !== null && pi !== "") hit(`prod_${{pi}}`);
     }}
     document.addEventListener("pointerdown", (e) => {{
       const a = e.target && e.target.closest ? e.target.closest("a") : null;
-      if (a && a.href && (a.href.indexOf("naver.me") !== -1 || a.href.indexOf("coupa.ng") !== -1 || a.href.indexOf("link.coupang.com") !== -1)) trackClick();
+      if (a && a.href && (a.href.indexOf("naver.me") !== -1 || a.href.indexOf("coupa.ng") !== -1 || a.href.indexOf("link.coupang.com") !== -1)) trackClick(a);
     }}, true);
     if (!_isMe) {{
       hit("total_views");

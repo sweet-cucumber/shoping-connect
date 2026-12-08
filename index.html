@@ -22687,7 +22687,7 @@
       }
 
       // 서버 클릭 집계(네이버·쿠팡 공통, ?me=1 본인 제외)
-      if (typeof window.__scPingAffiliate === 'function') window.__scPingAffiliate(product.affiliateUrl);
+      if (typeof window.__scPingAffiliate === 'function') window.__scPingAffiliate(product.affiliateUrl, idx);
 
       // 새 탭에서 제휴 URL 열기
       window.open(product.affiliateUrl, '_blank', 'noopener,noreferrer');
@@ -22744,7 +22744,7 @@
             </div>
             <div class="text-right">
               <p class="text-xs text-zinc-500">누적 링크 조회</p>
-              <p class="text-sm font-bold text-naver-dark mt-0.5">${product.clicks || 0}회 클릭</p>
+              <p class="text-sm font-bold text-naver-dark mt-0.5" id="detailClickStat">불러오는 중...</p>
             </div>
           </div>
 
@@ -22786,6 +22786,28 @@
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+
+      // 서버 누적 링크 조회 수 조회 (?me=1 본인 제외 상태에서도 조회는 그대로 표시)
+      const clickStat = document.getElementById('detailClickStat');
+      if (clickStat) {
+        const pi = products.findIndex(p => p.id === product.id);
+        const localTxt = `${(product.clicks || 0).toLocaleString('ko-KR')}회 클릭`;
+        if (pi < 0) {
+          clickStat.textContent = localTxt;
+        } else {
+          fetch(`https://abacus.jasoncameron.dev/get/sweet-cucumber-shoping-v1/prod_${pi}`)
+            .then(r => (r.ok ? r.json() : null))
+            .then(d => {
+              if (!clickStat.isConnected) return;
+              if (d && typeof d.value === 'number') {
+                clickStat.textContent = `${d.value.toLocaleString('ko-KR')}회 클릭`;
+              } else {
+                clickStat.textContent = localTxt;
+              }
+            })
+            .catch(() => { clickStat.textContent = localTxt; });
+        }
+      }
     }
 
     function closeDetailModal() {
@@ -23131,7 +23153,7 @@
         ping("clicks_" + kst);
       }
     }
-    window.__scPingAffiliate = function(url) {
+    window.__scPingAffiliate = function(url, idx) {
       if (!url) return;
       if (url.indexOf("naver.me") === -1 && url.indexOf("coupa.ng") === -1 && url.indexOf("link.coupang.com") === -1) return;
       var now = Date.now();
@@ -23139,6 +23161,8 @@
       _lastNaverHit = now;
       ping("product_clicks");
       ping("clicks_" + kst);
+      ping("clicks_page_index");
+      if (idx !== null && idx !== undefined && Number(idx) >= 0) ping("prod_" + Number(idx));
     };
     document.addEventListener("pointerdown", _hitNaver, true);
     document.addEventListener("click", _hitNaver, true);

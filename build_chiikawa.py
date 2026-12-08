@@ -126,7 +126,7 @@ def build():
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🐹 치이카와(먼작귀) 굿즈 기획전 | Buying sense</title>
-  <meta name="description" content="치이카와·하치와레·우사기·모몽가 굿즈를 인형·키링·문구·홈웨어로 모아 봤습니다. 캐릭터별·종류별로 골라보세요." />
+  <meta name="description" content="치이카와·하치와레·우사기·모몽가 굿즈를 인형·키링·문구·홈웨어로 모아 봤습니다. 종류별로 골라보세요." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -160,7 +160,7 @@ def build():
       <h1 class="text-xl sm:text-3xl font-black tracking-tight text-zinc-900">🐹 치이카와(먼작귀) 굿즈 기획전</h1>
       <p class="text-xs sm:text-sm text-zinc-600 mt-1.5 leading-relaxed">
         치이카와·하치와레·우사기·모몽가·쿠리만쥬 굿즈를 인형·키링·문구·홈웨어로 모았습니다.<br class="hidden sm:block" />
-        캐릭터와 종류로 골라 담고, 할인율 높은 순으로도 볼 수 있어요.
+        종류로 골라 담고, 할인율 높은 순으로도 볼 수 있어요.
       </p>
       <div class="flex flex-wrap items-center gap-2 mt-3">
         <span class="px-3 py-1 rounded-full bg-white text-zinc-900 text-[11px] sm:text-xs font-extrabold border border-orange-200">전체 <span id="totalCount">{len(items)}</span>개</span>
@@ -172,10 +172,6 @@ def build():
 
   <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 pb-4">
     <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm space-y-3">
-      <div>
-        <div class="text-[11px] font-extrabold text-zinc-500 mb-1.5">캐릭터</div>
-        <div id="charChips" class="flex flex-wrap gap-1.5"></div>
-      </div>
       <div>
         <div class="text-[11px] font-extrabold text-zinc-500 mb-1.5">종류</div>
         <div id="kindChips" class="flex flex-wrap gap-1.5"></div>
@@ -221,7 +217,7 @@ def build():
     const KINDS = {kind_js};
     const CHAR_LABEL = Object.fromEntries(CHARACTERS.map(c => [c.k, c.n]));
     const KIND_LABEL = Object.fromEntries(KINDS.map(c => [c.k, c.n]));
-    let curChar = 'all', curKind = 'all';
+    let curKind = 'all';
 
     function fmt(n) {{ return Number(n || 0).toLocaleString('ko-KR'); }}
     function esc(s) {{
@@ -232,7 +228,7 @@ def build():
       const box = document.getElementById(target);
       box.innerHTML = list.map(c => {{
         const active = c.k === cur;
-        const cnt = c.k === 'all' ? ITEMS.length : ITEMS.filter(x => (target === 'charChips' ? x.c : x.k) === c.k).length;
+        const cnt = c.k === 'all' ? ITEMS.length : ITEMS.filter(x => x.k === c.k).length;
         const cls = active
           ? 'bg-orange-600 text-white border-orange-600'
           : 'bg-white text-zinc-700 border-stone-200 hover:border-orange-300';
@@ -242,14 +238,13 @@ def build():
     }}
 
     function paintChips() {{
-      chipRow('charChips', CHARACTERS, curChar, k => {{ curChar = k; paintChips(); render(); }});
       chipRow('kindChips', KINDS, curKind, k => {{ curKind = k; paintChips(); render(); }});
     }}
 
     function render() {{
       const q = (document.getElementById('qInput').value || '').trim().toLowerCase();
       const sort = document.getElementById('sortSelect').value;
-      let list = ITEMS.filter(x => (curChar === 'all' || x.c === curChar) && (curKind === 'all' || x.k === curKind));
+      let list = ITEMS.filter(x => (curKind === 'all' || x.k === curKind));
       if (q) list = list.filter(x => (x.n + ' ' + x.s).toLowerCase().includes(q));
       if (sort === 'disc') list = list.slice().sort((a,b) => b.disc - a.disc || a.p - b.p);
       else if (sort === 'priceAsc') list = list.slice().sort((a,b) => a.p - b.p);
@@ -271,7 +266,7 @@ def build():
         const orig = d.o ? `<div class="text-[11px] text-zinc-400 line-through">${{fmt(d.o)}}원</div>` : `<div class="text-[11px] text-zinc-400">&nbsp;</div>`;
         return `
         <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-          <a href="${{esc(d.u)}}" target="_blank" rel="noopener" class="relative block w-full aspect-square bg-stone-100 overflow-hidden">
+          <a href="${{esc(d.u)}}" data-pi="${{d.i}}" target="_blank" rel="noopener" class="relative block w-full aspect-square bg-stone-100 overflow-hidden">
             <img src="${{esc(d.g)}}" alt="${{esc(d.n)}}" loading="lazy" class="w-full h-full object-cover" />
             ${{badge}}
           </a>
@@ -290,7 +285,7 @@ def build():
                   <div class="text-base sm:text-lg font-black text-zinc-900">${{fmt(d.p)}}원</div>
                 </div>
               </div>
-              <a href="${{esc(d.u)}}" target="_blank" rel="noopener" style="background:${{d.cc}};" class="mt-2 block text-center px-3 py-2 rounded-xl text-white text-[11px] sm:text-xs font-extrabold hover:opacity-90 transition">
+              <a href="${{esc(d.u)}}" data-pi="${{d.i}}" target="_blank" rel="noopener" style="background:${{d.cc}};" class="mt-2 block text-center px-3 py-2 rounded-xl text-white text-[11px] sm:text-xs font-extrabold hover:opacity-90 transition">
                 ${{esc(d.cta)}} →
               </a>
             </div>
@@ -344,6 +339,9 @@ def build():
           _lastHit = now;
           ping("product_clicks");
           ping("clicks_" + kst);
+          ping("clicks_page_chiikawa");
+          var pi2 = a.getAttribute("data-pi");
+          if (pi2 !== null && pi2 !== "") ping("prod_" + pi2);
         }}
       }}
       document.addEventListener("pointerdown", _hit, true);
