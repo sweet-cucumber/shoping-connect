@@ -71,3 +71,6 @@
   - index 820 · lol-pick 820 · gift-picker **814**(769→) · hot-deals **126**(107→) · living-test 재생성(warm65/clean61/food34/mood70/sleep29)
 - 신규 45건 전부 index/gift/lol 반영(hot 19, living 13). gf 태그 13건 모두 립밤·마스크팩·방향제·바디워시 — 전자기기 없음(제외어 유지).
 - 삭제된 diff 줄은 카운트 문구·STORAGE_KEY·데이터 배열 재출력뿐 (UI/로고/추적/배너/2800 모션 변화 없음)
+- 라이브 확인: https://sweet-cucumber.github.io/shoping-connect/index.html → v21, "총 820개의 추천 상품", 신규 45건 전부 반영(index/gift/lol 45·45·45, hot 19, living 13), 추적/2800 모션 유지
+- 커밋 **f7ee5e0** → main 푸시(4ffa0f1..f7ee5e0)
+- 남은 목표: 1,000개까지 **180개** (다음 8차는 45개씩 4회)
