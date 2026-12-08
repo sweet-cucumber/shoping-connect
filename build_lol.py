@@ -387,6 +387,10 @@ html = f"""<!DOCTYPE html>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
           ${{s.prods.map(pi => {{
             const p = PRODUCTS[pi];
+            const curN = Number(String(p.p || '').replace(/[^0-9]/g, ''));
+            const origN = Number(String(p.o || '').replace(/[^0-9]/g, ''));
+            const discPct = (origN > curN && curN > 0) ? Math.round((1 - curN / origN) * 100) : 0;
+            const hotBadge = discPct >= 50 ? `<span class="inline-block ml-1.5 px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-extrabold align-middle">🔥 ${{discPct}}%</span>` : '';
             return `
               <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3.5 flex flex-col justify-between gap-3">
                 <div class="flex gap-3">
@@ -394,7 +398,7 @@ html = f"""<!DOCTYPE html>
                   <div class="min-w-0 flex-1">
                     <div class="text-[11px] text-slate-400 truncate">${{p.s}}</div>
                     <div class="text-xs font-bold text-white line-clamp-2 leading-snug mt-0.5">${{p.n}}</div>
-                    <div class="text-sm font-extrabold text-[#03C75A] mt-1">${{p.p}}원</div>
+                    <div class="text-sm font-extrabold text-[#03C75A] mt-1">${{p.p}}원${{hotBadge}}</div>
                   </div>
                 </div>
                 <p class="text-[11px] text-slate-300 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-2 leading-relaxed">💬 ${{s.name}} 픽: ${{p.w}}</p>
