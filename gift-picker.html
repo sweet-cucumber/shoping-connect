@@ -8,6 +8,28 @@
   <style>
     body { background: radial-gradient(circle at top, #1a2e25 0%, #0b1116 55%, #070a0f 100%); color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif; }
     .chip-active { background: #ef4444 !important; color: #fff !important; border-color: #ef4444 !important; font-weight: 700; }
+    @keyframes gachaShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-6px, -4px) rotate(-4deg); }
+      30% { transform: translate(6px, 3px) rotate(4deg); }
+      45% { transform: translate(-5px, 4px) rotate(-3deg); }
+      60% { transform: translate(5px, -3px) rotate(3deg); }
+      75% { transform: translate(-4px, 2px) rotate(-2deg); }
+    }
+    @keyframes ballBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-22px) scale(1.12); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(22px) scale(0.86); }
+      70% { opacity: 1; transform: translateY(-4px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .gacha-shaking { animation: gachaShake 0.38s infinite; }
+    .ball-1 { animation: ballBounce 0.42s infinite ease-in-out; }
+    .ball-2 { animation: ballBounce 0.36s 0.1s infinite ease-in-out; }
+    .ball-3 { animation: ballBounce 0.45s 0.2s infinite ease-in-out; }
+    .pop-card { animation: popIn 0.45s cubic-bezier(.22,1.28,.36,1) both; }
   </style>
 </head>
 <body class="min-h-screen pb-16">
@@ -66,6 +88,25 @@
         <h2 class="text-sm font-bold text-amber-300">✨ 오늘의 자판기 픽 TOP 3</h2>
         <span id="poolCount" class="text-xs text-slate-400"></span>
       </div>
+
+      <div id="gachaBox" class="hidden rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-amber-400/50 p-6 mb-4 text-center shadow-2xl">
+        <div id="gachaMachine" class="inline-flex flex-col items-center gacha-shaking">
+          <div class="w-40 h-32 rounded-t-full bg-gradient-to-b from-sky-200/20 to-slate-800/40 border-4 border-rose-500 flex items-end justify-center gap-2 pb-3 px-3 relative overflow-hidden">
+            <span class="text-3xl ball-1">🎁</span>
+            <span class="text-3xl ball-2">🎄</span>
+            <span class="text-3xl ball-3">🎀</span>
+          </div>
+          <div class="w-44 h-14 rounded-b-2xl bg-gradient-to-r from-rose-600 to-red-700 border-2 border-amber-300 flex items-center justify-center shadow-lg">
+            <div class="w-12 h-7 rounded-md bg-slate-950 border border-amber-400/60 flex items-center justify-center text-xs font-extrabold text-amber-300">
+              SPIN
+            </div>
+          </div>
+        </div>
+        <div id="gachaMsg" class="mt-4 text-sm font-extrabold text-amber-300 animate-pulse">
+          선물 캡슐 굴리는 중...
+        </div>
+      </div>
+
       <div id="pickedGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
     </section>
 
@@ -146,7 +187,37 @@
         render(true);
       });
     });
-    document.getElementById("spinBtn").addEventListener("click", () => render(true));
+    let spinning = false;
+    document.getElementById("spinBtn").addEventListener("click", () => {
+      if (spinning) return;
+      const pool = getFiltered();
+      if (pool.length === 0) { render(true); return; }
+      spinning = true;
+      const btn = document.getElementById("spinBtn");
+      const box = document.getElementById("gachaBox");
+      const msg = document.getElementById("gachaMsg");
+      const grid = document.getElementById("pickedGrid");
+      btn.disabled = true;
+      btn.classList.add("opacity-60");
+      grid.classList.add("hidden");
+      box.classList.remove("hidden");
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+      msg.textContent = "예산이랑 상대에 맞는 캡슐 고르는 중...";
+      setTimeout(() => { msg.textContent = "달그락달그락... 곧 나옵니다! 🎁"; }, 1000);
+      setTimeout(() => { msg.textContent = "✨ 펑! 선물 3개 나왔어요!"; }, 2200);
+      setTimeout(() => {
+        box.classList.add("hidden");
+        grid.classList.remove("hidden");
+        render(true);
+        grid.querySelectorAll("a").forEach((el, i) => {
+          el.classList.add("pop-card");
+          el.style.animationDelay = `${i * 0.14}s`;
+        });
+        btn.disabled = false;
+        btn.classList.remove("opacity-60");
+        spinning = false;
+      }, 2900);
+    });
 
     function trackGiftClick() {
       fetch("https://abacus.jasoncameron.dev/hit/sweet-cucumber-shoping-connect/gift_click").catch(() => {});
