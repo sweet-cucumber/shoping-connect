@@ -95,6 +95,11 @@
 
       <h2 id="qTitle" class="text-xl sm:text-2xl font-extrabold text-white leading-snug"></h2>
       <div id="qOpts" class="space-y-2.5"></div>
+      <div class="pt-1 flex justify-start">
+        <button id="prevBtn" onclick="goBack()" class="hidden text-xs font-bold text-slate-400 hover:text-white px-3 py-1.5 rounded-lg bg-slate-800/70 border border-slate-700 cursor-pointer">
+          ← 이전 문항
+        </button>
+      </div>
     </section>
 
     <!-- 결과 화면 -->
@@ -186,11 +191,13 @@
     ];
 
     let step = 0;
+    let choices = [];
     let userVec = [0, 0, 0, 0];
     let pathHash = 0;
 
     function startQuiz() {
       step = 0;
+      choices = [];
       userVec = [0, 0, 0, 0];
       pathHash = 0;
       document.getElementById("startBox").classList.add("hidden");
@@ -206,6 +213,7 @@
       document.getElementById("qPct").textContent = `${pct}%`;
       document.getElementById("qBar").style.width = `${pct}%`;
       document.getElementById("qTitle").textContent = q.q;
+      document.getElementById("prevBtn").classList.toggle("hidden", step === 0);
       document.getElementById("qOpts").innerHTML = q.opts.map((opt, oi) => `
         <button onclick="pick(${oi})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-slate-800/80 hover:bg-amber-400 hover:text-slate-950 border border-slate-700 hover:border-amber-400 text-sm font-bold transition cursor-pointer">
           ${opt.text}
@@ -213,13 +221,30 @@
       `).join("");
     }
 
+    function recalc() {
+      userVec = [0, 0, 0, 0];
+      pathHash = 0;
+      choices.forEach((oi, idx) => {
+        const d = QUESTIONS[idx].opts[oi].d;
+        for (let i = 0; i < 4; i++) userVec[i] += d[i];
+        pathHash = (pathHash * 4 + oi) % 1000003;
+      });
+    }
+
     function pick(oi) {
-      const d = QUESTIONS[step].opts[oi].d;
-      for (let i = 0; i < 4; i++) userVec[i] += d[i];
-      pathHash = (pathHash * 4 + oi) % 1000003;
+      choices[step] = oi;
+      recalc();
       step++;
       if (step < QUESTIONS.length) renderQ();
       else showResult();
+    }
+
+    function goBack() {
+      if (step <= 0) return;
+      step--;
+      choices = choices.slice(0, step);
+      recalc();
+      renderQ();
     }
 
     function showResult() {
