@@ -473,8 +473,10 @@ html = f"""<!DOCTYPE html>
 
   <main class="max-w-6xl mx-auto w-full px-4 py-6 space-y-5 flex-1">
 
-    <!-- 선택된 챔피언 상점 뷰 -->
-    <section id="shopView" class="hidden rounded-2xl p-5 sm:p-6 shadow-2xl space-y-5 border"></section>
+    <!-- 선택된 챔피언 상점 모달 -->
+    <div id="shopModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto" onclick="if(event.target===this) closeShop()">
+      <section id="shopView" class="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-6 shadow-2xl space-y-5 border"></section>
+    </div>
 
     <!-- 검색 & 포지션 필터 -->
     <section class="space-y-3">
@@ -510,9 +512,11 @@ html = f"""<!DOCTYPE html>
       if (location.hash !== "#champ=" + encodeURIComponent(s.id)) {{
         history.replaceState(null, "", "#champ=" + encodeURIComponent(s.id));
       }}
+      const modal = document.getElementById("shopModal");
       const box = document.getElementById("shopView");
-      box.classList.remove("hidden");
-      box.style.background = `linear-gradient(160deg, ${{s.color}}22 0%, #0f172a 55%)`;
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      box.style.background = `linear-gradient(160deg, ${{s.color}}22 0%, #0f172a 90%)`;
       box.style.borderColor = s.color + "88";
       box.innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
@@ -558,11 +562,11 @@ html = f"""<!DOCTYPE html>
           }}).join("")}}
         </div>
       `;
-      box.scrollIntoView({{ behavior: "smooth", block: "start" }});
     }}
 
     function closeShop() {{
-      document.getElementById("shopView").classList.add("hidden");
+      document.getElementById("shopModal").classList.add("hidden");
+      document.body.style.overflow = "";
       if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     }}
 
