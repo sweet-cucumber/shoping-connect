@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자취방 겨울 난방비·전기세 계산기 | 셀렉트노트</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; background: #FAF9F6; color: #18181B; -webkit-font-smoothing: antialiased; }
+    input[type="range"] { accent-color: #03C75A; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div class="bg-zinc-900 text-zinc-200 text-xs py-2 px-4 text-center border-b border-zinc-800">
+    본 페이지는 <strong class="text-white">네이버 쇼핑커넥트</strong> 활동의 일환으로, 추천 상품 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다.
+  </div>
+
+  <header class="bg-white/90 backdrop-blur border-b border-stone-200 sticky top-0 z-20">
+    <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center gap-2 text-sm font-bold text-zinc-900">
+        <span class="w-7 h-7 rounded-lg bg-zinc-900 text-white flex items-center justify-center text-xs">✓</span>
+        <span>셀렉트노트</span>
+      </a>
+      <a href="./index.html" class="text-xs font-semibold text-[#02B150] bg-[#E8F9F0] px-3 py-1.5 rounded-full">
+        추천템 전체보기 →
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto w-full px-4 py-7 space-y-6 flex-1">
+    <section class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+      <div class="inline-flex items-center gap-1.5 text-xs font-bold text-[#02B150] bg-[#E8F9F0] px-2.5 py-1 rounded-full mb-3">
+        무료 생활 계산기 · 겨울철 자취 필수
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">
+        자취방 겨울 난방비·전기세 계산기
+      </h1>
+      <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+        보일러, 전기장판, 온풍기를 하루 몇 시간 트느냐에 따라 한 달 요금이 크게 달라집니다. 내 방 조건을 입력해 예상 요금과 절약 가능 금액을 바로 확인해 보세요.
+      </p>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-5">
+      <div>
+        <div class="flex justify-between text-sm font-bold mb-2">
+          <span>방 크기 (전용면적)</span>
+          <span id="pyeongVal" class="text-[#02B150]">8평 (원룸)</span>
+        </div>
+        <input id="pyeong" type="range" min="5" max="20" value="8" class="w-full" />
+      </div>
+
+      <div>
+        <div class="flex justify-between text-sm font-bold mb-2">
+          <span>보일러 가동 시간 (하루 평균)</span>
+          <span id="boilerVal" class="text-[#02B150]">6시간</span>
+        </div>
+        <input id="boiler" type="range" min="0" max="24" value="6" class="w-full" />
+      </div>
+
+      <div>
+        <div class="flex justify-between text-sm font-bold mb-2">
+          <span>전기장판·온수매트 (하루 평균)</span>
+          <span id="matVal" class="text-[#02B150]">8시간</span>
+        </div>
+        <input id="mat" type="range" min="0" max="24" value="8" class="w-full" />
+      </div>
+
+      <div>
+        <div class="flex justify-between text-sm font-bold mb-2">
+          <span>전기 온풍기·히터 (하루 평균)</span>
+          <span id="heaterVal" class="text-[#02B150]">2시간</span>
+        </div>
+        <input id="heater" type="range" min="0" max="12" value="2" class="w-full" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold mb-2">창문 단열 상태</label>
+        <div class="grid grid-cols-3 gap-2" id="insulBtns">
+          <button type="button" data-factor="1.25" class="insul-btn py-2.5 px-2 rounded-xl border border-stone-200 text-xs font-semibold bg-stone-50">외풍 심함</button>
+          <button type="button" data-factor="1.0" class="insul-btn py-2.5 px-2 rounded-xl border-2 border-[#03C75A] text-xs font-bold bg-[#E8F9F0] text-[#02B150]">보통</button>
+          <button type="button" data-factor="0.82" class="insul-btn py-2.5 px-2 rounded-xl border border-stone-200 text-xs font-semibold bg-stone-50">단열 양호</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-zinc-900 text-white rounded-2xl p-6 shadow-md space-y-4">
+      <div class="flex items-baseline justify-between flex-wrap gap-2">
+        <span class="text-sm text-zinc-400 font-medium">이번 달 예상 난방·전기 추가 요금</span>
+        <span id="totalCost" class="text-3xl font-extrabold text-[#03C75A]">약 0원</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <div class="bg-zinc-800/90 rounded-xl p-3.5">
+          <div class="text-zinc-400">도시가스(보일러) 예상</div>
+          <div id="gasCost" class="text-base font-bold mt-1">0원</div>
+        </div>
+        <div class="bg-zinc-800/90 rounded-xl p-3.5">
+          <div class="text-zinc-400">난방 전기가전 예상</div>
+          <div id="elecCost" class="text-base font-bold mt-1">0원</div>
+        </div>
+      </div>
+
+      <div class="bg-zinc-800 rounded-xl p-4 text-xs leading-relaxed text-zinc-200 space-y-1.5" id="tipsBox"></div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold text-[#02B150] mb-1">SAVING PICK</div>
+        <h2 class="text-base font-bold text-zinc-900">셀렉트노트 검증 자취·생활 추천템 보기</h2>
+        <p class="text-xs text-zinc-500 mt-1">실사용 기준으로 골라 둔 겨울·생활용품 최저가를 바로 확인할 수 있어요.</p>
+      </div>
+      <a href="./index.html" class="shrink-0 text-center px-5 py-3 rounded-xl bg-[#03C75A] hover:bg-[#02B150] text-white text-sm font-bold transition">
+        추천템 보러가기
+      </a>
+    </section>
+  </main>
+
+  <footer class="max-w-3xl mx-auto w-full px-4 py-6 text-center text-[11px] text-zinc-400">
+    * 위 금액은 주택용 도시가스·전기 누진 단가 평균을 바탕으로 한 참고용 추정치이며, 실제 고지서 금액은 지역·계약 전력·기본요금에 따라 다를 수 있습니다.
+  </footer>
+
+  <script>
+    let insulFactor = 1.0;
+
+    function calc() {
+      const pyeong = Number(document.getElementById("pyeong").value);
+      const boiler = Number(document.getElementById("boiler").value);
+      const mat = Number(document.getElementById("mat").value);
+      const heater = Number(document.getElementById("heater").value);
+
+      document.getElementById("pyeongVal").textContent = pyeong + "평" + (pyeong <= 9 ? " (원룸)" : pyeong <= 14 ? " (1.5룸)" : " (투룸+)");
+      document.getElementById("boilerVal").textContent = boiler + "시간";
+      document.getElementById("matVal").textContent = mat + "시간";
+      document.getElementById("heaterVal").textContent = heater + "시간";
+
+      // 보일러: 평수 비례 시간당 약 38원/평 * 단열계수 * 30일 + 기본요금 수준
+      const gas = Math.round(pyeong * 36 * boiler * 30 * insulFactor);
+      // 전기장판(약 150W) + 온풍기(약 1500W), kWh당 평균 185원 반영
+      const kwh = ((0.15 * mat) + (1.5 * heater)) * 30;
+      const elec = Math.round(kwh * 185);
+      const total = gas + elec;
+
+      document.getElementById("gasCost").textContent = "약 " + gas.toLocaleString("ko-KR") + "원";
+      document.getElementById("elecCost").textContent = "약 " + elec.toLocaleString("ko-KR") + "원";
+      document.getElementById("totalCost").textContent = "약 " + total.toLocaleString("ko-KR") + "원";
+
+      const tips = [];
+      if (heater >= 2) {
+        const saveHeater = Math.round((1.5 * heater * 0.5) * 30 * 185);
+        tips.push(`• 전기 온풍기 사용 시간만 절반으로 줄여도 한 달 약 <strong>${saveHeater.toLocaleString("ko-KR")}원</strong>을 아낄 수 있어요.`);
+      }
+      if (insulFactor > 1.0) {
+        const saveInsul = Math.round(gas * 0.22);
+        tips.push(`• 창문 틈새 문풍지·단열 시트만 붙여도 보일러 가스비를 약 <strong>${saveInsul.toLocaleString("ko-KR")}원</strong> 줄일 수 있어요.`);
+      }
+      if (boiler >= 8) {
+        tips.push(`• 외출할 때 보일러를 완전히 끄기보다 <strong>외출 모드 또는 18~19°C 유지</strong>가 재가동 가스비를 아껴 줍니다.`);
+      }
+      if (!tips.length) {
+        tips.push(`• 전기장판 위주 난방으로 유지비가 꽤 효율적인 편이에요! 적정 습도(40~50%)를 유지하면 체감 온도가 2°C 올라갑니다.`);
+      }
+      document.getElementById("tipsBox").innerHTML = tips.join("<br>");
+    }
+
+    document.querySelectorAll("input[type='range']").forEach(el => el.addEventListener("input", calc));
+    document.getElementById("insulBtns").addEventListener("click", e => {
+      const btn = e.target.closest(".insul-btn");
+      if (!btn) return;
+      insulFactor = Number(btn.dataset.factor);
+      document.querySelectorAll(".insul-btn").forEach(b => {
+        b.className = "insul-btn py-2.5 px-2 rounded-xl border border-stone-200 text-xs font-semibold bg-stone-50";
+      });
+      btn.className = "insul-btn py-2.5 px-2 rounded-xl border-2 border-[#03C75A] text-xs font-bold bg-[#E8F9F0] text-[#02B150]";
+      calc();
+    });
+
+    calc();
+  </script>
+</body>
+</html>
