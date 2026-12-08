@@ -902,7 +902,7 @@ html = f"""<!DOCTYPE html>
                   </div>
                 </div>
                 <p class="text-[11px] text-slate-300 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-2 leading-relaxed">💬 ${{s.name}} 픽: ${{(s.w && s.w[idx]) || p.w}}</p>
-                <a href="${{p.u}}" data-pi="${{pi}}" target="_blank" rel="noopener" class="block text-center py-2 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-extrabold transition">
+                <a href="${{p.u}}" data-pi="${{pi}}" target="_blank" rel="noopener" class="block text-center py-2 rounded-lg ${{(p.u && (p.u.indexOf('link.coupang.com') !== -1 || p.u.indexOf('coupa.ng') !== -1)) ? 'bg-[#E52528] hover:bg-[#C81E22]' : 'bg-[#03C75A] hover:bg-[#02B150]'}} text-white text-xs font-extrabold transition">
                   ${{p.u && (p.u.indexOf('link.coupang.com') !== -1 || p.u.indexOf('coupa.ng') !== -1) ? '쿠팡에서 보기' : '네이버 쇼핑에서 보기'}} ↗
                 </a>
               </div>

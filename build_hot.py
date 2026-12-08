@@ -120,7 +120,7 @@ def build():
                 <div class="text-[11px] text-zinc-400 line-through">${{fmt(d.o)}}원</div>
                 <div class="text-lg font-black text-red-600">${{fmt(d.p)}}원</div>
               </div>
-              <a href="${{esc(d.u)}}" data-pi="${{d.i}}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-extrabold transition shrink-0">
+              <a href="${{esc(d.u)}}" data-pi="${{d.i}}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl ${{(d.u && (d.u.indexOf('link.coupang.com') !== -1 || d.u.indexOf('coupa.ng') !== -1)) ? 'bg-[#E52528] hover:bg-[#C81E22]' : 'bg-[#03C75A] hover:bg-[#02B150]'}} text-white text-xs font-extrabold transition shrink-0">
                 최저가 보기 →
               </a>
             </div>

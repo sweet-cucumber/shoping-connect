@@ -22524,7 +22524,7 @@
                 </button>
                 <button
                   onclick="handleAffiliateClick('${product.id}')"
-                  class="col-span-3 py-2.5 px-3 rounded-xl bg-naver hover:bg-naver-dark text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1 cursor-pointer"
+                  class="col-span-3 py-2.5 px-3 rounded-xl ${isCoupangLink(product.affiliateUrl) ? 'bg-[#E52528] hover:bg-[#C81E22]' : 'bg-naver hover:bg-naver-dark'} text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1 cursor-pointer"
                 >
                   <span>${isCoupangLink(product.affiliateUrl) ? '쿠팡에서 보기' : '네이버 쇼핑에서 보기'}</span>
                   <span aria-hidden="true">↗</span>
@@ -22783,7 +22783,7 @@
           <div class="pt-2 space-y-2.5">
             <button
               onclick="handleAffiliateClick('${product.id}')"
-              class="w-full py-3.5 px-4 rounded-xl bg-naver hover:bg-naver-dark text-white text-sm font-bold shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer"
+              class="w-full py-3.5 px-4 rounded-xl ${isCoupangLink(product.affiliateUrl) ? 'bg-[#E52528] hover:bg-[#C81E22]' : 'bg-naver hover:bg-naver-dark'} text-white text-sm font-bold shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <span>${isCoupangLink(product.affiliateUrl) ? '쿠팡에서 최저가 · 후기 확인하기' : '네이버 쇼핑에서 최저가 · 후기 확인하기'}</span>
               <span>↗</span>
