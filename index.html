@@ -10271,7 +10271,7 @@
               class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
               onerror="this.parentElement.innerHTML = getFallbackVisualInner('${escapeHtml(product.category)}', '${escapeHtml(product.brand)}', '${escapeHtml(product.badge)}')"
             />
-            <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md ${(() => { const m = (product.badge||'').match(/(\d+)\s*%/); return m && Number(m[1]) >= 50 ? 'bg-red-600 text-white' : 'bg-zinc-900/85 backdrop-blur-xs text-white'; })()} text-[11px] font-bold shadow-xs">
+            <span style="${(() => { const m = (product.badge||'').match(/(\d+)\s*%/); return m && Number(m[1]) >= 50 ? 'background:#dc2626;color:#ffffff;' : ''; })()}" class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md ${(() => { const m = (product.badge||'').match(/(\d+)\s*%/); return m && Number(m[1]) >= 50 ? 'bg-red-600 text-white' : 'bg-zinc-900/85 backdrop-blur-xs text-white'; })()} text-[11px] font-bold shadow-xs">
               ${(() => { const m = (product.badge||'').match(/(\d+)\s*%/); return (m && Number(m[1]) >= 50 ? '🔥 ' : '') + escapeHtml(product.badge); })()}
             </span>
           </div>
@@ -10287,7 +10287,7 @@
           </svg>
 
           <div class="flex items-center justify-between relative z-10">
-            <span class="px-2.5 py-1 rounded-md ${(() => { const m = (product.badge||'').match(/(\d+)\s*%/); return m && Number(m[1]) >= 50 ? 'bg-red-600 text-white' : 'bg-zinc-900 text-white'; })()} text-[11px] font-bold shadow-xs">
+            <span style="${(() => { const m = (product.badge||'').match(/(\d+)\s*%/); return m && Number(m[1]) >= 50 ? 'background:#dc2626;color:#ffffff;' : ''; })()}" class="px-2.5 py-1 rounded-md ${(() => { const m = (product.badge||'').match(/(\d+)\s*%/); return m && Number(m[1]) >= 50 ? 'bg-red-600 text-white' : 'bg-zinc-900 text-white'; })()} text-[11px] font-bold shadow-xs">
               ${(() => { const m = (product.badge||'').match(/(\d+)\s*%/); return (m && Number(m[1]) >= 50 ? '🔥 ' : '') + escapeHtml(product.badge); })()}
             </span>
             <span class="text-[11px] font-semibold text-zinc-500 bg-white/80 px-2.5 py-1 rounded-full border border-stone-200/70">
@@ -10532,7 +10532,7 @@
                 <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md border ${theme.tagBg}">
                   ${escapeHtml(product.category)}
                 </span>
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded-md ${(() => { const m = (product.badge||'').match(/(\d+)\s*%/); return m && Number(m[1]) >= 50 ? 'bg-red-600 text-white' : 'bg-zinc-900 text-white'; })()}">
+                <span style="${(() => { const m = (product.badge||'').match(/(\d+)\s*%/); return m && Number(m[1]) >= 50 ? 'background:#dc2626;color:#ffffff;' : ''; })()}" class="text-xs font-bold px-2.5 py-0.5 rounded-md ${(() => { const m = (product.badge||'').match(/(\d+)\s*%/); return m && Number(m[1]) >= 50 ? 'bg-red-600 text-white' : 'bg-zinc-900 text-white'; })()}">
                   ${(() => { const m = (product.badge||'').match(/(\d+)\s*%/); return (m && Number(m[1]) >= 50 ? '🔥 ' : '') + escapeHtml(product.badge); })()}
                 </span>
               </div>
