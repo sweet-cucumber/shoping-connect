@@ -167,19 +167,7 @@ def theme_order_for(title, theme_key, primary_role):
     for t, kws in CONCEPT_RULES:
         if any(k in title for k in kws) and t not in concept:
             concept.append(t)
-    order = []
-    if concept:
-        order.append(concept[0])
-        order.append(concept[0])
-        for t in concept[1:]:
-            order.append(t)
-    for t in [theme_key] + ROLE_THEMES.get(primary_role, ["kitchen", "warm", "clean"]):
-        if t not in order:
-            order.append(t)
-    for t in THEME_KEYWORDS:
-        if t not in order:
-            order.append(t)
-    return concept, order
+    return concept, list(concept)
 
 
 SHOP_THEMES = []  # (shop_idx, concept_themes, order) 재배치 패스에서 사용
@@ -213,12 +201,7 @@ def get_shop_products(title, theme_key, primary_role, seed_idx, count=3):
             break
         chosen.append(pick)
         usage[pick] += 1
-    if len(chosen) < count:
-        rest = [pi for pi in range(len(products)) if pi not in chosen]
-        rest.sort(key=lambda pi: (usage[pi], (pi * 13 + seed_idx) % 97))
-        for pi in rest[: count - len(chosen)]:
-            chosen.append(pi)
-            usage[pi] += 1
+
     return chosen
 
 shops = []
@@ -481,7 +464,7 @@ html = f"""<!DOCTYPE html>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          ${{s.prods.map((pi, idx) => {{
+          ${{s.prods.length === 0 ? `<div class="col-span-full text-center py-10 text-sm text-slate-400 bg-slate-950/50 rounded-xl border border-slate-800">이 챔피언 문구에 딱 맞는 상품을 새로 찾는 중입니다 🔍</div>` : s.prods.map((pi, idx) => {{
             const p = PRODUCTS[pi];
             const curN = Number(String(p.p || '').replace(/[^0-9]/g, ''));
             const origN = Number(String(p.o || '').replace(/[^0-9]/g, ''));
