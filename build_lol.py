@@ -241,6 +241,37 @@ for idx, c in enumerate(sorted(champs, key=lambda x: x["name"])):
         shop_title = tpl_title.format(name=name)
 
     prod_indices = get_shop_products(shop_title, theme_key, primary, idx, count=3)
+    def clean_hook(st):
+        for suf in [" 고르는 템", " 챙기는 템", " 만드는 템", " 버티는 템", " 채우는 템", " 찾는 템", " 템", " 상점"]:
+            if st.endswith(suf):
+                st = st[:-len(suf)]
+        return st.strip()
+
+    def prod_tag(pname):
+        if any(k in pname for k in ["에어프라이어","프라이팬","냄비","도마","전기포트","계란찜기","텀블러","김치냉장고"]): return "주방템"
+        if any(k in pname for k in ["청소기","음식물","보풀제거기","세제","세탁","탈취","신발살균","키친타올","물티슈","주방세제","수건"]): return "정리·청소템"
+        if any(k in pname for k in ["크림","로션","세럼","앰플","토너","에센스","마스크팩","선크림","쿠션","립","컨실러","클렌징","폼","미스트","트리트먼트","샴푸","바디워시","핸드워시","염색","드라이기"]): return "케어·뷰티템"
+        if any(k in pname for k in ["족발","과메기","육회","곱창","닭꼬치","부대찌개","닭볶음탕","마라탕","홍게","순대국밥","갈비탕"]): return "야식·안주"
+        if any(k in pname for k in ["감귤","귤","사과","한우","연어","장어","게장","새우","낙지","고구마","곰탕","계란","구운란","라면","두유","초콜릿","쿠키","커피","삼겹살"]): return "먹거리"
+        if any(k in pname for k in ["탄소매트","전기매트","전기장판","온풍기","히터","난로","온열","핫팩","차렵이불","이불","베개","매트리스","슬리퍼","바디필로우","커튼"]): return "보온·꿀잠템"
+        if any(k in pname for k in ["가습기","공기청정","제습","디퓨저","향수","무드등","크리스마스트리","인형","치이카와","우사기","액막이"]): return "분위기·감성템"
+        if any(k in pname for k in ["모니터","키보드","마우스","에어팟","보조배터리","파워뱅크","충전","거치대","노트북","카플레이","그립톡"]): return "장비·테크템"
+        if any(k in pname for k in ["고양이","강아지","사료","모래","트릿","배변","펫","화식"]): return "반려템"
+        if any(k in pname for k in ["캠핑","등산","침낭","타프","아이젠","철봉","폼롤러","보호대","러닝","요가","토삭스","라켓","낚시","에기","지그"]): return "아웃도어·운동템"
+        return "실속 생활템"
+
+    hook = clean_hook(shop_title)
+    role_ko = ROLE_KO.get(primary, "챔피언")
+    shop_w = []
+    for slot_i, pi in enumerate(prod_indices):
+        ptag = prod_tag(products[pi]["n"])
+        if slot_i == 0:
+            shop_w.append(f"{hook} 스타일답게 제일 먼저 장바구니에 넣는 핵심 {ptag}.")
+        elif slot_i == 1:
+            shop_w.append(f"{name}({role_ko}) 특유의 텐션으로 한 번 꽂히면 바로 쓰는 {ptag}.")
+        else:
+            shop_w.append(f"협곡 밖 현실에서도 {name} 컨셉 제대로 살려 주는 마무리 {ptag}.")
+
     shops.append({
         "id": c["id"],
         "name": name,
@@ -251,6 +282,7 @@ for idx, c in enumerate(sorted(champs, key=lambda x: x["name"])):
         "shop_title": shop_title,
         "shop_desc": shop_desc,
         "prods": prod_indices,
+        "w": shop_w,
     })
 
 def make_prod_drip(name, idx=0):
@@ -449,7 +481,7 @@ html = f"""<!DOCTYPE html>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          ${{s.prods.map(pi => {{
+          ${{s.prods.map((pi, idx) => {{
             const p = PRODUCTS[pi];
             const curN = Number(String(p.p || '').replace(/[^0-9]/g, ''));
             const origN = Number(String(p.o || '').replace(/[^0-9]/g, ''));
@@ -465,7 +497,7 @@ html = f"""<!DOCTYPE html>
                     <div class="text-sm font-extrabold text-[#03C75A] mt-1">${{p.p}}원${{hotBadge}}</div>
                   </div>
                 </div>
-                <p class="text-[11px] text-slate-300 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-2 leading-relaxed">💬 ${{s.name}} 픽: ${{p.w}}</p>
+                <p class="text-[11px] text-slate-300 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-2 leading-relaxed">💬 ${{s.name}} 픽: ${{(s.w && s.w[idx]) || p.w}}</p>
                 <a href="${{p.u}}" target="_blank" rel="noopener" class="block text-center py-2 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-extrabold transition">
                   네이버 쇼핑에서 보기 ↗
                 </a>
