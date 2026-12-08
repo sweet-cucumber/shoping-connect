@@ -215,8 +215,8 @@
       document.getElementById("qBar").style.width = `${pct}%`;
       document.getElementById("qTitle").textContent = q.q;
       document.getElementById("prevBtn").classList.toggle("hidden", step === 0);
-      document.getElementById("qOpts").innerHTML = q.opts.map((opt, oi) => `
-        <button onclick="pick(${oi})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-slate-800/80 active:bg-amber-400 active:text-slate-950 border border-slate-700 text-sm font-bold transition cursor-pointer">
+      const oldOpts = document.getElementById("qOpts"); const newOpts = oldOpts.cloneNode(false); oldOpts.parentNode.replaceChild(newOpts, oldOpts); newOpts.innerHTML = q.opts.map((opt, oi) => `
+        <button onclick="pick(${oi})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-slate-800/80 border border-slate-700 text-slate-100 text-sm font-bold cursor-pointer">
           ${opt.text}
         </button>
       `).join("");
