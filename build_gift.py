@@ -28,9 +28,13 @@ def classify_gift_tags(name, cat):
     # 👧 딸
     if any(k in name for k in ["치이카와","우사기","모몽가","인형","립밤","핸드크림","향수","퍼퓸","디퓨저","무드등","거울","초콜릿","쿠키","과자","텀블러","백팩","가방","모자","양말","슬리퍼","에어팟","그립톡","감귤","귤"]):
         tags.append("daughter")
-    # 🏡 남편/부인
-    if any(k in name for k in ["에어프라이어","청소기","탄소매트","차렵이불","이불","매트리스","마사지건","안마기","가습기","스킨","로션","크림","세럼","모니터","키보드","마우스","한우","족발","술잔","위스키","커피","도마"]):
-        tags.append("spouse")
+    # 🏡 남편
+    if any(k in name for k in ["스킨","로션","올인원","향수","위스키","언더락","술잔","마사지건","안마기","모니터","키보드","마우스","스피커","보조배터리","에어프라이어","한우","족발","탄소매트","커피"]):
+        if not any(f in name for f in ["립밤","쿠션","틴트"]):
+            tags.append("husband")
+    # 🌷 부인
+    if any(k in name for k in ["크림","세럼","핸드크림","립밤","쿠션","향수","디퓨저","에어프라이어","청소기","탄소매트","차렵이불","이불","가습기","마사지건","안마기","거울","무드등","커피","텀블러","와인","화분","다육"]):
+        tags.append("wife")
     # 💼 회사 동료
     if any(k in name for k in ["텀블러","가습기","핸드크림","립밤","디퓨저","커피","쿠키","초콜릿","거치대","충전","그립톡","마우스","키보드","스피커","마사지"]):
         tags.append("coworker")
@@ -139,7 +143,8 @@ html = f"""<!DOCTYPE html>
             <button data-t="parents" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">💐 부모님</button>
             <button data-t="son" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">👦 아들</button>
             <button data-t="daughter" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">👧 딸</button>
-            <button data-t="spouse" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">🏡 남편/부인</button>
+            <button data-t="husband" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">🏡 남편</button>
+            <button data-t="wife" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">🌷 부인</button>
             <button data-t="coworker" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">💼 회사 동료</button>
             <button data-t="enemy" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">😈 웬수</button>
           </div>
