@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내 소비습관 롤 챔피언 테스트 | 롤 현실상점</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; background: #0B101B; color: #F4F6FA; -webkit-font-smoothing: antialiased; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div class="bg-[#060911] text-slate-300 text-xs py-2 px-4 text-center border-b border-slate-800">
+    본 페이지는 <strong class="text-white">네이버 쇼핑커넥트</strong> 활동의 일환으로, 연결된 상점에서 구매 시 일정액의 수수료를 제공받을 수 있습니다.
+  </div>
+
+  <header class="bg-[#0B101B]/95 border-b border-slate-800">
+    <div class="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="./lol-pick.html" class="flex items-center gap-2 text-sm font-extrabold text-white">
+        <span class="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-black">R</span>
+        <span>롤 현실상점 · 소비 MBTI</span>
+      </a>
+      <a href="./lol-pick.html" class="text-xs font-bold text-amber-300 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+        전체 173상점 →
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto w-full px-4 py-8 flex-1 flex flex-col justify-center">
+
+    <!-- 시작 화면 -->
+    <section id="startBox" class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-2xl">
+      <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 bg-amber-500/15 border border-amber-400/30 px-3 py-1 rounded-full">
+        1분 컷 · 8문항 소비 성향 테스트
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
+        내 소비습관을 롤 챔피언으로<br />바꾸면 누구일까?
+      </h1>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        장바구니에 담아 두고 3일 고민하는 타입인지, 보자마자 빠꾸 없이 결제하는 타입인지!<br class="hidden sm:inline" />
+        8가지 질문으로 내 소비 성향 챔피언과 딱 맞는 현실템을 찾아보세요.
+      </p>
+      <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-base transition cursor-pointer shadow-lg">
+        테스트 시작하기 →
+      </button>
+    </section>
+
+    <!-- 질문 화면 -->
+    <section id="quizBox" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs font-bold text-amber-300">
+          <span id="qStep">Q1 / 8</span>
+          <span id="qPct">12%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="qBar" class="h-full bg-amber-400 transition-all duration-300" style="width: 12%"></div>
+        </div>
+      </div>
+
+      <h2 id="qTitle" class="text-xl sm:text-2xl font-extrabold text-white leading-snug"></h2>
+
+      <div id="qOpts" class="space-y-3"></div>
+    </section>
+
+    <!-- 결과 화면 -->
+    <section id="resultBox" class="hidden bg-gradient-to-b from-[#131C2E] to-slate-900 border border-amber-400/50 rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-2xl"></section>
+
+  </main>
+
+  <footer class="max-w-2xl mx-auto w-full px-4 py-5 text-center text-[11px] text-slate-500">
+    롤 현실상점 · Buying sense 특별 기획전
+  </footer>
+
+  <script>
+    // 4 axes:
+    // P(계획) vs I(즉흥)
+    // E(효율/가성비) vs M(감성/무드)
+    // H(집콕) vs O(외출/활동)
+    // C(안정/기본) vs X(자극/도파민)
+    const QUESTIONS = [
+      {
+        q: "사고 싶은 물건이 떴을 때 내 장바구니 스타일은?",
+        a: { text: "장바구니에 넣어 두고 며칠 비교해 본 뒤 결제한다", axis: "P" },
+        b: { text: "꽂히면 고민 없이 바로 결제 버튼 누른다", axis: "I" }
+      },
+      {
+        q: "물건을 고를 때 더 중요한 기준은?",
+        a: { text: "후기·스펙·가성비! 오래 쓸 수 있는지 따진다", axis: "E" },
+        b: { text: "디자인·분위기! 내 기분이 좋아지는지가 중요하다", axis: "M" }
+      },
+      {
+        q: "주말에 돈 쓸 일이 생긴다면 주로 어디에 쓰나?",
+        a: { text: "이불·방 꾸미기·배달·집콕 삶의 질 업그레이드", axis: "H" },
+        b: { text: "약속·외출·운동·캠핑 등 밖에서 쓰는 템", axis: "O" }
+      },
+      {
+        q: "세일 배너가 떴을 때 내 반응은?",
+        a: { text: "필요했던 생필품·대용량 쟁여둘 기회로 삼는다", axis: "C" },
+        b: { text: "신상·한정판·신기한 거 있으면 일단 구경부터 한다", axis: "X" }
+      },
+      {
+        q: "월급날·알바비 들어오면 제일 먼저 하는 일은?",
+        a: { text: "고정비 빼고 필요한 것 리스트 순서대로 산다", axis: "P" },
+        b: { text: "일단 고생한 나에게 작은 플렉스부터 갈긴다", axis: "I" }
+      },
+      {
+        q: "친구가 추천해 준 제품을 살 때 나는?",
+        a: { text: "그래도 네이버 최저가·성분표는 한 번 더 본다", axis: "E" },
+        b: { text: "친구가 좋다고 하면 믿고 바로 따라 산다", axis: "M" }
+      },
+      {
+        q: "스트레스 풀고 싶을 때 지르는 유형은?",
+        a: { text: "집에서 편하게 쉬는 수면템·간식·힐링템", axis: "H" },
+        b: { text: "기분 전환용 뷰티·패션·액세서리·차량/외출템", axis: "O" }
+      },
+      {
+        q: "한 번 사면 후회 안 하는 내 찐 만족템은?",
+        a: { text: "매일 손이 가는 기본기 탄탄한 국민템", axis: "C" },
+        b: { text: "친구들한테 자랑하고 싶어지는 힙하고 특별한 템", axis: "X" }
+      }
+    ];
+
+    const RESULTS = {
+      "PEHC": { id: "Ornn", name: "오른", badge: "계획·효율·집콕·기본형", desc: "한 번 살 때 스펙 끝까지 따져서 평생 쓸 물건만 들이는 장인 타입!", shop: "방구석 대장간에서 직접 두드려 만든 장인 템" },
+      "PEHX": { id: "Velkoz", name: "벨코즈", badge: "계획·효율·집콕·도파민형", desc: "리뷰 500개 다 읽어 보고 신기한 기능성 꿀템만 골라내는 분석가!", shop: "낱낱이 분석하고 스펙 따져서 고르는 템" },
+      "PEOC": { id: "Garen", name: "가렌", badge: "계획·효율·외출·기본형", desc: "유행 안 타고 무조건 튼튼하고 기본에 충실한 든든국밥 스타일!", shop: "우직하게 하나만 패는 템" },
+      "PEOX": { id: "Jayce", name: "제이스", badge: "계획·효율·외출·도파민형", desc: "집에서도 밖에서도 다 써먹는 2in1 스마트 장비에 진심인 타입!", shop: "근접과 원거리를 오가는 2in1 하이브리드 템" },
+      "PMHC": { id: "Lillia", name: "릴리아", badge: "계획·감성·집콕·기본형", desc: "내 방 조명·이불·향기 하나까지 포근하게 맞추는 평화주의 집콕러!", shop: "사뿐사뿐 꿀잠 자러 가는 수면 템" },
+      "PMHX": { id: "Jhin", name: "진", badge: "계획·감성·집콕·도파민형", desc: "숫자·대칭·무드가 완벽히 맞아야 직성이 풀리는 디테일 예술가!", shop: "미친듯이 4에만 집착하는 템" },
+      "PMOC": { id: "Lux", name: "럭스", badge: "계획·감성·외출·기본형", desc: "어디서든 밝고 화사한 분위기 만들어 주는 선물·감성템 수집가!", shop: "눈부시게 화사하고 긍정 에너지 뿜는 템" },
+      "PMOX": { id: "Ahri", name: "아리", badge: "계획·감성·외출·도파민형", desc: "예쁘고 트렌디한 신상 보면 홀린 듯 위시리스트에 담는 센스쟁이!", shop: "구슬 굴리듯 홀린 듯이 결제 버튼 누르게 만드는 템" },
+      "IEHC": { id: "Rammus", name: "람머스", badge: "즉흥·효율·집콕·기본형", desc: "어려운 설명 필요 없고 '오, 괜찮네? 그래' 하고 바로 사는 쿨한 타입!", shop: "고민 없이 \"그래\" 하고 결제하는 든든국밥 국민템" },
+      "IEHX": { id: "Heimerdinger", name: "하이머딩거", badge: "즉흥·효율·집콕·도파민형", desc: "귀찮은 집안일 대신해 주는 자동화·효율템 보면 바로 질러버림!", shop: "포탑 3개 깔아두듯 책상 위를 요새로 만드는 템" },
+      "IEOC": { id: "Nidalee", name: "니달리", badge: "즉흥·효율·외출·기본형", desc: "갑자기 떠나고 싶어질 때 바로 챙겨 나가는 실전·아웃도어 파!", shop: "야생 본능 깨우는 캠핑·아웃도어 템" },
+      "IEOX": { id: "Ezreal", name: "이즈리얼", badge: "즉흥·효율·외출·도파민형", desc: "특가·신기한 디지털 기기 냄새 맡으면 못 참고 탐험 떠나는 타입!", shop: "지도 한 장 들고 유물 찾으러 떠나는 탐험가 템" },
+      "IMHC": { id: "Yuumi", name: "유미", badge: "즉흥·감성·집콕·기본형", desc: "이불 밖은 위험해! 소파·침대에 딱 붙어서 뒹굴기 좋은 템만 삼!", shop: "남의 집 소파에 딱 붙어 냥냥거리는 템" },
+      "IMHX": { id: "Jinx", name: "징크스", badge: "즉흥·감성·집콕·도파민형", desc: "심심하면 안 돼! 새벽에 기분 따라 장바구니 폭파시키는 도파민러!", shop: "정신줄 놓고 신나게 질러버리는 도파민 템" },
+      "IMOC": { id: "DrMundo", name: "문도 박사", badge: "즉흥·감성·외출·기본형", desc: "남 눈치? 몰라! 내 발길 닿는 대로, 손 가는 대로 사는 노스트레스형!", shop: "가고 싶은 대로 가고 사고 싶은 대로 사는 템" },
+      "IMOX": { id: "Briar", name: "브라이어", badge: "즉흥·감성·외출·도파민형", desc: "생각보다 손가락이 먼저 결제 창에 가 있는 진정한 노빠꾸 결제러!", shop: "빠꾸 없이 사는 템" }
+    };
+
+    const VER = "16.23.1";
+    let step = 0;
+    let scores = { P:0, I:0, E:0, M:0, H:0, O:0, C:0, X:0 };
+
+    function startQuiz() {
+      step = 0;
+      scores = { P:0, I:0, E:0, M:0, H:0, O:0, C:0, X:0 };
+      document.getElementById("startBox").classList.add("hidden");
+      document.getElementById("resultBox").classList.add("hidden");
+      document.getElementById("quizBox").classList.remove("hidden");
+      renderQ();
+    }
+
+    function renderQ() {
+      const q = QUESTIONS[step];
+      const pct = Math.round(((step + 1) / QUESTIONS.length) * 100);
+      document.getElementById("qStep").textContent = `Q${step + 1} / ${QUESTIONS.length}`;
+      document.getElementById("qPct").textContent = `${pct}%`;
+      document.getElementById("qBar").style.width = `${pct}%`;
+      document.getElementById("qTitle").textContent = q.q;
+      document.getElementById("qOpts").innerHTML = [q.a, q.b].map(opt => `
+        <button onclick="pick('${opt.axis}')" class="w-full text-left p-4 rounded-2xl bg-slate-800/80 hover:bg-amber-400 hover:text-slate-950 border border-slate-700 hover:border-amber-400 text-sm sm:text-base font-bold transition cursor-pointer">
+          ${opt.text}
+        </button>
+      `).join("");
+    }
+
+    function pick(axis) {
+      scores[axis]++;
+      step++;
+      if (step < QUESTIONS.length) {
+        renderQ();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      const code =
+        (scores.P >= scores.I ? "P" : "I") +
+        (scores.E >= scores.M ? "E" : "M") +
+        (scores.H >= scores.O ? "H" : "O") +
+        (scores.C >= scores.X ? "C" : "X");
+      const r = RESULTS[code] || RESULTS["IMOX"];
+      const img = `https://ddragon.leagueoflegends.com/cdn/${VER}/img/champion/${r.id}.png`;
+      const shareText = `내 소비습관 롤 챔피언은 [${r.name}]!\n"${r.shop}"\n👉 테스트 해보기: ${location.href}`;
+
+      document.getElementById("quizBox").classList.add("hidden");
+      const box = document.getElementById("resultBox");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 bg-amber-500/15 px-3 py-1 rounded-full">
+          ${r.badge}
+        </div>
+        <img src="${img}" alt="${r.name}" class="w-24 h-24 rounded-3xl border-2 border-amber-400 mx-auto shadow-lg" />
+        <div>
+          <div class="text-xs text-slate-400">당신과 딱 맞는 현실상점 주인은</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">${r.name}</h2>
+          <p class="text-sm font-bold text-amber-300 mt-1">"${r.shop}"</p>
+        </div>
+        <p class="text-sm text-slate-300 leading-relaxed bg-slate-950/60 rounded-2xl p-4 border border-slate-800">${r.desc}</p>
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <a href="./lol-pick.html#champ=${encodeURIComponent(r.id)}" class="flex-1 py-3.5 rounded-2xl bg-[#03C75A] hover:bg-[#02B150] text-white font-extrabold text-sm transition">
+            ${r.name} 상점 템 3개 보러가기 →
+          </a>
+          <button onclick="copyShare()" class="px-5 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-sm border border-slate-700 cursor-pointer">
+            결과 복사하기
+          </button>
+        </div>
+        <button onclick="startQuiz()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">
+          다시 테스트하기
+        </button>
+      `;
+      window._shareText = shareText;
+    }
+
+    function copyShare() {
+      if (navigator.clipboard && window._shareText) {
+        navigator.clipboard.writeText(window._shareText).then(() => {
+          alert("스레드·인스타 공유 문구가 복사됐습니다!");
+        });
+      }
+    }
+  </script>
+</body>
+</html>
