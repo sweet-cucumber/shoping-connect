@@ -58,11 +58,14 @@ THEME_KEYWORDS = {
     "wallet": ["지갑","반지갑","장지갑","현금지갑","카드지갑","월렛","지폐"],
     "doll": ["인형","봉제","애착인형","곰돌이","토끼 애착"],
     "cave": ["랜턴","무드등","러그","수납","정리함","침낭","텐트","해먹","빈백","발매트","캠핑의자"],
+    "grip": ["악력기","그립","장갑","보호대","손목","폼롤러","마사지볼","도마"],
+    
     
 }
 
 CONCEPT_RULES = [
     ("cave", ["동굴"]),
+    ("grip", ["손에 착"]),
     ("mirror", ["관종","시선","플렉스","럭셔리","화려한"]),
     ("drinkware", ["술잔","소주잔","맥주잔","하이볼","와인잔","위스키","오프너","디캔터","칵테일","와인 한 잔","술에 미친"]),
     ("anju", ["술","안주","야식","고기","치킨","맥주","불닭","불막창","숯불","매운","화끈","폭파","터지","오싹","스릴","미식","산해진미","자극적인"]),
@@ -220,6 +223,9 @@ SHOP_THEMES = []  # (shop_idx, concept_themes, order) 재배치 패스에서 사
 
 def pick_for(title, theme_key, primary_role, seed_idx, chosen, shop_themes):
     concept, order = theme_order_for(title, theme_key, primary_role)
+    fresh = [t for t in order if t not in shop_themes]
+    if fresh:
+        order = fresh + [t for t in order if t in shop_themes]
     best = None
     for rank, t in enumerate(order):
         pool = [pi for pi in theme_buckets.get(t, []) if pi not in chosen]
