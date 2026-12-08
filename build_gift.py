@@ -52,7 +52,7 @@ html = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>연말·크리스마스 마니또 선물 자판기 | Buying sense</title>
+  <title>연말·크리스마스 선물 자판기 | Buying sense</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {{ background: radial-gradient(circle at top, #1a2e25 0%, #0b1116 55%, #070a0f 100%); color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif; }}
@@ -72,7 +72,7 @@ html = f"""<!DOCTYPE html>
   <main class="max-w-3xl mx-auto px-4">
     <section class="rounded-2xl bg-gradient-to-br from-emerald-950/80 via-slate-900 to-rose-950/70 border border-emerald-500/30 p-5 sm:p-6 shadow-xl mb-5 text-center">
       <div class="inline-block px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-bold mb-2">
-        🎄 2026 연말 · 크리스마스 · 마니또
+        🎄 2026 연말 · 크리스마스 · 
       </div>
       <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
         🎁 센스 있는 선물 자판기
