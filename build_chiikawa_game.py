@@ -136,7 +136,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   @keyframes blink{0%,100%{opacity:.35;box-shadow:0 0 3px #ffb7cf}50%{opacity:1;box-shadow:0 0 8px #ff8fb1}}
 
   .glass{
-    position:relative;height:min(46vh,318px);min-height:246px;border-radius:21px;overflow:hidden;
+    position:relative;height:min(47vh,326px);min-height:246px;border-radius:21px;overflow:hidden;
     background:linear-gradient(180deg,#eaf8ff 0%,#f5f0ff 52%,#ffedf5 100%);
     border:3px solid #fff;
     box-shadow:inset 0 12px 26px rgba(120,140,180,.18), inset 0 -16px 30px rgba(255,255,255,.85), 0 4px 10px -6px rgba(214,84,124,.5);
@@ -228,12 +228,12 @@ TEMPLATE = r"""<!DOCTYPE html>
   .prize.gone{opacity:0;transform:translate(-50%,-70%) rotate(var(--r,0deg)) scale(.5);transition:opacity .14s,transform .2s}
 
   .chute{
-    position:absolute;right:3.2%;bottom:2.4%;width:22%;height:19%;z-index:6;
-    border-radius:13px;background:linear-gradient(180deg,#4b3b45,#2e252b);
-    box-shadow:inset 0 7px 12px rgba(0,0,0,.65), 0 0 0 3px #fff, 0 3px 6px rgba(90,60,75,.35);
+    position:absolute;right:2.8%;bottom:2.6%;width:16.5%;height:13.5%;z-index:6;
+    border-radius:11px;background:linear-gradient(180deg,#8f6377,#5a414d 55%,#43323b);
+    box-shadow:inset 0 5px 9px rgba(0,0,0,.5), 0 0 0 2.5px #fff, 0 2px 5px rgba(90,60,75,.3);
     display:grid;place-items:center;overflow:hidden;
   }
-  .chute span{font-size:8.5px;font-weight:900;letter-spacing:.06em;color:#ffc9dc;opacity:.9;position:relative;z-index:2}
+  .chute span{font-size:7.5px;font-weight:900;letter-spacing:.02em;color:#ffd7e5;opacity:.95;position:relative;z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.5)}
   .chute .won{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;
     animation:popIn .3s cubic-bezier(.2,1.6,.4,1);z-index:3;
@@ -284,6 +284,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     opacity:0;pointer-events:none;transition:opacity .22s ease;
   }
   .overlay.show{opacity:1;pointer-events:auto}
+  .overlay[hidden]{display:none}
   .sheet{
     position:relative;width:100%;max-width:430px;max-height:93dvh;overflow-y:auto;
     -webkit-overflow-scrolling:touch;
@@ -303,7 +304,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     background:#fff;border:2px solid var(--line);border-radius:22px;padding:11px;
     box-shadow:0 16px 28px -20px rgba(120,70,95,.8);
   }
-  .main-card .ph{width:100%;aspect-ratio:1/1;border-radius:15px;overflow:hidden;background:#f7eef3}
+  .main-card .ph{width:100%;height:clamp(150px,26vh,205px);border-radius:15px;overflow:hidden;background:#f7eef3}
   .main-card .ph img{width:100%;height:100%;object-fit:cover;display:block}
   .main-card .meta{padding:9px 3px 3px}
   .chips{display:flex;gap:5px;margin-bottom:5px}
@@ -326,7 +327,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .more{display:flex;flex-direction:column;gap:8px}
   .mini{
     display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--line);
-    border-radius:16px;padding:7px;box-shadow:0 3px 0 #fff2f7;
+    border-radius:16px;padding:7px;box-shadow:0 3px 0 #fff2f7;overflow:hidden;
   }
   .mini .thumb{flex:0 0 52px;width:52px;height:52px;border-radius:11px;overflow:hidden;background:#f7eef3}
   .mini .thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -335,7 +336,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .mini-price{margin-top:3px;display:flex;align-items:baseline;gap:5px}
   .mini-price b{font-size:12.5px;font-weight:900}
-  .mini-cta{flex:0 0 auto;color:#fff;font-size:10.5px;font-weight:900;padding:7px 9px;border-radius:10px}
+  .mini-cta{flex:0 0 auto;margin-left:auto;color:#fff;font-size:10.5px;font-weight:900;padding:7px 9px;border-radius:10px}
 
   .actions{display:flex;flex-direction:column;gap:8px;margin-top:15px}
   .btn{
@@ -481,7 +482,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   var W = 320, GH = 300, chuteRatio = 0.86;
   var mode = 'sweep';           // sweep | aim | travel | hold
   var sweepX = 0.34, dir = 1;
-  var SPEED = 0.00020;
+  var SPEED = 0.00042;
   var aimTarget = 0.5, travelTarget = 0.5;
   var prizes = [];
   var busy = false, current = null, resizeTimer = null;
