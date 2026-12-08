@@ -223,7 +223,13 @@ for idx, c in enumerate(sorted(champs, key=lambda x: x["name"])):
         tpl_title, theme_key, shop_desc = pats[idx % len(pats)]
         shop_title = tpl_title.format(name=name)
 
-    prod_indices = get_shop_products(shop_title, theme_key, primary, idx, count=3)
+    if name == "갱플랭크":
+        citrus = [pi for pi, p in enumerate(products) if "감귤" in p["n"] or "귤" in p["n"]]
+        prod_indices = citrus[:3]
+        for pi in prod_indices:
+            usage[pi] += 1
+    else:
+        prod_indices = get_shop_products(shop_title, theme_key, primary, idx, count=3)
     def clean_hook(st):
         for suf in [" 고르는 템", " 챙기는 템", " 만드는 템", " 버티는 템", " 채우는 템", " 찾는 템", " 템", " 상점"]:
             if st.endswith(suf):
@@ -247,6 +253,14 @@ for idx, c in enumerate(sorted(champs, key=lambda x: x["name"])):
     role_ko = ROLE_KO.get(primary, "챔피언")
     shop_w = []
     for slot_i, pi in enumerate(prod_indices):
+        if name == "갱플랭크":
+            gangplank_w = [
+                "CC기 맞았을 때 W 한 번 누르면 모든 상태이상 싹 풀리는 근본 제주 감귤.",
+                "바다 위에서 괴혈병 걸릴 틈 없이 비타민C 풀충전하는 타이벡 조생 감귤.",
+                "화약통 터뜨리기 전에 당도부터 채워 넣는 갱플랭크 전용 노지 감귤."
+            ]
+            shop_w.append(gangplank_w[slot_i % len(gangplank_w)])
+            continue
         ptag = prod_tag(products[pi]["n"])
         if slot_i == 0:
             shop_w.append(f"{hook} 스타일답게 제일 먼저 장바구니에 넣는 핵심 {ptag}.")
