@@ -153,8 +153,8 @@ ROLE_COLORS = {
 }
 
 # 챔피언마다 3개, 한 상점 안에서 중복 없음.
-# 같은 상품이 여러 챔피언에게 돌아가되, 사용 횟수가 가장 적은 상품부터 배정해
-# 전체 상품이 최대한 고르게 퍼지도록 한다 (113개 상품 / 519칸).
+# 519칸(173상점×3)을 519개 이상의 상품으로 채우므로, 사용 횟수가 0인 상품을
+# 최우선으로 배정해 상점 간 중복도 0에 가깝게 만든다(usage 가중치 100).
 usage = {pi: 0 for pi in range(len(products))}
 
 def theme_order_for(title, theme_key, primary_role):
@@ -189,7 +189,7 @@ def pick_for(title, theme_key, primary_role, seed_idx, chosen, shop_themes):
             continue
         pool.sort(key=lambda pi: (usage[pi], (pi * 13 + seed_idx) % 97))
         cand = pool[0]
-        score = usage[cand] + rank * 0.6 + (1.0 if t in shop_themes else 0)
+        score = usage[cand] * 100 + rank * 0.6 + (0.3 if t in shop_themes else 0)
         if best is None or score < best[0]:
             best = (score, cand, t)
     if best is None:
