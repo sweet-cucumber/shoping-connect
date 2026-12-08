@@ -21858,7 +21858,7 @@
                   onclick="handleAffiliateClick('${product.id}')"
                   class="col-span-3 py-2.5 px-3 rounded-xl bg-naver hover:bg-naver-dark text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1 cursor-pointer"
                 >
-                  <span>네이버 쇼핑에서 보기</span>
+                  <span>${isCoupangLink(product.affiliateUrl) ? '쿠팡에서 보기' : '네이버 쇼핑에서 보기'}</span>
                   <span aria-hidden="true">↗</span>
                 </button>
               </div>
@@ -21927,6 +21927,10 @@
       renderProductGrid();
     }
 
+    function isCoupangLink(url) {
+      return !!url && (url.indexOf('link.coupang.com') !== -1 || url.indexOf('coupa.ng') !== -1);
+    }
+
     function handleAffiliateClick(productId) {
       const idx = products.findIndex(p => p.id === productId);
       if (idx === -1) return;
@@ -21941,15 +21945,21 @@
 
       const product = products[idx];
       const isSample = product.isSampleUrl || (product.affiliateUrl && product.affiliateUrl.includes('sample_connect='));
+      const isCoupang = isCoupangLink(product.affiliateUrl);
 
       if (isSample) {
         showToast(
           `[샘플 링크 안내] 실제 운영 시 등록하신 '${product.brand}' 네이버 쇼핑커넥트 URL이 새 탭에서 열립니다. (클릭 수 +1 기록됨)`,
           'naver'
         );
+      } else if (isCoupang) {
+        showToast(`쿠팡 파트너스 페이지로 이동합니다. (${product.brand})`, 'naver');
       } else {
         showToast(`네이버 쇼핑커넥트 페이지로 이동합니다. (${product.brand})`, 'naver');
       }
+
+      // 서버 클릭 집계(네이버·쿠팡 공통, ?me=1 본인 제외)
+      if (typeof window.__scPingAffiliate === 'function') window.__scPingAffiliate(product.affiliateUrl);
 
       // 새 탭에서 제휴 URL 열기
       window.open(product.affiliateUrl, '_blank', 'noopener,noreferrer');
@@ -22036,11 +22046,11 @@
               onclick="handleAffiliateClick('${product.id}')"
               class="w-full py-3.5 px-4 rounded-xl bg-naver hover:bg-naver-dark text-white text-sm font-bold shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <span>네이버 쇼핑에서 최저가 · 후기 확인하기</span>
+              <span>${isCoupangLink(product.affiliateUrl) ? '쿠팡에서 최저가 · 후기 확인하기' : '네이버 쇼핑에서 최저가 · 후기 확인하기'}</span>
               <span>↗</span>
             </button>
             <p class="text-[11px] text-center text-zinc-400">
-              본 링크는 네이버 쇼핑커넥트 제휴 링크로, 구매 시 크리에이터에게 일정 수수료가 지급될 수 있습니다.
+              ${isCoupangLink(product.affiliateUrl) ? '본 링크는 쿠팡 파트너스 제휴 링크로, 구매 시 크리에이터에게 일정 수수료가 지급될 수 있습니다.' : '본 링크는 네이버 쇼핑커넥트 제휴 링크로, 구매 시 크리에이터에게 일정 수수료가 지급될 수 있습니다.'}
             </p>
           </div>
         </div>
@@ -22393,6 +22403,15 @@
         ping("clicks_" + kst);
       }
     }
+    window.__scPingAffiliate = function(url) {
+      if (!url) return;
+      if (url.indexOf("naver.me") === -1 && url.indexOf("coupa.ng") === -1 && url.indexOf("link.coupang.com") === -1) return;
+      var now = Date.now();
+      if (now - _lastNaverHit < 700) return;
+      _lastNaverHit = now;
+      ping("product_clicks");
+      ping("clicks_" + kst);
+    };
     document.addEventListener("pointerdown", _hitNaver, true);
     document.addEventListener("click", _hitNaver, true);
   } catch (e) {}
