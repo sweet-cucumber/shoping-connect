@@ -658,9 +658,9 @@ html = re.sub(r'총 \d+개의 추천 상품', '총 %d개의 추천 상품' % len
 html = html.replace('상품 6 · 클릭 0', '상품 %d · 클릭 0' % len(items))
 html = re.sub(r'상품 \d+ · 클릭 0', '상품 %d · 클릭 0' % len(items), html)
 html = html.replace('카테고리별로 가장 만족도가 높았던 제품들의 핵심 선택 기준과 추천 대상을 정리했습니다.',
-                    '실제로 제휴 링크를 발급받은 생활·가전·뷰티 제품 %d개를 카테고리별로 정리했습니다.' % len(items))
-html = re.sub(r'(생활·가전·뷰티 (?:제품|상품) )[\d,]+개', lambda m: m.group(1) + f'{len(items):,}개', html)
-html = re.sub(r'(생활·가전·뷰티 제품 )\d+개', '생활·가전·뷰티 제품 %d개' % len(items), html)
+                    '실제로 제휴 링크를 발급받은 꿀템 제품 %d개를 카테고리별로 정리했습니다.' % len(items))
+html = re.sub(r'(꿀템 (?:제품|상품) )[\d,]+개', lambda m: m.group(1) + f'{len(items):,}개', html)
+html = re.sub(r'(꿀템 제품 )\d+개', '꿀템 제품 %d개' % len(items), html)
 html = re.sub(r'기본 데이터 \d+개', '기본 데이터 %d개' % len(items), html)
 
 # 6) 관리자 폼 카테고리 옵션 갱신
