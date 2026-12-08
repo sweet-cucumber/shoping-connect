@@ -167,20 +167,27 @@
       
     }
 
+    function resetIdle() {
+      const pool = getFiltered();
+      document.getElementById("poolCount").textContent = `후보 ${pool.length}개`;
+      document.getElementById("pickedGrid").innerHTML = '<div class="col-span-full text-center py-8 text-xs text-slate-400 bg-slate-900/50 rounded-xl border border-slate-800">위에서 예산이랑 대상을 고른 뒤 <span class="text-amber-300 font-bold">🎰 선물 3개 뽑기!</span>를 눌러 보세요</div>';
+    }
     document.querySelectorAll(".b-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        if (spinning) return;
         document.querySelectorAll(".b-btn").forEach(b => b.classList.remove("chip-active"));
         btn.classList.add("chip-active");
         curBudget = btn.dataset.b;
-        render(true);
+        resetIdle();
       });
     });
     document.querySelectorAll(".t-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        if (spinning) return;
         document.querySelectorAll(".t-btn").forEach(b => b.classList.remove("chip-active"));
         btn.classList.add("chip-active");
         curTag = btn.dataset.t;
-        render(true);
+        resetIdle();
       });
     });
     let spinning = false;
@@ -220,7 +227,7 @@
     }
     fetch("https://abacus.jasoncameron.dev/hit/sweet-cucumber-shoping-connect/gift_pv").catch(() => {});
 
-    render(true);
+    resetIdle();
   </script>
 </body>
 </html>
