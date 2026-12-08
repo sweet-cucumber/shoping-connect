@@ -173,10 +173,13 @@ def build():
         ping("clicks_" + kst);
         ping("clicks_page_hot_deals");
         var pi2 = a.getAttribute("data-pi");
-        if (pi2 !== null && pi2 !== "") ping("prod_" + pi2);
+        if (pi2 !== null && pi2 !== "") {{
+          ping("prod_" + pi2);
+          var pn2 = Number(pi2);
+          if (isFinite(pn2)) ping("grp_" + Math.floor(pn2 / 32));
+        }}
       }}
     }}
-    document.addEventListener("pointerdown", _hitNaver, true);
     document.addEventListener("click", _hitNaver, true);
     }} catch (e) {{}}
   }})();

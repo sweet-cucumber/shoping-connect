@@ -322,9 +322,13 @@ html = f"""<!DOCTYPE html>
       hit(`clicks_${{todayStr}}`);
       hit("clicks_page_living_test");
       const pi = el && el.getAttribute ? el.getAttribute("data-pi") : null;
-      if (pi !== null && pi !== "") hit(`prod_${{pi}}`);
+      if (pi !== null && pi !== "") {{
+        hit(`prod_${{pi}}`);
+        const pn = Number(pi);
+        if (isFinite(pn)) hit(`grp_${{Math.floor(pn / 32)}}`);
+      }}
     }}
-    document.addEventListener("pointerdown", (e) => {{
+    document.addEventListener("click", (e) => {{
       const a = e.target && e.target.closest ? e.target.closest("a") : null;
       if (a && a.href && (a.href.indexOf("naver.me") !== -1 || a.href.indexOf("coupa.ng") !== -1 || a.href.indexOf("link.coupang.com") !== -1)) trackClick(a);
     }}, true);

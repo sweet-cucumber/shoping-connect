@@ -219,10 +219,13 @@
           ping("clicks_" + kst);
           ping("clicks_page_chiikawa");
           var pi2 = a.getAttribute("data-pi");
-          if (pi2 !== null && pi2 !== "") ping("prod_" + pi2);
+          if (pi2 !== null && pi2 !== "") {
+            ping("prod_" + pi2);
+            var pn2 = Number(pi2);
+            if (isFinite(pn2)) ping("grp_" + Math.floor(pn2 / 32));
+          }
         }
       }
-      document.addEventListener("pointerdown", _hit, true);
       document.addEventListener("click", _hit, true);
     } catch (e) {}
   })();

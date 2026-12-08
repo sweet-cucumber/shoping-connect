@@ -439,7 +439,6 @@ html = f"""<!DOCTYPE html>
         ping("clicks_" + kst);
       }}
     }}
-    document.addEventListener("pointerdown", _hitNaver, true);
     document.addEventListener("click", _hitNaver, true);
   }} catch (e) {{}}
 }})();

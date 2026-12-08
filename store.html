@@ -23173,9 +23173,11 @@
       ping("product_clicks");
       ping("clicks_" + kst);
       ping("clicks_page_store");
-      if (idx !== null && idx !== undefined && Number(idx) >= 0) ping("prod_" + Number(idx));
+      if (idx !== null && idx !== undefined && Number(idx) >= 0) {
+        ping("prod_" + Number(idx));
+        ping("grp_" + Math.floor(Number(idx) / 32));
+      }
     };
-    document.addEventListener("pointerdown", _hitNaver, true);
     document.addEventListener("click", _hitNaver, true);
   } catch (e) {}
 })();
