@@ -222,10 +222,22 @@
       }, 2900);
     });
 
+    const NS = "sweet-cucumber-shoping-v1";
+    const kstNow = new Date(Date.now() + 9 * 3600 * 1000);
+    const todayStr = kstNow.toISOString().slice(0, 10);
+    function hit(k) { fetch(`https://abacus.jasoncameron.dev/hit/${NS}/${k}`).catch(() => {}); }
     function trackGiftClick() {
-      fetch("https://abacus.jasoncameron.dev/hit/sweet-cucumber-shoping-connect/gift_click").catch(() => {});
+      hit("product_clicks");
+      hit(`clicks_${todayStr}`);
     }
-    fetch("https://abacus.jasoncameron.dev/hit/sweet-cucumber-shoping-connect/gift_pv").catch(() => {});
+    hit("total_views");
+    hit("views_gift_picker");
+    hit(`day_${todayStr}`);
+    hit(`day_${todayStr}_gift_picker`);
+    if (!localStorage.getItem("bs_uv_counted")) {
+      localStorage.setItem("bs_uv_counted", "1");
+      hit("unique_visitors");
+    }
 
     resetIdle();
   </script>
