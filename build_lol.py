@@ -667,7 +667,7 @@ html = f"""<!DOCTYPE html>
 <body class="min-h-screen flex flex-col">
 
   <div class="bg-[#060911] text-slate-300 text-xs py-2 px-4 text-center border-b border-slate-800">
-    본 페이지는 <strong class="text-white">네이버 쇼핑커넥트</strong> 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다.
+    본 페이지는 <strong class="text-white">네이버 쇼핑커넥트</strong> 및 <strong class="text-white">쿠팡 파트너스</strong> 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다.
   </div>
 
   <header class="sticky top-0 z-30 bg-[#0B101B]/95 backdrop-blur border-b border-slate-800">
@@ -720,7 +720,7 @@ html = f"""<!DOCTYPE html>
   </main>
 
   <footer class="max-w-6xl mx-auto w-full px-4 py-6 text-center text-[11px] text-slate-500 border-t border-slate-800/80">
-    롤 현실상점 · Buying sense 특별 기획전 · 모든 상품 링크는 네이버 쇼핑커넥트 제휴 링크로 연결됩니다.
+    롤 현실상점 · Buying sense 특별 기획전 · 모든 상품 링크는 네이버 쇼핑커넥트·쿠팡 파트너스 제휴 링크로 연결됩니다.
   </footer>
 
 <footer class="max-w-6xl mx-auto px-4 py-6 text-center text-[11px] text-slate-500 border-t border-slate-800/70 mt-8">본 페이지는 Riot Games가 공식 제작하거나 보증하는 서비스가 아니며, League of Legends 및 관련 캐릭터·이미지의 모든 권리는 Riot Games, Inc.에 있습니다.</footer>
@@ -901,7 +901,7 @@ html = f"""<!DOCTYPE html>
     var _lastNaverHit = 0;
     function _hitNaver(e) {{
       var a = e.target && e.target.closest ? e.target.closest("a") : null;
-      if (a && a.href && a.href.indexOf("naver.me") !== -1) {{
+      if (a && a.href && (a.href.indexOf("naver.me") !== -1 || a.href.indexOf("coupa.ng") !== -1 || a.href.indexOf("link.coupang.com") !== -1)) {{
         var now = Date.now();
         if (now - _lastNaverHit < 700) return;
         _lastNaverHit = now;

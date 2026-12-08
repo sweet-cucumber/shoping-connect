@@ -97,7 +97,7 @@ html = f"""<!DOCTYPE html>
 <body class="min-h-screen flex flex-col">
 
   <div class="bg-[#060911] text-slate-300 text-xs py-2 px-4 text-center border-b border-slate-800">
-    본 페이지는 <strong class="text-white">네이버 쇼핑커넥트</strong> 활동의 일환으로, 연결된 상점에서 구매 시 일정액의 수수료를 제공받을 수 있습니다.
+    본 페이지는 <strong class="text-white">네이버 쇼핑커넥트</strong> 및 <strong class="text-white">쿠팡 파트너스</strong> 활동의 일환으로, 연결된 상점에서 구매 시 일정액의 수수료를 제공받을 수 있습니다.
   </div>
 
   <header class="bg-[#0B101B]/95 border-b border-slate-800">
@@ -431,7 +431,7 @@ html = f"""<!DOCTYPE html>
     var _lastNaverHit = 0;
     function _hitNaver(e) {{
       var a = e.target && e.target.closest ? e.target.closest("a") : null;
-      if (a && a.href && a.href.indexOf("naver.me") !== -1) {{
+      if (a && a.href && (a.href.indexOf("naver.me") !== -1 || a.href.indexOf("coupa.ng") !== -1 || a.href.indexOf("link.coupang.com") !== -1)) {{
         var now = Date.now();
         if (now - _lastNaverHit < 700) return;
         _lastNaverHit = now;

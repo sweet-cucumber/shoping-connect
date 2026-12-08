@@ -51,7 +51,7 @@ def build():
 </head>
 <body class="min-h-screen flex flex-col">
   <div class="bg-zinc-900 text-zinc-300 text-[11px] py-2 px-4 text-center">
-    이 페이지는 네이버 브랜드커넥트(쇼핑커넥트) 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다.
+    이 페이지는 네이버 브랜드커넥트(쇼핑커넥트) 및 쿠팡 파트너스 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다.
   </div>
 
   <header class="bg-white border-b border-stone-200 sticky top-0 z-30">
@@ -164,7 +164,7 @@ def build():
       var _lastNaverHit = 0;
     function _hitNaver(e) {{
       var a = e.target && e.target.closest ? e.target.closest("a") : null;
-      if (a && a.href && a.href.indexOf("naver.me") !== -1) {{
+      if (a && a.href && (a.href.indexOf("naver.me") !== -1 || a.href.indexOf("coupa.ng") !== -1 || a.href.indexOf("link.coupang.com") !== -1)) {{
         var now = Date.now();
         if (now - _lastNaverHit < 700) return;
         _lastNaverHit = now;

@@ -106,7 +106,7 @@ html = f"""<!DOCTYPE html>
 </head>
 <body class="min-h-screen pb-16">
   <div class="bg-slate-950/90 border-b border-slate-800 px-4 py-2 text-[11px] text-slate-400 text-center">
-    본 페이지는 네이버 쇼핑커넥트 활동의 일환으로 판매 발생 시 일정액의 수수료를 제공받습니다.
+    본 페이지는 네이버 쇼핑커넥트 및 쿠팡 파트너스 활동의 일환으로 판매 발생 시 일정액의 수수료를 제공받습니다.
   </div>
 
   <header class="max-w-3xl mx-auto px-4 pt-5 pb-3 flex items-center justify-between">
@@ -339,7 +339,7 @@ html = f"""<!DOCTYPE html>
     }}
     document.addEventListener("pointerdown", (e) => {{
       const a = e.target && e.target.closest ? e.target.closest("a") : null;
-      if (a && a.href && a.href.indexOf("naver.me") !== -1) trackGiftClick();
+      if (a && a.href && (a.href.indexOf("naver.me") !== -1 || a.href.indexOf("coupa.ng") !== -1 || a.href.indexOf("link.coupang.com") !== -1)) trackGiftClick();
     }}, true);
     if (!_isMe) {{
       hit("total_views");
