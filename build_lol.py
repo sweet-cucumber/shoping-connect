@@ -38,6 +38,7 @@ THEME_KEYWORDS = {
     "outdoor": ["캠핑","등산","침낭","타프","아이젠","철봉","폼롤러","보호대","러닝","요가","토삭스","라켓","낚시","에기","지그","휴대용","미니"],
     "pet": ["고양이","강아지","사료","모래","트릿","배변","펫","화식"],
     "plant": ["화분","반려식물","다육","꽃다발","조화","분갈이","몬스테라","선인장"],
+    "drinkware": ["술잔","소주잔","맥주잔","하이볼","와인잔","위스키","오프너","아이스볼 메이커","디캔터","술장고"],
     "gift": ["선물","인형","치이카와","우사기","크리스마스트리","무드등","디퓨저","향수","액막이","초콜릿","쿠키","립밤","핸드크림","파우치"],
     "living": ["인테리어","무드등","크리스마스트리","수납","선반","책상","모션데스크","의자","러그","인형","슬리퍼","디퓨저","독서대","스탠드","텀블러","가습기"],
     "bulk": ["대용량","리필","1+1","2개","3개","4개","5개","6개","10개","12개","20개","25개","30개","묶음","세트","패밀리"],
@@ -223,7 +224,12 @@ for idx, c in enumerate(sorted(champs, key=lambda x: x["name"])):
         tpl_title, theme_key, shop_desc = pats[idx % len(pats)]
         shop_title = tpl_title.format(name=name)
 
-    if name == "갱플랭크":
+    if name == "그라가스":
+        dw = [pi for pi in theme_buckets.get("drinkware", [])]
+        prod_indices = dw[:3]
+        for pi in prod_indices:
+            usage[pi] += 1
+    elif name == "갱플랭크":
         citrus = [pi for pi, p in enumerate(products) if "감귤" in p["n"] or "귤" in p["n"]]
         prod_indices = citrus[:3]
         for pi in prod_indices:
