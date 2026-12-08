@@ -492,6 +492,7 @@ html = f"""<!DOCTYPE html>
     롤 현실상점 · Buying sense 특별 기획전 · 모든 상품 링크는 네이버 쇼핑커넥트 제휴 링크로 연결됩니다.
   </footer>
 
+<footer class="max-w-6xl mx-auto px-4 py-6 text-center text-[11px] text-slate-500 border-t border-slate-800/70 mt-8">본 페이지는 Riot Games가 공식 제작하거나 보증하는 서비스가 아니며, League of Legends 및 관련 캐릭터·이미지의 모든 권리는 Riot Games, Inc.에 있습니다.</footer>
   <script>
     const PRODUCTS = {json.dumps(prod_slim, ensure_ascii=False)};
     const SHOPS = {json.dumps(shops, ensure_ascii=False)};
