@@ -484,34 +484,34 @@ html = f"""<!DOCTYPE html>
     }}
   </script>
 <script>
-(function(){
-  try {
+(function(){{
+  try {{
     var NS = "sweet-cucumber-shoping-v1";
     var BASE = "https://abacus.jasoncameron.dev/hit/" + NS + "/";
     var kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-    function ping(k) {
-      fetch(BASE + k, { mode: "cors", keepalive: true }).catch(function(){});
-    }
-    if (!sessionStorage.getItem("sc_pv_lol_pick_" + kst)) {
+    function ping(k) {{
+      fetch(BASE + k, {{ mode: "cors", keepalive: true }}).catch(function(){{}});
+    }}
+    if (!sessionStorage.getItem("sc_pv_lol_pick_" + kst)) {{
       sessionStorage.setItem("sc_pv_lol_pick_" + kst, "1");
       ping("total_views");
       ping("views_lol_pick");
       ping("day_" + kst);
       ping("day_" + kst + "_lol_pick");
-    }
-    if (!localStorage.getItem("sc_uv_v1")) {
+    }}
+    if (!localStorage.getItem("sc_uv_v1")) {{
       localStorage.setItem("sc_uv_v1", "1");
       ping("unique_visitors");
-    }
-    document.addEventListener("click", function(e) {
+    }}
+    document.addEventListener("click", function(e) {{
       var a = e.target && e.target.closest ? e.target.closest("a") : null;
-      if (a && a.href && a.href.indexOf("naver.me") !== -1) {
+      if (a && a.href && a.href.indexOf("naver.me") !== -1) {{
         ping("product_clicks");
         ping("clicks_" + kst);
-      }
-    }, true);
-  } catch (e) {}
-})();
+      }}
+    }}, true);
+  }} catch (e) {{}}
+}})();
 </script>
 </body>
 </html>
