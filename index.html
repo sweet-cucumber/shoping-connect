@@ -181,17 +181,13 @@
 
   <!-- 카테고리 탭 & 정렬 필터 바 -->
   <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-4">
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-      <!-- 카테고리 필 버튼 -->
-      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <!-- JS로 렌더링 -->
-      </div>
-
-      <!-- 결과 카운트 및 정렬 드롭다운 -->
-      <div class="flex items-center justify-between md:justify-end gap-3 shrink-0">
-        <span id="resultCountText" class="text-xs font-medium text-zinc-500">총 204개의 추천 상품</span>
-        <select
-          id="sortSelect"
+    <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-extrabold text-zinc-900">📂 카테고리별 보기</span>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span id="resultCountText" class="text-xs font-medium text-zinc-500">총 204개의 추천 상품</span>
+          <select
+            id="sortSelect"
           onchange="handleSort(this.value)"
           aria-label="정렬 기준 선택"
           class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-xs font-semibold text-zinc-700 focus:outline-none focus:border-naver cursor-pointer"
@@ -200,6 +196,12 @@
           <option value="popular">클릭 인기순</option>
           <option value="newest">최신 등록순</option>
         </select>
+        </div>
+      </div>
+
+      <!-- 카테고리 필 버튼 (한눈에 다 보이도록 줄바꿈) -->
+      <div id="categoryTabs" class="flex flex-wrap items-center gap-2">
+        <!-- JS로 렌더링 -->
       </div>
     </div>
   </section>
@@ -4671,17 +4673,25 @@
           ? products.length
           : products.filter(p => p.category === cat).length;
 
+        const ICONS = {
+          '전체': '✨', '주방·조리': '🍳', '청소·세탁': '🧹', '냉난방·공기': '❄️',
+          '리빙·수면': '🛏️', '뷰티·헬스': '💄', '차량·디지털': '🔌',
+          '캠핑·운동': '⛺', '반려·취미': '🐾', '식품·간식': '🍽️'
+        };
+        const icon = ICONS[cat] || '🏷️';
+
         return `
           <button
             onclick="selectCategory('${cat}')"
-            class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
+            class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
               isActive
-                ? 'bg-zinc-900 text-white shadow-xs'
-                : 'bg-white text-zinc-600 border border-stone-200 hover:border-zinc-400 hover:text-zinc-900'
+                ? 'bg-[#03C75A] text-white shadow-sm border border-[#02B150]'
+                : 'bg-stone-50 text-zinc-800 border border-stone-200 hover:border-[#03C75A] hover:bg-[#E8F9F0]'
             }"
           >
+            <span>${icon}</span>
             <span>${cat}</span>
-            <span class="text-[11px] ${isActive ? 'text-zinc-300' : 'text-zinc-400'}">${count}</span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-md ${isActive ? 'bg-white/20 text-white' : 'bg-white text-zinc-500 border border-stone-200'}">${count}</span>
           </button>
         `;
       }).join('');
