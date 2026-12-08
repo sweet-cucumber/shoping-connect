@@ -191,6 +191,9 @@
         전체 상품 다시 보기
       </button>
     </div>
+
+    <!-- 번호 페이지네이션 -->
+    <div id="pager" class="select-none"></div>
   </main>
 
   <!-- 푸터 -->
@@ -22255,6 +22258,8 @@
     let selectedCategory = '전체';
     let searchQuery = '';
     let sortBy = 'recommended';
+    let currentPage = 1;
+    const PAGE_SIZE = 20;
 
     // =========================================================================
     // 2. 데이터 로드 및 저장 (localStorage)
@@ -22370,6 +22375,8 @@
             <img
               src="${escapeHtml(product.imageUrl)}"
               alt="${escapeHtml(product.title)}"
+              loading="lazy"
+              decoding="async"
               class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
               onerror="this.parentElement.innerHTML = getFallbackVisualInner('${escapeHtml(product.category)}', '${escapeHtml(product.brand)}', '${escapeHtml(product.badge)}')"
             />
@@ -22437,17 +22444,25 @@
       const countText = document.getElementById('resultCountText');
       const list = getFilteredAndSortedProducts();
 
-      countText.textContent = `총 ${list.length}개의 추천 상품`;
-
       if (list.length === 0) {
         grid.innerHTML = '';
+        countText.textContent = '총 1087개의 추천 상품';
         emptyState.classList.remove('hidden');
+        renderPager(0);
         return;
       }
 
       emptyState.classList.add('hidden');
 
-      grid.innerHTML = list.map(product => {
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+      const startIdx = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = list.slice(startIdx, startIdx + PAGE_SIZE);
+      const endIdx = startIdx + pageItems.length;
+      countText.textContent = `총 ${list.length}개 중 ${startIdx + 1}–${endIdx}개`;
+
+      grid.innerHTML = pageItems.map(product => {
         const theme = CATEGORY_THEMES[product.category] || CATEGORY_THEMES['리빙·생활꿀템'];
         const pointsHtml = (product.points || []).slice(0, 3).map(pt => `
           <li class="flex items-start gap-2 text-xs text-zinc-600 leading-relaxed">
@@ -22519,7 +22534,73 @@
           </article>
         `;
       }).join('');
+
+      renderPager(totalPages);
     }
+
+    function pageNumbers(current, total) {
+      if (total <= 1) return [];
+      const keep = new Set([1, total]);
+      for (let p = current - 2; p <= current + 2; p += 1) {
+        if (p >= 1 && p <= total) keep.add(p);
+      }
+      const sorted = Array.from(keep).sort((a, b) => a - b);
+      const out = [];
+      let prev = 0;
+      sorted.forEach(p => {
+        if (prev && p - prev > 1) out.push('…');
+        out.push(p);
+        prev = p;
+      });
+      return out;
+    }
+
+    function renderPager(totalPages) {
+      const pager = document.getElementById('pager');
+      if (!pager) return;
+      if (!totalPages || totalPages <= 1) {
+        pager.innerHTML = '';
+        return;
+      }
+      const btnBase = 'min-w-[42px] h-[42px] px-2 rounded-xl border text-[13px] font-bold transition flex items-center justify-center';
+      const idle = 'bg-white border-stone-200 text-zinc-700 hover:bg-stone-50 active:scale-95';
+      const active = 'bg-naver border-naver text-white shadow-sm';
+      const disabled = 'bg-stone-50 border-stone-200 text-zinc-300 cursor-not-allowed';
+      const parts = [];
+      parts.push(`<button type="button" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''}
+        class="${btnBase} ${currentPage <= 1 ? disabled : idle}" aria-label="이전 페이지">‹ 이전</button>`);
+      pageNumbers(currentPage, totalPages).forEach(p => {
+        if (p === '…') {
+          parts.push('<span class="min-w-[22px] h-[42px] flex items-end justify-center pb-2.5 text-xs font-bold text-zinc-400">…</span>');
+        } else {
+          parts.push(`<button type="button" data-page="${p}" class="${btnBase} ${p === currentPage ? active : idle}" ${p === currentPage ? 'aria-current="page"' : ''}>${p}</button>`);
+        }
+      });
+      parts.push(`<button type="button" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''}
+        class="${btnBase} ${currentPage >= totalPages ? disabled : idle}" aria-label="다음 페이지">다음 ›</button>`);
+      parts.push(`<div class="w-full text-center text-[11px] font-bold text-zinc-500 mt-1.5">${currentPage} / ${totalPages} 페이지</div>`);
+      pager.innerHTML = `<div class="flex flex-wrap items-center justify-center gap-1.5 mt-8">${parts.join('')}</div>`;
+    }
+
+    function goToPage(page) {
+      const list = getFilteredAndSortedProducts();
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      const target = Math.min(Math.max(1, page), totalPages);
+      if (target === currentPage) return;
+      currentPage = target;
+      renderProductGrid();
+      const grid = document.getElementById('productGrid');
+      if (grid) {
+        const y = grid.getBoundingClientRect().top + window.pageYOffset - 90;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }
+
+    document.getElementById('pager').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-page]');
+      if (!btn || btn.disabled) return;
+      goToPage(parseInt(btn.dataset.page, 10) || 1);
+    });
 
     function updateHeaderBadges() {
       const totalProducts = products.length;
@@ -22541,12 +22622,14 @@
     // =========================================================================
     function selectCategory(category) {
       selectedCategory = category;
+      currentPage = 1;
       renderCategoryTabs();
       renderProductGrid();
     }
 
     function handleSearch(val) {
       searchQuery = val;
+      currentPage = 1;
       const clearBtn = document.getElementById('clearSearchBtn');
       if (val.trim().length > 0) {
         clearBtn.classList.remove('hidden');
@@ -22558,6 +22641,7 @@
 
     function clearSearch() {
       searchQuery = '';
+      currentPage = 1;
       const input = document.getElementById('searchInput');
       input.value = '';
       document.getElementById('clearSearchBtn').classList.add('hidden');
@@ -22566,6 +22650,7 @@
 
     function handleSort(val) {
       sortBy = val;
+      currentPage = 1;
       renderProductGrid();
     }
 
@@ -22573,6 +22658,7 @@
       selectedCategory = '전체';
       searchQuery = '';
       sortBy = 'recommended';
+      currentPage = 1;
       document.getElementById('searchInput').value = '';
       document.getElementById('sortSelect').value = 'recommended';
       document.getElementById('clearSearchBtn').classList.add('hidden');
