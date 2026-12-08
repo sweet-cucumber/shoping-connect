@@ -207,6 +207,7 @@
     }
 
     function renderQ() {
+      if (document.activeElement) document.activeElement.blur();
       const q = QUESTIONS[step];
       const pct = Math.round(((step + 1) / QUESTIONS.length) * 100);
       document.getElementById("qStep").textContent = `Q${step + 1} / ${QUESTIONS.length}`;
@@ -215,7 +216,7 @@
       document.getElementById("qTitle").textContent = q.q;
       document.getElementById("prevBtn").classList.toggle("hidden", step === 0);
       document.getElementById("qOpts").innerHTML = q.opts.map((opt, oi) => `
-        <button onclick="pick(${oi})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-slate-800/80 hover:bg-amber-400 hover:text-slate-950 border border-slate-700 hover:border-amber-400 text-sm font-bold transition cursor-pointer">
+        <button onclick="pick(${oi})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-slate-800/80 active:bg-amber-400 active:text-slate-950 border border-slate-700 text-sm font-bold transition cursor-pointer">
           ${opt.text}
         </button>
       `).join("");
