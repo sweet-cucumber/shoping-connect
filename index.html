@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>셀렉트노트 | 검증된 생활·뷰티 큐레이션 스토어</title>
+  <title>셀렉트노트 | 생활·가전 큐레이션 스토어</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -88,7 +88,7 @@
                   오늘의 셀렉트
                 </span>
               </div>
-              <p class="text-xs text-zinc-500 mt-0.5">검증된 생활·뷰티 큐레이션 스토어</p>
+              <p class="text-xs text-zinc-500 mt-0.5">생활·가전 큐레이션 스토어</p>
             </div>
           </a>
 
@@ -101,7 +101,7 @@
             <input
               id="searchInput"
               type="text"
-              placeholder="제품명, 브랜드, 고민 키워드 검색 (예: 수분크림, 탈모, 주방)"
+              placeholder="제품명, 브랜드, 고민 키워드 검색 (예: 에어프라이어, 가습기, 매트)"
               oninput="handleSearch(this.value)"
               class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-stone-200 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-naver focus:ring-2 focus:ring-naver/15 transition"
             />
@@ -119,7 +119,7 @@
               </svg>
             </button>
           </div>
-          <span id="desktopStatsBadge" class="hidden">상품 6 · 클릭 0</span>
+          <span id="desktopStatsBadge" class="hidden">상품 87 · 클릭 0</span>
         </div>
 
       </div>
@@ -136,10 +136,10 @@
           <span>직접 비교하고 고른 카테고리별 추천템</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 leading-snug">
-          광고성 리뷰 대신,<br class="sm:hidden" /> 성분과 실사용 기준으로 추린 추천 리스트
+          광고성 리뷰 대신,<br class="sm:hidden" /> 실사용 기준으로 추린 생활·가전 셀렉션
         </h1>
         <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
-          카테고리별로 가장 만족도가 높았던 제품들의 핵심 선택 기준과 추천 대상을 정리했습니다. 관심 있는 제품은 네이버 쇼핑 공식 판매처에서 최저가와 실구매자 후기를 바로 확인해 보세요.
+          실제로 제휴 링크를 발급받은 생활·가전·뷰티 제품 87개를 카테고리별로 정리했습니다. 관심 있는 제품은 네이버 쇼핑 공식 판매처에서 최저가와 실구매자 후기를 바로 확인해 보세요.
         </p>
       </div>
 
@@ -167,7 +167,7 @@
 
       <!-- 결과 카운트 및 정렬 드롭다운 -->
       <div class="flex items-center justify-between md:justify-end gap-3 shrink-0">
-        <span id="resultCountText" class="text-xs font-medium text-zinc-500">총 6개의 추천 상품</span>
+        <span id="resultCountText" class="text-xs font-medium text-zinc-500">총 87개의 추천 상품</span>
         <select
           id="sortSelect"
           onchange="handleSort(this.value)"
@@ -213,7 +213,7 @@
         <div class="flex items-center gap-2">
           <span class="font-bold text-zinc-900">셀렉트노트</span>
           <span class="text-xs text-zinc-400">|</span>
-          <span class="text-xs text-zinc-500">검증된 생활·뷰티 큐레이션 스토어</span>
+          <span class="text-xs text-zinc-500">생활·가전 큐레이션 스토어</span>
         </div>
         <p class="text-xs text-zinc-600 bg-cream border border-stone-200/80 rounded-lg px-3 py-2 inline-block">
           ※ 본 사이트는 <strong>네이버 쇼핑커넥트</strong> 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다.
@@ -493,147 +493,1771 @@
     // =========================================================================
     // 1. 초기 샘플 데이터 및 상태 정의
     // =========================================================================
-    const STORAGE_KEY = 'selectnote_naver_connect_products_v1';
+    const STORAGE_KEY = 'selectnote_naver_connect_products_v3';
 
     const CATEGORIES = [
       '전체',
-      '스킨케어·뷰티',
-      '헤어·두피케어',
-      '이너뷰티·건강',
-      '리빙·생활꿀템',
-      '주방·가전'
+      '주방·조리',
+      '청소·세탁',
+      '냉난방·공기',
+      '리빙·수면',
+      '뷰티·헬스',
+      '차량·디지털',
+      '식품·간식'
     ];
 
     const CATEGORY_THEMES = {
-      '스킨케어·뷰티': { bg: 'from-rose-50 to-amber-50/70', accent: '#E11D48', tagBg: 'bg-rose-50 text-rose-700 border-rose-200/70' },
-      '헤어·두피케어': { bg: 'from-emerald-50 to-teal-50/70', accent: '#059669', tagBg: 'bg-emerald-50 text-emerald-700 border-emerald-200/70' },
-      '이너뷰티·건강': { bg: 'from-amber-50 to-orange-50/70', accent: '#D97706', tagBg: 'bg-amber-50 text-amber-700 border-amber-200/70' },
-      '리빙·생활꿀템': { bg: 'from-sky-50 to-indigo-50/70', accent: '#0284C7', tagBg: 'bg-sky-50 text-sky-700 border-sky-200/70' },
-      '주방·가전': { bg: 'from-stone-100 to-zinc-100', accent: '#3F3F46', tagBg: 'bg-stone-100 text-zinc-700 border-stone-200' }
+      '주방·조리': { bg: 'from-orange-50 to-amber-50/70', accent: '#EA580C', tagBg: 'bg-orange-50 text-orange-700 border-orange-200/70' },
+      '청소·세탁': { bg: 'from-sky-50 to-cyan-50/70', accent: '#0284C7', tagBg: 'bg-sky-50 text-sky-700 border-sky-200/70' },
+      '냉난방·공기': { bg: 'from-teal-50 to-emerald-50/70', accent: '#0D9488', tagBg: 'bg-teal-50 text-teal-700 border-teal-200/70' },
+      '리빙·수면': { bg: 'from-stone-100 to-zinc-100', accent: '#3F3F46', tagBg: 'bg-stone-100 text-zinc-700 border-stone-200' },
+      '뷰티·헬스': { bg: 'from-rose-50 to-pink-50/70', accent: '#E11D48', tagBg: 'bg-rose-50 text-rose-700 border-rose-200/70' },
+      '차량·디지털': { bg: 'from-indigo-50 to-slate-50/70', accent: '#4F46E5', tagBg: 'bg-indigo-50 text-indigo-700 border-indigo-200/70' },
+      '식품·간식': { bg: 'from-amber-50 to-yellow-50/70', accent: '#D97706', tagBg: 'bg-amber-50 text-amber-700 border-amber-200/70' }
     };
 
     const DEFAULT_PRODUCTS = [
-      {
-        id: 'prod-1',
-        category: '스킨케어·뷰티',
-        brand: '에스트라 (AESTURA)',
-        title: '아토베리어365 크림 80ml 더블 기획세트',
-        price: '32,800원',
-        badge: '재구매 1위',
-        points: [
-          '고밀도 세라마이드 캡슐로 환절기 속건조 120시간 보습 유지',
-          '민감성·트러블 피부도 부담 없는 논코메도제닉 테스트 완료',
-          '네이버 공식 브랜드스토어 단독 추가 증정 구성'
-        ],
-        review: '환절기마다 피부 장벽이 무너져 겉돌고 당기는 분들께 가장 먼저 권해드리는 보습 크림입니다. 꾸덕하기만 한 제형이 아니라 체온에 부드럽게 녹아들어 메이크업 전에 발라도 밀리지 않습니다.',
-        targetAudience: '속건조가 심한 수부지·건성 피부, 피부과 관리 후 순한 장벽 크림을 찾는 분',
-        affiliateUrl: 'https://shopping.naver.com/?sample_connect=aestura365',
-        isSampleUrl: true,
-        imageUrl: '',
-        clicks: 42,
-        createdAt: 1733500000000
-      },
-      {
-        id: 'prod-2',
-        category: '헤어·두피케어',
-        brand: '닥터포헤어 (Dr.FORHAIR)',
-        title: '폴리젠 실크 트리트먼트 500ml 대용량 + 미니어처',
-        price: '24,900원',
-        badge: '성분 추천',
-        points: [
-          '두피 모공 막힘 걱정 없는 실리콘 무첨가 약산성 포뮬러',
-          '단백질·비오틴 복합 성분으로 잦은 염색·펌 손상모 즉각 케어',
-          '미용실 클리닉 받은 듯 차분해지는 은은한 머스크 잔향'
-        ],
-        review: '일반 트리트먼트는 두피에 닿을까 봐 조심스러운데, 이 제품은 두피와 모발에 함께 사용할 수 있어 정수리 볼륨을 죽이지 않으면서도 머릿결을 매끄럽게 정돈해 줍니다.',
-        targetAudience: '두피 트러블 때문에 린스 사용이 꺼려졌던 분, 푸석한 손상모 케어가 필요한 분',
-        affiliateUrl: 'https://shopping.naver.com/?sample_connect=drforhair',
-        isSampleUrl: true,
-        imageUrl: '',
-        clicks: 31,
-        createdAt: 1733520000000
-      },
-      {
-        id: 'prod-3',
-        category: '이너뷰티·건강',
-        brand: '오쏘몰 (Orthomol)',
-        title: '이뮨 멀티비타민 & 미네랄 30일분 공식수입 정품',
-        price: '98,000원',
-        badge: '에디터 픽',
-        points: [
-          '액상 + 정제 이중 복합 제형으로 빠른 체내 흡수율 설계',
-          '비타민C 1,000mg 및 아연·셀레늄 등 18종 미량영양소 배합',
-          '동아제약 공식 수입 정품으로 안심할 수 있는 유통기한 보장'
-        ],
-        review: '중요한 일정이 겹치거나 야근이 잦아 체력이 급격히 떨어질 때 가장 체감이 확실했던 이너뷰티 아이템입니다. 병행수입 대신 공식 수입처 링크로 안전하게 확인하세요.',
-        targetAudience: '오후만 되면 피로감이 몰려오는 직장인, 부모님·지인 선물용 프리미엄 비타민을 찾는 분',
-        affiliateUrl: 'https://shopping.naver.com/?sample_connect=orthomol',
-        isSampleUrl: true,
-        imageUrl: '',
-        clicks: 58,
-        createdAt: 1733540000000
-      },
-      {
-        id: 'prod-4',
-        category: '리빙·생활꿀템',
-        brand: '생활백서',
-        title: '규조토 소프트 발매트 대형 (60x39cm) 논슬립 패드 포함',
-        price: '16,900원',
-        badge: '가성비 꿀템',
-        points: [
-          '발을 딛자마자 3초 만에 물기를 흡수하는 고밀도 규조토 레이어',
-          '딱딱한 석고판과 달리 발바닥이 포근하고 깨질 염려 없는 4중 구조',
-          '세탁기 세척 및 돌돌이 먼지 제거가 가능한 위생적 관리'
-        ],
-        review: '기존 딱딱한 규조토 매트는 겨울에 발이 시리고 관리가 까다로웠는데, 소프트 타입으로 바꾼 뒤로는 눅눅함 없이 1년 내내 쾌적하게 쓰고 있습니다. 신혼집·자취방 집들이 선물로도 만족도가 높습니다.',
-        targetAudience: '욕실 앞 젖은 수건 발매트 빨래가 번거로웠던 분, 미끄럼 방지가 중요한 아이·반려동물 가정',
-        affiliateUrl: 'https://shopping.naver.com/?sample_connect=bathmat',
-        isSampleUrl: true,
-        imageUrl: '',
-        clicks: 27,
-        createdAt: 1733560000000
-      },
-      {
-        id: 'prod-5',
-        category: '주방·가전',
-        brand: '미닉스 (MINIX)',
-        title: '더 플렌더 PRO 음식물처리기 3L (고온건조·분쇄형)',
-        price: '369,000원',
-        badge: '인기 급상승',
-        points: [
-          '한 뼘 너비 19.5cm 슬림 디자인으로 좁은 주방 싱크대 위 배치 가능',
-          '음식물 부피 최대 90% 감량 및 활성탄 필터로 냄새 완벽 차단',
-          '자동 세척 모드와 저소음 설계로 밤 시간대에도 부담 없는 작동'
-        ],
-        review: '여름철 초파리와 음식물 쓰레기 냄새 스트레스를 한 번에 해결해 준 주방 가전입니다. 특히 자동 보관 모드가 있어 소량의 음식물이 생길 때마다 바로바로 넣어둘 수 있어 편리합니다.',
-        targetAudience: '2~3인 가구 및 신혼부부, 주방 공간이 좁아 콤팩트한 음식물처리기를 찾던 분',
-        affiliateUrl: 'https://shopping.naver.com/?sample_connect=minix',
-        isSampleUrl: true,
-        imageUrl: '',
-        clicks: 49,
-        createdAt: 1733580000000
-      },
-      {
-        id: 'prod-6',
-        category: '스킨케어·뷰티',
-        brand: '토리든 (Torriden)',
-        title: '다이브인 저분자 히알루론산 세럼 50ml 리필 기획',
-        price: '21,500원',
-        badge: '수분 1위',
-        points: [
-          '5D 복합 저분자 히알루론산으로 끈적임 없이 채워지는 속수분',
-          '판테놀·알란토인 배합으로 열 오른 피부 즉각 진정 케어',
-          '파스텔 블루 자연 유래 컬러의 무향료 순한 워터리 제형'
-        ],
-        review: '유분기가 많은 에센스를 바르면 좁쌀이 올라오는 지성·수부지 피부에 딱 맞는 수분 세럼입니다. 세안 직후 첫 단계에서 두 번 레이어링해주면 하루 종일 유수분 밸런스가 안정적입니다.',
-        targetAudience: '산뜻한 수분 앰플을 찾는 수부지·지성 피부, 데일리 베이스 진정템이 필요한 분',
-        affiliateUrl: 'https://shopping.naver.com/?sample_connect=torriden',
-        isSampleUrl: true,
-        imageUrl: '',
-        clicks: 36,
-        createdAt: 1733600000000
-      }
-    ];
+  {
+    "id": "prod-1",
+    "category": "주방·조리",
+    "brand": "스테츠",
+    "title": "스테츠 스모키젯 프로 윈도우 에어프라이어 6.5L 고기 삼겹살 스테이크",
+    "price": "186,000원",
+    "badge": "25% 할인",
+    "points": [
+      "윈도우형 도어로 조리 상태를 보며 조절",
+      "6.5L 대용량이라 고기를 한 번에 넉넉히",
+      "삼겹살·스테이크처럼 기름 많은 요리에 강한 구성"
+    ],
+    "review": "고기 요리를 자주 한다면 용량과 창문 하나로 만족도가 갈립니다. 6.5L에 윈도우 도어까지 갖춘 모델이라 넉넉히 굽고 상태를 확인하며 뒤집기 좋습니다.",
+    "targetAudience": "삼겹살·스테이크를 집에서 자주 굽는 분, 오븐 없이 고기 요리를 시작하려는 1~2인 가구",
+    "affiliateUrl": "https://naver.me/5zU93PVk",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260513_196/17786624851504ljui_JPEG/112795326365517760_1215510924.jpg",
+    "clicks": 0,
+    "createdAt": 1795964400000
+  },
+  {
+    "id": "prod-2",
+    "category": "청소·세탁",
+    "brand": "레이캅코리아",
+    "title": "레이캅 RS5 무선 침구청소기 진드기 UV살균 이불 매트리스 침대 쇼파 패브릭 반려동물",
+    "price": "279,000원",
+    "badge": "15% 할인",
+    "points": [
+      "무선이라 이불·매트리스 옮겨가며 청소",
+      "UV살균 기능으로 침구 위 진드기·세균 관리",
+      "침대·쇼파·패브릭, 반려동물 털까지 커버"
+    ],
+    "review": "이불은 빨기 번거롭고 그렇다고 그냥 덮기엔 찜찜한 살림살이입니다. 침구 전용 청소기 하나 두면 그 사이를 메울 수 있고, RS5는 무선에 UV살균까지 붙은 모델입니다.",
+    "targetAudience": "이불·매트리스 청소를 자주 미루게 되는 분, 반려동물과 함께 자는 가구",
+    "affiliateUrl": "https://naver.me/FpwypkTH",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260606_19/1780727851704jfQId_JPEG/4484290513410303_227860414.jpg",
+    "clicks": 0,
+    "createdAt": 1795964400000
+  },
+  {
+    "id": "prod-3",
+    "category": "냉난방·공기",
+    "brand": "콤마 코리아",
+    "title": "콤마 벽걸이 공기청정기 로브 안방 아이방 소형 LOV01-2106 크림화이트",
+    "price": "249,000원",
+    "badge": "29% 할인",
+    "points": [
+      "벽걸이형이라 바닥 공간을 쓰지 않는 소형 공기청정기",
+      "안방·아이방처럼 좁은 방에 맞춘 콤팩트 사이즈",
+      "크림화이트 컬러로 인테리어 부담이 적음"
+    ],
+    "review": "바닥을 내주기 아까운 작은 방에 두기 좋은 벽걸이형입니다. 좁은 공간일수록 공기청정기는 자리 싸움이 크기 때문에, 벽에 붙는 형태가 실사용에서 유리합니다.",
+    "targetAudience": "원룸·안방·아이방에 공기청정기를 두고 싶은 분, 바닥 자리를 아끼고 싶은 분",
+    "affiliateUrl": "https://naver.me/FLEaJu4K",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20231113_196/1699867778953Tk9OG_JPEG/12417445746296251_106023411.jpg",
+    "clicks": 0,
+    "createdAt": 1795964400000
+  },
+  {
+    "id": "prod-4",
+    "category": "냉난방·공기",
+    "brand": "LIVENA",
+    "title": "리베나 초슬림 제습기 8.5L 가정용 욕실제습기 드레스룸 원룸 미니",
+    "price": "198,000원",
+    "badge": "24% 할인",
+    "points": [
+      "초슬림 폭이라 좁은 욕실·드레스룸에도 배치",
+      "8.5L 용량으로 가정용으로 쓰기 무난",
+      "욕실·드레스룸·원룸 습기 관리에 특화"
+    ],
+    "review": "제습기는 결국 어디에 놓을 수 있느냐가 관건입니다. 초슬림 모델이라 문 옆이나 세탁기 옆 틈에 밀어 넣기 쉽고, 욕실·드레스룸처럼 국소 습기 문제를 다루기 좋습니다.",
+    "targetAudience": "욕실·드레스룸 곰팡이와 냄새가 신경 쓰이는 분, 원룸에서 제습기를 놓을 자리가 마땅치 않은 분",
+    "affiliateUrl": "https://naver.me/FiP5NhkE",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260605_55/178062835519814Ut8_JPEG/33328929326644775_1195048445.jpg",
+    "clicks": 0,
+    "createdAt": 1795964400000
+  },
+  {
+    "id": "prod-5",
+    "category": "청소·세탁",
+    "brand": "에스틸로 공식판매처",
+    "title": "에스틸로 MIDI 미니건조기 5kg 빨래 수건 원룸 아기옷 의류",
+    "price": "298,000원",
+    "badge": "43% 할인",
+    "points": [
+      "5kg 용량의 미니건조기, 원룸 설치를 염두한 크기",
+      "수건·아기옷·속옷처럼 소량 건조에 적합",
+      "큰 건조기 들이기 어려운 집을 위한 선택지"
+    ],
+    "review": "건조기를 들이고 싶어도 자리와 전기 사정이 걸리는 집이 많습니다. 5kg 미니 모델은 소량 repeatedly 돌리는 쪽에 특화돼 있어, 수건과 아기옷처럼 매일 나오는 빨래에 맞습니다.",
+    "targetAudience": "원룸·투룸이라 대형 건조기가 부담인 분, 아기옷·수건을 매일 말려야 하는 분",
+    "affiliateUrl": "https://naver.me/FXnfOxx2",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260728_237/1785210183383eibmD_PNG/119343031116260081_1744759459.png",
+    "clicks": 0,
+    "createdAt": 1795964400000
+  },
+  {
+    "id": "prod-6",
+    "category": "청소·세탁",
+    "brand": "라이브박스",
+    "title": "라이브박스 진공 흡착 스팀 다리미 브이스팀",
+    "price": "179,000원",
+    "badge": "25% 할인",
+    "points": [
+      "진공 흡착 방식이라 다림판 없이 세워 두고 사용",
+      "스팀으로 구김과 냄새를 함께 정리",
+      "정장·코트처럼 자주 세탁하기 어려운 옷에 적합"
+    ],
+    "review": "정장이나 코트는 세탁보다 스팀이 먼저인 옷입니다. 진공 흡착형은 옷을 대고 힘을 덜 들이는 방식이라, 매일 한 벌씩 다려야 하는 사람에게 특히 체감이 큽니다.",
+    "targetAudience": "출근복을 매일 다려야 하는 직장인, 겨울 코트·니트 관리가 필요한 분",
+    "affiliateUrl": "https://naver.me/FsoLPQTL",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260824_51/1787546328964OYBwk_JPEG/3068886087984096_323993809.jpg",
+    "clicks": 0,
+    "createdAt": 1795878000000
+  },
+  {
+    "id": "prod-7",
+    "category": "주방·조리",
+    "brand": "비프록",
+    "title": "비프록 실버맥스 음식물처리기 분쇄기 미생물 가정용 건조기+미생물&전용삽",
+    "price": "629,000원",
+    "badge": "37% 할인",
+    "points": [
+      "분쇄와 건조를 함께 처리하는 음식물처리기",
+      "미생물 방식으로 냄새 부담을 줄이는 구성",
+      "생성물은 전용 삽으로 정리해 배출"
+    ],
+    "review": "음식물 쓰레기는 버리는 일 자체가 스트레스라, 집에서 처리해 부피와 냄새를 줄이는 쪽이 오래 갑니다. 분쇄·건조 겸용에 미생물 관리까지 붙은 구성입니다.",
+    "targetAudience": "음식물 쓰레기 냄새·벌레가 신경 쓰이는 2인 이상 가구, 요리를 자주 하는 집",
+    "affiliateUrl": "https://naver.me/5re0C5kf",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260721_203/1784609942789Xjpjz_JPEG/69794908552665515_2013045234.jpg",
+    "clicks": 0,
+    "createdAt": 1795878000000
+  },
+  {
+    "id": "prod-8",
+    "category": "청소·세탁",
+    "brand": "클래파 공식스토어",
+    "title": "클래파 초경량 자동먼지비움 청소기 무선 BLDC 차이슨 원룸 가벼운 핸디 + 물걸레키트",
+    "price": "168,000원",
+    "badge": "40% 할인",
+    "points": [
+      "무선 BLDC 모터를 쓴 핸디 청소기",
+      "자동 먼지비움 도크로 비우는 번거로움을 줄임",
+      "물걸레키트 포함, 원룸 청소를 한 대로"
+    ],
+    "review": "원룸은 청소기를 여러 대 두기 어렵습니다. 무선 핸디에 자동 먼지비움, 물걸레키트까지 붙은 구성이라 바닥과 틈새를 한 대로 훑기 좋습니다.",
+    "targetAudience": "원룸·오피스텔에 청소기 한 대만 두고 싶은 분, 먼지통 비우는 일이 귀찮은 분",
+    "affiliateUrl": "https://naver.me/5RAgOOjL",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20250912_85/1757642121575jVkFJ_JPEG/91775064701409514_690877959.jpg",
+    "clicks": 0,
+    "createdAt": 1795878000000
+  },
+  {
+    "id": "prod-9",
+    "category": "냉난방·공기",
+    "brand": "바툼",
+    "title": "바툼 욕실 온풍기 4.0 벽걸이 전기 가정용 화장실 온풍기 욕실난방기",
+    "price": "138,000원",
+    "badge": "46% 할인",
+    "points": [
+      "욕실 벽면에 거는 온풍기 4.0",
+      "겨울철 화장실 난방과 습기 건조를 함께",
+      "벽걸이형이라 좁은 욕실 바닥을 차지하지 않음"
+    ],
+    "review": "겨울 화장실은 짧게 드나들어도 춥습니다. 벽걸이 온풍기는 바닥을 쓰지 않으면서 화장실만 콕 집어 데울 수 있어, 좁은 욕실일수록 효율적입니다.",
+    "targetAudience": "겨울마다 욕실 난방이 고민인 분, 아이·노약자가 있는 가정",
+    "affiliateUrl": "https://naver.me/xJclbkgK",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260107_294/1767776058877S5G2y_PNG/49475625501377017_2015410747.png",
+    "clicks": 0,
+    "createdAt": 1795791600000
+  },
+  {
+    "id": "prod-10",
+    "category": "냉난방·공기",
+    "brand": "듀플렉스몰",
+    "title": "듀플렉스 가정용 캠핑용 사무실 발난로 PTC 미니 온풍기 전기히터 DP-AK15FH",
+    "price": "29,800원",
+    "badge": "44% 할인",
+    "points": [
+      "발밑을 데우는 PTC 방식 미니 온풍기",
+      "가정·사무실·캠핑까지 옮겨 쓰는 컴팩트 히터",
+      "발난로로 쓰기 좋은 낮은 높이의 전기히터"
+    ],
+    "review": "난방은 발이 따뜻해야 온몸이 편해집니다. 책상 밑이나 캠핑 테이블 아래처럼 좁은 공간을 국소적으로 데우는 용도라면 이 정도 크기가 가장 실용적입니다.",
+    "targetAudience": "책상 아래 발이 시린 분, 캠핑·차박용 보조 히터를 찾는 분",
+    "affiliateUrl": "https://naver.me/GKIANezx",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20241121_173/1732168901295BQC3A_JPEG/14601599440113014_1154399405.jpg",
+    "clicks": 0,
+    "createdAt": 1795791600000
+  },
+  {
+    "id": "prod-11",
+    "category": "냉난방·공기",
+    "brand": "다룸 스토어",
+    "title": "다룸 퓨어 가열식 가습기 6L 대용량 올 스텐 간편 통세척 신생아 안전 살균",
+    "price": "243,000원",
+    "badge": "30% 할인",
+    "points": [
+      "가열식이라 물을 끓여 수증기로 내보내는 방식",
+      "6L 대용량, 올 스텐 통세척 구조",
+      "신생아·아기 있는 집에서 가습기를 고르는 기준"
+    ],
+    "review": "가습기는 관리가 반입니다. 가열식은 물을 끓여 내보내는 방식이라 통세척이 쉬운 구조가 중요하고, 올 스텐 6L통은 그 조건을 갖춘 쪽입니다.",
+    "targetAudience": "아기방 가습기를 찾는 분, 초음파 가습기 세척이 부담스러웠던 분",
+    "affiliateUrl": "https://naver.me/xtN2dS4y",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261028_70/1793175362161KiPmD_JPEG/66107493402481570_355390015.jpg",
+    "clicks": 0,
+    "createdAt": 1795791600000
+  },
+  {
+    "id": "prod-12",
+    "category": "냉난방·공기",
+    "brand": "디센느스토어",
+    "title": "디센느 한일의료기 탄소매트 27년형 전자파없는 전기매트 슈퍼싱글 1인용",
+    "price": "120,000원",
+    "badge": "37% 할인",
+    "points": [
+      "전자파를 줄인 탄소매트 방식 전기매트",
+      "슈퍼싱글 1인용 사이즈",
+      "27년형 모델로 겨울철 침대 난방용"
+    ],
+    "review": "전기장판은 전자파 이야기가 늘 따라붙습니다. 탄소매트 계열은 그 부분을 신경 쓰는 분들이 찾는 방식이고, 1인용 사이즈라 1인 가구 침대에 맞습니다.",
+    "targetAudience": "1인 가구 침대에 전기매트를 깔려는 분, 전자파가 신경 쓰이는 분",
+    "affiliateUrl": "https://naver.me/x6J9WmZV",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260916_180/1789517673101Cexoz_JPEG/36259077239000772_1589546416.jpg",
+    "clicks": 0,
+    "createdAt": 1795791600000
+  },
+  {
+    "id": "prod-13",
+    "category": "냉난방·공기",
+    "brand": "듀플렉스몰",
+    "title": "듀플렉스 무드등 초음파 통세척 대용량 무소음 원룸 사무실 가습기 3.5L DP-G50UH",
+    "price": "23,800원",
+    "badge": "36% 할인",
+    "points": [
+      "무드등이 붙은 초음파 가습기",
+      "3.5L 대용량, 통세척 구조",
+      "무소음이라 원룸·사무실·침실에 두기 좋음"
+    ],
+    "review": "침실에 두는 가습기는 소리와 빛이 은근히 신경 쓰입니다. 무드등이 같이 붙어 있고 무소음 설계인 모델이라, 잘 때 켜 두기 부담이 적습니다.",
+    "targetAudience": "침실·사무실용 조용한 가습기를 찾는 분, 인테리어 소품 겸 가습기를 원하는 분",
+    "affiliateUrl": "https://naver.me/xfb7yBvF",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20241024_156/1729728775596Dc9IO_JPEG/63861706691149030_1727533048.jpg",
+    "clicks": 0,
+    "createdAt": 1795791600000
+  },
+  {
+    "id": "prod-14",
+    "category": "냉난방·공기",
+    "brand": "한일공식스토어",
+    "title": "한일 온풍기 가정용 미니 PTC 사무실 업소용 거실 캠핑 스마트 저소음 히터 26년 신제품",
+    "price": "63,900원",
+    "badge": "28% 할인",
+    "points": [
+      "PTC 방식 미니 온풍기, 가정·사무실 겸용",
+      "저소음 설계로 거실·침실에서도 사용",
+      "26년 신제품, 캠핑에도 들고 가는 크기"
+    ],
+    "review": "온풍기는 소리가 크면 결국 안 쓰게 됩니다. 저소음을 내세운 PTC 모델이라 거실이나 사무실처럼 오래 켜 두는 자리에 두기 좋습니다.",
+    "targetAudience": "사무실·거실 보조 난방이 필요한 분, 소음에 민감한 분",
+    "affiliateUrl": "https://naver.me/xUZMhXxc",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261106_271/1793961684046Emc8S_JPEG/25933305734856240_407119481.jpg",
+    "clicks": 0,
+    "createdAt": 1795791600000
+  },
+  {
+    "id": "prod-15",
+    "category": "냉난방·공기",
+    "brand": "carepod",
+    "title": "케어팟 미니 제로 사무실 탁상용 신생아 아기 가습기 MS021P",
+    "price": "99,000원",
+    "badge": "45% 할인",
+    "points": [
+      "탁상용 미니 가습기, 사무실 책상에 맞는 크기",
+      "신생아·아기방에도 쓰는 소형 모델",
+      "제로 모델 특유의 간결한 디자인"
+    ],
+    "review": "책상 위에 올려 두는 가습기는 크기와 물 보충이 전부입니다. 미니 사이즈라 사무실 자리를 차지하지 않고, 아기방에도 부담 없이 들일 수 있습니다.",
+    "targetAudience": "사무실 책상이 건조한 직장인, 아기방에 작은 가습기를 두려는 분",
+    "affiliateUrl": "https://naver.me/F1aZqcib",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260713_110/1783906200935WARDa_JPEG/56726255082917528_1835397644.jpg",
+    "clicks": 0,
+    "createdAt": 1795791600000
+  },
+  {
+    "id": "prod-16",
+    "category": "냉난방·공기",
+    "brand": "와이디일렉",
+    "title": "파세코 오방난로 발터치 5방향 가정용 난방기 전열기 난방기구",
+    "price": "138,000원",
+    "badge": "27% 할인",
+    "points": [
+      "5방향으로 열을 내는 오방난로",
+      "발터치 방식이라 발밑 난방에 적합",
+      "가정용 난방기·전열기로 겨울철 보조 난방"
+    ],
+    "review": "난로는 열이 어디로 가느냐가 중요합니다. 다섯 방향으로 뻗는 형태라 앉은 자리에서 발과 다리를 감싸 데우는 데 강점이 있습니다.",
+    "targetAudience": "거실 소파 옆 보조 난방을 찾는 분, 발이 유난히 찬 분",
+    "affiliateUrl": "https://naver.me/FVF6WYsM",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261029_164/1793243816611mBwB0_JPEG/127419041555629417_1108709144.jpg",
+    "clicks": 0,
+    "createdAt": 1795705200000
+  },
+  {
+    "id": "prod-17",
+    "category": "주방·조리",
+    "brand": "쿠쿠전자",
+    "title": "쿠쿠 미식 컬렉션 고메큐브 미니 김치냉장고 41L 노블화이트 CKR-CNLL520NW",
+    "price": "339,000원",
+    "badge": "38% 할인",
+    "points": [
+      "41L 미니 김치냉장고, 1~2인 가구에 맞는 크기",
+      "고메큐브 미식 컬렉션 라인업",
+      "노블화이트 컬러로 주방에 자연스럽게"
+    ],
+    "review": "김치냉장고는 김치만 넣기엔 아깝습니다. 41L는 1~2인 가구가 김치와 반찬을 소분해 두기 좋은 크기이고, 주방 옆에 붙여 두기 부담이 없습니다.",
+    "targetAudience": "1~2인 가구, 김치·반찬 보관용 냉장고가 따로 필요한 분",
+    "affiliateUrl": "https://naver.me/GSQffUsX",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261026_212/1792973279856m8WAm_JPEG/127106182015112336_1584817444.jpg",
+    "clicks": 0,
+    "createdAt": 1795618800000
+  },
+  {
+    "id": "prod-18",
+    "category": "리빙·수면",
+    "brand": "GBcompany",
+    "title": "호주 오즈웨어 칼굴리 시어링 어그 뽀그리 방한 플랫폼 스노우부츠",
+    "price": "143,000원",
+    "badge": "31% 할인",
+    "points": [
+      "시어링 어그 소재의 방한 스노우부츠",
+      "플랫폼 굽으로 겨울 긴 바지·코트에 매치",
+      "칼굴리 모델, 호주 오즈웨어 라인"
+    ],
+    "review": "겨울 부츠는 결국 보온과 굽 높이에서 갈립니다. 어그 시어링 소재에 플랫폼을 올린 형태라 따뜻함과 스타일을 함께 가져가려는 분께 맞습니다.",
+    "targetAudience": "겨울 방한 부츠를 새로 사려는 분, 키 높임과 보온을 같이 원하는 분",
+    "affiliateUrl": "https://naver.me/FORUHwTf",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20251024_100/1761315701948Dly8u_JPEG/79402189801800625_1519452387.jpg",
+    "clicks": 0,
+    "createdAt": 1795618800000
+  },
+  {
+    "id": "prod-19",
+    "category": "식품·간식",
+    "brand": "대한민국농수산",
+    "title": "생크림 과일 모찌 찹쌀 떡 딸기모찌 찹쌀떡",
+    "price": "11,900원",
+    "badge": "25% 할인",
+    "points": [
+      "생크림을 넣은 과일 모찌 구성",
+      "딸기 모찌와 찹쌀떡을 함께 담은 세트",
+      "간식·선물용으로 부담 없는 사이즈"
+    ],
+    "review": "모찌는 사진보다 실제 촉감이 중요합니다. 생크림과 과일을 넣은 구성이라 식후 디저트나 선물용으로 무난하게 꺼내기 좋습니다.",
+    "targetAudience": "간식·디저트를 자주 찾는 분, 집들이·답례용 간식을 고민하는 분",
+    "affiliateUrl": "https://naver.me/Gah4QxCL",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20230303_133/1677803101061Wr46H_JPEG/78938880758188087_848686271.jpg",
+    "clicks": 0,
+    "createdAt": 1795359600000
+  },
+  {
+    "id": "prod-20",
+    "category": "식품·간식",
+    "brand": "규린이네수제과일청",
+    "title": "[100g 빅사이즈] 대왕 두바이쫀득쿠키 두쫀쿠 피스타치오 선물세트",
+    "price": "9,500원",
+    "badge": "큐레이션 픽",
+    "points": [
+      "100g 빅사이즈 두바이쫀득쿠키",
+      "피스타치오를 넣은 두쫀쿠 구성",
+      "선물세트로 포장되는 수제 쿠키"
+    ],
+    "review": "두쫀쿠는 한 입 크기가 아니어야 제 맛이 납니다. 100g 빅사이즈라 나눠 먹기 좋고, 피스타치오 구성이라 선물용으로도 무난합니다.",
+    "targetAudience": "두바이 쿠키를 처음 접하는 분, 디저트 선물을 찾는 분",
+    "affiliateUrl": "https://naver.me/5K629A6S",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260327_237/1774614268308fG8f3_JPEG/39336692116760689_1652453358.jpg",
+    "clicks": 0,
+    "createdAt": 1795273200000
+  },
+  {
+    "id": "prod-21",
+    "category": "냉난방·공기",
+    "brand": "드림프라이스",
+    "title": "[N배송] 아이리버 전기방석 휴대용 원적외선 엉뜨 USB 온열 1인용",
+    "price": "37,900원",
+    "badge": "49% 할인",
+    "points": [
+      "USB로 쓰는 휴대용 전기방석",
+      "원적외선 온열 방식, 1인용 사이즈",
+      "사무실·차량·집에서 옮겨 쓰는 엉뜨"
+    ],
+    "review": "방석 하나로 겨울 사무실이 달라집니다. USB 전원을 쓰는 휴대용이라 책상 의자에 올려 두고 쓰기 좋고, 차량이나 집으로 옮겨 쓰기도 편합니다.",
+    "targetAudience": "사무실 의자가 찬 분, 차량·실내에서 간편한 온열이 필요한 분",
+    "affiliateUrl": "https://naver.me/5ulJjprT",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261028_127/1793175172400BfGwH_PNG/56153700027537509_119772454.png",
+    "clicks": 0,
+    "createdAt": 1795273200000
+  },
+  {
+    "id": "prod-22",
+    "category": "냉난방·공기",
+    "brand": "삼성공식파트너 보보",
+    "title": "삼성 공기청정기 블루스카이 3100 10평 가정용 원룸 어스브라운 AP70F03102RTD",
+    "price": "252,000원",
+    "badge": "21% 할인",
+    "points": [
+      "삼성 블루스카이 3100, 10평형 공기청정기",
+      "원룸·거실 겸용 가정용 모델",
+      "어스브라운 컬러의 인테리어형 디자인"
+    ],
+    "review": "공기청정기는 필터와 정격이 결국 브랜드를 타는 가전입니다. 10평형 모델이라 원룸이나 작은 거실에 맞고, 삼성 공식 파트너 판매처에서 확인할 수 있습니다.",
+    "targetAudience": "원룸·10평대 거실에 공기청정기를 두려는 분, 대기업 A/S를 중시하는 분",
+    "affiliateUrl": "https://naver.me/5SKVyIfl",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260514_98/1778726419258tanH9_JPEG/62537318147949620_1486807367.jpg",
+    "clicks": 0,
+    "createdAt": 1794754800000
+  },
+  {
+    "id": "prod-23",
+    "category": "주방·조리",
+    "brand": "TUMS",
+    "title": "텀스 스텐 보온도시락 4P세트 직장인 학생 수능 도시락",
+    "price": "45,900원",
+    "badge": "38% 할인",
+    "points": [
+      "스텐 4P 보온도시락 세트",
+      "직장인·학생 도시락으로 쓰는 보온 구성",
+      "수능·회사 점심 도시락까지 활용"
+    ],
+    "review": "도시락은 보온이 안 되면 결국 안 싸게 됩니다. 스텐 4P 구성에 보온까지 갖춘 세트라 국물 반찬까지 챙기는 직장인 도시락에 맞습니다.",
+    "targetAudience": "회사에 도시락을 싸는 직장인, 자녀 도시락을 준비하는 학부모",
+    "affiliateUrl": "https://naver.me/5Mv4Soqm",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20241104_26/1730689041794YtDi1_JPEG/64821876931177682_1652269614.jpg",
+    "clicks": 0,
+    "createdAt": 1794754800000
+  },
+  {
+    "id": "prod-24",
+    "category": "리빙·수면",
+    "brand": "브라더커머스",
+    "title": "아이리버 우주 무드등 오로라 침실 수면등 4K 고화질 달 별 은하수 프로젝터 ISV-100",
+    "price": "64,900원",
+    "badge": "34% 할인",
+    "points": [
+      "4K 고화질 오로라 프로젝터 무드등",
+      "달·별·은하수를 침실 천장에 투사",
+      "수면등 겸 침실 분위기 조명"
+    ],
+    "review": "침실 조명은 빛의 질이 수면 분위기를 좌우합니다. 달과 별, 은하수를 천장에 띄우는 타입이라 아이 방이나 침실 수면등으로 쓰기 좋습니다.",
+    "targetAudience": "아이방·침실 무드등을 찾는 분, 수면 전 조명을 낮추고 싶은 분",
+    "affiliateUrl": "https://naver.me/GM3JLqvF",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260429_208/1777448455012VlbG7_JPEG/111581307141070555_944686261.jpg",
+    "clicks": 0,
+    "createdAt": 1794409200000
+  },
+  {
+    "id": "prod-25",
+    "category": "리빙·수면",
+    "brand": "모던포인트",
+    "title": "원목 플랜테리어 식물 LED 무선 무드등 집들이선물 네추럴베이지 이오난사기본",
+    "price": "59,800원",
+    "badge": "큐레이션 픽",
+    "points": [
+      "원목 프레임의 식물 LED 무드등",
+      "무선이라 콘센트 없이 배치 가능",
+      "플랜테리어·집들이 선물로 쓰는 구성"
+    ],
+    "review": "식물과 조명을 같이 두는 플랜테리어는 자리 잡기가 관건입니다. 무선 LED에 원목 프레임이라 콘센트 없는 선반이나 협탁에도 올려 둘 수 있습니다.",
+    "targetAudience": "원룸 인테리어를 정리 중인 분, 집들이 선물을 찾는 분",
+    "affiliateUrl": "https://naver.me/x4lj6tBg",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20250213_295/1739421803694BIfBV_JPEG/15386477842923391_832965451.jpg",
+    "clicks": 0,
+    "createdAt": 1794409200000
+  },
+  {
+    "id": "prod-26",
+    "category": "뷰티·헬스",
+    "brand": "잇퓨 it:fu",
+    "title": "[모발활력 단백질 샴푸] 잇퓨 패스트 샴푸 머리빨리기르는법 머릿결 손상모 480ml, 1개",
+    "price": "24,900원",
+    "badge": "38% 할인",
+    "points": [
+      "단백질을 내세운 모발활력 샴푸 480ml",
+      "손상모·머릿결 고민을 겨냥한 구성",
+      "대용량이라 매일 쓰는 샴푸로"
+    ],
+    "review": "샴푸는 결국 매일 쓰는 것이라 대용량이 실속 있습니다. 모발 단백질과 손상모 케어를 앞세운 라인이라, 펌·염색 후 머릿결이 푸석해진 분께 맞습니다.",
+    "targetAudience": "염색·펌 후 손상모가 고민인 분, 대용량 샴푸를 찾는 분",
+    "affiliateUrl": "https://naver.me/5LQwdaAw",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260923_73/1790152913157HGJja_PNG/31534313910006365_1632318985.png",
+    "clicks": 0,
+    "createdAt": 1794236400000
+  },
+  {
+    "id": "prod-27",
+    "category": "차량·디지털",
+    "brand": "Bullsone공식몰",
+    "title": "[불스원]그라스 차량용 방향제 디퓨저 세트 블랙체리, 95ml, 2개",
+    "price": "18,900원",
+    "badge": "큐레이션 픽",
+    "points": [
+      "불스원 그라스 차량용 디퓨저 95ml 2개",
+      "블랙체리 향의 차량 방향제 세트",
+      "두 개 구성이라 차량 두 대나 교체용으로"
+    ],
+    "review": "차량 방향제는 향이 너무 세면 오래 못 갑니다. 블랙체리 계열의 은은한 타입에 2개 구성이라, 한 개는 차에 두고 한 개는 교체용으로 쓰기 좋습니다.",
+    "targetAudience": "차량 냄새가 신경 쓰이는 분, 향이 강하지 않은 방향제를 찾는 분",
+    "affiliateUrl": "https://naver.me/GvWP1DhW",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20250917_261/1758095695348vPLWT_JPEG/20645780453400726_2067838901.jpg",
+    "clicks": 0,
+    "createdAt": 1794236400000
+  },
+  {
+    "id": "prod-28",
+    "category": "차량·디지털",
+    "brand": "이코노미쿠스",
+    "title": "맥세이프 qi2 3in1 무선 충전기 거치대 갤럭시 워치 아이폰 애플워치 고속",
+    "price": "39,900원",
+    "badge": "20% 할인",
+    "points": [
+      "Qi2 맥세이프 3in1 무선 충전 거치대",
+      "아이폰·애플워치·갤럭시 워치를 한 번에",
+      "거치형이라 책상 위에서 고속 충전"
+    ],
+    "review": "침대 옆이나 책상 위 충전 케이블이 엉키는 게 싫다면 3in1 거치대가 답입니다. 폰과 워치를 동시에 올려 두고 충전할 수 있습니다.",
+    "targetAudience": "아이폰·애플워치를 함께 쓰는 분, 책상 위 케이블을 정리하려는 분",
+    "affiliateUrl": "https://naver.me/xYN2g0c5",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20240627_42/1719481423612KGanE_PNG/26001108421292965_272677992.png",
+    "clicks": 0,
+    "createdAt": 1794150000000
+  },
+  {
+    "id": "prod-29",
+    "category": "차량·디지털",
+    "brand": "Diante",
+    "title": "디안트 차량용 청소기 BLDC 자동차 무선 차량 청소기 핸디 에어건",
+    "price": "34,900원",
+    "badge": "41% 할인",
+    "points": [
+      "BLDC 모터를 쓴 무선 차량용 청소기",
+      "에어건 기능을 겸하는 핸디형",
+      "차량 시트 틈·실내 먼지 청소용"
+    ],
+    "review": "차량 청소는 틈새가 승부처입니다. 무선 핸디에 에어건까지 겸하는 모델이라 시트 사이와 송풍구처럼 손이 닿기 어려운 곳을 털어내기 좋습니다.",
+    "targetAudience": "차량 실내 청소를 직접 하는 분, 세차장 가지 않고 먼지를 털고 싶은 분",
+    "affiliateUrl": "https://naver.me/FriU14x9",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260410_48/1775805363318TMlkN_JPEG/58880828110439793_1178734784.jpg",
+    "clicks": 0,
+    "createdAt": 1794150000000
+  },
+  {
+    "id": "prod-30",
+    "category": "주방·조리",
+    "brand": "지티스몰",
+    "title": "지티스 올스텐 여행용 접이식 전기포트 휴대용 분유 커피 미니 햇반 GT-037KR",
+    "price": "65,800원",
+    "badge": "49% 할인",
+    "points": [
+      "올스텐 접이식 여행용 전기포트",
+      "분유·커피·햇반 조리에 쓰는 휴대용 구성",
+      "접이식이라 캐리어 부피를 적게 차지"
+    ],
+    "review": "여행지에서 물 한 번 끓이려고 kettle을 챙기기엔 부피가 큽니다. 접이식 올스텐 모델이라 가방에 넣어 가고, 분유나 컵라면에도 바로 쓸 수 있습니다.",
+    "targetAudience": "여행·출장이 잦은 분, 아이 분유용 휴대 전기포트가 필요한 분",
+    "affiliateUrl": "https://naver.me/GDQYT1eP",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260629_169/1782727437473vTUej_JPEG/3918852944998075_888408915.jpg",
+    "clicks": 0,
+    "createdAt": 1794150000000
+  },
+  {
+    "id": "prod-31",
+    "category": "차량·디지털",
+    "brand": "Hejhome",
+    "title": "헤이홈 홈캠 홈카메라 스마트폰CCTV Pro+ 5MP + 3m케이블선 (2개)",
+    "price": "185,800원",
+    "badge": "2% 할인",
+    "points": [
+      "5MP 화질의 홈캠 Pro+ 2개 구성",
+      "스마트폰으로 집 안을 확인하는 홈카메라",
+      "3m 케이블선 포함"
+    ],
+    "review": "홈캠은 대수가 늘수록 설치 위치가 문제됩니다. 2개 구성에 3m 케이블까지 포함이라 거실과 현관처럼 떨어진 두 곳을 한 번에 커버하기 좋습니다.",
+    "targetAudience": "반려동물·아이를 두고 외출하는 분, 현관 보안이 필요한 1인 가구",
+    "affiliateUrl": "https://naver.me/GGGZrVes",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261110_248/1794276334971rmtxY_JPEG/24864262108763289_278583862.jpg",
+    "clicks": 0,
+    "createdAt": 1793890800000
+  },
+  {
+    "id": "prod-32",
+    "category": "식품·간식",
+    "brand": "자노탁트",
+    "title": "인탁트 포도당 캔디 스포츠 약국 독일 사탕 5가지맛 5종 세트, 220g, 1개",
+    "price": "13,700원",
+    "badge": "38% 할인",
+    "points": [
+      "독일 인탁트 포도당 캔디 5가지맛 세트",
+      "220g 구성으로 나눠 먹기 좋은 사이즈",
+      "운동·등산 시 당 보충용 사탕"
+    ],
+    "review": "등산이나 운동 중 당이 떨어질 때 캔디만 한 게 없습니다. 포도당 기반에 다섯 가지 맛이라 질리지 않고, 220g들이라 가방에 넣고 나눠 먹기 좋습니다.",
+    "targetAudience": "등산·러닝을 즐기는 분, 사무실 간식으로 단맛이 필요한 분",
+    "affiliateUrl": "https://naver.me/5Z1ssXoT",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20251125_48/17640552595880h4WU_JPEG/6125471401371921_1615957704.jpg",
+    "clicks": 0,
+    "createdAt": 1793890800000
+  },
+  {
+    "id": "prod-33",
+    "category": "주방·조리",
+    "brand": "자일렉 코리아",
+    "title": "자일렉 오븐형 에어프라이어 대용량 18L 광파오븐 에어프라이기 ZL-2514AF",
+    "price": "69,900원",
+    "badge": "56% 할인",
+    "points": [
+      "18L 오븐형 에어프라이어 겸 광파오븐",
+      "대용량이라 통닭·오븐 요리까지",
+      "에어프라이어와 오븐을 한 대로"
+    ],
+    "review": "에어프라이어와 오븐을 따로 두면 주방이 좁아집니다. 18L 오븐형은 통닭처럼 큰 재료도 들어가고, 광파오븐으로도 쓸 수 있는 구성입니다.",
+    "targetAudience": "오븐 요리를 시작하려는 분, 주방 가전을 한 대로 줄이려는 분",
+    "affiliateUrl": "https://naver.me/FAA8JXNS",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20241206_267/1733448085531QujYs_PNG/67580921429832061_1939092258.png",
+    "clicks": 0,
+    "createdAt": 1793631600000
+  },
+  {
+    "id": "prod-34",
+    "category": "리빙·수면",
+    "brand": "다룸 스토어",
+    "title": "다룸 스마트 자동 센서 미니 쓰레기통 10L 냄새차단 인테리어 휴지통",
+    "price": "34,500원",
+    "badge": "73% 할인",
+    "points": [
+      "자동 센서로 열리는 10L 미니 쓰레기통",
+      "냄새 차단 구조의 냄새 저감 설계",
+      "인테리어에 맞춘 휴지통 디자인"
+    ],
+    "review": "주방이나 화장실 휴지통은 냄새와 디자인이 늘 문제입니다. 센서로 열리는 방식이라 손을 대지 않아도 되고, 10L 크기라 책상 옆이나 화장실에 맞습니다.",
+    "targetAudience": "주방·화장실 휴지통을 바꾸려는 분, 손 대지 않는 위생을 원하는 분",
+    "affiliateUrl": "https://naver.me/GuCJ0Fo8",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20250530_266/1748571227598dvkfl_JPEG/11549755250344056_580408847.jpg",
+    "clicks": 0,
+    "createdAt": 1793631600000
+  },
+  {
+    "id": "prod-35",
+    "category": "리빙·수면",
+    "brand": "도토리우체국",
+    "title": "치이카와 모니터인형 히퍼 아코노 모몽가 쿠리만쥬 데스크테리어 장식",
+    "price": "39,700원",
+    "badge": "30% 할인",
+    "points": [
+      "치이카와 모니터인형 세트",
+      "모몽가·쿠리만쥬 등 캐릭터 구성",
+      "모니터 위 데스크테리어 소품"
+    ],
+    "review": "모니터 위에 얹어 두는 인형은 작은 변화로 책상 분위기를 바꿉니다. 치이카와 캐릭터 여러 종이 한 번에 오는 구성이라 골라 두는 재미가 있습니다.",
+    "targetAudience": "책상 데스크테리어를 꾸미는 분, 치이카와 굿즈를 모으는 분",
+    "affiliateUrl": "https://naver.me/xQJhN8eA",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260914_84/1789375935724h3HXm_JPEG/123508776952405916_1017680680.jpeg",
+    "clicks": 0,
+    "createdAt": 1793545200000
+  },
+  {
+    "id": "prod-36",
+    "category": "주방·조리",
+    "brand": "스토조",
+    "title": "스토조 접이식 실리콘 텀블러 비기 컬렉션 470ml, 미모사",
+    "price": "24,800원",
+    "badge": "20% 할인",
+    "points": [
+      "470ml 접이식 실리콘 텀블러",
+      "미모사 컬러의 비기 컬렉션",
+      "접어서 가방에 넣는 휴대용 구성"
+    ],
+    "review": "텀블러는 들고 다닐 때 부피가 문제입니다. 접이식 실리콘 구조라 다 쓰면 눌러 담고, 470ml라 카페 음료를 옮겨 담기에도 넉넉합니다.",
+    "targetAudience": "출퇴근길 텀블러를 들고 다니는 분, 가방 부피를 줄이고 싶은 분",
+    "affiliateUrl": "https://naver.me/5Hy0Enwu",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260513_264/1778659363266NY9N9_JPEG/80603377062941812_88248254.jpg",
+    "clicks": 0,
+    "createdAt": 1793545200000
+  },
+  {
+    "id": "prod-37",
+    "category": "주방·조리",
+    "brand": "스토조",
+    "title": "스토조 접이식 실리콘 텀블러 비기 컬렉션 470ml, 라일락",
+    "price": "24,800원",
+    "badge": "20% 할인",
+    "points": [
+      "470ml 접이식 실리콘 텀블러",
+      "라일락 컬러의 비기 컬렉션",
+      "접어서 보관하는 휴대용 텀블러"
+    ],
+    "review": "같은 모델이라도 색이 다르면 쓰는 기분이 달라집니다. 라일락 컬러는 가방 안에서 찾기 쉽고, 접이식이라 여행 갈 때도 부피 부담이 적습니다.",
+    "targetAudience": "파스텔 컬러 텀블러를 찾는 분, 여행용 텀블러가 필요한 분",
+    "affiliateUrl": "https://naver.me/xRgr03yT",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260513_20/1778659380354eFWdw_JPEG/112792282463868847_156704929.jpg",
+    "clicks": 0,
+    "createdAt": 1793545200000
+  },
+  {
+    "id": "prod-38",
+    "category": "청소·세탁",
+    "brand": "씨에스리빙",
+    "title": "씨에스리빙 홀직 튼튼한 대형 접이식 빨래건조대 이불건조대",
+    "price": "54,900원",
+    "badge": "8% 할인",
+    "points": [
+      "대형 접이식 빨래건조대",
+      "이불 건조까지 염두한 홀직 구조",
+      "접어서 보관하는 빨래건조대"
+    ],
+    "review": "이불을 널려면 건조대 강도가 먼저입니다. 홀직 대형 모델이라 이불처럼 무거운 빨래를 걸쳐도 형태가 버티고, 평소엔 접어 세워 둘 수 있습니다.",
+    "targetAudience": "이불 빨래를 자주 하는 분, 건조대가 약해서 자주 바꾸는 분",
+    "affiliateUrl": "https://naver.me/F4WRr7NW",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261002_71/1790925611756feIWR_JPEG/135837331563349388_16156584.jpg",
+    "clicks": 0,
+    "createdAt": 1793545200000
+  },
+  {
+    "id": "prod-39",
+    "category": "냉난방·공기",
+    "brand": "업소용영업용 여름겨울가성비",
+    "title": "디자인 무중력 가습기 탁상용 물방울 가습기 침실 생활",
+    "price": "67,500원",
+    "badge": "1% 할인",
+    "points": [
+      "무중력 컨셉의 디자인 가습기",
+      "탁상용 물방울 형태의 소형 모델",
+      "침실·거실 소품처럼 두는 가습기"
+    ],
+    "review": "가습기를 인테리어 소품처럼 두고 싶다면 디자인이 먼저 눈에 들어옵니다. 물방울 형태의 무중력 디자인이라 협탁이나 책상 위에 올려도 어색하지 않습니다.",
+    "targetAudience": "인테리어를 해치지 않는 가습기를 찾는 분, 침실 소품을 겸하려는 분",
+    "affiliateUrl": "https://naver.me/GM3hHqLk",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260428_298/1777365207646Yl5oP_PNG/108930119445084284_935632678.png",
+    "clicks": 0,
+    "createdAt": 1793458800000
+  },
+  {
+    "id": "prod-40",
+    "category": "냉난방·공기",
+    "brand": "친구사이",
+    "title": "곰표한일 탄소매트 EMF 카본 전자파없는 전기요 캠핑 심플블랙그레이 미니싱글",
+    "price": "42,900원",
+    "badge": "62% 할인",
+    "points": [
+      "EMF 저감 탄소매트 전기요",
+      "미니싱글 사이즈, 1인용 침대에 맞춤",
+      "캠핑에도 쓰는 카본 전기요"
+    ],
+    "review": "전기요는 전자파와 온도 조절이 고민거리입니다. EMF를 줄인 탄소매트 방식에 미니싱글이라 1인용 침대나 캠핑 매트 위에 딱 맞습니다.",
+    "targetAudience": "1인용 전기요를 찾는 분, 캠핑용 난방을 준비하는 분",
+    "affiliateUrl": "https://naver.me/F5sl2ZWb",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20241028_240/1730095964249IYOgi_JPEG/64228769335911225_887665719.jpg",
+    "clicks": 0,
+    "createdAt": 1793458800000
+  },
+  {
+    "id": "prod-41",
+    "category": "냉난방·공기",
+    "brand": "미니어처몰",
+    "title": "온열데스크매트 키보드 히팅 데스크 발열 책상 사무실 데스크패드 온열매트 온열장패드",
+    "price": "25,200원",
+    "badge": "50% 할인",
+    "points": [
+      "책상 전체를 데우는 온열 데스크매트",
+      "키보드·마우스를 올려 두고 사용",
+      "사무실 책상용 온열 장패드"
+    ],
+    "review": "손이 시려 일이 안 잡히는 겨울 사무실에서 체감이 큰 아이템입니다. 키보드와 마우스를 올려 둔 채로 책상 면을 데우는 방식이라 별도 조작이 없습니다.",
+    "targetAudience": "겨울 사무실에서 손이 시린 분, 재택 책상이 찬 분",
+    "affiliateUrl": "https://naver.me/GCJp4FCV",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20251113_31/1763037109620TDYUq_JPEG/97170086816780274_1683306818.jpg",
+    "clicks": 0,
+    "createdAt": 1792854000000
+  },
+  {
+    "id": "prod-42",
+    "category": "냉난방·공기",
+    "brand": "미니어처몰",
+    "title": "온열장패드 마우스패드 키보드 마우스 테이블 마우스온열패드 발열 온열 장패드 데스크 온열매트",
+    "price": "18,100원",
+    "badge": "50% 할인",
+    "points": [
+      "마우스패드형 온열 장패드",
+      "키보드·마우스 작업 공간에 맞춘 크기",
+      "책상 위 발열 패드로 사용"
+    ],
+    "review": "데스크매트가 부담스러우면 마우스패드 크기부터 시작하면 됩니다. 손이 닿는 면적만 데우는 방식이라 좁은 책상에도 부담이 없습니다.",
+    "targetAudience": "책상이 좁은 분, 손목 아래만 따뜻하게 하고 싶은 분",
+    "affiliateUrl": "https://naver.me/FCZ0TQOt",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20251020_145/1760968553360LKhKw_JPEG/6925627168604899_702614252.jpg",
+    "clicks": 0,
+    "createdAt": 1792854000000
+  },
+  {
+    "id": "prod-43",
+    "category": "리빙·수면",
+    "brand": "도토리우체국",
+    "title": "우사기 슬리퍼 치이카와 먼작귀 하치와레 쿠션 따뜻한 털슬리퍼 양털 실내 층간소음",
+    "price": "21,900원",
+    "badge": "30% 할인",
+    "points": [
+      "치이카와·먼작귀 캐릭터 털슬리퍼",
+      "양털 쿠션형으로 실내에서 신는 슬리퍼",
+      "층간소음이 적은 부드러운 밑창"
+    ],
+    "review": "겨울 실내화는 발이 시리지 않는 게 우선입니다. 양털 쿠션형이라 발을 감싸 주고, 밑창이 부드러워 아래집 층간소음 걱정도 덜합니다.",
+    "targetAudience": "겨울 실내화를 찾는 분, 캐릭터 굿즈를 좋아하는 분",
+    "affiliateUrl": "https://naver.me/GGGbpLD0",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260917_48/1789637427788xynin_JPEG/36629243981612817_1528755231.jpeg",
+    "clicks": 0,
+    "createdAt": 1792767600000
+  },
+  {
+    "id": "prod-44",
+    "category": "차량·디지털",
+    "brand": "럭스mall",
+    "title": "[전차종] 럭스블레이드 PRO 실리콘 발수코팅 고성능 와이퍼 국산차 수입차 호환 01/350mm",
+    "price": "26,280원",
+    "badge": "32% 할인",
+    "points": [
+      "실리콘 발수코팅 와이퍼, 전차종 호환",
+      "국산차·수입차 모두 쓸 수 있는 규격",
+      "350mm 규격의 고성능 블레이드"
+    ],
+    "review": "장마철 와이퍼는 소리와 밀착력이 전부입니다. 실리콘 발수코팅 블레이드는 유리에 물을 밀어내는 쪽이라, 기존 와이퍼가 자국을 남기는 분께 권할 만합니다.",
+    "targetAudience": "와이퍼 교체 시기를 놓친 분, 발수 코팅을 따로 하기 번거로운 분",
+    "affiliateUrl": "https://naver.me/GuC1WH6D",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20250529_237/1748502674923lHujN_JPEG/42329045722885005_684299819.jpg",
+    "clicks": 0,
+    "createdAt": 1792767600000
+  },
+  {
+    "id": "prod-45",
+    "category": "리빙·수면",
+    "brand": "도토리우체국",
+    "title": "치이카와 고기 만두 먹어요 인형 우사기 하치와레 모몽가",
+    "price": "35,800원",
+    "badge": "30% 할인",
+    "points": [
+      "치이카와 고기만두 인형",
+      "우사기·하치와레·모몽가 캐릭터",
+      "선물용으로도 쓰는 봉제 인형"
+    ],
+    "review": "캐릭터 인형은 사이즈보다 표정이 중요합니다. 고기만두를 먹는 컨셉의 치이카와 인형이라 책상이나 소파에 두고 보는 재미가 있습니다.",
+    "targetAudience": "치이카와 팬, 캐릭터 인형을 선물하려는 분",
+    "affiliateUrl": "https://naver.me/G5kYsAwv",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261005_235/1791168671713OLm1K_JPEG/125301574850490410_1837010894.jpeg",
+    "clicks": 0,
+    "createdAt": 1792508400000
+  },
+  {
+    "id": "prod-46",
+    "category": "리빙·수면",
+    "brand": "굿스마일컴퍼니 by PW",
+    "title": "[예약] 넨도로이드 시사 l 먼작귀 치이카와",
+    "price": "53,100원",
+    "badge": "큐레이션 픽",
+    "points": [
+      "먼작귀 치이카와 넨도로이드 시사",
+      "굿스마일컴퍼니 정품 라인",
+      "예약 판매 상품이라 일정 확인 필요"
+    ],
+    "review": "넨도로이드는 예약 시점을 놓치면 구하기 어려운 피규어입니다. 이 상품은 예약 판매라 발송 일정을 확인하고 주문해야 하니, 페이지에서 일정을 먼저 보시길 권합니다.",
+    "targetAudience": "넨도로이드를 모으는 분, 먼작귀 굿즈를 찾는 분",
+    "affiliateUrl": "https://naver.me/5nhgE1g1",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261013_208/1791855272321vbPaK_JPEG/125988100472985406_602642763.jpg",
+    "clicks": 0,
+    "createdAt": 1792508400000
+  },
+  {
+    "id": "prod-47",
+    "category": "리빙·수면",
+    "brand": "레토",
+    "title": "레토 접이식 캠핑웨건 카트 백도어 오픈형",
+    "price": "62,800원",
+    "badge": "21% 할인",
+    "points": [
+      "백도어가 열리는 접이식 캠핑웨건",
+      "대형 카트로 짐을 한 번에 옮김",
+      "접어서 트렁크에 넣는 구조"
+    ],
+    "review": "캠핑웨건은 짐을 싣고 빼는 동선이 편해야 합니다. 백도어가 열리는 오픈형이라 무거운 박스를 앞에서 꺼낼 수 있어, 세팅이 잦은 캠퍼에게 유리합니다.",
+    "targetAudience": "차박·캠핑을 자주 가는 분, 장보기 짐이 많은 분",
+    "affiliateUrl": "https://naver.me/G0pLYoaG",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20240624_102/1719212020370lMlVx_JPEG/981791891819245_1735409914.jpg",
+    "clicks": 0,
+    "createdAt": 1792335600000
+  },
+  {
+    "id": "prod-48",
+    "category": "리빙·수면",
+    "brand": "빼다 스포츠용품",
+    "title": "빼다 귀여운 토끼한마리 극세사 이불 집순이 입는 롱 후드 캠핑 전신 대형 담요",
+    "price": "11,000원",
+    "badge": "35% 할인",
+    "points": [
+      "입는 롱 후드형 극세사 담요",
+      "전신을 덮는 대형 사이즈",
+      "캠핑·집에서 쓰는 담요형 후드"
+    ],
+    "review": "집에서 담요를 두르고 다니면 자꾸 흘러내립니다. 입는 후드형이라 손이 자유롭고, 대형 사이즈라 소파에 앉아 전신을 덮기 좋습니다.",
+    "targetAudience": "집에서 따뜻하게 지내는 시간이 긴 분, 캠핑용 담요를 찾는 분",
+    "affiliateUrl": "https://naver.me/GtYAP8h9",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20211216_215/1639641295252zXR72_JPEG/40777123071032131_588461801.jpg",
+    "clicks": 0,
+    "createdAt": 1792335600000
+  },
+  {
+    "id": "prod-49",
+    "category": "냉난방·공기",
+    "brand": "듀플렉스몰",
+    "title": "듀플렉스 이지클린 복합식 가습기 6L DP-AG60WH",
+    "price": "59,800원",
+    "badge": "57% 할인",
+    "points": [
+      "6L 복합식 가습기",
+      "이지클린 구조로 세척이 쉬운 구성",
+      "듀플렉스 가전 라인의 가습기"
+    ],
+    "review": "복합식은 가열과 초음파의 장점을 섞은 방식입니다. 6L면 밤새 켜 두기 넉넉하고, 이지클린을 내세운 만큼 세척 부담을 줄인 모델입니다.",
+    "targetAudience": "밤새 가습이 필요한 분, 가습기 세척이 번거로웠던 분",
+    "affiliateUrl": "https://naver.me/GUTqMLsi",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20241029_140/1730163445057CYJqr_JPEG/14618805826627247_516603747.jpg",
+    "clicks": 0,
+    "createdAt": 1792249200000
+  },
+  {
+    "id": "prod-50",
+    "category": "식품·간식",
+    "brand": "청년차농원",
+    "title": "호박팥차 물 붓기만 하면 땀 빠지는 빼는 카페인 없는 차 임산부 늙은 호박팥차 TEA효능",
+    "price": "12,900원",
+    "badge": "78% 할인",
+    "points": [
+      "물만 부으면 되는 늙은 호박팥차",
+      "카페인 없는 차로 임산부도 마실 수 있는 구성",
+      "붓기 관리용으로 찾는 국산 차"
+    ],
+    "review": "물 마시는 습관을 못 잡겠다면 차로 바꾸는 것도 방법입니다. 카페인이 없고 물만 부으면 되는 타입이라, 하루 물량을 채우려는 분께 무난합니다.",
+    "targetAudience": "붓기가 신경 쓰이는 분, 카페인 없는 차를 찾는 분",
+    "affiliateUrl": "https://naver.me/5l23L8h1",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20241129_158/1732880707864XWgFL_JPEG/14953488915876553_1459565514.jpg",
+    "clicks": 0,
+    "createdAt": 1792249200000
+  },
+  {
+    "id": "prod-51",
+    "category": "주방·조리",
+    "brand": "스핀몰",
+    "title": "Bear 올스텐 미니 계란찜기 에그 쿠커 달걀삶는 기계 1단 타이머 고구마 호빵",
+    "price": "31,800원",
+    "badge": "41% 할인",
+    "points": [
+      "올스텐 미니 계란찜기",
+      "타이머가 달린 1단 에그쿠커",
+      "고구마·호빵까지 찌는 조리 구성"
+    ],
+    "review": "아침에 달걀 하나 삶는 데 냄비를 꺼내는 게 일입니다. 타이머가 붙은 1단 계란찜기라 반숙·완숙을 맞춰 두고 다른 일을 하기 좋습니다.",
+    "targetAudience": "아침에 달걀을 자주 먹는 분, 1인 가구 간단 조리 도구가 필요한 분",
+    "affiliateUrl": "https://naver.me/FjmWpTmi",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260716_248/1784184245175Ke7tH_JPEG/2948032020731760_1667080700.jpg",
+    "clicks": 0,
+    "createdAt": 1792249200000
+  },
+  {
+    "id": "prod-52",
+    "category": "리빙·수면",
+    "brand": "덕질메이트",
+    "title": "뉴 먼작귀 치이카와 미니 파우치 입체 화장품 소품 캐릭터 굿즈",
+    "price": "6,900원",
+    "badge": "19% 할인",
+    "points": [
+      "먼작귀 치이카와 미니 파우치",
+      "입체형 화장품·소품 파우치",
+      "캐릭터 굿즈로 쓰는 소형 구성"
+    ],
+    "review": "가방 안 소품을 하나로 묶어 두면 찾는 시간이 줄어듭니다. 입체형 미니 파우치라 화장품이나 이어폰을 담아 두기 좋습니다.",
+    "targetAudience": "가방 정리를 하고 싶은 분, 치이카와 굿즈를 모으는 분",
+    "affiliateUrl": "https://naver.me/5o0zn2tG",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260806_132/1786001625520AY5eM_JPEG/2334762408006043_2072252863.jpg",
+    "clicks": 0,
+    "createdAt": 1792162800000
+  },
+  {
+    "id": "prod-53",
+    "category": "냉난방·공기",
+    "brand": "뜨숨 DESOOM",
+    "title": "뜨숨 1인용 전기매트 싱글 전기장판 캠핑 탄소매트 카본 전기요 차콜",
+    "price": "45,900원",
+    "badge": "54% 할인",
+    "points": [
+      "1인용 탄소매트 전기장판",
+      "싱글 사이즈, 캠핑에도 쓰는 카본 전기요",
+      "차콜 컬러의 심플한 디자인"
+    ],
+    "review": "전기장판은 1인용이 오히려 관리가 쉽습니다. 싱글 사이즈에 탄소매트 방식이라 침대 한쪽만 데우고, 캠핑 매트 위에 펴도 무리 없습니다.",
+    "targetAudience": "1인 가구, 캠핑용 전기매트를 찾는 분",
+    "affiliateUrl": "https://naver.me/xD8XHBlO",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261123_300/1795427953837SkdHK_PNG/1464417889664590_79683357.png",
+    "clicks": 0,
+    "createdAt": 1792162800000
+  },
+  {
+    "id": "prod-54",
+    "category": "청소·세탁",
+    "brand": "본앤메이드",
+    "title": "본앤메이드 브리즈케어 휴대용 신발살균건조기 P300Pro 3세대 싱글팩 1켤레, 크림화이트",
+    "price": "119,000원",
+    "badge": "20% 할인",
+    "points": [
+      "휴대용 신발 살균·건조기 3세대 모델",
+      "한 켤레씩 넣는 싱글팩 구성",
+      "크림화이트 컬러의 소형 디자인"
+    ],
+    "review": "비 온 날 신발은 하루로는 안 마릅니다. 살균과 건조를 함께 하는 휴대용이라, 운동화를 번갈아 신는 분께 특히 유용합니다.",
+    "targetAudience": "운동화를 매일 신는 분, 장마철 신발 냄새가 신경 쓰이는 분",
+    "affiliateUrl": "https://naver.me/xRgDeNNg",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260906_3/1788689824811d8B2e_PNG/122822649533682672_1261900144.png",
+    "clicks": 0,
+    "createdAt": 1792162800000
+  },
+  {
+    "id": "prod-55",
+    "category": "청소·세탁",
+    "brand": "보만코리아",
+    "title": "보만 살균 25초 퀵 터보 핸디형 스팀다리미 2in1 브러쉬 화이트",
+    "price": "49,000원",
+    "badge": "30% 할인",
+    "points": [
+      "25초 만에 예열하는 핸디형 스팀다리미",
+      "2in1 브러쉬 구성",
+      "살균 스팀을 내세운 보만 모델"
+    ],
+    "review": "핸디형 스팀다리미는 예열 시간이 짧아야 결국 손이 갑니다. 25초 예열이라 외출 전 한 벌에 바로 쓰기 좋습니다.",
+    "targetAudience": "출근 전 셔츠를 빠르게 정리하는 분, 여행용 다리미가 필요한 분",
+    "affiliateUrl": "https://naver.me/xuFXNP7a",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260205_9/1770259995033YfQgM_JPEG/104392842178253908_2017838210.jpg",
+    "clicks": 0,
+    "createdAt": 1791644400000
+  },
+  {
+    "id": "prod-56",
+    "category": "뷰티·헬스",
+    "brand": "필립스",
+    "title": "[12/10 예약배송]필립스 면도기 S3000 전기면도기 S3243/12+NT1650/16",
+    "price": "74,000원",
+    "badge": "63% 할인",
+    "points": [
+      "필립스 S3000 전기면도기 S3243/12",
+      "NT1650/16 구성 포함 세트",
+      "예약배송 상품이라 배송일 확인 필요"
+    ],
+    "review": "면도기는 날과 헤드가 소모품이라 세트 구성이 실속 있습니다. 이 상품은 예약배송이라 페이지에서 발송 일정을 먼저 확인하시길 권합니다.",
+    "targetAudience": "전기면도기를 처음 사는 분, 필립스 면도기를 교체하려는 분",
+    "affiliateUrl": "https://naver.me/GDQf6aUe",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20250418_298/1744960149705XKOVD_JPEG/24899296547726833_1681094580.jpg",
+    "clicks": 0,
+    "createdAt": 1791471600000
+  },
+  {
+    "id": "prod-57",
+    "category": "청소·세탁",
+    "brand": "풀라스",
+    "title": "풀라스 프리미엄 보풀제거기 세탁소 업소용",
+    "price": "40,890원",
+    "badge": "45% 할인",
+    "points": [
+      "프리미엄 보풀제거기",
+      "세탁소·업소용으로 쓰는 모델",
+      "니트·코트 보풀 정리에 특화"
+    ],
+    "review": "보풀제거기는 힘이 약하면 같은 자리를 여러 번 오가게 됩니다. 업소용을 내세운 모델이라 두꺼운 니트나 코트처럼 보풀이 많은 옷에 맞습니다.",
+    "targetAudience": "니트·코트 보풀이 고민인 분, 옷 관리 도구를 제대로 갖추려는 분",
+    "affiliateUrl": "https://naver.me/FnsdkYMJ",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261029_70/1793244328929piC8T_JPEG/127419553857751547_1142496116.jpg",
+    "clicks": 0,
+    "createdAt": 1791471600000
+  },
+  {
+    "id": "prod-58",
+    "category": "청소·세탁",
+    "brand": "홈앤아트 스토어",
+    "title": "홈앤아트 퓨어 스팀청소기 AMS-200",
+    "price": "164,000원",
+    "badge": "23% 할인",
+    "points": [
+      "퓨어 스팀청소기 AMS-200",
+      "물때·기름때를 스팀으로 처리",
+      "주방·욕실 청소용 가정용 모델"
+    ],
+    "review": "주방 기름때와 욕실 물때는 세제보다 스팀이 빠를 때가 많습니다. 가정용 스팀청소기로, 손이 잘 안 가는 틈새 청소에 쓰기 좋습니다.",
+    "targetAudience": "주방·욕실 청소에 시간이 오래 걸리는 분, 세제 사용을 줄이고 싶은 분",
+    "affiliateUrl": "https://naver.me/xON1qifH",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260507_118/1778081562437oXdHm_JPEG/4243966240139022_1496328575.jpg",
+    "clicks": 0,
+    "createdAt": 1791298800000
+  },
+  {
+    "id": "prod-59",
+    "category": "주방·조리",
+    "brand": "보아르샵",
+    "title": "보아르 혼요 멀티쿠커 분리형 전기 샤브샤브 전골 냄비 포트 쿠커",
+    "price": "54,800원",
+    "badge": "큐레이션 픽",
+    "points": [
+      "분리형 멀티쿠커",
+      "샤브샤브·전골용 전기 냄비로 사용",
+      "포트 쿠커로도 쓰는 다용도 구성"
+    ],
+    "review": "1~2인 가구는 냄비를 여러 개 두기 어렵습니다. 분리형이라 씻기 편하고, 샤브샤브나 전골을 테이블에서 바로 끓일 수 있습니다.",
+    "targetAudience": "1~2인 가구, 집에서 전골·샤브샤브를 자주 해 먹는 분",
+    "affiliateUrl": "https://naver.me/xVRDL7Ku",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20221205_121/16702193785617ho7W_JPEG/71355162257913578_1436530611.jpg",
+    "clicks": 0,
+    "createdAt": 1791212400000
+  },
+  {
+    "id": "prod-60",
+    "category": "뷰티·헬스",
+    "brand": "미라클뮤즈",
+    "title": "미라클뮤즈아하바하메디크림 [약국보습 재생기미미백 착색색소침착스티바a 멜라논멜라토닌멜라토닝]",
+    "price": "28,900원",
+    "badge": "81% 할인",
+    "points": [
+      "약국 보습 라인의 메디크림",
+      "기미·미백, 착색·색소침착 고민을 겨냥",
+      "28,900원으로 내려온 구성"
+    ],
+    "review": "색소침착 크림은 성분과 사용 기간이 함께 가야 합니다. 이 제품은 보습·미백 계열을 앞세운 크림이라, 자극 부담을 줄이며 꾸준히 쓰려는 분께 맞습니다.",
+    "targetAudience": "잡티·색소침착이 고민인 분, 약국 보습 크림을 찾는 분",
+    "affiliateUrl": "https://naver.me/5c868RQG",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20240910_209/1725933555363hwA9h_JPEG/60066400658776356_98057.jpg",
+    "clicks": 0,
+    "createdAt": 1791212400000
+  },
+  {
+    "id": "prod-61",
+    "category": "리빙·수면",
+    "brand": "헤트라스",
+    "title": "헤트라스 프리미엄 대용량 디퓨저 500mlx3개 선물세트 실내방향제",
+    "price": "25,800원",
+    "badge": "51% 할인",
+    "points": [
+      "500ml 3개 구성 프리미엄 디퓨저",
+      "실내 방향제 선물세트",
+      "대용량이라 오래 쓰는 구성"
+    ],
+    "review": "디퓨저는 500ml면 두 달 이상 버티는 경우가 많습니다. 3개 세트라 방마다 나눠 두거나 선물로 나누기 좋습니다.",
+    "targetAudience": "집 냄새 관리가 필요한 분, 집들이 선물을 찾는 분",
+    "affiliateUrl": "https://naver.me/FBMXdAbU",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260108_293/1767851278752jlc72_JPEG/47437196183963075_158421702.jpg",
+    "clicks": 0,
+    "createdAt": 1791126000000
+  },
+  {
+    "id": "prod-62",
+    "category": "리빙·수면",
+    "brand": "슬립앤슬립",
+    "title": "슬립앤슬립 아이유 깊은잠 베개 S+면 베개커버 1P",
+    "price": "95,000원",
+    "badge": "49% 할인",
+    "points": [
+      "아이유 깊은잠 베개 S+면 베개커버 1P",
+      "수면 베개로 쓰는 기능성 구성",
+      "커버 포함이라 바로 사용 가능"
+    ],
+    "review": "베개는 목을 어떻게 받치느냐로 다음 날 컨디션이 갈립니다. 깊은잠을 내세운 수면 베개에 커버까지 포함이라, 베개를 바꿀 때 같이 시작하기 좋습니다.",
+    "targetAudience": "목·어깨가 뻐근해 베개를 바꾸려는 분, 수면 자세가 불편한 분",
+    "affiliateUrl": "https://naver.me/FetRayw5",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261023_28/1792727756074wc0XD_PNG/86841979017614900_147614256.png",
+    "clicks": 0,
+    "createdAt": 1791039600000
+  },
+  {
+    "id": "prod-63",
+    "category": "차량·디지털",
+    "brand": "애플 공식 브랜드스토어",
+    "title": "애플 에어팟 5 (무선 충전 케이스 모델) MKFT4KH/A",
+    "price": "229,000원",
+    "badge": "큐레이션 픽",
+    "points": [
+      "애플 에어팟 5 무선 충전 케이스 모델",
+      "애플 공식 브랜드스토어 판매",
+      "MKFT4KH/A 정품 모델명"
+    ],
+    "review": "에어팟은 정품 경로가 중요한 제품입니다. 애플 공식 브랜드스토어에서 파는 모델명 MKFT4KH/A 구성이라, 무선 충전 케이스까지 포함된 기본형입니다.",
+    "targetAudience": "아이폰과 함께 쓸 무선 이어폰을 찾는 분, 에어팟을 새로 사려는 분",
+    "affiliateUrl": "https://naver.me/FG3xbMEv",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260910_293/1788998241235GHmjz_PNG/AirPods_5_Wireless_Charging_Case_01.png",
+    "clicks": 0,
+    "createdAt": 1790953200000
+  },
+  {
+    "id": "prod-64",
+    "category": "뷰티·헬스",
+    "brand": "morea life",
+    "title": "모레아 온열안대 무선 C타입 눈찜질 냉온 안구 아이마스크 수면",
+    "price": "36,800원",
+    "badge": "38% 할인",
+    "points": [
+      "무선 C타입 온열안대",
+      "냉온 겸용 눈찜질 구성",
+      "수면용 아이마스크로도 사용"
+    ],
+    "review": "눈이 뻑뻑한 날 온찜질만 한 게 없습니다. 무선 C타입 충전식이라 선 없이 쓰고, 냉온 겸용이라 컨디션에 따라 골라 쓸 수 있습니다.",
+    "targetAudience": "모니터를 오래 보는 분, 잠들기 전 눈을 데우는 분",
+    "affiliateUrl": "https://naver.me/x2YQUpow",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261113_212/1794570845455XaJ9p_PNG/40676017696967734_1344916759.png",
+    "clicks": 0,
+    "createdAt": 1790953200000
+  },
+  {
+    "id": "prod-65",
+    "category": "뷰티·헬스",
+    "brand": "잇퓨 it:fu",
+    "title": "[60만Pick 요철 결크림] 율무 나이아신아마이드 순율 크림 좁쌀 약국 50ml, 1개",
+    "price": "24,900원",
+    "badge": "29% 할인",
+    "points": [
+      "율무·나이아신아마이드 결크림 50ml",
+      "좁쌀·요철 피부 고민을 겨냥한 구성",
+      "약국 채널에서 찾는 크림 라인"
+    ],
+    "review": "좁쌀과 요철은 각질보다 결 관리가 먼저라는 얘기가 많습니다. 나이아신아마이드를 앞세운 결크림이라, 피부결을 정돈하려는 분께 맞습니다.",
+    "targetAudience": "이마·볼 좁쌀이 고민인 분, 결을 정돈하는 크림을 찾는 분",
+    "affiliateUrl": "https://naver.me/5jXTYMXU",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261002_219/1790935860881QXEvk_PNG/9082365668055102_289216813.png",
+    "clicks": 0,
+    "createdAt": 1790607600000
+  },
+  {
+    "id": "prod-66",
+    "category": "차량·디지털",
+    "brand": "THECLASS 더 클래스",
+    "title": "더클래스 클린앤코트 자동차 실내 세정 가죽 플라스틱 보호 코팅제 500ml, 2개",
+    "price": "46,600원",
+    "badge": "10% 할인",
+    "points": [
+      "자동차 실내 세정·보호 코팅제 500ml 2개",
+      "가죽·플라스틱 표면 관리용",
+      "더클래스 클린앤코트 라인"
+    ],
+    "review": "차 실내는 가죽과 플라스틱이 섞여 있어 관리제를 따로 사게 됩니다. 세정과 코팅을 함께 하는 타입이라, 한 번 닦고 마무리까지 가려는 분께 맞습니다.",
+    "targetAudience": "차 실내를 직접 관리하는 분, 가죽 시트 때가 신경 쓰이는 분",
+    "affiliateUrl": "https://naver.me/5CCYatra",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260409_200/1775726031689IiAD8_JPEG/109858954669986243_1115039079.jpg",
+    "clicks": 0,
+    "createdAt": 1790521200000
+  },
+  {
+    "id": "prod-67",
+    "category": "청소·세탁",
+    "brand": "블루밍비데",
+    "title": "[강소라 PICK] 블루밍 방수 자동 안심세척 스텐레스노즐 필터가 필요없는 비데 IPX500APLUS",
+    "price": "169,000원",
+    "badge": "23% 할인",
+    "points": [
+      "방수 대응 자동 안심세척 비데",
+      "스텐레스 노즐에 필터가 필요 없는 구조",
+      "IPX500APLUS 모델"
+    ],
+    "review": "비데는 필터 교체와 노즐 청소가 관리 포인트입니다. 필터가 필요 없는 스텐 노즐 구성이라, 관리 부담을 줄이려는 분께 실용적입니다.",
+    "targetAudience": "비데를 새로 설치하려는 분, 필터 교체가 번거로웠던 분",
+    "affiliateUrl": "https://naver.me/FyAIiyom",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20250623_49/17506588378564p8m6_JPEG/6641554991634265_1213546501.jpg",
+    "clicks": 0,
+    "createdAt": 1790521200000
+  },
+  {
+    "id": "prod-68",
+    "category": "주방·조리",
+    "brand": "싸코 SSAKO",
+    "title": "각인텀블러 손이들어가는 락앤락 머그컵 뚜껑있는 손잡이텀블러 스탠컵 대용량",
+    "price": "20,500원",
+    "badge": "큐레이션 픽",
+    "points": [
+      "손이 들어가는 락앤락 머그컵",
+      "뚜껑이 있는 손잡이 텀블러",
+      "대용량 스탠컵으로 쓰는 구성"
+    ],
+    "review": "설거지할 때 손이 들어가느냐가 텀블러의 실사용을 가릅니다. 손이 들어가는 넓은 입구에 뚜껑까지 있는 구성이라 사무실 컵으로 쓰기 좋습니다.",
+    "targetAudience": "사무실 컵을 바꾸려는 분, 각인 선물을 찾는 분",
+    "affiliateUrl": "https://naver.me/xiLzM0WT",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20230905_191/16938993900970TxuR_JPEG/4825507953927150_166566014.jpg",
+    "clicks": 0,
+    "createdAt": 1790521200000
+  },
+  {
+    "id": "prod-69",
+    "category": "리빙·수면",
+    "brand": "하루의공간",
+    "title": "하루의공간 comfy 주방 매트 규조토 발매트 빨아쓰는 욕실 현관 블루, 45x180cm",
+    "price": "31,900원",
+    "badge": "20% 할인",
+    "points": [
+      "규조토 발매트 45x180cm 주방형",
+      "빨아 쓰는 구조의 욕실·현관 겸용",
+      "블루 컬러의 comfy 라인"
+    ],
+    "review": "주방 매트는 물기와 미끄럼이 핵심입니다. 규조토 소재에 180cm 길이라 싱크대 앞을 길게 덮고, 빨아 쓰는 구조라 관리 부담도 적습니다.",
+    "targetAudience": "주방 싱크대 앞 매트가 필요한 분, 욕실·현관 매트를 함께 바꾸려는 분",
+    "affiliateUrl": "https://naver.me/xxokkyKe",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20251128_51/1764312676971IBK0y_PNG/93403848178964978_1997203181.png",
+    "clicks": 0,
+    "createdAt": 1790434800000
+  },
+  {
+    "id": "prod-70",
+    "category": "뷰티·헬스",
+    "brand": "닥터웰",
+    "title": "닥터웰 종아리 공기압 마사지기 발 장화 안마기 에어웨이브 DR-5180 (블랙)본체+다리",
+    "price": "139,000원",
+    "badge": "30% 할인",
+    "points": [
+      "공기압 방식 종아리 마사지기",
+      "발 장화 형태로 종아리·발을 감싸 압박",
+      "DR-5180 본체+다리 구성"
+    ],
+    "review": "서서 일하거나 오래 걸은 날 종아리는 붓기 마련입니다. 장화형 공기압 마사지기는 종아리와 발을 함께 감싸 주는 방식이라, 집에서 다리 관리를 하려는 분께 맞습니다.",
+    "targetAudience": "서서 일하는 분, 하루 끝에 다리가 붓는 분",
+    "affiliateUrl": "https://naver.me/GJZzudmH",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260605_100/1780623264573YCyTB_JPEG/56848238422797607_812880746.jpg",
+    "clicks": 0,
+    "createdAt": 1790434800000
+  },
+  {
+    "id": "prod-71",
+    "category": "냉난방·공기",
+    "brand": "다원스토어",
+    "title": "루메나 듀얼 무선 가습기 휴대용 무소음 사무실 탁상용 캠핑 가습기 MIST ON S",
+    "price": "55,900원",
+    "badge": "26% 할인",
+    "points": [
+      "듀얼 무선 가습기 MIST ON S",
+      "무소음으로 사무실·탁상에서 사용",
+      "캠핑에도 들고 가는 휴대용 구성"
+    ],
+    "review": "책상 위 가습기는 소리가 작아야 오래 켜 둡니다. 무선 듀얼 모델이라 사무실 책상이나 캠핑 테이블에 옮겨 두고 쓰기 좋습니다.",
+    "targetAudience": "사무실 책상이 건조한 분, 캠핑용 가습기를 찾는 분",
+    "affiliateUrl": "https://naver.me/5hokx4DS",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261015_146/1792047962609hkzCR_PNG/60064798729182622_1484261498.png",
+    "clicks": 0,
+    "createdAt": 1790262000000
+  },
+  {
+    "id": "prod-72",
+    "category": "뷰티·헬스",
+    "brand": "오아스토어",
+    "title": "오아 클린이스윙 전동칫솔 LCD 좌우 회전 음파 무선 스마트 디지털 미세모 진동칫솔",
+    "price": "37,800원",
+    "badge": "5% 할인",
+    "points": [
+      "LCD가 달린 전동칫솔",
+      "좌우 회전과 음파를 함께 쓰는 방식",
+      "무선 충전식 미세모 구성"
+    ],
+    "review": "전동칫솔은 압박과 회전 방식이 관리 결과를 가릅니다. 좌우 회전에 음파를 더한 모델이라, 손으로 닦을 때 놓치는 치아 사이를 보완하려는 분께 맞습니다.",
+    "targetAudience": "전동칫솔을 처음 쓰는 분, 잇몸 관리가 필요한 분",
+    "affiliateUrl": "https://naver.me/xF4bKHVG",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260728_268/1785216467936PF4Sk_PNG/31786017914346754_301103049.png",
+    "clicks": 0,
+    "createdAt": 1785423600000
+  },
+  {
+    "id": "prod-73",
+    "category": "주방·조리",
+    "brand": "다룸 스토어",
+    "title": "다룸 음식물 처리기 가정용 분쇄기 건조기 분쇄건조형 음식물처리기",
+    "price": "270,500원",
+    "badge": "55% 할인",
+    "points": [
+      "분쇄·건조 겸용 음식물처리기",
+      "가정용으로 쓰는 분쇄건조형 모델",
+      "음식물 부피와 냄새를 함께 줄이는 구성"
+    ],
+    "review": "음식물처리기는 결국 얼마나 자주 비우느냐가 관건입니다. 분쇄와 건조를 함께 처리하는 타입이라 부피를 줄여 배출 주기를 늘릴 수 있습니다.",
+    "targetAudience": "음식물 쓰레기 배출이 잦은 3~4인 가구, 주방 냄새를 줄이려는 분",
+    "affiliateUrl": "https://naver.me/Faeoo3ac",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20261202_294/1796191080463vD5rl_JPEG/59105169603722988_1989356866.jpg",
+    "clicks": 0,
+    "createdAt": 1785337200000
+  },
+  {
+    "id": "prod-74",
+    "category": "차량·디지털",
+    "brand": "벤딕트 공식몰",
+    "title": "벤딕트 차량용 청소기 무선 에어건 자동차 휴대용 진공 미니 실내 핸디 더스트픽",
+    "price": "49,900원",
+    "badge": "58% 할인",
+    "points": [
+      "무선 차량용 청소기 겸 에어건",
+      "휴대용 진공으로 차 실내 먼지 청소",
+      "미니 핸디형 더스트픽 구성"
+    ],
+    "review": "차 안 먼지는 틈새에 쌓입니다. 진공과 에어건을 함께 쓰는 휴대용이라, 시트 아래는 흡입하고 송풍구는 바람으로 털어내는 식으로 쓰기 좋습니다.",
+    "targetAudience": "차량 실내를 스스로 청소하는 분, 세차 후 마무리 도구가 필요한 분",
+    "affiliateUrl": "https://naver.me/GzdRR7NU",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20250711_279/1752194958524Xuech_JPEG/72819887541534607_1709386944.jpg",
+    "clicks": 0,
+    "createdAt": 1785337200000
+  },
+  {
+    "id": "prod-75",
+    "category": "주방·조리",
+    "brand": "브리타 공식몰",
+    "title": "브리타 정수기 리켈리 2.2L 화이트+기본필터 1입",
+    "price": "25,900원",
+    "badge": "13% 할인",
+    "points": [
+      "브리타 정수기 리켈리 2.2L",
+      "화이트 본체에 기본필터 1입 포함",
+      "냉장고에 넣는 소형 정수기"
+    ],
+    "review": "생수를 사다 두는 게 번거롭다면 정수기가 낫습니다. 2.2L는 냉장고 문에 넣기 좋은 크기이고, 기본필터가 포함돼 바로 쓸 수 있습니다.",
+    "targetAudience": "생수 구매를 줄이려는 1~2인 가구, 냉장고형 정수기를 찾는 분",
+    "affiliateUrl": "https://naver.me/G8fBh87t",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260714_107/1784009424651E1gqi_JPEG/66700110771460820_316943255.jpg",
+    "clicks": 0,
+    "createdAt": 1785250800000
+  },
+  {
+    "id": "prod-76",
+    "category": "리빙·수면",
+    "brand": "에치와이",
+    "title": "야쿠르트 유산균 옐로우 보냉백",
+    "price": "49,000원",
+    "badge": "큐레이션 픽",
+    "points": [
+      "야쿠르트 유산균 옐로우 보냉백",
+      "에치와이 정품 보냉백",
+      "장보기·피크닉에 쓰는 보냉 가방"
+    ],
+    "review": "보냉백은 세워 두면 쓰임이 많습니다. 우유나 유제품을 사 올 때, 피크닉 갈 때처럼 냉장이 필요한 순간에 바로 꺼내 쓸 수 있습니다.",
+    "targetAudience": "장보기 보냉 가방이 필요한 분, 야쿠르트 굿즈를 모으는 분",
+    "affiliateUrl": "https://naver.me/xbKyjqNi",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20240826_94/1724635857430SfJ1U_JPEG/53018348072015801_1468276052.jpg",
+    "clicks": 0,
+    "createdAt": 1785250800000
+  },
+  {
+    "id": "prod-77",
+    "category": "주방·조리",
+    "brand": "리빙스토리",
+    "title": "네오플램 스텐 304 보온 보냉 텀블러 900ml",
+    "price": "19,900원",
+    "badge": "31% 할인",
+    "points": [
+      "스텐 304 보온·보냉 텀블러 900ml",
+      "대용량이라 물을 자주 채우지 않아도 됨",
+      "네오플램 스텐 텀블러"
+    ],
+    "review": "물을 자주 채우기 어려운 자리엔 대용량이 답입니다. 900ml 스텐 304 텀블러라 보온·보냉이 오래가고, 사무실 책상에 두고 하루 물량을 채우기 좋습니다.",
+    "targetAudience": "물을 자주 마시려는 분, 사무실 대용량 텀블러를 찾는 분",
+    "affiliateUrl": "https://naver.me/xjYaUy3c",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20250617_106/1750134892598XYHnE_JPEG/84267741702093143_486662903.jpg",
+    "clicks": 0,
+    "createdAt": 1785250800000
+  },
+  {
+    "id": "prod-78",
+    "category": "냉난방·공기",
+    "brand": "오아스토어",
+    "title": "오아 아이스볼트맥스 휴대용 선풍기 미니 급속 냉각 BLDC 핸디 핸드 손풍기",
+    "price": "37,800원",
+    "badge": "큐레이션 픽",
+    "points": [
+      "BLDC 모터의 휴대용 선풍기",
+      "급속 냉각을 내세운 핸디 손풍기",
+      "미니 사이즈로 가방에 넣어 휴대"
+    ],
+    "review": "여름 야외에서 손풍기는 풍량과 소음이 갈립니다. BLDC 모터에 급속 냉각을 더한 모델이라 통학·출퇴근길에 들고 다니기 좋습니다.",
+    "targetAudience": "대중교통 통학·출퇴근이 더운 분, 야외 행사가 잦은 분",
+    "affiliateUrl": "https://naver.me/xM54PzKv",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20250407_257/1744003600761WQuvc_JPEG/30860453855039440_1874612243.jpg",
+    "clicks": 0,
+    "createdAt": 1785078000000
+  },
+  {
+    "id": "prod-79",
+    "category": "냉난방·공기",
+    "brand": "한경희 가전 판매처",
+    "title": "한경희 13L 제습기 원룸 가정용 저소음 베란다 습기제거",
+    "price": "164,000원",
+    "badge": "34% 할인",
+    "points": [
+      "13L 제습기, 원룸·가정용",
+      "저소음 설계로 베란다·거실에서 사용",
+      "습기 제거를 목적으로 한 대용량 모델"
+    ],
+    "review": "제습기는 물통 크기와 소음이 실사용을 좌우합니다. 13L는 장마철 원룸이나 베란다 습기를 다루기 넉넉한 용량이고, 저소음을 내세운 모델입니다.",
+    "targetAudience": "장마철 습기·곰팡이가 고민인 분, 베란다 빨래가 마르지 않는 집",
+    "affiliateUrl": "https://naver.me/GqfZkc85",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20250701_212/1751357038275gNN6w_JPEG/5930097406423406_589566578.jpg",
+    "clicks": 0,
+    "createdAt": 1784818800000
+  },
+  {
+    "id": "prod-80",
+    "category": "냉난방·공기",
+    "brand": "알리사 Alissa",
+    "title": "알리사 100단 아이스터보 MAX 휴대용 선풍기 냉각 에어컨 손 선풍기 손풍기 미니 핸디",
+    "price": "28,390원",
+    "badge": "28% 할인",
+    "points": [
+      "100단까지 조절하는 휴대용 선풍기",
+      "냉각 기능을 더한 손풍기",
+      "미니 핸디형 아이스터보 MAX"
+    ],
+    "review": "손풍기는 단수가 세밀해야 취향에 맞게 쓰게 됩니다. 100단 조절에 냉각 기능까지 붙은 모델이라, 더위를 오래 느끼는 분께 체감이 큽니다.",
+    "targetAudience": "여름 외출이 잦은 분, 냉각 손풍기를 찾는 분",
+    "affiliateUrl": "https://naver.me/xUZpOMRP",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260922_71/1790058303002aDIoF_JPEG/40955189144002444_160666789.jpg",
+    "clicks": 0,
+    "createdAt": 1784732400000
+  },
+  {
+    "id": "prod-81",
+    "category": "리빙·수면",
+    "brand": "동원PNG",
+    "title": "세인트스코트 자외선차단 암막 우양산",
+    "price": "18,900원",
+    "badge": "32% 할인",
+    "points": [
+      "자외선 차단 암막 우양산",
+      "비 오는 날에도 쓰는 겸용 양산",
+      "18,900원대의 부담 없는 구성"
+    ],
+    "review": "여름 햇빛은 우산 하나로 체감이 크게 달라집니다. 자외선 차단에 암막까지 더한 양산이라, 통학·출퇴근길에 들고 다니기 좋습니다.",
+    "targetAudience": "여름 햇빛이 강한 곳을 자주 걷는 분, 양산을 처음 사는 분",
+    "affiliateUrl": "https://naver.me/x8kOVUoT",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20250113_161/1736749637266Bdik8_JPEG/82180848030208430_976619703.jpg",
+    "clicks": 0,
+    "createdAt": 1784732400000
+  },
+  {
+    "id": "prod-82",
+    "category": "리빙·수면",
+    "brand": "빙그레 본사직영몰",
+    "title": "빙그레 바나나맛우유 쿨러백 보냉백",
+    "price": "20,000원",
+    "badge": "5% 할인",
+    "points": [
+      "빙그레 바나나맛우유 쿨러백",
+      "보냉 기능의 캐릭터 굿즈",
+      "장보기·나들이용 보냉백"
+    ],
+    "review": "우유를 사 오는 길이 길다면 보냉백이 필요합니다. 바나나맛우유 디자인의 쿨러백이라 실용과 재미를 같이 가져가기 좋습니다.",
+    "targetAudience": "장보기 보냉이 필요한 분, 빙그레 굿즈를 좋아하는 분",
+    "affiliateUrl": "https://naver.me/FbVjiqv1",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260720_176/1784526019769Lz1f1_PNG/1785575254512939_341537686.png",
+    "clicks": 0,
+    "createdAt": 1784646000000
+  },
+  {
+    "id": "prod-83",
+    "category": "냉난방·공기",
+    "brand": "주식회사 리튬포어스",
+    "title": "[SET] 카카오프렌즈 아이스 쿨링 넥쿨러 넥밴드 넥스카프 1+1 세트",
+    "price": "19,900원",
+    "badge": "34% 할인",
+    "points": [
+      "카카오프렌즈 아이스 넥쿨러 1+1 세트",
+      "넥밴드·넥스카프 형태의 쿨링 아이템",
+      "두 개 구성이라 교체·가족용으로"
+    ],
+    "review": "야외에서 목을 식히는 것만으로 더위 체감이 달라집니다. 아이스 쿨링 넥쿨러 1+1 세트라 한 개는 쓰고 한 개는 교체용으로 돌리기 좋습니다.",
+    "targetAudience": "야외 활동이 많은 분, 여름철 목 부위 더위가 심한 분",
+    "affiliateUrl": "https://naver.me/GntMCUDI",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260331_272/1774946525983FX6NC_JPEG/64827889905053124_1128637197.jpg",
+    "clicks": 0,
+    "createdAt": 1784646000000
+  },
+  {
+    "id": "prod-84",
+    "category": "리빙·수면",
+    "brand": "바자르",
+    "title": "[네이버단독] 바자르 이불 냉감 썸머빌리지 먼지없는 양면 여름 차렵이불 SS",
+    "price": "34,900원",
+    "badge": "49% 할인",
+    "points": [
+      "SS 사이즈 냉감 양면 차렵이불",
+      "먼지 없는 구조를 내세운 여름 이불",
+      "바자르 네이버단독 상품"
+    ],
+    "review": "여름 이불은 냉감 소재라야 덮고 잘 수 있습니다. 양면으로 쓸 수 있는 SS 차렵이불이라 더운 밤에도 덮개 없이 쓰기 좋습니다.",
+    "targetAudience": "에어컨 없이 여름밤을 나는 분, 여름 이불을 새로 사려는 분",
+    "affiliateUrl": "https://naver.me/FAAHBsuc",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260619_83/178185594361241L52_PNG/67378715417965046_863200167.png",
+    "clicks": 0,
+    "createdAt": 1784646000000
+  },
+  {
+    "id": "prod-85",
+    "category": "차량·디지털",
+    "brand": "주연테크",
+    "title": "주연테크 V27FX FHD 100Hz 컴퓨터 모니터 프리싱크 68~69cm(27인치), 무결점",
+    "price": "129,000원",
+    "badge": "48% 할인",
+    "points": [
+      "FHD 100Hz 27인치 모니터",
+      "프리싱크 지원, 무결점 정책",
+      "주연테크 V27FX 모델"
+    ],
+    "review": "모니터는 주사율이 문서·영상 체감을 가릅니다. FHD 100Hz에 프리싱크까지 지원하는 27인치라, 사무·영상 겸용으로 무난합니다.",
+    "targetAudience": "모니터를 새로 사는 분, 27인치 사무용을 찾는 분",
+    "affiliateUrl": "https://naver.me/xeFoDCCe",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20230627_29/1687845917844KJwHu_JPEG/38532361870099864_621229770.jpg",
+    "clicks": 0,
+    "createdAt": 1784559600000
+  },
+  {
+    "id": "prod-86",
+    "category": "차량·디지털",
+    "brand": "Bullsone공식몰",
+    "title": "[불스원] 쿨링핏 간편 설치 접이식 우산형 차량 햇빛가리개 앞유리창",
+    "price": "21,000원",
+    "badge": "58% 할인",
+    "points": [
+      "우산형 접이식 차량 햇빛가리개",
+      "앞유리창에 간편하게 설치",
+      "불스원 쿨링핏 라인"
+    ],
+    "review": "여름 차 안 온도는 가리개 하나로 크게 달라집니다. 우산처럼 펴서 앞유리에 거는 방식이라 매일 설치·철거가 간편합니다.",
+    "targetAudience": "야외 주차가 잦은 분, 차 안 온도가 고민인 분",
+    "affiliateUrl": "https://naver.me/xNp5ktb4",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260605_212/1780626900350J2qV8_JPEG/114380098842725993_618445660.jpg",
+    "clicks": 0,
+    "createdAt": 1784559600000
+  },
+  {
+    "id": "prod-87",
+    "category": "리빙·수면",
+    "brand": "HC STORE",
+    "title": "삼정 전기 모기채 파리채 전자 회전 C타입 충전식 건전지형",
+    "price": "14,900원",
+    "badge": "8% 할인",
+    "points": [
+      "전기 모기채 겸 파리채",
+      "C타입 충전식 또는 건전지형 선택 구성",
+      "회전형 전자 방식"
+    ],
+    "review": "여름밤 모기 한 마리에 잠을 설치곤 합니다. 충전식으로 쓰는 전기 모기채라, 창문을 열어 두는 집에서 하나 두면 든든합니다.",
+    "targetAudience": "여름철 벌레가 많은 집, 캠핑·차박을 다니는 분",
+    "affiliateUrl": "https://naver.me/x2YqU85e",
+    "isSampleUrl": false,
+    "imageUrl": "https://shop-phinf.pstatic.net/20260701_97/1782874536832ES7ac_PNG/2580245962603232_1742373564.png",
+    "clicks": 0,
+    "createdAt": 1784473200000
+  }
+];
 
     // 애플리케이션 전역 상태
     let products = [];
@@ -1281,7 +2905,7 @@
     }
 
     function confirmResetSampleData() {
-      showConfirmToast('등록된 내용을 모두 초기 샘플 데이터 6개로 되돌리시겠습니까?', () => {
+      showConfirmToast('등록된 내용을 모두 기본 데이터 87개로 되돌리시겠습니까?', () => {
         products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
         saveProducts();
         resetProductForm();
