@@ -53,3 +53,12 @@
 - alertdialog `확인` 좌표 = css (1050, 622). `발급 링크 관리 가기` = (870,622)
 - 확인 후 버튼이 `링크 복사`로 바뀜. 다음 상품 좌표는 그대로.
 - 수집은 `/affiliate/products-link?persist=true` 에서 fiber walk (products 배열: name, storeName, discountedSalePrice, salePrice, shortenUrl, image)
+
+## 빌드·배포 결과 (20차)
+- products.json 735 → **775** (신규 40, 중복 0). 발급 링크 관리 총계 735 → **775** 교차검증.
+- STORAGE_KEY v19 → **v20**.
+- build_lol → build → build_hot → build_gift → build_living 실행 결과
+  - index 775개 · lol-pick 775개 · gift-picker **769개**(729→) · hot-deals **107개**(104→) · living-test 재생성(warm58/clean58/food34/mood66/sleep29)
+- 라이브 확인: https://sweet-cucumber.github.io/shoping-connect/index.html → v20, "총 775개의 추천 상품", 신규 40건 전부 반영(index/gift/lol 40·40·40, hot 3, living 10)
+- 커밋 **abb1799** → main 푸시(bf3301a..abb1799)
+- 남은 목표: 1,000개까지 **225개**
