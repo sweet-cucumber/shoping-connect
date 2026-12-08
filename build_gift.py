@@ -8,21 +8,26 @@ def parse_price(pstr):
 
 def classify_gift_tags(name, cat):
     tags = []
-    if any(k in name for k in ["치이카와","우사기","인형","액막이","변색","코털","마사지","트릭","모몽가"]):
-        tags.append("funny")
-    if any(k in name for k in ["향수","퍼퓸","디퓨저","핸드크림","립밤","크림","세럼","로션","쿠션","마스크팩","선크림"]):
-        tags.append("beauty")
-    if any(k in name for k in ["초콜릿","쿠키","감귤","귤","과메기","한우","커피","텀블러","술잔","위스키","언더락","과자","두유"]):
-        tags.append("food")
-    if any(k in name for k in ["무드등","가습기","이불","탄소매트","담요","슬리퍼","화분","다육","트리","거울","수건"]):
-        tags.append("living")
-    if any(k in name for k in ["키보드","마우스","거치대","그립톡","스피커","보조배터리","충전","모니터","에어팟"]):
-        tags.append("tech")
+    # 💕 남친/여친
+    if any(k in name for k in ["향수","퍼퓸","디퓨저","핸드크림","립밤","크림","세럼","쿠션","무드등","거울","초콜릿","쿠키","와인","위스키","언더락","인형","에어팟","그립톡","모자","가방","백팩"]):
+        tags.append("lover")
+    # 👯 찐친
+    if any(k in name for k in ["술잔","변색","언더락","치이카와","우사기","모몽가","인형","가습기","무드등","텀블러","보조배터리","마라탕","닭꼬치","곱창","과메기","초콜릿","쿠키","스피커","마사지건","안마기"]):
+        tags.append("friend")
+    # 💐 부모님
+    if any(k in name for k in ["한우","감귤","귤","사과","장어","연어","홍게","곰탕","유산균","영양제","마사지건","안마기","탄소매트","전기매트","이불","가습기","공기청정","화분","다육","선인장","프라이팬","냄비","신발살균"]):
+        tags.append("parents")
+    # 🏡 남편/부인
+    if any(k in name for k in ["에어프라이어","청소기","탄소매트","차렵이불","이불","매트리스","마사지건","안마기","가습기","스킨","로션","크림","세럼","모니터","키보드","마우스","한우","족발","술잔","위스키","커피","도마"]):
+        tags.append("spouse")
+    # 💼 회사 동료
+    if any(k in name for k in ["텀블러","가습기","핸드크림","립밤","디퓨저","커피","쿠키","초콜릿","거치대","충전","그립톡","마우스","키보드","스피커","마사지"]):
+        tags.append("coworker")
+    # 😈 웬수 (킹받거나 뼈 때리는 템)
+    if any(k in name for k in ["코털","액막이","탈모","보풀제거기","주방세제","세제","악력기","치이카와","변색","마라탕","과메기","계란","구운란","양말","슬리퍼","에기","지그"]):
+        tags.append("enemy")
     if not tags:
-        if "뷰티" in cat or "미용" in cat: tags.append("beauty")
-        elif "식품" in cat: tags.append("food")
-        elif "디지털" in cat: tags.append("tech")
-        else: tags.append("living")
+        tags.append("friend")
     return tags
 
 gift_items = []
@@ -95,11 +100,12 @@ html = f"""<!DOCTYPE html>
           <div class="text-xs font-bold text-emerald-300 mb-1.5">2. 누구한테 줄 선물?</div>
           <div id="tagBtns" class="flex flex-wrap gap-1.5">
             <button data-t="all" class="t-btn chip-active px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">전체 추천</button>
-            <button data-t="living" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">🏠 자취생·감성</button>
-            <button data-t="beauty" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">💄 뷰티·향기</button>
-            <button data-t="food" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">🍷 간식·술잔</button>
-            <button data-t="funny" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">🤡 킹받는·유니크</button>
-            <button data-t="tech" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">💻 데스크·테크</button>
+            <button data-t="lover" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">💕 남친/여친</button>
+            <button data-t="friend" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">👯 찐친</button>
+            <button data-t="parents" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">💐 부모님</button>
+            <button data-t="spouse" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">🏡 남편/부인</button>
+            <button data-t="coworker" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">💼 회사 동료</button>
+            <button data-t="enemy" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">😈 웬수</button>
           </div>
         </div>
       </div>
