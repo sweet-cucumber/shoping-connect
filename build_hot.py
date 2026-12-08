@@ -132,10 +132,24 @@ def build():
   <script>
   (function(){{
     try {{
-      var NS = "sweet-cucumber-shoping-v1";
+      try {{
+      var qp = new URLSearchParams(location.search);
+      if (qp.get("me") === "1") {{
+        localStorage.setItem("sc_ignore_me", "1");
+        var t = document.createElement("div");
+        t.textContent = "✅ 내 기기 방문·클릭 집계 제외 완료!";
+        t.style.cssText = "position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#03c75a;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.25)";
+        document.body.appendChild(t);
+        setTimeout(function(){{ t.remove(); }}, 3500);
+      }} else if (qp.get("me") === "0") {{
+        localStorage.removeItem("sc_ignore_me");
+      }}
+      if (localStorage.getItem("sc_ignore_me") === "1") return;
+    }} catch (e) {{}}
+    var NS = "sweet-cucumber-shoping-v1";
       var BASE = "https://abacus.jasoncameron.dev/hit/" + NS + "/";
       var kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-      function ping(k) {{ fetch(BASE + k, {{ mode: "cors", keepalive: true }}).catch(function(){{}}); }}
+      function ping(k) {{ fetch(BASE + k, {{ mode: "no-cors", keepalive: true }}).catch(function(){{}}); }}
       if (!sessionStorage.getItem("sc_pv_hot_deals_" + kst)) {{
         sessionStorage.setItem("sc_pv_hot_deals_" + kst, "1");
         ping("total_views");
@@ -147,13 +161,19 @@ def build():
         localStorage.setItem("sc_uv_v1", "1");
         ping("unique_visitors");
       }}
-      document.addEventListener("click", function(e) {{
-        var a = e.target && e.target.closest ? e.target.closest("a") : null;
-        if (a && a.href && a.href.indexOf("naver.me") !== -1) {{
-          ping("product_clicks");
-          ping("clicks_" + kst);
-        }}
-      }}, true);
+      var _lastNaverHit = 0;
+    function _hitNaver(e) {{
+      var a = e.target && e.target.closest ? e.target.closest("a") : null;
+      if (a && a.href && a.href.indexOf("naver.me") !== -1) {{
+        var now = Date.now();
+        if (now - _lastNaverHit < 700) return;
+        _lastNaverHit = now;
+        ping("product_clicks");
+        ping("clicks_" + kst);
+      }}
+    }}
+    document.addEventListener("pointerdown", _hitNaver, true);
+    document.addEventListener("click", _hitNaver, true);
     }} catch (e) {{}}
   }})();
   </script>

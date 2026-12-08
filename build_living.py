@@ -307,15 +307,32 @@ html = f"""<!DOCTYPE html>
 
     const NS = "sweet-cucumber-shoping-v1";
     const todayStr = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-    function hit(k) {{ fetch(`https://abacus.jasoncameron.dev/hit/${{NS}}/${{k}}`).catch(() => {{}}); }}
-    function trackClick() {{ hit("product_clicks"); hit(`clicks_${{todayStr}}`); }}
-    hit("total_views");
-    hit("views_living_test");
-    hit(`day_${{todayStr}}`);
-    hit(`day_${{todayStr}}_living_test`);
-    if (!localStorage.getItem("bs_uv_counted")) {{
-      localStorage.setItem("bs_uv_counted", "1");
-      hit("unique_visitors");
+    const _qp = new URLSearchParams(location.search);
+    if (_qp.get("me") === "1") {{ localStorage.setItem("sc_ignore_me", "1"); }}
+    else if (_qp.get("me") === "0") {{ localStorage.removeItem("sc_ignore_me"); }}
+    const _isMe = localStorage.getItem("sc_ignore_me") === "1";
+    function hit(k) {{ if (_isMe) return; fetch(`https://abacus.jasoncameron.dev/hit/${{NS}}/${{k}}`, {{ mode: "no-cors", keepalive: true }}).catch(() => {{}}); }}
+    let _lastLivHit = 0;
+    function trackClick() {{
+      const now = Date.now();
+      if (now - _lastLivHit < 700) return;
+      _lastLivHit = now;
+      hit("product_clicks");
+      hit(`clicks_${{todayStr}}`);
+    }}
+    document.addEventListener("pointerdown", (e) => {{
+      const a = e.target && e.target.closest ? e.target.closest("a") : null;
+      if (a && a.href && a.href.indexOf("naver.me") !== -1) trackClick();
+    }}, true);
+    if (!_isMe) {{
+      hit("total_views");
+      hit("views_living_test");
+      hit(`day_${{todayStr}}`);
+      hit(`day_${{todayStr}}_living_test`);
+      if (!localStorage.getItem("sc_uv_v1")) {{
+        localStorage.setItem("sc_uv_v1", "1");
+        hit("unique_visitors");
+      }}
     }}
   </script>
 </body>
