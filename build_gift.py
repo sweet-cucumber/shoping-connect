@@ -23,6 +23,9 @@ def classify_gift_tags(name, cat):
     # 💼 회사 동료
     if any(k in name for k in ["텀블러","가습기","핸드크림","립밤","디퓨저","커피","쿠키","초콜릿","거치대","충전","그립톡","마우스","키보드","스피커","마사지"]):
         tags.append("coworker")
+    # 🧸 아들/딸
+    if any(k in name for k in ["치이카와","우사기","모몽가","인형","초콜릿","쿠키","과자","텀블러","무드등","백팩","가방","모자","양말","슬리퍼","에어팟","그립톡","스피커","키보드","마우스","보조배터리","감귤","귤"]):
+        tags.append("kids")
     # 😈 웬수 (킹받거나 뼈 때리는 템)
     if any(k in name for k in ["코털","액막이","탈모","보풀제거기","주방세제","세제","악력기","치이카와","변색","마라탕","과메기","계란","구운란","양말","슬리퍼","에기","지그"]):
         tags.append("enemy")
@@ -125,6 +128,7 @@ html = f"""<!DOCTYPE html>
             <button data-t="lover" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">💕 남친/여친</button>
             <button data-t="friend" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">👯 찐친</button>
             <button data-t="parents" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">💐 부모님</button>
+            <button data-t="kids" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">🧸 아들/딸</button>
             <button data-t="spouse" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">🏡 남편/부인</button>
             <button data-t="coworker" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">💼 회사 동료</button>
             <button data-t="enemy" class="t-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/80 text-xs">😈 웬수</button>
