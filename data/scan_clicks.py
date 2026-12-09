@@ -22,7 +22,7 @@ WINDOW = 11.5
 _MEM = []  # budget.json 을 못 쓰는 환경(CI)용 메모리 예약 목록
 
 # 배포 검증 때 발생한 테스트 클릭(analytics app.py TEST_OFFSETS 와 동일하게 차감)
-TEST_OFFSETS = {"1086": 2, "34": 1, "1061": 1}
+TEST_OFFSETS = {"1086": 2, "34": 1, "1061": 1, "9": 1}
 
 
 def take(n):
