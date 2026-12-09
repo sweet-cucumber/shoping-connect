@@ -121,6 +121,57 @@ NEW = {
     1134: ('etc', 'stationery'),    # 12색 색연필
     1135: ('usagi', 'stationery'),  # 스티커 60장
     1136: ('chiikawa', 'doll'),     # 우산 피규어 정품
+    # ── 3차 +50 (2026.12.09) ──
+    1137: ('chiikawa', 'doll'),
+    1138: ('hachiware', 'doll'),
+    1139: ('hachiware', 'doll'),
+    1140: ('etc', 'doll'),
+    1141: ('usagi', 'doll'),
+    1142: ('usagi', 'doll'),
+    1143: ('usagi', 'doll'),
+    1144: ('etc', 'doll'),
+    1145: ('etc', 'stationery'),
+    1146: ('usagi', 'doll'),
+    1147: ('chiikawa', 'key'),
+    1148: ('chiikawa', 'key'),
+    1149: ('hachiware', 'key'),
+    1150: ('hachiware', 'key'),
+    1151: ('chiikawa', 'key'),
+    1152: ('hachiware', 'key'),
+    1153: ('hachiware', 'key'),
+    1154: ('chiikawa', 'key'),
+    1155: ('chiikawa', 'key'),
+    1156: ('hachiware', 'key'),
+    1157: ('hachiware', 'key'),
+    1158: ('etc', 'key'),
+    1159: ('usagi', 'key'),
+    1160: ('usagi', 'key'),
+    1161: ('usagi', 'key'),
+    1162: ('hachiware', 'stationery'),
+    1163: ('hachiware', 'stationery'),
+    1164: ('etc', 'stationery'),
+    1165: ('hachiware', 'stationery'),
+    1166: ('usagi', 'stationery'),
+    1167: ('chiikawa', 'stationery'),
+    1168: ('chiikawa', 'stationery'),
+    1169: ('chiikawa', 'stationery'),
+    1170: ('etc', 'home'),
+    1171: ('etc', 'home'),
+    1172: ('hachiware', 'home'),
+    1173: ('hachiware', 'home'),
+    1174: ('etc', 'stationery'),
+    1175: ('hachiware', 'home'),
+    1176: ('hachiware', 'home'),
+    1177: ('etc', 'home'),
+    1178: ('chiikawa', 'home'),
+    1179: ('chiikawa', 'home'),
+    1180: ('chiikawa', 'home'),
+    1181: ('hachiware', 'home'),
+    1182: ('usagi', 'home'),
+    1183: ('etc', 'home'),
+    1184: ('chiikawa', 'home'),
+    1185: ('hachiware', 'home'),
+    1186: ('usagi', 'home'),
 }
 
 
@@ -224,7 +275,7 @@ def build():
       <div>
         <div class="text-[11px] font-extrabold text-pink-600">MINI GAME · 5초 완결</div>
         <div class="text-sm font-bold mt-0.5">🕹️ 치이카와 인형뽑기</div>
-        <div class="text-[11px] text-zinc-600 mt-0.5">집게로 굿즈 뽑고 바로 구경하기 — 릴스용 한 판</div>
+        <div class="text-[11px] text-zinc-600 mt-0.5">집게로 오늘의 굿즈 뽑아보기</div>
       </div>
       <span class="shrink-0 px-3 py-2 rounded-xl bg-white text-pink-600 text-[11px] font-extrabold border border-pink-200">뽑기 →</span>
     </a>

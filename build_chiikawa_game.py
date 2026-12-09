@@ -430,7 +430,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="legend">
       <span>🎯 원하는 굿즈 앞에</span>
       <span>👇 뽑기 한 번</span>
-      <span>🎲 42개 중 11개 진열</span>
+      <span>🎲 42개 중 6개 진열</span>
     </div>
     <a class="all-link" href="./chiikawa.html">🐹 치이카와 42개 전체 보기 →</a>
     <p class="disclaimer">
@@ -488,7 +488,9 @@ TEMPLATE = r"""<!DOCTYPE html>
   var shareBtn = document.getElementById('shareBtn');
 
   var COLS = [0.145, 0.388, 0.632, 0.86];
-  var ROWS = [0.315, 0.545, 0.775];
+  var ROWS = [0.775];
+  // 바닥 진열 자리(좌→우). 마지막 자리는 배출구와 겹치지 않게 0.72에서 멈춘다.
+  var FLOOR_SLOTS = [0.10, 0.225, 0.35, 0.475, 0.60, 0.72];
 
   var W = 320, GH = 300, chuteRatio = 0.86;
   var mode = 'sweep';           // sweep | aim | travel | hold
@@ -599,30 +601,27 @@ TEMPLATE = r"""<!DOCTYPE html>
       prizeLayer.appendChild(cap);
     }
 
-    var pool = shuffle(ITEMS.slice()).slice(0, 11);
-    var base = clamp(W * 0.196, 46, 78);
-    var k = 0;
-    for (var r = 0; r < 3; r++){
-      for (var c = 0; c < 4; c++){
-        if (r === 2 && c === 3) continue;   // 배출구 자리는 비워 둔다
-        var it = pool[k++];
-        if (!it) break;
-        var size = Math.round(base * (r === 2 ? 1.06 : (r === 1 ? 1 : 0.93)));
-        var lp = COLS[c] * 100 + (Math.random() * 3.2 - 1.6);
-        var tp = ROWS[r] * 100 + (Math.random() * 2.4 - 1.2);
-        var el = document.createElement('div');
-        el.className = 'prize';
-        el.dataset.i = it.i;
-        el.style.width = size + 'px';
-        el.style.height = size + 'px';
-        el.style.left = lp.toFixed(2) + '%';
-        el.style.top = tp.toFixed(2) + '%';
-        el.style.zIndex = String(3 + r);
-        el.style.setProperty('--r', (Math.random() * 10 - 5).toFixed(1) + 'deg');
-        el.innerHTML = '<div class="pwrap"><img alt="' + esc(it.n) + '" src="' + esc(it.g) + '" loading="lazy" decoding="async"></div>';
-        prizeLayer.appendChild(el);
-        prizes.push({ el: el, item: it, row: r, size: size, cx: lp / 100 * W, cy: tp / 100 * GH });
-      }
+    // 기계 바닥에만 6개를 좌우로 엇갈려 진열 (배출구 오른쪽 자리는 비워 둔다)
+    var pool = shuffle(ITEMS.slice()).slice(0, 6);
+    var base = clamp(W * 0.152, 40, 60);
+    for (var k = 0; k < FLOOR_SLOTS.length; k++){
+      var it = pool[k];
+      if (!it) break;
+      var size = Math.round(base * (k % 2 === 0 ? 1.06 : 0.98));
+      var lp = FLOOR_SLOTS[k] * 100 + (Math.random() * 1.6 - 0.8);
+      var tp = (76.4 + (k % 2 === 0 ? 0.9 : -1.4) + (Math.random() * 1.0 - 0.5));
+      var el = document.createElement('div');
+      el.className = 'prize';
+      el.dataset.i = it.i;
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.left = lp.toFixed(2) + '%';
+      el.style.top = tp.toFixed(2) + '%';
+      el.style.zIndex = String(3 + (k % 2));
+      el.style.setProperty('--r', (Math.random() * 10 - 5).toFixed(1) + 'deg');
+      el.innerHTML = '<div class="pwrap"><img alt="' + esc(it.n) + '" src="' + esc(it.g) + '" loading="lazy" decoding="async"></div>';
+      prizeLayer.appendChild(el);
+      prizes.push({ el: el, item: it, row: 2, size: size, cx: lp / 100 * W, cy: tp / 100 * GH });
     }
   }
 
@@ -634,7 +633,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     for (var i = 0; i < prizes.length; i++){
       var p = prizes[i];
       if (p.el.classList.contains('gone')) continue;
-      var d = Math.abs(p.cx - cx) + (p.row === 0 ? 40 : (p.row === 1 ? 14 : 0));
+      var d = Math.abs(p.cx - cx);
       if (d < bd){ bd = d; best = p; }
     }
     return best;
