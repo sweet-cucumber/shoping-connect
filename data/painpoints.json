@@ -1,7 +1,7 @@
 {
  "schema": 3,
- "generated_at": "2026-12-09 20:58:53",
- "generated_label": "12월 9일 20:58",
+ "generated_at": "2026-12-10 07:04:16",
+ "generated_label": "12월 10일 7:04",
  "live": true,
  "total_items": 588,
  "categories": [
@@ -825,6 +825,17 @@
          "clicks": 0
         },
         {
+         "i": 50,
+         "n": "Bear 올스텐 미니 계란찜기 에그 쿠커 달걀삶는 기계 1단 타이머 고구마 호빵",
+         "s": "스핀몰",
+         "p": "31,800",
+         "o": "54,000",
+         "rate": 41,
+         "g": "https://shop-phinf.pstatic.net/20260716_248/1784184245175Ke7tH_JPEG/2948032020731760_1667080700.jpg",
+         "u": "https://naver.me/FjmWpTmi",
+         "clicks": 1
+        },
+        {
          "i": 1043,
          "n": "락앤락 하드앤라이트 프라이팬, 28cm, 1개",
          "s": "락앤락",
@@ -844,17 +855,6 @@
          "rate": 63,
          "g": "https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/327302894873232-86d2d6cd-e12f-4e51-8859-fbacb51eb457.jpg",
          "u": "https://link.coupang.com/a/jkbMHvh7T2",
-         "clicks": 0
-        },
-        {
-         "i": 50,
-         "n": "Bear 올스텐 미니 계란찜기 에그 쿠커 달걀삶는 기계 1단 타이머 고구마 호빵",
-         "s": "스핀몰",
-         "p": "31,800",
-         "o": "54,000",
-         "rate": 41,
-         "g": "https://shop-phinf.pstatic.net/20260716_248/1784184245175Ke7tH_JPEG/2948032020731760_1667080700.jpg",
-         "u": "https://naver.me/FjmWpTmi",
          "clicks": 0
         },
         {
@@ -1512,8 +1512,8 @@
    "title": "책상·집이 어지러워요",
    "sub": "넘치는 케이블, 갈 곳 없는 잡동사니",
    "why": "'넣을 자리'를 먼저 만들면 정리는 그다음에 저절로 됩니다.",
-   "score": 134.4,
-   "signals": 42,
+   "score": 131.2,
+   "signals": 41,
    "people_key": "need_messy",
    "groups": [
     {
@@ -4191,8 +4191,8 @@
    "title": "소음 때문에 집중이 안 돼요",
    "sub": "윗집 발소리, 옆방 통화 소리",
    "why": "소리는 '막는 것'과 '덮는 것' 두 갈래로 나눠 접근하면 답이 빨리 나옵니다.",
-   "score": 99.6,
-   "signals": 38,
+   "score": 102.8,
+   "signals": 39,
    "people_key": "need_noise",
    "groups": [
     {
@@ -4553,8 +4553,8 @@
    "title": "잠이 잘 안 와요",
    "sub": "누워서 뒤척이는 새벽 두 시",
    "why": "빛·소리·온도를 하나씩 막으면 잠드는 시간이 앞당겨집니다.",
-   "score": 97.6,
-   "signals": 36,
+   "score": 94.4,
+   "signals": 35,
    "people_key": "need_sleep",
    "groups": [
     {
@@ -5452,7 +5452,7 @@
    "title": "목·어깨·손목이 뻐근해요",
    "sub": "하루 종일 앉아 있어 굳은 몸",
    "why": "굳은 곳을 풀어 주는 도구 하나면 매일 10분이 달라집니다.",
-   "score": 91.8,
+   "score": 94.0,
    "signals": 50,
    "people_key": "need_ache",
    "groups": [
@@ -6076,7 +6076,7 @@
    "title": "차 안이 불편해요",
    "sub": "시동 걸 때마다 올라오는 퀴퀴함",
    "why": "냄새는 발생원 청소 + 환기, 먼지는 흡입, 마무리는 은은한 방향으로 잡습니다.",
-   "score": 75.0,
+   "score": 79.4,
    "signals": 31,
    "people_key": "need_car",
    "groups": [
