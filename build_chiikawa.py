@@ -32,7 +32,7 @@ LEGACY = {
     563: ('chiikawa', 'home'),
 }
 
-# 신규 쿠팡 파트너스 상품(인덱스 → 캐릭터/종류) 36개
+# 신규 쿠팡 파트너스 상품(인덱스 → 캐릭터/종류) 36개 + 2차 50개(1087~1136)
 NEW = {
     1051: ('chiikawa', 'doll'),      # 카메라 라이트 피규어
     1052: ('chiikawa', 'doll'),      # 인어섬 세이렌 피규어 세트
@@ -70,6 +70,57 @@ NEW = {
     1084: ('hachiware', 'home'),      # 무드등
     1085: ('etc', 'home'),            # 점보컵
     1086: ('hachiware', 'home'),      # 블루투스 스피커
+    # ── 2차 +50 (2026.12.09) ──
+    1087: ('etc', 'key'),           # 모몽가 인형 키링 꼬리
+    1088: ('etc', 'key'),           # 베이비 릴패스 동전지갑 파우치 인형(카니)
+    1089: ('etc', 'stationery'),    # 모몽가 스티커 54pcs
+    1090: ('chiikawa', 'home'),     # 중목양말
+    1091: ('etc', 'home'),          # 모몽가 데스크 장패드
+    1092: ('etc', 'doll'),          # 모몽가 인형 10cm
+    1093: ('etc', 'home'),          # 모몽가 무드등 LED
+    1094: ('etc', 'key'),           # 3단콤보 아크릴 키링(모몬가)
+    1095: ('chiikawa', 'home'),     # 맥세이프 카드지갑
+    1096: ('etc', 'doll'),          # 모몽가 대형 봉제 인형 쿠션 68cm
+    1097: ('etc', 'key'),           # 미니소 곰돌이 마스코트 인형 키링
+    1098: ('chiikawa', 'key'),      # 스트링 에코백
+    1099: ('chiikawa', 'key'),      # 자석 키링 + 스티커 100장
+    1100: ('etc', 'doll'),          # GOYES 대형 봉제 인형 30cm
+    1101: ('chiikawa', 'key'),      # 햄스터 날다람쥐 봉제 인형 키링
+    1102: ('etc', 'key'),           # 로지도이 먼작귀 인형 키링
+    1103: ('etc', 'doll'),          # GOYES 봉제 인형 30cm 네이비
+    1104: ('chiikawa', 'key'),      # 인형 가방 키링 11cm 우비
+    1105: ('chiikawa', 'doll'),     # GOYES 긴 베개 대형 봉제 인형
+    1106: ('chiikawa', 'key'),      # 차이첸 극장판 귀염 키링
+    1107: ('hachiware', 'doll'),    # 보들보들 16cm 인형
+    1108: ('usagi', 'doll'),        # 우사치 롱쿠션
+    1109: ('etc', 'key'),           # 우비 인형 키링
+    1110: ('chiikawa', 'key'),      # 정품 인형키링 미니 가방고리
+    1111: ('etc', 'key'),           # 스트레스볼 인형키링
+    1112: ('etc', 'stationery'),    # 뜯어만들기
+    1113: ('etc', 'stationery'),    # 다꾸 스티커 101매
+    1114: ('etc', 'stationery'),    # Jtem 방수 스티커 75장
+    1115: ('etc', 'stationery'),    # 대용량 밴드 100매
+    1116: ('etc', 'stationery'),    # 다꾸 스티커 세트
+    1117: ('etc', 'stationery'),    # 심리테스트
+    1118: ('etc', 'key'),           # 꾸잉 키보드 키캡 키링
+    1119: ('chiikawa', 'stationery'),  # 전사 스티커 2장
+    1120: ('etc', 'stationery'),    # 씰스티커북
+    1121: ('etc', 'stationery'),    # 종이접기
+    1122: ('etc', 'stationery'),    # 목표달성 스티커 미니북
+    1123: ('etc', 'home'),          # 차량용 장식 세트 6종
+    1124: ('etc', 'doll'),          # 차이첸 미니어처 7종
+    1125: ('chiikawa', 'doll'),     # 말랑이 70g
+    1126: ('chiikawa', 'stationery'),  # 백장 낙서스티커
+    1127: ('etc', 'home'),          # 세라믹 스프볼
+    1128: ('hachiware', 'doll'),    # 대형 쿠션 하치와레
+    1129: ('chiikawa', 'stationery'),  # 컬러링북 A5
+    1130: ('etc', 'stationery'),    # 모모타로 스티커팩
+    1131: ('hachiware', 'home'),    # 보냉가방
+    1132: ('etc', 'home'),          # 핸드크림
+    1133: ('etc', 'doll'),          # 랜덤박스 럭키박스
+    1134: ('etc', 'stationery'),    # 12색 색연필
+    1135: ('usagi', 'stationery'),  # 스티커 60장
+    1136: ('chiikawa', 'doll'),     # 우산 피규어 정품
 }
 
 

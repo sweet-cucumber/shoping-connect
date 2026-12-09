@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """치이카와(먼작귀) 굿즈 인형뽑기 게임 페이지 생성: products.json → chiikawa-game.html
 
-- chiikawa.html 과 같은 42개 상품 풀(LEGACY+NEW)을 재사용한다.
+- chiikawa.html 과 같은 상품 풀(LEGACY+NEW)을 재사용한다.
 - 5초 완결 크레인 게임: 집게가 좌우로 왕복 → '뽑기!' 탭 → 하강/집기/들어올리기/배출구 → 당첨 팝업.
 """
 import json, os
@@ -953,7 +953,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 def build():
     items = build_items()
     data_js = json.dumps(items, ensure_ascii=False, separators=(',', ':'))
-    html = TEMPLATE.replace('__ITEMS__', data_js)
+    html = TEMPLATE.replace('__ITEMS__', data_js).replace('42개', f'{len(items)}개')
     open(OUT_PATH, 'w', encoding='utf-8').write(html)
     print(f"Generated chiikawa-game.html with {len(items)} items ({len(html):,} bytes)")
 
