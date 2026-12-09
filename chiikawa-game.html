@@ -268,6 +268,17 @@
   .grab:active{transform:translateY(4px);box-shadow:0 1px 0 #e04c7c}
   .grab[disabled]{opacity:.6;animation:none;transform:none;box-shadow:0 2px 0 #e04c7c}
   @keyframes grabPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.06)}}
+  .controls-sub{display:flex;gap:9px;margin-top:8px}
+  .shuffle{
+    flex:1;height:42px;border-radius:14px;padding:0;
+    border:2px solid #fff;background:linear-gradient(180deg,#f2f8ff,#dcecff);
+    color:#3c6ea6;font-family:'Jua',sans-serif;font-size:15px;letter-spacing:.01em;
+    box-shadow:0 4px 0 #b9d4f2, 0 9px 16px -11px rgba(60,110,166,.9);
+    transition:transform .06s, box-shadow .06s;
+    touch-action:manipulation;
+  }
+  .shuffle:active{transform:translateY(3px);box-shadow:0 1px 0 #b9d4f2}
+  .shuffle[disabled]{opacity:.55;transform:none}
 
   .foot{display:flex;flex-direction:column;gap:8px;padding:0 4px}
   .legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
@@ -301,7 +312,7 @@
   .overlay.show .sheet{transform:translateY(0)}
   .sheet::-webkit-scrollbar{width:0}
   .win-badge{
-    display:block;text-align:center;font-family:'Jua',sans-serif;font-size:16px;
+    display:block;text-align:center;font-family:'Jua',sans-serif;font-size:15px;line-height:1.3;
     padding:8px 12px;border-radius:13px;margin:0 auto 12px;width:max-content;max-width:100%;
     box-shadow:0 3px 0 rgba(0,0,0,.06);
   }
@@ -422,6 +433,9 @@
       <button id="grabBtn" class="grab" type="button">👇 뽑기!</button>
       <button id="rightBtn" class="pad" type="button" aria-label="집게 오른쪽으로">▶</button>
     </div>
+    <div class="controls-sub">
+      <button id="shuffleBtn" class="shuffle" type="button" aria-label="진열된 굿즈 4개를 새로 바꾸기">🔄 굿즈 바꾸기</button>
+    </div>
   </div>
 
   <div class="foot">
@@ -446,6 +460,7 @@
     <div class="more" id="more"></div>
     <div class="actions">
       <button class="btn btn-primary" id="againBtn" type="button">다시 뽑기 🔄</button>
+      <button class="btn btn-ghost" id="shuffleAgainBtn" type="button">🔄 다른 굿즈 4개로 바꾸기</button>
       <button class="btn btn-ghost" id="shareBtn" type="button">이거 사줘!! 결과 공유하기 📤</button>
       <a class="btn btn-ghost" href="./chiikawa.html">치이카와 142개 전체 보기 →</a>
     </div>
@@ -495,6 +510,31 @@
     return SLIP_MESSAGES[lastSlipIdx];
   }
 
+  /* ---------- 결과 모달 상단 문구 (주요 캐릭터 8명, 셔플 순환) ---------- */
+  var WIN_QUOTES = [
+    '치이카와: "으아… 해냈다!! 이거 봐봐!!"',
+    '하치와레: "대단해!! 진짜로 뽑아냈어!"',
+    '우사기: "야하!! 우라라!! (완전 대박!)"',
+    '모몽가: "흥! 나한테 당장 바쳐!"',
+    '쿠리만쥬: "크으… 오늘 운이 좋네."',
+    '랏코: "훌륭한 솜씨군. 1위 감이야!"',
+    '시사: "와아!! 대단하십니다 시사~!"',
+    '갑옷씨: "오, 깔끔하게 성공하셨네요!"'
+  ];
+  var winBag = [], lastWinIdx = -1;
+  function nextWinQuote(){
+    if (!winBag.length){
+      winBag = shuffle(WIN_QUOTES.map(function(_, i){ return i; }));
+      if (winBag.length > 1 && winBag[0] === lastWinIdx){
+        var t = winBag[0];
+        winBag[0] = winBag[winBag.length - 1];
+        winBag[winBag.length - 1] = t;
+      }
+    }
+    lastWinIdx = winBag.shift();
+    return WIN_QUOTES[lastWinIdx];
+  }
+
   var glass = document.getElementById('glass');
   var rig = document.getElementById('rig');
   var cable = document.getElementById('cable');
@@ -507,6 +547,8 @@
   var grabBtn = document.getElementById('grabBtn');
   var leftBtn = document.getElementById('leftBtn');
   var rightBtn = document.getElementById('rightBtn');
+  var shuffleBtn = document.getElementById('shuffleBtn');
+  var shuffleAgainBtn = document.getElementById('shuffleAgainBtn');
   var overlay = document.getElementById('overlay');
   var mainCard = document.getElementById('mainCard');
   var moreBox = document.getElementById('more');
@@ -610,7 +652,7 @@
     GH = r.height || 300;
   }
 
-  function layout(){
+  function layout(pool){
     measure();
     prizeLayer.innerHTML = '';
     prizes = [];
@@ -630,7 +672,7 @@
     }
 
     // 기계 바닥에 4개를 큼직하게 균등 진열 (배출구는 유리창 밖 아래 트레이로 빼서 절대 가리지 않는다)
-    var pool = shuffle(ITEMS.slice()).slice(0, FLOOR_SLOTS.length);
+    if (!pool) pool = shuffle(ITEMS.slice()).slice(0, FLOOR_SLOTS.length);
     var base = Math.round(clamp(W * 0.225, 56, 88));
     var floorBottom = GH * 0.855;
     for (var k = 0; k < FLOOR_SLOTS.length; k++){
@@ -652,6 +694,47 @@
       prizeLayer.appendChild(el);
       prizes.push({ el: el, item: it, row: 2, size: size, cx: lp / 100 * W, cy: tp });
     }
+  }
+
+  /* ---------- 굿즈 바꾸기 (🔄) ---------- */
+  // 지금 진열된 4개와 겹치지 않도록 나머지에서 새 4개를 고른다
+  function pickFreshPool(){
+    var used = {};
+    for (var i = 0; i < prizes.length; i++) used[prizes[i].item.i] = 1;
+    var fresh = ITEMS.filter(function(x){ return !used[x.i]; });
+    if (fresh.length < FLOOR_SLOTS.length) fresh = ITEMS.slice();
+    return shuffle(fresh.slice()).slice(0, FLOOR_SLOTS.length);
+  }
+
+  function shufflePrizes(){
+    if (busy) return;
+    // 집게가 집었거나 떨어뜨리는 중이면 건너뛴다(모드가 sweep/aim일 때만)
+    if (mode !== 'sweep' && mode !== 'aim'){ toast('뽑는 중엔 바꿀 수 없어요!'); return; }
+    busy = true;
+    shuffleBtn.disabled = true;
+
+    // 배출구에 남아 있던 결과물을 깔끔하게 지운다
+    var won = chuteSlot.querySelectorAll('.won');
+    for (var i = 0; i < won.length; i++) won[i].remove();
+    heldEl.className = 'held';
+    heldEl.innerHTML = '';
+
+    layout(pickFreshPool());
+    highlight();
+    sfx('tick');
+    toast('새 굿즈 4개로 바꿨어요! 🔄');
+
+    setTimeout(function(){
+      busy = false;
+      shuffleBtn.disabled = false;
+    }, 200);
+  }
+  shuffleBtn.addEventListener('click', function(){ shufflePrizes(); });
+  if (shuffleAgainBtn){
+    shuffleAgainBtn.addEventListener('click', function(){
+      reset();
+      setTimeout(shufflePrizes, 80);
+    });
   }
 
   /* ---------- claw ---------- */
@@ -744,6 +827,7 @@
     busy = true;
     grabBtn.disabled = true;
     grabBtn.textContent = '뽑는 중...';
+    shuffleBtn.disabled = true;
     sfx('start');
 
     var p = nearest() || prizes[0];
@@ -762,10 +846,11 @@
       busy = false;
       grabBtn.disabled = false;
       grabBtn.textContent = '👇 뽑기!';
+      shuffleBtn.disabled = false;
       mode = 'sweep';
     }
 
-    // 66%: 중간 높이에서 집게가 스르륵 풀리고 상품이 바닥으로 뚝 떨어진다
+    // 80%: 중간 높이에서 집게가 스르륵 풀리고 상품이 바닥으로 뚝 떨어진다
     function slipAway(){
       failed = true;
       head.classList.remove('close');
@@ -810,8 +895,8 @@
       cable.style.height = midH + 'px';
       return sleep(400);
     }).then(function(){
-      // 여기서 판정: Math.random() < 0.66 이면 놓친다 (성공은 34%)
-      if (Math.random() < 0.66) return slipAway();
+      // 여기서 판정: Math.random() < 0.80 이면 놓친다 (성공은 20%)
+      if (Math.random() < 0.80) return slipAway();
       head.classList.add('wobble');
       cable.style.height = '14px';
       return sleep(520);
@@ -915,7 +1000,7 @@
   function openResult(it){
     current = it;
     var rank = rankOf(it.p);
-    winBadge.textContent = rank.t;
+    winBadge.textContent = nextWinQuote();
     winBadge.style.background = rank.bg;
     winBadge.style.color = rank.fg;
     mainCard.innerHTML = bigCardHTML(it);
@@ -940,6 +1025,7 @@
     busy = false;
     grabBtn.disabled = false;
     grabBtn.textContent = '👇 뽑기!';
+    shuffleBtn.disabled = false;
     sweepX = 0.4; dir = 1; mode = 'sweep'; edgeHold = 0;
     layout();
   }
