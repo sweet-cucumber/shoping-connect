@@ -704,6 +704,8 @@ html = html.replace('카테고리별로 가장 만족도가 높았던 제품들�
 html = re.sub(r'(꿀템 (?:제품|상품) )[\d,]+개', lambda m: m.group(1) + f'{len(items):,}개', html)
 html = re.sub(r'(꿀템 제품 )\d+개', '꿀템 제품 %d개' % len(items), html)
 html = re.sub(r'기본 데이터 \d+개', '기본 데이터 %d개' % len(items), html)
+html = re.sub(r'(꿀템 상품 <strong class="text-zinc-900">)[\d,]+개',
+              lambda m: m.group(1) + f'{len(items):,}개', html)
 
 # 6) 관리자 폼 카테고리 옵션 갱신
 opts = '\n'.join('                  <option value="%s">%s</option>' % (c, c) for c in CATEGORIES[1:])
