@@ -1,0 +1,55 @@
+{
+  "name": "Buying sense - 꿀템 큐레이션",
+  "short_name": "Buying sense",
+  "description": "꿀템 특가 상품관, 치이카와 굿즈 기획전, 선물 자판기, 롤 현실상점, 자취력 테스트를 한곳에 모았습니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/shoping-connect/",
+  "start_url": "/shoping-connect/",
+  "scope": "/shoping-connect/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "background_color": "#FAF9F6",
+  "theme_color": "#FAF9F6",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "전체 특가 상품관",
+      "short_name": "상품관",
+      "url": "/shoping-connect/store.html",
+      "description": "제휴 꿀템을 카테고리·정렬로 한 번에 훑어보기"
+    },
+    {
+      "name": "결핍 처방전",
+      "short_name": "처방전",
+      "url": "/shoping-connect/need-finder.html",
+      "description": "지금 불편한 것 고르면 꿀템을 처방"
+    },
+    {
+      "name": "치이카와 굿즈뽑기",
+      "short_name": "굿즈뽑기",
+      "url": "/shoping-connect/chiikawa-game.html",
+      "description": "5초 완결 미니 게임"
+    }
+  ]
+}

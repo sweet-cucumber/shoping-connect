@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buying sense | 사는감각 꿀템 큐레이션 스토어</title>
   <meta name="description" content="꿀템 특가 상품관, 치이카와 굿즈 기획전, 선물 자판기, 롤 현실상점, 자취력 테스트를 한곳에 모았습니다." />
+  <!-- PWA: 홈 화면 앱 설치 -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <meta name="theme-color" content="#FAF9F6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Buying sense" />
+  <script defer src="./pwa.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,25 +70,24 @@
     </div>
   </div>
 
-  <!-- 공정위 문구 배너 바로 아래 더홍보 등록 배지 -->
-  <div class="w-full bg-cream flex justify-center items-center px-4 pt-3 pb-2.5">
-    <a href="https://www.thehongbo.com/post/210" target="_blank" rel="noopener"
-       class="inline-block leading-none opacity-95 hover:opacity-100 transition-opacity">
-      <img src="https://www.thehongbo.com/badge-dark.svg" alt="더홍보에 등록됨"
-           class="inline-block w-auto h-[30px] sm:h-[34px] max-h-[34px] align-middle" />
-    </a>
-  </div>
-
   <!-- 메인 헤더 -->
   <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
-      <a href="./index.html" class="flex items-center gap-3 group">
-        <img src="./logo.png" alt="Buying sense" class="w-10 h-10 rounded-xl object-cover shadow-sm border border-stone-200" />
-        <div>
-          <span class="text-lg sm:text-xl font-bold tracking-tight text-zinc-900">Buying sense</span>
-          <p class="text-xs text-zinc-500 mt-0.5">꿀템 큐레이션 스토어</p>
-        </div>
-      </a>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex flex-col items-start gap-1 min-w-0">
+        <!-- 사이트 로고 바로 위 더홍보 등록 배지 -->
+        <a href="https://www.thehongbo.com/post/210" target="_blank" rel="noopener"
+           class="inline-block leading-none opacity-95 hover:opacity-100 transition-opacity">
+          <img src="https://www.thehongbo.com/badge-dark.svg" alt="더홍보에 등록됨"
+               class="inline-block w-auto h-[20px] sm:h-[22px] max-h-[22px] align-middle" />
+        </a>
+        <a href="./index.html" class="flex items-center gap-3 group">
+          <img src="./logo.png" alt="Buying sense" class="w-10 h-10 rounded-xl object-cover shadow-sm border border-stone-200" />
+          <div>
+            <span class="text-lg sm:text-xl font-bold tracking-tight text-zinc-900">Buying sense</span>
+            <p class="text-xs text-zinc-500 mt-0.5">꿀템 큐레이션 스토어</p>
+          </div>
+        </a>
+      </div>
       <a href="./store.html" class="px-3.5 py-2 rounded-xl bg-naver hover:bg-naver-dark text-white text-xs sm:text-sm font-extrabold transition shrink-0">
         전체 상품관 →
       </a>
@@ -200,6 +210,24 @@
         <span class="text-white font-bold text-sm shrink-0">측정 →</span>
       </a>
     </div>
+
+    <!-- 📲 홈 화면에 추가 (앱처럼 설치) — 이미 앱으로 실행 중이면 스크립트가 숨김 -->
+    <section id="pwa-install-card"
+             class="mt-6 flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl bg-white border border-stone-200 shadow-sm px-5 py-4 sm:px-6 sm:py-5">
+      <span class="shrink-0 w-11 h-11 rounded-2xl bg-zinc-900 text-cream grid place-items-center text-xl shadow-sm">📲</span>
+      <div class="min-w-0 flex-1">
+        <div class="text-[11px] font-extrabold tracking-wide text-naver-dark">ADD TO HOME SCREEN</div>
+        <div class="text-sm sm:text-base font-extrabold text-zinc-900 mt-0.5">앱처럼 홈 화면에 추가</div>
+        <div class="text-[11px] sm:text-xs text-zinc-600 mt-0.5 leading-relaxed">
+          주소창 없이 전체 화면으로 열리고, 아이콘만 누르면 바로 켜져요.<br class="sm:hidden" />
+          안드로이드는 버튼 한 번, 아이폰은 공유(□↑) → 홈 화면에 추가.
+        </div>
+      </div>
+      <button id="pwa-install-btn" type="button"
+              class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 active:scale-[.98] text-white text-xs sm:text-sm font-extrabold transition">
+        <span aria-hidden="true">＋</span> 홈 화면에 추가
+      </button>
+    </section>
 
   </main>
 

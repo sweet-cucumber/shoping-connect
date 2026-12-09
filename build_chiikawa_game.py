@@ -49,6 +49,16 @@ TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<!-- PWA: 홈 화면 앱 설치 -->
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Buying sense" />
+<script defer src="./pwa.js"></script>
 <title>🕹️ 치이카와 굿즈뽑기 (5초 완결) | Buying sense</title>
 <meta name="description" content="5초면 끝나는 치이카와 굿즈뽑기. 집게를 움직여 굿즈를 뽑고, 뽑힌 굿즈를 바로 구경하세요. 인형·키링·문구·홈웨어 __COUNT__." />
 <meta name="theme-color" content="#ffe3ee" />
