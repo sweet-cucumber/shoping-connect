@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""치이카와(먼작귀) 굿즈 인형뽑기 게임 페이지 생성: products.json → chiikawa-game.html
+"""치이카와(먼작귀) 굿즈뽑기 게임 페이지 생성: products.json → chiikawa-game.html
 
 - chiikawa.html 과 같은 상품 풀(LEGACY+NEW)을 재사용한다.
 - 5초 완결 크레인 게임: 집게가 좌우로 왕복 → '뽑기!' 탭 → 하강/집기/들어올리기/배출구 → 당첨 팝업.
@@ -49,8 +49,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>🕹️ 치이카와 인형뽑기 (5초 완결) | Buying sense</title>
-<meta name="description" content="5초면 끝나는 치이카와 굿즈 인형뽑기. 집게를 움직여 굿즈를 뽑고, 뽑힌 굿즈를 바로 구경하세요. 인형·키링·문구·홈웨어 __COUNT__." />
+<title>🕹️ 치이카와 굿즈뽑기 (5초 완결) | Buying sense</title>
+<meta name="description" content="5초면 끝나는 치이카와 굿즈뽑기. 집게를 움직여 굿즈를 뽑고, 뽑힌 굿즈를 바로 구경하세요. 인형·키링·문구·홈웨어 __COUNT__." />
 <meta name="theme-color" content="#ffe3ee" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -449,7 +449,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   <div class="machine">
     <div class="marquee">
-      <div class="marquee-title">🌿 치이카와 인형뽑기</div>
+      <div class="marquee-title">🌿 치이카와 굿즈뽑기</div>
       <div class="marquee-sub">GOODS CRANE · 무한 도전 · 5초 완결</div>
       <div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
@@ -1132,9 +1132,9 @@ TEMPLATE = r"""<!DOCTYPE html>
     if (!current) return;
     var shareUrl = location.origin + location.pathname;
     // 링크는 url 필드로만 한 번 넘긴다. text 안에 URL을 또 넣으면 공유 시트가 링크를 2개로 보낸다.
-    var shareText = '나 치이카와 인형뽑기에서 "' + current.n + '" 뽑았어! 이거 사줘!! 🐹🎁\n' + fmt(current.p) + '원짜리 굿즈, 5초면 뽑을 수 있어';
+    var shareText = '나 치이카와 굿즈뽑기에서 "' + current.n + '" 뽑았어! 이거 사줘!! 🐹🎁\n' + fmt(current.p) + '원짜리 굿즈, 5초면 뽑을 수 있어';
     if (navigator.share){
-      navigator.share({ title: '치이카와 인형뽑기', text: shareText, url: shareUrl }).catch(function(){});
+      navigator.share({ title: '치이카와 굿즈뽑기', text: shareText, url: shareUrl }).catch(function(){});
       return;
     }
     var copyText = shareText + ' 👉 ' + shareUrl;
