@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+data/click_scan_latest.json.progress
+data/*.tmp
+.DS_Store

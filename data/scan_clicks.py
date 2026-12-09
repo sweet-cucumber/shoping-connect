@@ -19,24 +19,37 @@ NS = "sweet-cucumber-shoping-v1"
 URL = f"https://abacus.jasoncameron.dev/get/{NS}/"
 RATE_LIMIT = 26
 WINDOW = 11.5
+_MEM = []  # budget.json 을 못 쓰는 환경(CI)용 메모리 예약 목록
 
 # 배포 검증 때 발생한 테스트 클릭(analytics app.py TEST_OFFSETS 와 동일하게 차감)
 TEST_OFFSETS = {"1086": 2, "34": 1, "1061": 1}
 
 
 def take(n):
-    """예약 가능한 만큼만 반환하고 budget.json 을 갱신한다."""
+    """예약 가능한 만큼만 반환하고 budget.json 을 갱신한다.
+
+    GitHub Actions 처럼 budget.json 이 없는 곳에서도 같은 창 제한을 지키도록
+    파일이 없으면 프로세스 안 메모리로 같은 11.5초 창을 센다.
+    """
+    global _MEM
     now = time.time()
     try:
         with open(BUDGET, encoding="utf-8") as f:
             st = json.load(f)
+        use_file = True
     except Exception:
         st = {}
+        use_file = False
     hits = [t for t in st.get("hits", []) if now - t < WINDOW]
+    if not use_file:
+        hits = [t for t in _MEM if now - t < WINDOW]
     free = max(0, RATE_LIMIT - len(hits))
     got = min(n, free)
     if got > 0:
         hits.extend([now] * got)
+        if not use_file:
+            _MEM = hits
+            return got
         tmp = BUDGET + ".tmp"
         try:
             os.makedirs(os.path.dirname(BUDGET), exist_ok=True)
@@ -44,7 +57,7 @@ def take(n):
                 json.dump({"hits": hits}, f)
             os.replace(tmp, BUDGET)
         except Exception:
-            pass
+            _MEM = hits
     return got
 
 
@@ -95,7 +108,9 @@ def save_partial(out, total):
 
 def main():
     total = len(json.load(open(PRODUCTS, encoding="utf-8")))
-    out = load_partial()
+    # FULL_RESCAN=1 이면 지난 스캔 결과를 이어 쓰지 않고 0번부터 다시 전수 조회한다.
+    # (매일 도는 자동 갱신은 누적 클릭수를 처음부터 다시 읽어야 최신값이 된다.)
+    out = {} if os.environ.get("FULL_RESCAN") == "1" else load_partial()
     pending = [str(i) for i in range(total) if str(i) not in out]
     deadline = time.time() + float(os.environ.get("SCAN_SECONDS", "240"))
     pool = ThreadPoolExecutor(max_workers=8)
