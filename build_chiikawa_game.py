@@ -360,7 +360,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .win-badge{
     display:block;text-align:center;font-family:'Jua',sans-serif;font-size:15px;line-height:1.3;
     padding:8px 12px;border-radius:13px;margin:0 auto 12px;width:max-content;max-width:100%;
-    box-shadow:0 3px 0 rgba(0,0,0,.06);
+    border:1.5px solid transparent;box-shadow:0 3px 0 rgba(0,0,0,.06);
   }
   .main-card{
     background:#fff;border:2px solid var(--line);border-radius:22px;padding:11px;
@@ -420,10 +420,13 @@ TEMPLATE = r"""<!DOCTYPE html>
   #toast{
     position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);z-index:80;
     background:#43323b;color:#fff;font-size:12px;font-weight:800;padding:10px 16px;border-radius:12px;
+    border:2px solid transparent;
     opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 20px -8px rgba(0,0,0,.6);
-    max-width:86vw;text-align:center;
+    max-width:86vw;text-align:center;line-height:1.45;letter-spacing:-.01em;
   }
   #toast.show{opacity:1;transform:translate(-50%,0)}
+  /* 캐릭터 대사 토스트: 캐릭터 고유색 테두리 + 연한 배경 + 진한 같은 계열 글자 */
+  #toast.char{font-weight:900;padding:11px 17px}
 
   @media (prefers-reduced-motion:reduce){
     .grab,.bulbs i,.head.wobble,.prize.aimed::after,.prize.fall,.machine.shake,.splish{animation:none !important}
@@ -527,18 +530,49 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   var ITEMS = __ITEMS__;
 
+  /* ---------- 캐릭터별 색 팔레트 (굿즈 태그와 같은 캐릭터) ----------
+     main: 대표색(테두리·포인트) / bg·bg2: 연한 배경 그라데이션 / ink: 대비 확보한 글자색 */
+  var CHAR_THEME = {
+    chiikawa:  { main:'#FF5E97', bg:'#FFEAF2', bg2:'#FFD9E7', ink:'#C2125C' },  /* 핑크 */
+    hachiware: { main:'#2D8CE8', bg:'#E7F3FE', bg2:'#D5EAFD', ink:'#12599E' },  /* 스카이블루 */
+    usagi:     { main:'#D98200', bg:'#FFF4DC', bg2:'#FFE9BE', ink:'#8A5100' },  /* 골드옐로 */
+    momonga:   { main:'#7E5BEF', bg:'#F1ECFE', bg2:'#E4DAFD', ink:'#4F2FB0' },  /* 라벤더퍼플 */
+    kurimanju: { main:'#8D5223', bg:'#F8EFE5', bg2:'#EFE0CE', ink:'#5F310C' },  /* 체스트넛 브라운 */
+    rakko:     { main:'#B05C36', bg:'#FDEEE7', bg2:'#F9DCCE', ink:'#7A3819' },  /* 웜카라멜 */
+    sisa:      { main:'#EA6A17', bg:'#FFEEE1', bg2:'#FDDBC6', ink:'#9C3D00' },  /* 오렌지 */
+    kani:      { main:'#E4576F', bg:'#FDEAEE', bg2:'#FAD4DC', ink:'#A32338' },  /* 코랄핑크 */
+    armor:     { main:'#526273', bg:'#EEF1F4', bg2:'#DFE5EB', ink:'#333F4B' },  /* 스틸그레이 */
+    chimera:   { main:'#6D28D9', bg:'#F1EAFD', bg2:'#E4D7FC', ink:'#4A16A0' },  /* 다크바이올렛 */
+    mint:      { main:'#2D9D78', bg:'#E6F6F0', bg2:'#D1EEE3', ink:'#146345' }   /* 민트그린(토벌·풀뽑기) */
+  };
+  var FALLBACK_THEME = { main:'#43323b', bg:'#43323b', bg2:'#43323b', ink:'#ffffff' };
+
+  function themeOf(key){ return CHAR_THEME[key] || FALLBACK_THEME; }
+
+  /* 실패 토스트: 캐릭터 색 배경·테두리·글자 */
+  function paintCharToast(el, key){
+    var th = CHAR_THEME[key];
+    if (!th){ return false; }
+    el.style.background = 'linear-gradient(180deg,' + th.bg + ' 0%,' + th.bg2 + ' 100%)';
+    el.style.color = th.ink;
+    el.style.borderColor = th.main;
+    el.style.boxShadow = '0 10px 22px -10px ' + th.main + '99, 0 3px 0 ' + th.bg2;
+    el.classList.add('char');
+    return true;
+  }
+
   /* ---------- 놓쳤을 때 대사 (10종, 셔플 순환 — 직전 대사와 겹치지 않음) ---------- */
   var SLIP_MESSAGES = [
-    '으윽! 모몽가가 괴롭혔어!',
-    '으악! 갑옷씨 건드리지 말라니까요!',
-    '우라! 우사기가 집게를 휙 채갔어!',
-    "쿠리만쥬: '이건 내 거.'",
-    "랏코가 '아깝다아~' 하고 웃었어",
-    '키메라가 스르륵 삼켜버렸어!',
-    '토벌 실패! 집게가 힘을 잃었어…',
-    '풀뽑기 100개 하고 왔더니 손이 후들후들…',
-    "하치와레: '냥… 내가 놓쳤어…'",
-    "치이카와: '으앙… 다음엔 꼭 잡을게…'"
+    { c:'momonga',   t:'으윽! 모몽가가 괴롭혔어!' },
+    { c:'armor',     t:'으악! 갑옷씨 건드리지 말라니까요!' },
+    { c:'usagi',     t:'우라! 우사기가 집게를 휙 채갔어!' },
+    { c:'kurimanju', t:"쿠리만쥬: '이건 내 거.'" },
+    { c:'rakko',     t:"랏코가 '아깝다아~' 하고 웃었어" },
+    { c:'chimera',   t:'키메라가 스르륵 삼켜버렸어!' },
+    { c:'mint',      t:'토벌 실패! 집게가 힘을 잃었어…' },
+    { c:'mint',      t:'풀뽑기 100개 하고 왔더니 손이 후들후들…' },
+    { c:'hachiware', t:"하치와레: '냥… 내가 놓쳤어…'" },
+    { c:'chiikawa',  t:"치이카와: '으앙… 다음엔 꼭 잡을게…'" }
   ];
   var slipBag = [];
   var lastSlipIdx = -1;
@@ -558,14 +592,14 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   /* ---------- 결과 모달 상단 문구 (주요 캐릭터 8명, 셔플 순환) ---------- */
   var WIN_QUOTES = [
-    '치이카와: "으아… 해냈다!! 이거 봐봐!!"',
-    '하치와레: "대단해!! 진짜로 뽑아냈어!"',
-    '우사기: "우나 아햐 우랴"',
-    '모몽가: "너무 탐나잖아! 이리 내놔!!"',
-    '쿠리만쥬: "캬!!! (술을 마시며)"',
-    '랏코: "훌륭한 솜씨군. 1위 감이야!"',
-    '시사: "와아!! 대단하십니다 시사~!"',
-    '카니: "…✨ (기뻐서 집게를 딸깍거린다)"'
+    { c:'chiikawa',  t:'치이카와: "으아… 해냈다!! 이거 봐봐!!"' },
+    { c:'hachiware', t:'하치와레: "대단해!! 진짜로 뽑아냈어!"' },
+    { c:'usagi',     t:'우사기: "우나 아햐 우랴"' },
+    { c:'momonga',   t:'모몽가: "너무 탐나잖아! 이리 내놔!!"' },
+    { c:'kurimanju', t:'쿠리만쥬: "캬!!! (술을 마시며)"' },
+    { c:'rakko',     t:'랏코: "훌륭한 솜씨군. 1위 감이야!"' },
+    { c:'sisa',      t:'시사: "와아!! 대단하십니다 시사~!"' },
+    { c:'kani',      t:'카니: "…✨ (기뻐서 집게를 딸깍거린다)"' }
   ];
   var winBag = [], lastWinIdx = -1;
   function nextWinQuote(){
@@ -684,11 +718,15 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   /* ---------- toast ---------- */
   var toastTimer = null;
-  function toast(msg){
+  function toast(msg, charKey){
     toastEl.textContent = msg;
+    if (!charKey || !paintCharToast(toastEl, charKey)){
+      toastEl.removeAttribute('style');
+      toastEl.classList.remove('char');
+    }
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
   }
 
   /* ---------- layout ---------- */
@@ -914,7 +952,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       splishAt(clawPx(), GH * 0.42);
       sfx('drop');
       if (navigator.vibrate) navigator.vibrate([12, 26, 22]);
-      toast(nextSlipMessage());
+      var slip = nextSlipMessage();
+      toast(slip.t, slip.c);
       if (machineEl) machineEl.classList.add('shake');
       return sleep(620).then(function(){
         if (machineEl) machineEl.classList.remove('shake');
@@ -1050,10 +1089,13 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   function openResult(it){
     current = it;
-    var rank = rankOf(it.p);
-    winBadge.textContent = nextWinQuote();
-    winBadge.style.background = rank.bg;
-    winBadge.style.color = rank.fg;
+    var quote = nextWinQuote();
+    var th = themeOf(quote.c);
+    winBadge.textContent = quote.t;
+    winBadge.style.background = 'linear-gradient(90deg,' + th.bg + ' 0%,' + th.bg2 + ' 100%)';
+    winBadge.style.color = th.ink;
+    winBadge.style.borderColor = th.main;
+    winBadge.style.boxShadow = '0 3px 0 ' + th.bg2 + ', 0 0 0 1px ' + th.main + '33';
     mainCard.innerHTML = bigCardHTML(it);
     moreBox.innerHTML = morePick(it).map(smallCardHTML).join('');
     overlay.hidden = false;
