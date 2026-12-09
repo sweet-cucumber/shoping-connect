@@ -109,7 +109,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>결핍 처방전 | 지금 제일 불편한 것 고르면 꿀템 3초 처방</title>
-<meta name="description" content="원룸 외풍, 목·어깨 뻐근함, 차 안 냄새, 자취 밥 귀찮음까지. 지금 제일 불편한 결핍을 고르면 실제 제휴 꿀템 3~5개를 바로 처방합니다. 매일 새벽 검색 트렌드로 자동 갱신." />
+<meta name="description" content="외풍 때문에 추울 때, 목·손목이 뻐근할 때, 차 안이 꿉꿉할 때. 지금 제일 불편한 것을 고르면 제휴 꿀템 3~5개를 바로 처방합니다. 매일 아침 자동 갱신." />
 <meta property="og:title" content="🩺 오늘의 결핍 처방전 | Buying sense" />
 <meta property="og:description" content="지금 제일 불편한 결핍을 고르면 꿀템 3~5개를 바로 처방합니다." />
 <meta property="og:type" content="website" />
@@ -206,7 +206,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   .rx-title h3{margin:0;font-size:clamp(19px,5.2vw,25px);letter-spacing:-.03em;font-weight:900;line-height:1.24}
   .rx-title p{margin:3px 0 0;font-size:12px;color:var(--muted);font-weight:600}
   .rx-note{margin:14px 0 0;background:#FFF9EC;border:1px dashed #E4D3A5;border-radius:12px;
-    padding:11px 13px;font-family:'Nanum Pen Script', cursive;font-size:16.5px;line-height:1.5;color:#5B4A28}
+    padding:12px 14px 13px;font-family:'Nanum Pen Script', cursive;font-size:17px;line-height:1.6;
+    color:#5B4A28}
   .rx-note b{font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:900;color:#A9832F;
     letter-spacing:.1em;display:block;margin-bottom:3px}
   .rx-body{padding:8px 14px 4px}
@@ -230,10 +231,6 @@ TEMPLATE = r"""<!DOCTYPE html>
   .go:hover{background:var(--green-dark)}
   .rx-foot{border-top:2px dashed var(--line);padding:14px 18px 18px;background:
     linear-gradient(180deg,rgba(228,242,236,.35),rgba(228,242,236,.75))}
-  .chips-label{font-size:10.5px;font-weight:900;letter-spacing:.1em;color:var(--green-dark);margin-bottom:7px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{background:#fff;border:1px solid #CBE0D5;color:#2F5A4C;font-size:11px;font-weight:700;
-    padding:5px 9px;border-radius:999px}
   .sign{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;
     font-size:10.5px;color:var(--muted);font-weight:700}
   .sign .pen{font-family:'Nanum Pen Script',cursive;font-size:17px;color:#4A5B52}
@@ -268,23 +265,23 @@ TEMPLATE = r"""<!DOCTYPE html>
 
 <main class="wrap">
   <section class="hero">
-    <span class="kicker"><i class="dot"></i>오늘 업데이트된 결핍 트렌드 · __UPDATED__ KST</span>
+    <span class="kicker"><i class="dot"></i>오늘의 추천 · __UPDATED__ KST</span>
     <h1>지금 제일 불편한 거,<br /><em>3초 만에 처방</em>해 드립니다</h1>
     <p class="lede">
-      지난밤 사람들이 실제로 검색한 불편을 모아 <b>결핍 __CAT_COUNT__종</b>으로 정리했습니다.
+      요즘 자주 겪는 불편을 <b>결핍 __CAT_COUNT__종</b>으로 정리했습니다.
       하나만 누르면 그 불편을 덜어 줄 꿀템 3~5개를 바로 꺼내 드립니다.
     </p>
     <div class="meta-line">
-      <span>실시간 검색 신호 <b>__SIGNALS__건</b></span>
-      <span>매칭 상품 <b>__PRODUCT_COUNT__개</b> 중에서</span>
-      <span>매일 <b>07:00</b> 자동 갱신</span>
+      <span>엄선한 꿀템 <b>__PRODUCT_COUNT__개</b> 중에서</span>
+      <span>결핍 <b>__CAT_COUNT__종</b></span>
+      <span>매일 아침 자동 갱신</span>
     </div>
   </section>
 
   <div class="step">
     <span class="no">STEP 1</span>
     <h2>지금 제일 불편한 결핍을 고르세요</h2>
-    <p class="hide-sm">검색량 순</p>
+    <p class="hide-sm">인기 순</p>
   </div>
   <div class="grid" id="tiles" role="group" aria-label="결핍 선택"></div>
 
@@ -308,7 +305,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <b>※</b> 본 사이트는 <b>네이버 쇼핑커넥트</b> 및 <b>쿠팡 파트너스</b> 활동의 일환으로,
       링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다.
       가격·재고·상세 스펙은 판매처 사정에 따라 변동될 수 있으니 최종 구매 전 상세페이지를 확인해 주세요.
-      처방은 검색 신호와 상품 키워드 매칭으로 자동 생성되며, 의학적 조언이 아닙니다.
+      처방은 상품 데이터를 바탕으로 자동 구성되며, 의학적 조언이 아닙니다.
     </p>
   </div>
 </main>
@@ -352,7 +349,7 @@ window.__PP = __PP_JSON__;
       '<span class="tt">' + esc(c.title) + '</span>' +
       '<span class="ss">' + esc(c.sub || "") + '</span>' +
       '<span class="base"><span class="bar"><i style="width:' + pct + '%"></i></span>' +
-      (c.search_signals ? '검색신호 ' + c.search_signals : '기본 처방') + '</span>' +
+      '꿀템 ' + (c.items ? c.items.length : 0) + '개</span>' +
       '</button>';
   }).join("");
 
@@ -379,11 +376,6 @@ window.__PP = __PP_JSON__;
       rxWrap.innerHTML = '<div class="rx fade"><div class="empty">이 결핍은 아직 처방할 상품을 고르는 중입니다.</div></div>';
       return;
     }
-    var chips = (cat.chips && cat.chips.length) ? cat.chips : [];
-    var chipsHtml = chips.length
-      ? '<div class="chips-label">요즘 이렇게 검색했어요</div><div class="chips">' +
-        chips.map(function (s) { return '<span class="chip">🔎 ' + esc(s) + '</span>'; }).join("") + '</div>'
-      : "";
     var stamp = cat.rank === 1
       ? '<div class="stamp"><b>1위</b>결핍</div>'
       : '<div class="stamp"><b>' + (cat.rank || "") + '</b>위 결핍</div>';
@@ -399,11 +391,11 @@ window.__PP = __PP_JSON__;
           '</div>' +
           '<div class="rx-title"><span class="emo" aria-hidden="true">' + emojiFor(cat) + '</span>' +
             '<div><h3 id="rxTitle">' + esc(cat.title) + '</h3><p>' + esc(cat.sub || "") + '</p></div></div>' +
-          '<div class="rx-note"><b>처방 노트</b>' + esc(cat.why || "지금 가장 자주 검색된 불편에 맞춰 골랐습니다.") + '</div>' +
+          '<div class="rx-note"><b>처방 노트</b>' + esc(cat.why || "지금 가장 자주 겪는 불편에 맞춰 골랐습니다.") + '</div>' +
         '</div>' +
         '<div class="rx-body">' + items.map(itemHtml).join("") + '</div>' +
-        '<div class="rx-foot">' + chipsHtml +
-          '<div class="sign"><span>위 처방은 검색 신호와 상품 데이터로 자동 생성되었습니다.</span>' +
+        '<div class="rx-foot">' +
+          '<div class="sign"><span>위 처방은 상품 데이터를 바탕으로 자동 구성되었습니다.</span>' +
           '<span class="pen">Buying sense 🩺</span></div>' +
         '</div>' +
       '</article>';
