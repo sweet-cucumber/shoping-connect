@@ -8,9 +8,10 @@
    이 신호는 1단계 결핍의 '순서'를 정하는 데만 쓰고 화면에는 내보내지 않는다.
 
 2) 3단계 사전(data/pain_taxonomy.py)
-   1단계 큰 결핍 → 2단계 상황 → 3단계 세부 해결 방식 → 상품 2~4개 매칭
+   1단계 큰 결핍 → 2단계 상황 → 3단계 세부 해결 방식 → 상품 최대 10개 매칭
    각 단계 키워드는 data/products.json(1,187개) 제목에서 상품을 찾는다.
-   세부 단계에서 상품이 2개 미만이면 상위 단계 키워드로 넓게 다시 찾는다.
+   세부 단계 정확 일치를 먼저 채우고, 8개가 안 되면 같은 상황 → 큰 결핍 키워드로 보충한다.
+   넓힐 때는 다른 세부 단계가 이미 맡은 키워드를 빼고, 한 단어만 스친 상품은 걸러 낸다.
 
 결과: data/painpoints.json → build_need_finder.py 가 need-finder.html 로 굽는다.
 네트워크가 전부 실패하면 live=false 로 기록하거나 기존 파일을 유지한다.
@@ -36,7 +37,8 @@ KST = timezone(timedelta(hours=9))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 
-MAX_ITEMS = 4
+MAX_ITEMS = 10   # 세부 처방 하나에 보여 줄 상품 상한
+TARGET_MIN = 8   # 이만큼은 채우도록 아래 단계 키워드로 보충한다
 MIN_ITEMS = 2
 
 
@@ -149,8 +151,14 @@ def price_of(row):
 
 
 def pick(products, keywords, avoid, min_price=None, max_price=None, need=MAX_ITEMS,
-         exclude=None, require_any=None):
-    """키워드 적중 → 제목 앞부분 → 할인율 → 클릭 순으로 고르되 브랜드/이유가 겹치지 않게."""
+         exclude=None, require_any=None, primary=None, brand_cap=3, combo_cap=3,
+         min_hits=1, guard_any=None):
+    """키워드 적중 → 제목 앞부분 → 할인율 → 클릭 순으로 고르되 브랜드/이유가 겹치지 않게.
+
+    primary(세부 단계 고유 키워드)에 걸린 상품은 그 아래 단계 키워드만 걸린 상품보다
+    항상 앞에 둔다. min_hits 를 올리면 서로 다른 키워드에 여러 번 걸린 상품만 남겨
+    한 단어만 스친 오매칭을 걸러 낸다.
+    """
     scored = []
     for row in products:
         title = row.get("n") or ""
@@ -161,8 +169,14 @@ def pick(products, keywords, avoid, min_price=None, max_price=None, need=MAX_ITE
         if require_any and not any(w in title for w in require_any):
             continue
         hits = [k for k in keywords if k in title]
-        if not hits:
+        if len(hits) < min_hits:
             continue
+        # '층간소음'과 '소음'처럼 겹치는 키워드는 한 번으로 센다(한 단어만 스친 오매칭 방지)
+        solid = [k for k in hits if not any(k != k2 and k in k2 for k2 in hits)]
+        if len(solid) < min_hits:
+            continue
+        if guard_any and not any(k in guard_any for k in hits):
+            continue  # 1단계 키워드만 스친 상품은 같은 상황·세부 키워드에 한 번도 안 걸리면 뻐진다
         price = price_of(row)
         if min_price and price < min_price:
             continue
@@ -171,19 +185,21 @@ def pick(products, keywords, avoid, min_price=None, max_price=None, need=MAX_ITE
         rate = rate_of(row)
         clicks = int(row.get("clicks") or 0)
         early = any(k in title[:26] for k in hits)
+        exact = bool(primary) and any(k in primary for k in hits)
         score = len(hits) * 10 + (4 if early else 0) + min(rate, 60) * 0.12 + clicks * 1.5
-        if exclude and row.get("i") in exclude:
-            score -= 1000  # 같은 그룹의 다른 세부 단계가 이미 보여 준 상품은 뒤로 미룬다
-        scored.append((score, row, hits))
-    scored.sort(key=lambda x: -x[0])
+        blocked = bool(exclude) and row.get("i") in exclude
+        if blocked:
+            score -= 1000  # 같은 그룹의 다른 세부 단계가 이미 보여 준 상품은 맨 뒤로 미룬다
+        scored.append((blocked, exact, score, row, hits))
+    scored.sort(key=lambda x: (x[0], not x[1], -x[2]))
 
     picked, brands, hit_counts = [], {}, {}
-    for _s, row, hits in scored:
+    for _b, _e, _s, row, hits in scored:
         brand = (row.get("s") or "").strip()
-        if brand and brands.get(brand, 0) >= 2:
+        if brand and brands.get(brand, 0) >= brand_cap:
             continue
         hkey = frozenset(hits)
-        if hit_counts.get(hkey, 0) >= 2:
+        if hit_counts.get(hkey, 0) >= combo_cap:
             continue  # 같은 이유(키워드 조합)로 뽑힌 상품이 목록을 독차지하지 않게
         picked.append(dict(
             i=row.get("i"), n=row.get("n"), s=brand, p=row.get("p"),
@@ -199,26 +215,60 @@ def pick(products, keywords, avoid, min_price=None, max_price=None, need=MAX_ITE
 
 
 def match_leaf(products, cat, group, leaf, exclude=None):
-    """세부 단계 → 2개 미만이면 상위 키워드로 넓혀서라도 채운다."""
+    """세부 단계 정확 일치를 먼저 채우고, 8개가 안 되면 같은 2단계/1단계 키워드로 보충한다.
+
+    넓힐 때는 다른 세부 단계가 이미 맡은 키워드를 빼서 오매칭(가짜 일치)을 막는다.
+    예) '욕실 세정제' 처방에 '핸드워시' 상품이 섞이는 것은, 핸드워시가 같은 상황의
+    다른 세부 단계(손 씻기) 몫이므로 보충 키워드에서 제외된다.
+    """
     avoid = list(dict.fromkeys((cat.get("avoid") or []) + (group.get("avoid") or [])
                               + (leaf.get("avoid") or [])))
     require_any = leaf.get("require_any") or group.get("require_any") or cat.get("require_any")
     min_price, max_price = leaf.get("min_price"), leaf.get("max_price")
-    # 세부 단계 키워드로 먼저 찾고, 2개가 안 되면 '같은 상황(그룹)' 키워드까지만 넓힌다.
-    # 1단계(큰 결핍) 키워드까지 넓히면 '온수매트'가 소음 결핍에 섞이는 식의 오매칭이 생긴다.
-    tries = [
-        leaf["kw"],
-        leaf["kw"] + [k for k in group["kw"] if k not in leaf["kw"]],
+
+    base = leaf["kw"]
+    sibling_kw = set()
+    for other in group["leaves"]:
+        if other is not leaf:
+            sibling_kw.update(other["kw"])
+    # 2단계(같은 상황) 안에서 아직 아무 세부 단계도 맡지 않은 공통 키워드만 보충에 쓴다.
+    group_extra = [k for k in group["kw"] if k not in base and k not in sibling_kw]
+    # 1단계(큰 결핍) 키워드 중 어느 세부 단계에도 속하지 않은 것만 마지막 보충에 쓴다.
+    leaf_kw_all = set()
+    for g2 in cat["groups"]:
+        for lf2 in g2["leaves"]:
+            leaf_kw_all.update(lf2["kw"])
+    cat_extra = [k for k in cat["kw"] if k not in base and k not in group_extra
+                 and k not in leaf_kw_all]
+
+    kws = base + group_extra + cat_extra
+    # 1차: 세부 단계 정확 일치 → 2차: 같은 상황 공통 키워드 → 3차: 큰 결핍 키워드(2개 이상 겹칠 때만).
+    stages = [
+        (base, 3, 3, 1),
+        (base + group_extra, 3, 3, 2),
+        (kws, 3, 4, 2),
     ]
-    best = []
-    widened = 0
-    for n, kws in enumerate(tries):
-        got = pick(products, kws, avoid, min_price, max_price,
-                   exclude=exclude, require_any=require_any)
-        if len(got) > len(best):
-            best, widened = got, n
-        if len(best) >= MIN_ITEMS + 1:
+    best, have, widened = [], set(), 0
+    blocked = list(exclude or [])
+    for n, (stage_kws, bcap, ccap, min_hits) in enumerate(stages):
+        if len(best) >= TARGET_MIN or len(best) >= MAX_ITEMS:
             break
+        if n == 2 and not cat_extra:
+            continue
+        got = pick(products, stage_kws, avoid, min_price, max_price,
+                   need=MAX_ITEMS - len(best), exclude=blocked + list(have),
+                   require_any=require_any, primary=base,
+                   brand_cap=bcap, combo_cap=ccap, min_hits=min_hits,
+                   guard_any=(base + group_extra) if n == 2 else None)
+        added = 0
+        for it in got:
+            if it["i"] in have or len(best) >= MAX_ITEMS:
+                continue
+            best.append(it)
+            have.add(it["i"])
+            added += 1
+        if added:
+            widened = n
     return best[:MAX_ITEMS], widened
 
 
@@ -236,7 +286,7 @@ def previous():
         return None
 
 
-def build(products):
+def build(products):  # noqa: C901
     naver_ok = naver_cnt = 0
     trends = google_trends_kr()
     time.sleep(0.2)

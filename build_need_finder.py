@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """data/painpoints.json(+data/pain_taxonomy.py) + data/products.json → need-finder.html
 
-3단계 드릴다운: 1) 큰 결핍  2) 구체적 상황  3) 세부 해결 방식 → 꿀템 2~4개 처방.
+3단계 드릴다운: 1) 큰 결핍  2) 구체적 상황  3) 세부 해결 방식 → 꿀템 8~10개 처방.
 결핍별 '나랑 비슷한 결핍을 겪는 사람들' 숫자는 abacus need_{id} 카운터를 그대로 읽는다.
 데이터가 없으면 products.json 만으로 최소 처방을 만든다(빌드가 죽지 않게).
 """
@@ -53,8 +53,8 @@ def fallback_data(products):
                                       clicks=int(row.get("clicks") or 0)))
                 if len(picks) >= 2:
                     leaves.append(dict(id=lf["id"], emoji=lf.get("emoji") or "•",
-                                       title=lf["title"], count=len(picks[:4]), widened=False,
-                                       items=picks[:4]))
+                                       title=lf["title"], count=len(picks[:10]), widened=False,
+                                       items=picks[:10]))
             if leaves:
                 groups.append(dict(id=g["id"], emoji=g.get("emoji") or "•", title=g["title"],
                                    count=len(leaves), leaves=leaves))
@@ -95,6 +95,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" />
 <style>
   :root{
     --paper:#FBF7EC; --paper-2:#FFFDF7; --ink:#1E2320; --muted:#6C6A62; --line:#DED5C2;
@@ -109,7 +110,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       radial-gradient(circle at 12% 6%, #FFF8E6 0, transparent 45%),
       radial-gradient(circle at 88% 0%, #EAF4EF 0, transparent 40%),
       var(--paper);
-    font-family:'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-family:'Pretendard Variable',Pretendard,'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     -webkit-font-smoothing:antialiased;
     padding-bottom:calc(28px + env(safe-area-inset-bottom));
   }
@@ -165,10 +166,16 @@ TEMPLATE = r"""<!DOCTYPE html>
   .pick .emo{font-size:24px;line-height:1}
   .pick .tt{font-size:13.5px;font-weight:900;letter-spacing:-.02em;line-height:1.32}
   .pick .ss{font-size:11px;color:var(--muted);line-height:1.4;font-weight:500}
-  .pick .people{margin-top:auto;font-size:10.5px;font-weight:800;color:var(--green-dark);
-    display:flex;align-items:center;gap:4px}
-  .pick .people b{font-weight:900}
-  .pick .people.zero{color:#9B978A}
+  .pick .people{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:5px;
+    padding:4px 9px 4px 8px;border-radius:999px;background:#F3F9F5;border:1px solid #D6E7DE;
+    color:#3C6757;font-size:11px;font-weight:600;line-height:1.3;letter-spacing:-.012em;
+    white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+    transition:background .16s,border-color .16s}
+  .pick .people .em{font-size:11.5px;line-height:1;opacity:.92;transform:translateY(-.5px)}
+  .pick .people b{margin-left:4px;font-weight:700;color:var(--green-dark);letter-spacing:-.015em}
+  .pick:hover .people{background:var(--green-soft);border-color:#C4DCCF}
+  .pick .people.zero{color:#8C897E;background:#F6F3EA;border-color:#E6E0D1}
+  .pick .people.zero b{color:#77746A}
   .pick .n{font-size:10px;font-weight:800;color:#A7A294;letter-spacing:.02em}
   .arrow{position:absolute;right:11px;bottom:11px;color:#BEB6A2;font-size:13px}
   /* 처방전 */
@@ -188,9 +195,23 @@ TEMPLATE = r"""<!DOCTYPE html>
     color:#5B4A28}
   .rx-note b{font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:900;color:#A9832F;
     letter-spacing:.1em;display:block;margin-bottom:2px}
-  .rx-people{margin-top:12px;display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);
-    border:1px solid #C9E3D8;color:#175C4B;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:800}
+  .rx-people{margin-top:14px;display:inline-flex;align-items:center;gap:6px;background:#F3F9F5;
+    border:1px solid #CFE5D9;color:#2F6350;border-radius:999px;padding:6px 12px 6px 10px;
+    font-size:12px;font-weight:600;letter-spacing:-.012em;font-variant-numeric:tabular-nums;
+    font-feature-settings:"tnum" 1}
+  .rx-people .em{font-size:12.5px;line-height:1;opacity:.92;transform:translateY(-.5px)}
+  .rx-people b{margin-left:4px;font-weight:700;color:var(--green-dark);letter-spacing:-.015em}
   .rx-body{padding:8px 14px 4px}
+  .rx-more{display:flex;align-items:center;gap:9px;padding:14px 18px 4px;color:#7A776C;
+    font-size:11px;font-weight:700;letter-spacing:-.01em}
+  .rx-more::before,.rx-more::after{content:"";flex:1;height:1px;background:var(--line)}
+  .rx-again{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:14px;
+    background:var(--green);border:1px solid var(--green-dark);color:#fff;border-radius:12px;
+    padding:12px 14px;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;cursor:pointer;
+    transition:background .15s,transform .12s}
+  .rx-again:hover{background:var(--green-dark)}
+  .rx-again:active{transform:scale(.985)}
+  .rx-again span{font-size:14px;line-height:1}
   .rx-item{display:flex;gap:12px;align-items:stretch;padding:13px 4px;border-bottom:1px dashed var(--line)}
   .rx-item:last-child{border-bottom:0}
   .idx{flex:0 0 22px;font-size:11px;font-weight:900;color:#B6AF9D;padding-top:3px;letter-spacing:.04em}
@@ -211,7 +232,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .go:hover{background:var(--green-dark)}
   .rx-foot{border-top:2px dashed var(--line);padding:13px 18px 18px;background:
     linear-gradient(180deg,rgba(228,242,236,.3),rgba(228,242,236,.7))}
-  .sign{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  .sign{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;
     font-size:10.5px;color:var(--muted);font-weight:700}
   .sign .pen{font-family:'Nanum Pen Script',cursive;font-size:17px;color:#4A5B52}
   /* 버튼 */
@@ -267,7 +288,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <h1>지금 제일 불편한 거,<br /><em>3단계로 좁혀</em> 처방해 드립니다</h1>
     <p class="lede">
       큰 결핍에서 시작해 <b>상황 → 해결 방식</b>까지 세 번만 고르면,
-      그 자리에 딱 맞는 꿀템 2~4개만 골라 드립니다.
+      그 자리에 딱 맞는 꿀템을 8~10개까지 넉넉하게 골라 드립니다.
     </p>
   </section>
 
@@ -325,10 +346,11 @@ window.__PP = __PP_JSON__;
   function groupById(c, id) { return (c.groups || []).filter(function (g) { return g.id === id; })[0]; }
   function leafById(g, id) { return (g.leaves || []).filter(function (l) { return l.id === id; })[0]; }
 
-  function peopleLine(id) {
+  function peopleLine(id, extra) {
     var c = catById(id);
     var n = c && c.signals ? c.signals : 0;
-    return '<span class="people">👥 나랑 비슷한 결핍 · <b>' + n + '건</b></span>';
+    return '<span class="people' + (extra ? " " + extra : "") + '">' +
+      '<span class="em" aria-hidden="true">👥</span>나랑 비슷한 결핍<b>' + n + '건</b></span>';
   }
 
   function renderProgress(step) {
@@ -443,13 +465,23 @@ window.__PP = __PP_JSON__;
           '<div class="rx-title"><span class="emo" aria-hidden="true">' + (lf.emoji || c.emoji) + '</span>' +
             '<div><h3>' + esc(lf.title) + '</h3><p>' + esc(c.title) + ' › ' + esc(g.title) + '</p></div></div>' +
           '<div class="rx-note"><b>처방 노트</b>' + esc(c.why || "") + '</div>' +
-          peopleLine(c.id) +
+          peopleLine(c.id, "rx-people") +
         '</div>' +
         '<div class="rx-body">' + lf.items.map(itemHtml).join("") + '</div>' +
-        '<div class="rx-foot"><div class="sign">' +
+        '<div class="rx-foot">' +
+          '<button class="rx-again" type="button" id="rxAgain">' +
+            '<span aria-hidden="true">🔄</span>다른 처방전 받기</button>' +
+          '<div class="sign">' +
           '<span>위 처방은 상품 데이터를 바탕으로 자동 구성되었습니다.</span>' +
           '<span class="pen">Buying sense 🩺</span></div></div>' +
       '</article>';
+    var again = document.getElementById("rxAgain");
+    if (again) {
+      again.onclick = function () {
+        renderStep1();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
     var y = wrap.getBoundingClientRect().top + window.pageYOffset - 96;
     window.scrollTo({ top: y, behavior: "smooth" });
   }
