@@ -179,6 +179,15 @@ TEMPLATE = r"""<!DOCTYPE html>
   .pick .people.zero{color:#8C897E;background:#F6F3EA;border-color:#E6E0D1}
   .pick .people.zero .dot{color:#B3AE9F}
   .pick .people.zero b{color:#77746A}
+  @media(max-width:520px){
+    .pick .people{font-size:10.5px;padding:4px 8px 4px 7px;gap:4px}
+    .pick .people .em{font-size:10px}
+    .pick .people .dot{font-size:11px;margin:0 -2px}
+  }
+  @media(max-width:380px){
+    .pick .people{font-size:10px;padding:3.5px 7px 3.5px 6px;gap:3px}
+    .pick .people .em{font-size:9.5px}
+  }
   .pick .n{font-size:10px;font-weight:800;color:#A7A294;letter-spacing:.02em}
   .arrow{position:absolute;right:11px;bottom:11px;color:#BEB6A2;font-size:13px}
   /* 처방전 */
