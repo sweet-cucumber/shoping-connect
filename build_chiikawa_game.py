@@ -430,7 +430,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="legend">
       <span>🎯 집게를 원하는 굿즈 앞에</span>
       <span>👇 뽑기 한 번이면 끝</span>
-      <span>⏱️ 5초 완결</span>
+      <span>🎲 42개 중 11개 랜덤 진열</span>
     </div>
     <a class="all-link" href="./chiikawa.html">🐹 치이카와 42개 전체 보기 →</a>
     <p class="disclaimer">
