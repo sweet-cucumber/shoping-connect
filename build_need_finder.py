@@ -381,7 +381,44 @@ TEMPLATE = r"""<!DOCTYPE html>
     transition:background .15s,color .15s}
   .rx-again:hover{background:#232823;color:#FFFCF3}
   .rx-again span{font-size:13px;line-height:1}
+  /* 진단 중 로딩 — 처방전이 나오기 전 5초 대기 화면 */
+  .rxload{margin:22px 0 0;position:relative;overflow:hidden;text-align:center;
+    background:#FFFCF3;border:1px solid #E2D8BF;border-radius:3px;padding:26px 18px 22px;
+    box-shadow:0 1px 0 #fff inset,0 22px 46px -28px rgba(30,35,32,.6)}
+  .rxload::after{content:"";position:absolute;inset:6px;border:1px solid rgba(226,216,191,.85);
+    border-radius:2px;pointer-events:none}
+  .rxload-icon{display:inline-block;font-size:36px;line-height:1;transform-origin:50% 60%;
+    animation:rxbeat 1.3s ease-in-out infinite}
+  @keyframes rxbeat{0%,100%{transform:scale(1) rotate(-5deg);opacity:.9}
+    50%{transform:scale(1.14) rotate(5deg);opacity:1}}
+  .rxload-title{margin:12px 0 0;font-size:clamp(15px,4.4vw,18px);font-weight:900;
+    letter-spacing:-.02em;line-height:1.4}
+  .rxload-sub{margin:7px 0 0;font-size:11.5px;font-weight:600;color:#8A8271;line-height:1.55}
+  .rxload-steps{margin:18px auto 0;max-width:330px;display:grid;gap:7px;text-align:left}
+  .rxload-step{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;
+    color:#B4AC99;letter-spacing:-.01em;transition:color .3s,opacity .3s}
+  .rxload-step i{flex:0 0 auto;font-style:normal;font-weight:900;font-size:10.5px;color:#C6BCA2;
+    transition:color .3s}
+  .rxload-step .ck{flex:0 0 auto;margin-left:auto;font-size:11px;font-weight:900;color:var(--green);
+    opacity:0;transition:opacity .3s}
+  .rxload-step.on{color:#22261F}
+  .rxload-step.on i{color:var(--green-dark)}
+  .rxload-step.done{color:#7E7563}
+  .rxload-step.done i{color:var(--green)}
+  .rxload-step.done .ck{opacity:1}
+  .rxload-bar{margin:18px auto 0;max-width:360px;height:8px;border-radius:999px;overflow:hidden;
+    background:#EFE7D5;border:1px solid #E2D8BF}
+  .rxload-bar > i{display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#0E7C66,#35B394)}
+  .rxload-pct{margin-top:9px;display:flex;align-items:baseline;justify-content:center;gap:8px;
+    font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#8A8271;text-transform:none}
+  .rxload-pct b{font-size:15px;font-weight:900;color:var(--green-dark);letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
   @media(max-width:520px){
+    .rxload{padding:22px 14px 19px}
+    .rxload-steps{max-width:none;padding:0 2px}
+    .rxload-step{font-size:11.5px}
+    .rxload-icon{font-size:31px}
     .rx::before{left:26px}
     .rx-top{padding:15px 13px 11px 34px}
     .rx-titlebar{padding:12px 13px 10px 34px}
@@ -533,6 +570,7 @@ window.__PP = __PP_JSON__;
 
   // ---------- 1단계 ----------
   function renderStep1() {
+    clearRxTimers();
     state = { l1: null, l2: null, l3: null };
     document.getElementById("hero").hidden = false;
     renderProgress(1);
@@ -552,6 +590,7 @@ window.__PP = __PP_JSON__;
 
   // ---------- 2단계 ----------
   function renderStep2() {
+    clearRxTimers();
     var c = catById(state.l1);
     document.getElementById("hero").hidden = true;
     renderProgress(2);
@@ -571,6 +610,7 @@ window.__PP = __PP_JSON__;
 
   // ---------- 3단계 ----------
   function renderStep3() {
+    clearRxTimers();
     var c = catById(state.l1);
     var g = groupById(c, state.l2);
     renderProgress(3);
@@ -596,6 +636,87 @@ window.__PP = __PP_JSON__;
         (on ? '<span class="arrow" style="color:var(--green)" aria-hidden="true">✓</span>' : '') +
         '</button>';
     }).join("");
+  }
+
+  // ---------- 진단 중 로딩 (약 5초) ----------
+  var RX_LOAD_MS = 4900;   // 처방전이 뜨기까지 대기 시간(4.9초)
+  var RX_STEPS = [
+    [0,    "선택하신 증상 확인 중…"],
+    [1450, "병명 판독 중…"],
+    [3100, "맞춤 처방전 발행 중…"]
+  ];
+  var rxTimers = [];
+  var rxRaf = 0;
+  function nowMs() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  function clearRxTimers() {
+    if (rxRaf) { cancelAnimationFrame(rxRaf); rxRaf = 0; }
+    rxTimers.forEach(function (t) { clearTimeout(t); clearInterval(t); });
+    rxTimers = [];
+  }
+  function showRxLoading() {
+    clearRxTimers();
+    var wrap = document.getElementById("rxWrap");
+    if (!wrap) return;
+    var rows = RX_STEPS.map(function (s, i) {
+      return '<div class="rxload-step" data-i="' + i + '">' +
+        '<i aria-hidden="true">' + (i + 1) + ')</i>' +
+        '<span>' + esc(s[1]) + '</span>' +
+        '<span class="ck" aria-hidden="true">✓</span></div>';
+    }).join("");
+    wrap.innerHTML =
+      '<article class="rxload fade" id="rxLoad" role="status" aria-live="polite" aria-busy="true">' +
+        '<span class="rxload-icon" aria-hidden="true">🩺</span>' +
+        '<h3 class="rxload-title">진단 결과를 분석하는 중입니다…</h3>' +
+        '<p class="rxload-sub">3단계로 고르신 증상을 처방 데이터와 대조하고 있어요. 잠깐만요.</p>' +
+        '<div class="rxload-steps">' + rows + '</div>' +
+        '<div class="rxload-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>' +
+        '<div class="rxload-pct"><b>0%</b><span id="rxLoadNote">증상 확인 중</span></div>' +
+      '</article>';
+
+    var boxes = wrap.querySelectorAll(".rxload-step");
+    var barFill = wrap.querySelector(".rxload-bar > i");
+    var barBox = wrap.querySelector(".rxload-bar");
+    var pctEl = wrap.querySelector(".rxload-pct b");
+    var noteEl = document.getElementById("rxLoadNote");
+    var notes = ["증상 확인 중", "병명 판독 중", "처방전 작성 중"];
+    var started = nowMs();
+    var curStep = -1, curPct = -1, finished = false;
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      clearRxTimers();
+      renderRx();
+    }
+    function paint() {
+      if (finished) return;
+      var t = nowMs() - started;
+      var pct = t / RX_LOAD_MS;
+      if (pct > 1) pct = 1;
+      var p = Math.round(pct * 100);
+      if (p !== curPct) {
+        curPct = p;
+        barFill.style.width = p + "%";
+        pctEl.textContent = p + "%";
+        barBox.setAttribute("aria-valuenow", String(p));
+      }
+      var step = 0;
+      for (var i = 0; i < RX_STEPS.length; i++) if (t >= RX_STEPS[i][0]) step = i;
+      if (step !== curStep) {
+        curStep = step;
+        for (var j = 0; j < boxes.length; j++) {
+          boxes[j].classList.toggle("on", j === step);
+          boxes[j].classList.toggle("done", j < step);
+        }
+        if (noteEl) noteEl.textContent = notes[step];
+      }
+      rxRaf = requestAnimationFrame(paint);
+    }
+    rxRaf = requestAnimationFrame(paint);
+    rxTimers.push(setTimeout(finish, RX_LOAD_MS));
+
+    var y = wrap.getBoundingClientRect().top + window.pageYOffset - 96;
+    window.scrollTo({ top: y, behavior: "smooth" });
   }
 
   // ---------- 처방전(Rx) ----------
@@ -751,7 +872,7 @@ window.__PP = __PP_JSON__;
     if (b3) {
       state.l3 = b3.getAttribute("data-l3");
       renderLeaves();
-      renderRx();
+      showRxLoading();
     }
   });
 
