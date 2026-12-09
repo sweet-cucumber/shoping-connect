@@ -457,7 +457,8 @@ window.__PP = __PP_JSON__;
           '<span>위 처방은 상품 데이터를 바탕으로 자동 구성되었습니다.</span>' +
           '<span class="pen">Buying sense 🩺</span></div></div>' +
       '</article>';
-    wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    var y = wrap.getBoundingClientRect().top + window.pageYOffset - 96;
+    window.scrollTo({ top: y, behavior: "smooth" });
   }
 
   // ---------- 이벤트 ----------
