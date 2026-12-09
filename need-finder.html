@@ -487,6 +487,7 @@ window.__PP = {"schema":3,"generated_at":"2026-12-09 20:58:53","generated_label"
     var tip = lf.tip || c.why || "";
     var items = lf.items || [];
     var lastNo = items.length ? (items.length < 10 ? "0" : "") + items.length : "—";
+    var range = items.length ? (items.length === 1 ? "01" : "01 – " + lastNo) : "—";
     wrap.innerHTML =
       '<article class="rx fade" aria-label="결핍 처방전">' +
         '<div class="rx-top">' +
@@ -506,7 +507,7 @@ window.__PP = {"schema":3,"generated_at":"2026-12-09 20:58:53","generated_label"
           '<tr><th>주요 증상</th><td class="sym">' + esc(lf.title) +
             '<span class="sub">' + esc(c.title) + ' › ' + esc(g.title) + '</span></td></tr>' +
           '<tr><th>처방 품목</th><td>' + items.length + '품목' +
-            '<span class="sub">' + (items.length ? '처방 품목 01 – ' + lastNo : '맞는 상품을 찾는 중') +
+            '<span class="sub">' + (items.length ? '처방 품목 ' + range : '맞는 상품을 찾는 중') +
             ' · 복약 지도 참조</span></td></tr>' +
           '<tr><th>발행처</th><td>Buying sense 결핍 클리닉' +
             '<span class="sub">담당 · Dr. Buying sense (자동 처방 시스템)</span></td></tr>' +
@@ -515,7 +516,7 @@ window.__PP = {"schema":3,"generated_at":"2026-12-09 20:58:53","generated_label"
         peopleLine(c.id, "rx-people") +
         '<div class="rx-items">' +
           '<div class="rx-items-head"><span>처방 결과 · 처방 품목</span><span>' +
-            (items.length ? '01 – ' + lastNo : '—') + '</span></div>' +
+            range + '</span></div>' +
           (items.length
             ? items.map(function (it, i) { return itemHtml(it, i, tip); }).join("")
             : '<div class="empty" style="padding:18px 4px">이 처방은 아직 맞는 상품을 찾지 못했어요.</div>') +

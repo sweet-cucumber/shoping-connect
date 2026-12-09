@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<title>임시 확인용 프리뷰</title>
+<style>
+  body{margin:0;background:#222;font:12px/1.4 sans-serif;color:#eee}
+  .row{display:flex;gap:14px;padding:14px;align-items:flex-start}
+  .col{background:#fff;border-radius:8px;overflow:hidden}
+  .col p{margin:0;padding:6px 8px;background:#111;color:#9f9}
+  iframe{border:0;display:block;background:#FBF7EC}
+  #big{width:390px;height:900px}
+  #small{width:360px;height:900px}
+</style></head>
+<body>
+<div class="row">
+  <div class="col"><p>390 x 900 (iPhone 폭)</p><iframe id="big" src="./need-finder.html?me=1&preview=1"></iframe></div>
+  <div class="col"><p>360 x 900 (작은 폭)</p><iframe id="small" src="./need-finder.html?me=1&preview=1"></iframe></div>
+</div>
+<script>
+function drive(id) {
+  var f = document.getElementById(id);
+  f.onload = function () {
+    var d = f.contentDocument;
+    if (!d) return;
+    var pick = function (sel) { var el = d.querySelector(sel); if (el) el.click(); };
+    setTimeout(function () {
+      pick('[data-l1="car"]');
+      setTimeout(function () {
+        pick('[data-l2="car_dirty"]');
+        setTimeout(function () {
+          pick('[data-l3="car_dirty_glass"]');
+          setTimeout(function () {
+            var rx = d.querySelector('#rxWrap'); if (rx) rx.scrollIntoView();
+          }, 250);
+        }, 250);
+      }, 250);
+    }, 400);
+  };
+}
+drive('big'); drive('small');
+</script>
+</body></html>
