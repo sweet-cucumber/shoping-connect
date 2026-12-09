@@ -512,6 +512,35 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   var ITEMS = __ITEMS__;
 
+  /* ---------- 놓쳤을 때 대사 (10종, 셔플 순환 — 직전 대사와 겹치지 않음) ---------- */
+  var SLIP_MESSAGES = [
+    '으윽! 모몽가가 괴롭혔어!',
+    '으악! 갑옷씨 건드리지 말라니까요!',
+    '우라! 우사기가 집게를 휙 채갔어!',
+    "쿠리만쥬: '이건 내 거.'",
+    "랏코가 '아깝다아~' 하고 웃었어",
+    '키메라가 스르륵 삼켜버렸어!',
+    '토벌 실패! 집게가 힘을 잃었어…',
+    '풀뽑기 100개 하고 왔더니 손이 후들후들…',
+    "하치와레: '냥… 내가 놓쳤어…'",
+    "치이카와: '으앙… 다음엔 꼭 잡을게…'"
+  ];
+  var slipBag = [];
+  var lastSlipIdx = -1;
+  function nextSlipMessage(){
+    if (!slipBag.length){
+      slipBag = shuffle(SLIP_MESSAGES.map(function(_, i){ return i; }));
+      // 새 바퀴의 첫 대사가 직전 대사와 겹치면 맨 뒤로 보낸다
+      if (slipBag.length > 1 && slipBag[0] === lastSlipIdx){
+        var t = slipBag[0];
+        slipBag[0] = slipBag[slipBag.length - 1];
+        slipBag[slipBag.length - 1] = t;
+      }
+    }
+    lastSlipIdx = slipBag.shift();
+    return SLIP_MESSAGES[lastSlipIdx];
+  }
+
   var glass = document.getElementById('glass');
   var rig = document.getElementById('rig');
   var cable = document.getElementById('cable');
@@ -541,8 +570,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   var W = 320, GH = 300, DROP_RATIO = 0.5;   // 배출구가 유리창 아래 가운데 → 집게도 가운데서 떨어뜨린다
   var mode = 'sweep';           // sweep | aim | travel | hold
   var sweepX = 0.34, dir = 1;
-  var SPEED = 0.0021;           // 집게 좌우 왕복 속도(기존 0.00105 대비 2배)
-  var EDGE_HOLD = 45;           // 좌우 끝 정지 45ms — 빠른 속도에서도 끊김 없이 휙휙 왕복
+  var SPEED = 0.00315;          // 집게 좌우 왕복 속도(기존 0.0021 대비 1.5배)
+  var EDGE_HOLD = 30;           // 좌우 끝 정지 30ms — 1.5배 빨라진 리듬에 맞춰 줄임
   var edgeHold = 0;
   var aimTarget = 0.5, travelTarget = 0.5;
   var prizes = [];
@@ -795,7 +824,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       splishAt(clawPx(), GH * 0.42);
       sfx('drop');
       if (navigator.vibrate) navigator.vibrate([12, 26, 22]);
-      toast('💦 아깝다! 힘 빠졌어 — 다시 도전!');
+      toast(nextSlipMessage());
       if (machineEl) machineEl.classList.add('shake');
       return sleep(620).then(function(){
         if (machineEl) machineEl.classList.remove('shake');
