@@ -1,9 +1,9 @@
 {
  "schema": 3,
- "generated_at": "2026-12-09 19:58:23",
- "generated_label": "12월 9일 19:58",
+ "generated_at": "2026-12-09 20:00:58",
+ "generated_label": "12월 9일 20:00",
  "live": true,
- "total_items": 344,
+ "total_items": 343,
  "categories": [
   {
    "id": "clean",
@@ -4288,20 +4288,9 @@
        "id": "cold_room_seal",
        "emoji": "🌬️",
        "title": "창문·문틈으로 바람이 들어와요",
-       "count": 4,
+       "count": 3,
        "widened": false,
        "items": [
-        {
-         "i": 338,
-         "n": "온데 끼우는 문풍지 창문 틈새막이 벌레 소음 창틀 바람 막이 샷시 틈막이",
-         "s": "에코와이드",
-         "p": "2,900",
-         "o": "5,100",
-         "rate": 43,
-         "g": "https://shop-phinf.pstatic.net/20250902_238/1756816767240xtyjf_PNG/90949535349747212_1790872840.png",
-         "u": "https://naver.me/F1aiNjv4",
-         "clicks": 0
-        },
         {
          "i": 230,
          "n": "사계절용 프리미엄 단열뽁뽁이 베란다 창문 단열 시트 에어캡 7중 은나노 100x5M",
@@ -4314,6 +4303,17 @@
          "clicks": 0
         },
         {
+         "i": 338,
+         "n": "온데 끼우는 문풍지 창문 틈새막이 벌레 소음 창틀 바람 막이 샷시 틈막이",
+         "s": "에코와이드",
+         "p": "2,900",
+         "o": "5,100",
+         "rate": 43,
+         "g": "https://shop-phinf.pstatic.net/20250902_238/1756816767240xtyjf_PNG/90949535349747212_1790872840.png",
+         "u": "https://naver.me/F1aiNjv4",
+         "clicks": 0
+        },
+        {
          "i": 335,
          "n": "촘촘애 방풍비닐 두꺼운 맞춤 제작 창문 우레탄 베란다 커튼 PVC 화이트40CMx10CM",
          "s": "제일부직포",
@@ -4322,17 +4322,6 @@
          "rate": 49,
          "g": "https://shop-phinf.pstatic.net/20250725_28/1753411723729T03Aa_JPEG/105480117303384928_1330565912.jpg",
          "u": "https://naver.me/FG3cNSUx",
-         "clicks": 0
-        },
-        {
-         "i": 251,
-         "n": "바이칸 테이블솔(미디움) 화장실 청소 욕실 틈새 바닥",
-         "s": "바이칸 공식스토어",
-         "p": "14,300",
-         "o": "",
-         "rate": 0,
-         "g": "https://shop-phinf.pstatic.net/20250331_210/1743380038870xjz1Q_JPEG/28902810684258060_1891651542.jpg",
-         "u": "https://naver.me/GzdoLz5r",
          "clicks": 0
         }
        ]
