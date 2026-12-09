@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """data/painpoints.json(+data/pain_taxonomy.py) + data/products.json → need-finder.html
 
-3단계 드릴다운: 1) 큰 결핍  2) 구체적 상황  3) 세부 해결 방식 → 꿀템 8~10개 처방.
+3단계 드릴다운: 1) 큰 결핍  2) 구체적 상황  3) 세부 해결 방식 → 꿀템 최대 10개 처방.
 결핍별 '나랑 비슷한 결핍을 겪는 사람들' 숫자는 abacus need_{id} 카운터를 그대로 읽는다.
 데이터가 없으면 products.json 만으로 최소 처방을 만든다(빌드가 죽지 않게).
 """
@@ -167,8 +167,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   .pick .tt{font-size:13.5px;font-weight:900;letter-spacing:-.02em;line-height:1.32}
   .pick .ss{font-size:11px;color:var(--muted);line-height:1.4;font-weight:500}
   .pick .people{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:5px;
-    padding:4.5px 10px 4.5px 8px;border-radius:999px;background:#F2F8F4;border:1px solid #D5E7DD;
-    color:#34614F;font-size:11px;font-weight:600;line-height:1.3;letter-spacing:-.01em;
+    padding:5px 10px 5px 8px;border-radius:999px;background:#F2F8F4;border:1px solid #D5E7DD;
+    color:#2F5C4B;font-size:11.5px;font-weight:600;line-height:1.25;letter-spacing:-.01em;
     white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
     transition:background .16s,border-color .16s}
   .pick .people .em{font-size:11.5px;line-height:1;opacity:.9;transform:translateY(-.5px)}
@@ -292,7 +292,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <h1>지금 제일 불편한 거,<br /><em>3단계로 좁혀</em> 처방해 드립니다</h1>
     <p class="lede">
       큰 결핍에서 시작해 <b>상황 → 해결 방식</b>까지 세 번만 고르면,
-      그 자리에 딱 맞는 꿀템을 8~10개까지 넉넉하게 골라 드립니다.
+      그 자리에 딱 맞는 꿀템을 많게는 10개까지 넉넉하게 골라 드립니다.
     </p>
   </section>
 
