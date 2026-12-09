@@ -156,7 +156,8 @@
   }
   .held img{width:100%;height:100%;object-fit:cover;display:block}
   .held.show{transform:translate(-50%,0) scale(1);opacity:1}
-  .held.drop{transform:translate(-50%,80px) scale(.65);opacity:0;transition:transform .28s ease-in,opacity .28s ease-in}
+  .held.drop{transform:translate(-50%,180px) scale(.55);opacity:0;transition:transform .3s ease-in,opacity .3s ease-in}
+  .held.slipdrop{transform:translate(-50%,120px) scale(.62) rotate(-12deg);opacity:0;transition:transform .26s ease-in,opacity .22s ease-in}
 
   /* prizes */
   .prizes{position:absolute;inset:0;z-index:3}
@@ -187,19 +188,62 @@
   @keyframes ring{to{transform:rotate(360deg)}}
   .prize.grabbed{transform:translate(-50%,-62%) rotate(var(--r,0deg)) scale(.86);transition:transform .34s cubic-bezier(.34,1.5,.64,1)}
   .prize.gone{opacity:0;transform:translate(-50%,-70%) rotate(var(--r,0deg)) scale(.5);transition:opacity .14s,transform .2s}
-
-  .chute{
-    position:absolute;right:2.8%;bottom:2.2%;width:15.5%;height:12%;z-index:6;
-    border-radius:11px;background:linear-gradient(180deg,#8f6377,#5a414d 55%,#43323b);
-    box-shadow:inset 0 5px 9px rgba(0,0,0,.5), 0 0 0 2.5px #fff, 0 2px 5px rgba(90,60,75,.3);
-    display:grid;place-items:center;overflow:hidden;
+  /* 놓쳤을 때: 집게에서 풀린 상품이 바닥으로 뚝 떨어진다 */
+  .prize.fall{animation:prizeFall .46s cubic-bezier(.3,.85,.4,1.15) both}
+  @keyframes prizeFall{
+    from{transform:translate(-50%,-215%) rotate(var(--r,0deg)) scale(.58);opacity:0}
+    55%{transform:translate(-50%,-44%) rotate(var(--r,0deg)) scale(1.05);opacity:1}
+    78%{transform:translate(-50%,-58%) rotate(var(--r,0deg)) scale(1)}
+    to{transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1);opacity:1}
   }
-  .chute span{font-size:7.5px;font-weight:900;letter-spacing:.02em;color:#ffd7e5;opacity:.95;position:relative;z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+
+  /* 배출구 = 유리창 '아래' 별도 트레이. 유리창 밖이라 상품 4개를 절대 가리지 않는다. */
+  .chute{
+    position:relative;margin:10px 1px 0;height:46px;border-radius:15px;
+    background:linear-gradient(180deg,#ffe9f1,#ffd0e1);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.95), 0 3px 9px -5px rgba(214,84,124,.9);
+    display:flex;align-items:center;gap:8px;padding:6px 8px;
+  }
+  .chute .label{
+    flex:0 0 auto;text-align:center;font-size:8.5px;font-weight:900;letter-spacing:-.02em;
+    line-height:1.1;color:#c9507a;padding:0 2px 0 4px;
+  }
+  .chute .label em{display:block;font-style:normal;font-size:15px;line-height:1.05;margin-bottom:1px}
+  .chute .slot{
+    position:relative;flex:1;height:34px;border-radius:10px;overflow:hidden;
+    background:linear-gradient(180deg,#6d4d5a,#3a2b32 62%,#2b2026);
+    box-shadow:inset 0 5px 9px rgba(0,0,0,.62), inset 0 -2px 0 rgba(255,255,255,.12);
+  }
+  .chute .slot::before{
+    content:'';position:absolute;left:7%;right:7%;top:6px;height:2px;border-radius:2px;
+    background:rgba(255,255,255,.14);
+  }
+  .chute .slot .hint{
+    position:absolute;inset:0;display:grid;place-items:center;z-index:1;
+    font-size:9px;font-weight:900;letter-spacing:.01em;color:#ffd7e5;opacity:.72;
+    text-shadow:0 1px 2px rgba(0,0,0,.55);
+  }
   .chute .won{
-    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;
-    animation:popIn .3s cubic-bezier(.2,1.6,.4,1);z-index:3;
+    position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);
+    object-fit:cover;border-radius:8px;border:1.5px solid #fff;z-index:3;
+    box-shadow:0 3px 7px -2px rgba(0,0,0,.7);
+    animation:popInSlot .34s cubic-bezier(.2,1.6,.4,1);
   }
   @keyframes popIn{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes popInSlot{from{transform:translate(-50%,-50%) scale(.3);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+
+  /* 놓침 연출 */
+  .machine.shake{animation:mshake .34s ease-in-out}
+  @keyframes mshake{0%,100%{transform:translateX(0)}18%{transform:translateX(-4px)}42%{transform:translateX(4px)}68%{transform:translateX(-2px)}}
+  .splish{
+    position:absolute;z-index:9;pointer-events:none;font-size:17px;
+    transform:translate(-50%,0);animation:splish .85s ease-out forwards;
+  }
+  @keyframes splish{
+    0%{transform:translate(-50%,0) scale(.7);opacity:0}
+    22%{opacity:1}
+    100%{transform:translate(-50%,-34px) scale(1.15);opacity:0}
+  }
 
   /* controls */
   .controls{display:flex;align-items:center;gap:9px;margin-top:12px}
@@ -325,7 +369,7 @@
   #toast.show{opacity:1;transform:translate(-50%,0)}
 
   @media (prefers-reduced-motion:reduce){
-    .grab,.bulbs i,.head.wobble,.prize.aimed::after{animation:none !important}
+    .grab,.bulbs i,.head.wobble,.prize.aimed::after,.prize.fall,.machine.shake,.splish{animation:none !important}
   }
 </style>
 </head>
@@ -366,8 +410,11 @@
           <div class="held" id="held"></div>
         </div>
       </div>
+    </div>
 
-      <div class="chute" id="chute"><span>배출구</span></div>
+    <div class="chute" id="chute">
+      <div class="label"><em>🎁</em>배출구</div>
+      <div class="slot" id="chuteSlot"><span class="hint">여기로 나와요</span></div>
     </div>
 
     <div class="controls">
@@ -426,6 +473,8 @@
   var heldEl = document.getElementById('held');
   var prizeLayer = document.getElementById('prizes');
   var chute = document.getElementById('chute');
+  var chuteSlot = document.getElementById('chuteSlot');
+  var machineEl = document.querySelector('.machine');
   var grabBtn = document.getElementById('grabBtn');
   var leftBtn = document.getElementById('leftBtn');
   var rightBtn = document.getElementById('rightBtn');
@@ -443,7 +492,7 @@
   // 바닥 진열 자리(좌→우). 4개를 화면 폭에 꽉 차게 균등 배치한다.
   var FLOOR_SLOTS = [0.14, 0.38, 0.62, 0.86];
 
-  var W = 320, GH = 300, chuteRatio = 0.86;
+  var W = 320, GH = 300, DROP_RATIO = 0.5;   // 배출구가 유리창 아래 가운데 → 집게도 가운데서 떨어뜨린다
   var mode = 'sweep';           // sweep | aim | travel | hold
   var sweepX = 0.34, dir = 1;
   var SPEED = 0.0021;           // 집게 좌우 왕복 속도(기존 0.00105 대비 2배)
@@ -530,9 +579,6 @@
     var r = glass.getBoundingClientRect();
     W = r.width || 320;
     GH = r.height || 300;
-    var cr = chute.getBoundingClientRect();
-    var cx = (cr.left - r.left) + cr.width / 2;
-    chuteRatio = clamp((cx - 0.1 * W) / (0.8 * W), 0, 1);
   }
 
   function layout(){
@@ -554,7 +600,7 @@
       prizeLayer.appendChild(cap);
     }
 
-    // 기계 바닥에 4개를 큼직하게 진열 (배출구 오른쪽 자리는 살짝 비워 둔다)
+    // 기계 바닥에 4개를 큼직하게 균등 진열 (배출구는 유리창 밖 아래 트레이로 빼서 절대 가리지 않는다)
     var pool = shuffle(ITEMS.slice()).slice(0, FLOOR_SLOTS.length);
     var base = Math.round(clamp(W * 0.225, 56, 88));
     var floorBottom = GH * 0.855;
@@ -644,14 +690,24 @@
 
   /* ---------- grab sequence ---------- */
   function showInChute(it){
-    var old = chute.querySelectorAll('.won');
+    var old = chuteSlot.querySelectorAll('.won');
     for (var i = 0; i < old.length; i++) old[i].remove();
     var img = document.createElement('img');
     img.className = 'won';
     img.alt = '';
     img.src = it.g;
-    chute.appendChild(img);
+    chuteSlot.appendChild(img);
     setTimeout(function(){ if (img.parentNode) img.remove(); }, 6000);
+  }
+
+  function splishAt(x, y){
+    var s = document.createElement('div');
+    s.className = 'splish';
+    s.textContent = '💦';
+    s.style.left = Math.round(x) + 'px';
+    s.style.top = Math.round(y) + 'px';
+    glass.appendChild(s);
+    setTimeout(function(){ if (s.parentNode) s.remove(); }, 900);
   }
 
   function playGrab(){
@@ -668,12 +724,47 @@
     aimTarget = clamp(k, 0, 1);
     mode = 'aim';
 
+    var headOffset = 14 + 36;
+    var targetH = clamp(p.cy - p.size * 0.34 - headOffset, 14, GH * 0.72);
+    var midH = Math.round(targetH * 0.42);   // 중간 높이에서 힘이 빠지는지 판정
+    var failed = false;
+
+    function unlock(){
+      busy = false;
+      grabBtn.disabled = false;
+      grabBtn.textContent = '👇 뽑기!';
+      mode = 'sweep';
+    }
+
+    // 66%: 중간 높이에서 집게가 스르륵 풀리고 상품이 바닥으로 뚝 떨어진다
+    function slipAway(){
+      failed = true;
+      head.classList.remove('close');
+      head.classList.add('wobble');
+      cable.style.height = '14px';
+      heldEl.classList.remove('show');
+      heldEl.classList.add('slipdrop');
+      p.el.classList.remove('gone', 'grabbed');
+      p.el.classList.add('fall');
+      splishAt(clawPx(), GH * 0.42);
+      sfx('drop');
+      if (navigator.vibrate) navigator.vibrate([12, 26, 22]);
+      toast('💦 아깝다! 힘 빠졌어 — 다시 도전!');
+      if (machineEl) machineEl.classList.add('shake');
+      return sleep(620).then(function(){
+        if (machineEl) machineEl.classList.remove('shake');
+        head.classList.remove('wobble');
+        heldEl.classList.remove('slipdrop');
+        heldEl.innerHTML = '';
+        p.el.classList.remove('fall');
+        unlock();
+      });
+    }
+
     sleep(200).then(function(){
       mode = 'hold';
       p.el.classList.add('grabbed');
       sfx('motor');
-      var headOffset = 14 + 36;
-      var targetH = clamp(p.cy - p.size * 0.34 - headOffset, 14, GH * 0.72);
       cable.style.height = Math.round(targetH) + 'px';
       return sleep(410);
     }).then(function(){
@@ -682,44 +773,49 @@
       if (navigator.vibrate) navigator.vibrate(18);
       return sleep(240);
     }).then(function(){
+      // 집었다 → 중간 높이까지 들어올린다
       heldEl.innerHTML = '<img alt="" src="' + esc(p.item.g) + '">';
       heldEl.classList.add('show');
       p.el.classList.add('gone');
+      sfx('lift');
+      cable.style.height = midH + 'px';
+      return sleep(400);
+    }).then(function(){
+      // 여기서 판정: Math.random() < 0.66 이면 놓친다 (성공은 34%)
+      if (Math.random() < 0.66) return slipAway();
       head.classList.add('wobble');
       cable.style.height = '14px';
-      sfx('lift');
-      return sleep(640);
+      return sleep(520);
     }).then(function(){
+      if (failed) return;
       head.classList.remove('wobble');
       mode = 'travel';
-      travelTarget = chuteRatio;
+      travelTarget = DROP_RATIO;
       return sleep(440);
     }).then(function(){
+      if (failed) return;
       mode = 'hold';
-      cable.style.height = Math.round(GH * 0.5) + 'px';
+      cable.style.height = Math.round(GH * 0.46) + 'px';
       return sleep(330);
     }).then(function(){
+      if (failed) return;
       head.classList.remove('close');
       heldEl.classList.remove('show');
       heldEl.classList.add('drop');
       sfx('drop');
-      return sleep(240);
+      return sleep(280);
     }).then(function(){
+      if (failed) return;
       heldEl.classList.remove('drop');
       heldEl.innerHTML = '';
       showInChute(p.item);
-      return sleep(120);
+      return sleep(140);
     }).then(function(){
+      if (failed) return;
       openResult(p.item);
-      busy = false;
-      grabBtn.disabled = false;
-      grabBtn.textContent = '👇 뽑기!';
-      mode = 'sweep';
+      unlock();
     }).catch(function(){
-      busy = false;
-      grabBtn.disabled = false;
-      grabBtn.textContent = '👇 뽑기!';
-      mode = 'sweep';
+      unlock();
     });
   }
   grabBtn.addEventListener('click', playGrab);
