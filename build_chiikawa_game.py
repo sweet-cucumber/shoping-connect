@@ -251,10 +251,10 @@ TEMPLATE = r"""<!DOCTYPE html>
     display:flex;align-items:center;gap:8px;padding:6px 8px;
   }
   .chute .label{
-    flex:0 0 auto;text-align:center;font-size:8.5px;font-weight:900;letter-spacing:-.02em;
-    line-height:1.1;color:#c9507a;padding:0 2px 0 4px;
+    flex:0 0 auto;display:flex;align-items:center;gap:3px;white-space:nowrap;
+    font-size:10px;font-weight:900;letter-spacing:-.03em;color:#c9507a;padding:0 0 0 3px;
   }
-  .chute .label em{display:block;font-style:normal;font-size:15px;line-height:1.05;margin-bottom:1px}
+  .chute .label em{font-style:normal;font-size:14px;line-height:1}
   .chute .slot{
     position:relative;flex:1;height:34px;border-radius:10px;overflow:hidden;
     background:linear-gradient(180deg,#6d4d5a,#3a2b32 62%,#2b2026);
