@@ -531,19 +531,19 @@ TEMPLATE = r"""<!DOCTYPE html>
   var ITEMS = __ITEMS__;
 
   /* ---------- 캐릭터별 색 팔레트 (굿즈 태그와 같은 캐릭터) ----------
-     main: 대표색(테두리·포인트) / bg·bg2: 연한 배경 그라데이션 / ink: 대비 확보한 글자색 */
+     main: 대표색(포인트) / bd: 테두리 / bg·bg2: 연한 배경 그라데이션 / ink: 대비 확보한 글자색 */
   var CHAR_THEME = {
-    chiikawa:  { main:'#FF5E97', bg:'#FFEAF2', bg2:'#FFD9E7', ink:'#C2125C' },  /* 핑크 */
-    hachiware: { main:'#2D8CE8', bg:'#E7F3FE', bg2:'#D5EAFD', ink:'#12599E' },  /* 스카이블루 */
-    usagi:     { main:'#D98200', bg:'#FFF4DC', bg2:'#FFE9BE', ink:'#8A5100' },  /* 골드옐로 */
-    momonga:   { main:'#7E5BEF', bg:'#F1ECFE', bg2:'#E4DAFD', ink:'#4F2FB0' },  /* 라벤더퍼플 */
-    kurimanju: { main:'#8D5223', bg:'#F8EFE5', bg2:'#EFE0CE', ink:'#5F310C' },  /* 체스트넛 브라운 */
-    rakko:     { main:'#B05C36', bg:'#FDEEE7', bg2:'#F9DCCE', ink:'#7A3819' },  /* 웜카라멜 */
-    sisa:      { main:'#EA6A17', bg:'#FFEEE1', bg2:'#FDDBC6', ink:'#9C3D00' },  /* 오렌지 */
-    kani:      { main:'#E4576F', bg:'#FDEAEE', bg2:'#FAD4DC', ink:'#A32338' },  /* 코랄핑크 */
-    armor:     { main:'#526273', bg:'#EEF1F4', bg2:'#DFE5EB', ink:'#333F4B' },  /* 스틸그레이 */
-    chimera:   { main:'#6D28D9', bg:'#F1EAFD', bg2:'#E4D7FC', ink:'#4A16A0' },  /* 다크바이올렛 */
-    mint:      { main:'#2D9D78', bg:'#E6F6F0', bg2:'#D1EEE3', ink:'#146345' }   /* 민트그린(토벌·풀뽑기) */
+    chiikawa:  { main:'#FFB6C9', bd:'#FFB6C9', bg:'#FFFDFD', bg2:'#FFF4F8', ink:'#4A3F45' },  /* 화이트 + 연핑크 볼터치 */
+    hachiware: { main:'#2D8CE8', bd:'#2D8CE8', bg:'#E7F3FE', bg2:'#D5EAFD', ink:'#12599E' },  /* 스카이블루 */
+    usagi:     { main:'#D98200', bd:'#D98200', bg:'#FFF4DC', bg2:'#FFE9BE', ink:'#8A5100' },  /* 골드옐로 */
+    momonga:   { main:'#7E5BEF', bd:'#7E5BEF', bg:'#F1ECFE', bg2:'#E4DAFD', ink:'#4F2FB0' },  /* 라벤더퍼플 */
+    kurimanju: { main:'#8D5223', bd:'#8D5223', bg:'#F8EFE5', bg2:'#EFE0CE', ink:'#5F310C' },  /* 체스트넛 브라운 */
+    rakko:     { main:'#B05C36', bd:'#B05C36', bg:'#FDEEE7', bg2:'#F9DCCE', ink:'#7A3819' },  /* 웜카라멜 */
+    sisa:      { main:'#EA6A17', bd:'#EA6A17', bg:'#FFEEE1', bg2:'#FDDBC6', ink:'#9C3D00' },  /* 오렌지 */
+    kani:      { main:'#FF5D9E', bd:'#FF9EC7', bg:'#FFF0F6', bg2:'#FFE2EE', ink:'#C2185B' },  /* 핑크 */
+    armor:     { main:'#526273', bd:'#526273', bg:'#EEF1F4', bg2:'#DFE5EB', ink:'#333F4B' },  /* 스틸그레이 */
+    chimera:   { main:'#6D28D9', bd:'#6D28D9', bg:'#F1EAFD', bg2:'#E4D7FC', ink:'#4A16A0' },  /* 다크바이올렛 */
+    mint:      { main:'#2D9D78', bd:'#2D9D78', bg:'#E6F6F0', bg2:'#D1EEE3', ink:'#146345' }   /* 민트그린(토벌·풀뽑기) */
   };
   var FALLBACK_THEME = { main:'#43323b', bg:'#43323b', bg2:'#43323b', ink:'#ffffff' };
 
@@ -555,7 +555,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     if (!th){ return false; }
     el.style.background = 'linear-gradient(180deg,' + th.bg + ' 0%,' + th.bg2 + ' 100%)';
     el.style.color = th.ink;
-    el.style.borderColor = th.main;
+    el.style.borderColor = th.bd || th.main;
     el.style.boxShadow = '0 10px 22px -10px ' + th.main + '99, 0 3px 0 ' + th.bg2;
     el.classList.add('char');
     return true;
@@ -1094,8 +1094,8 @@ TEMPLATE = r"""<!DOCTYPE html>
     winBadge.textContent = quote.t;
     winBadge.style.background = 'linear-gradient(90deg,' + th.bg + ' 0%,' + th.bg2 + ' 100%)';
     winBadge.style.color = th.ink;
-    winBadge.style.borderColor = th.main;
-    winBadge.style.boxShadow = '0 3px 0 ' + th.bg2 + ', 0 0 0 1px ' + th.main + '33';
+    winBadge.style.borderColor = th.bd || th.main;
+    winBadge.style.boxShadow = '0 3px 0 ' + th.bg2 + ', 0 6px 14px -9px ' + th.main + 'cc';
     mainCard.innerHTML = bigCardHTML(it);
     moreBox.innerHTML = morePick(it).map(smallCardHTML).join('');
     overlay.hidden = false;
