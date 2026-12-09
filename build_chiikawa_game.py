@@ -868,14 +868,16 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   function share(){
     if (!current) return;
-    var url = location.origin + location.pathname;
-    var text = '나 치이카와 인형뽑기에서 "' + current.n + '" 뽑았어! 이거 사줘!! 🐹🎁\n' + fmt(current.p) + '원짜리 굿즈, 5초면 뽑을 수 있어 👉 ' + url;
+    var shareUrl = location.origin + location.pathname;
+    // 링크는 url 필드로만 한 번 넘긴다. text 안에 URL을 또 넣으면 공유 시트가 링크를 2개로 보낸다.
+    var shareText = '나 치이카와 인형뽑기에서 "' + current.n + '" 뽑았어! 이거 사줘!! 🐹🎁\n' + fmt(current.p) + '원짜리 굿즈, 5초면 뽑을 수 있어';
     if (navigator.share){
-      navigator.share({ title: '치이카와 인형뽑기', text: text, url: url }).catch(function(){});
+      navigator.share({ title: '치이카와 인형뽑기', text: shareText, url: shareUrl }).catch(function(){});
       return;
     }
+    var copyText = shareText + ' 👉 ' + shareUrl;
     if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){
+      navigator.clipboard.writeText(copyText).then(function(){
         toast('결과가 복사됐어요. 붙여넣기 하세요 📋');
       }).catch(function(){ toast('결과를 길게 눌러 복사해 주세요 📋'); });
     } else {
