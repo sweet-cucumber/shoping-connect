@@ -152,6 +152,16 @@ TEMPLATE = r"""<!DOCTYPE html>
     background:linear-gradient(180deg,#ffdbe8,rgba(255,214,228,.35));
     border-top:2px dashed rgba(255,255,255,.9);
   }
+  .rail{
+    position:absolute;left:3%;right:3%;top:3px;height:7px;z-index:6;border-radius:4px;
+    background:linear-gradient(180deg,#f6faff,#c6d4e2 60%,#a9bacb);
+    box-shadow:0 2px 4px rgba(90,110,140,.28), inset 0 -1px 0 #9dadbf;
+  }
+  .rail::before,.rail::after{
+    content:'';position:absolute;top:-2px;width:7px;height:11px;border-radius:3px;background:#b9c9d9;box-shadow:0 1px 2px rgba(90,110,140,.3);
+  }
+  .rail::before{left:-3px}
+  .rail::after{right:-3px}
   .bgcap{position:absolute;border-radius:50%;z-index:1;opacity:.55;filter:blur(.3px)}
 
   /* claw rig */
@@ -392,6 +402,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="glass" id="glass">
       <div class="floor"></div>
       <div class="prizes" id="prizes"></div>
+      <div class="rail"></div>
 
       <div class="rig" id="rig">
         <div class="carriage"></div>
