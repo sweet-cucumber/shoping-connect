@@ -10,8 +10,10 @@
 2) 3단계 사전(data/pain_taxonomy.py)
    1단계 큰 결핍 → 2단계 상황 → 3단계 세부 해결 방식 → 상품 최대 10개 매칭
    각 단계 키워드는 data/products.json(1,187개) 제목에서 상품을 찾는다.
-   세부 단계 정확 일치를 먼저 채우고, 8개가 안 되면 같은 상황 → 큰 결핍 키워드로 보충한다.
-   넓힐 때는 다른 세부 단계가 이미 맡은 키워드를 빼고, 한 단어만 스친 상품은 걸러 낸다.
+   세부 단계 정확 일치를 먼저 채우고, TARGET_MIN(5)이 안 되면 같은 상황 키워드로만 보충한다.
+   넓힐 때는 다른 세부 단계가 이미 맡은 키워드를 빼고, 처방마다 정한 '맥락(scope)'을 벗어난
+   상품(차량 처방에 고양이모래·식품 등)은 키워드가 스쳐도 넣지 않는다.
+   억지로 개수를 채우지 않는다 — 맞는 상품이 3개면 3개만 보여 준다.
 
 결과: data/painpoints.json → build_need_finder.py 가 need-finder.html 로 굽는다.
 네트워크가 전부 실패하면 live=false 로 기록하거나 기존 파일을 유지한다.
@@ -38,8 +40,8 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 
 MAX_ITEMS = 10   # 세부 처방 하나에 보여 줄 상품 상한
-TARGET_MIN = 8   # 이만큼은 채우도록 아래 단계 키워드로 보충한다
-MIN_ITEMS = 2
+TARGET_MIN = 5   # 진짜 맞는 상품이 이만큼이면 굳이 넓히지 않는다(억지로 채우지 않음)
+MIN_ITEMS = 1    # 맞는 상품이 하나뿐이면 하나만 보여 준다(무관한 상품으로 채우지 않음)
 
 
 # ---------------------------------------------------------------------------
@@ -151,17 +153,20 @@ def price_of(row):
 
 
 TOKEN_RE = re.compile(r"[0-9A-Za-z가-힣]+")
-WEAK_MAX = 2   # 세부 처방 하나에 섞을 수 있는 '한 단어만 스친' 상품 수
+WEAK_MAX = 1   # 세부 처방 하나에 섞을 수 있는 '한 단어만 스친' 상품 수
 
 
 def pick(products, keywords, avoid, min_price=None, max_price=None, need=MAX_ITEMS,
          exclude=None, require_any=None, primary=None, brand_cap=3, combo_cap=3,
-         min_hits=1, guard_any=None):
+         min_hits=1, scope_any=None, must_any=None):
     """키워드 적중 → 제목 앞부분 → 할인율 → 클릭 순으로 고르되 브랜드/이유가 겹치지 않게.
 
     primary(세부 단계 고유 키워드)에 걸린 상품은 그 아래 단계 키워드만 걸린 상품보다
     항상 앞에 둔다. min_hits 를 올리면 서로 다른 키워드에 여러 번 걸린 상품만 남겨
     한 단어만 스친 오매칭을 걸러 낸다.
+    scope_any 는 그 처방의 '본래 맥락'을 정하는 낱말 — 이 중 하나도 제목에 없으면
+    키워드가 스쳐도 넣지 않는다. (예: 차량 처방에는 차량·자동차·와이퍼·유막 같은 낱말 필수)
+    보충 확장 단계에서도 같은 맥락을 지켜 식품·반려용품이 섞이지 않게 한다.
     """
     scored = []
     for row in products:
@@ -170,17 +175,19 @@ def pick(products, keywords, avoid, min_price=None, max_price=None, need=MAX_ITE
             continue
         if any(a in title for a in avoid):
             continue
+        if scope_any and not any(w in title for w in scope_any):
+            continue
         if require_any and not any(w in title for w in require_any):
             continue
         hits = [k for k in keywords if k in title]
         if len(hits) < min_hits:
             continue
+        if must_any and not any(k in must_any for k in hits):
+            continue  # 보충 단계에서도 세부 단계 고유 키워드에 한 번은 걸려야 한다
         # '층간소음'과 '소음'처럼 겹치는 키워드는 한 번으로 센다(한 단어만 스친 오매칭 방지)
         solid = [k for k in hits if not any(k != k2 and k in k2 for k2 in hits)]
         if len(solid) < min_hits:
             continue
-        if guard_any and not any(k in guard_any for k in hits):
-            continue  # 1단계 키워드만 스친 상품은 같은 상황·세부 키워드에 한 번도 안 걸리면 뻐진다
         # 낱말 앞머리에 걸린 키워드(배스룸·문풍지·건조기)는 강한 일치,
         # '동결건조'의 '건조', '비누향'의 '비누'처럼 낱말 속에 박혀 걸린 키워드는 약한 일치로 본다.
         tokens = TOKEN_RE.findall(title)
@@ -231,15 +238,19 @@ def pick(products, keywords, avoid, min_price=None, max_price=None, need=MAX_ITE
 
 
 def match_leaf(products, cat, group, leaf, exclude=None):
-    """세부 단계 정확 일치를 먼저 채우고, 8개가 안 되면 같은 2단계/1단계 키워드로 보충한다.
+    """세부 단계 정확 일치를 먼저 채우고, TARGET_MIN 이 안 되면 같은 2단계(상황) 키워드로만 보충한다.
 
     넓힐 때는 다른 세부 단계가 이미 맡은 키워드를 빼서 오매칭(가짜 일치)을 막는다.
     예) '욕실 세정제' 처방에 '핸드워시' 상품이 섞이는 것은, 핸드워시가 같은 상황의
     다른 세부 단계(손 씻기) 몫이므로 보충 키워드에서 제외된다.
+    1단계(큰 결핍) 키워드로까지 넓히면 다른 상황의 상품(차량 처방에 청소기·방향제)이
+    섞이므로 넓히지 않는다. 진짜 맞는 상품이 적으면 적은 대로 보여 준다.
     """
     avoid = list(dict.fromkeys((cat.get("avoid") or []) + (group.get("avoid") or [])
                               + (leaf.get("avoid") or [])))
     require_any = leaf.get("require_any") or group.get("require_any") or cat.get("require_any")
+    # 이 처방의 본래 맥락 — 세부 단계 → 상황 → 큰 결핍 순으로 가장 좁게 정한 것을 쓴다.
+    scope_any = leaf.get("scope") or group.get("scope") or cat.get("scope")
     min_price, max_price = leaf.get("min_price"), leaf.get("max_price")
 
     base = leaf["kw"]
@@ -249,33 +260,22 @@ def match_leaf(products, cat, group, leaf, exclude=None):
             sibling_kw.update(other["kw"])
     # 2단계(같은 상황) 안에서 아직 아무 세부 단계도 맡지 않은 공통 키워드만 보충에 쓴다.
     group_extra = [k for k in group["kw"] if k not in base and k not in sibling_kw]
-    # 1단계(큰 결핍) 키워드 중 어느 세부 단계에도 속하지 않은 것만 마지막 보충에 쓴다.
-    leaf_kw_all = set()
-    for g2 in cat["groups"]:
-        for lf2 in g2["leaves"]:
-            leaf_kw_all.update(lf2["kw"])
-    cat_extra = [k for k in cat["kw"] if k not in base and k not in group_extra
-                 and k not in leaf_kw_all]
 
-    kws = base + group_extra + cat_extra
-    # 1차: 세부 단계 정확 일치 → 2차: 같은 상황 공통 키워드 → 3차: 큰 결핍 키워드(2개 이상 겹칠 때만).
+    # 1차: 세부 단계 정확 일치 → 2차: 같은 상황 공통 키워드(2개 이상 겹칠 때만).
     stages = [
         (base, 3, 3, 1),
         (base + group_extra, 3, 3, 2),
-        (kws, 3, 4, 2),
     ]
     best, have, widened = [], set(), 0
     blocked = list(exclude or [])
     for n, (stage_kws, bcap, ccap, min_hits) in enumerate(stages):
         if len(best) >= TARGET_MIN or len(best) >= MAX_ITEMS:
             break
-        if n == 2 and not cat_extra:
-            continue
         got = pick(products, stage_kws, avoid, min_price, max_price,
                    need=MAX_ITEMS - len(best), exclude=blocked + list(have),
                    require_any=require_any, primary=base,
                    brand_cap=bcap, combo_cap=ccap, min_hits=min_hits,
-                   guard_any=(base + group_extra) if n == 2 else None)
+                   scope_any=scope_any, must_any=(base if n else None))
         added = 0
         for it in got:
             if it["i"] in have or len(best) >= MAX_ITEMS:

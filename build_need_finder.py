@@ -19,6 +19,109 @@ KST = timezone(timedelta(hours=9))
 
 sys.path.insert(0, DATA)
 
+# 처방전 '복약 지도' 한 줄 — 세부 처방(leaf)마다 실제 쓰임새를 짧게 적어 둔다.
+# (처방이 바뀌면 여기만 고치면 된다. 없는 처방은 처방 노트(why)로 대신한다.)
+RX_TIPS = {
+    "cold_room_seal": "틈새 폭을 재서 5mm 여유 있게 붙이기",
+    "cold_room_heat": "문 닫고 10분, 사람 쪽으로 풍향 두기",
+    "cold_room_floor": "잠들기 30분 전에 미리 켜 두기",
+    "cold_work_feet": "발밑 30cm 안쪽, 오래 직접 대지는 않기",
+    "cold_work_hand": "핫팩은 천에 싸서 손목 안쪽에",
+    "cold_work_desk": "허리보다 배에 두면 오래 앉아도 덜 시려요",
+    "cold_car_hand": "운전 전 5분 예열, 장갑은 손끝 여유 있게",
+    "cold_car_neck": "목과 귀를 한 번에 감싸는 넥워머가 편해요",
+    "cold_car_wait": "시동 직후 손난로를 품에 넣어 두기",
+    "cold_sleep_bed": "잠들 땐 끄고, 취침 전 30분만 켜기",
+    "cold_sleep_wear": "얇은 내의 + 잠옷 두 겹이 더 따뜻해요",
+    "cold_sleep_feet": "발목까지 덮는 수면양말이 가장 따뜻해요",
+    "food_meal_quick": "데우기만 하면 되니 냉동실 앞칸에 두기",
+    "food_meal_soup": "끓인 뒤 3분 더 두면 국물이 깊어져요",
+    "food_meal_cook": "기름 두르지 말고 중불 예열부터",
+    "food_snack_choco": "한 조각씩 소분해 두면 과식이 줄어요",
+    "food_snack_nut": "하루 한 줌(20g)씩 미리 소분해 두기",
+    "food_snack_night": "먹고 2시간은 눕지 않기",
+    "food_drink_coffee": "원두는 개봉 후 소분해 냉동 보관",
+    "food_drink_tea": "85도 물에 2분 우리내기",
+    "food_drink_cup": "뜨거운 물은 3분 예열 후 담기",
+    "clean_bath_spray": "뿌린 뒤 5분 두고 물로 헹구면 끝",
+    "clean_bath_sink": "기름때는 뜨거운 물에 한 번 불려 두기",
+    "clean_bath_hand": "손등까지 30초, 물은 미지근하게",
+    "clean_floor_vacuum": "바닥 → 책상 순서로 매일 같은 동선",
+    "clean_floor_hair": "흡입구는 바닥에 붙여 천천히 한 번 더",
+    "clean_floor_mop": "마른 걸레로 물기 한 번 더 잡기",
+    "clean_laundry_dry": "수건은 펴서, 옷은 간격 두고 걸기",
+    "clean_laundry_iron": "스팀은 옷 안쪽에서, 걸이에 걸고 다리기",
+    "clean_laundry_smell": "세탁조는 월 1회 통세척까지가 한 세트",
+    "ache_neck_massage": "아픈 곳 주변부터 10분, 세게 누르지 않기",
+    "ache_neck_pillow": "베개 높이는 어깨 넓이만큼이 기준",
+    "ache_neck_heat": "10분 데우고 10분 쉬기, 잠들 땐 떼기",
+    "ache_wrist_brace": "손목이 중립일 때 조이고 잘 땐 풀기",
+    "ache_wrist_stretch": "하루 3번, 30초씩 천천히 늘리기",
+    "ache_wrist_massage": "손끝 → 팔꿈치 방향으로 가볍게",
+    "ache_leg_calf": "발목 → 무릎 방향으로 10분",
+    "ache_leg_foot": "발바닥 아치를 굴리듯 30초씩",
+    "ache_leg_roll": "아픈 부위는 피하고 주변만 굴리기",
+    "dry_air_big": "물은 매일 갈고 2~3일에 한 번 통세척",
+    "dry_air_small": "책상에서 팔 하나 거리, 물때 방지가 핵심",
+    "dry_air_clean": "자동세척이라도 주 1회 물통은 비우기",
+    "dry_skin_lip": "입술은 세로로, 하루 3~4번 얇게",
+    "dry_skin_hand": "손 씻고 물기 남은 상태에서 바로 바르기",
+    "dry_skin_face": "세안 후 3분 안에 보습 단계까지",
+    "dry_static_hair": "드라이 후 식은 머리에 소량만",
+    "dry_static_air": "필터는 2주에 한 번 털어 주기",
+    "sleep_cant_light": "빛은 문틈까지 막아야 체감이 와요",
+    "sleep_cant_mind": "전등은 낮추고 캔들·무드등만 켜 두기",
+    "sleep_cant_pose": "베개 높이부터 맞추면 자세가 따라와요",
+    "sleep_wake_noise": "잠들 때만 착용, 알람은 따로",
+    "sleep_wake_body": "허리 아래를 받치는 두께부터 조절",
+    "sleep_wake_air": "취침 1시간 전부터 습도 50% 맞추기",
+    "sleep_morning_deep": "같은 시간에 불 끄기, 30분 전부터 낮추기",
+    "sleep_morning_bedding": "침구는 2주에 한 번 세탁이 기본",
+    "sleep_morning_routine": "불 끄기 30분 전, 조명부터 낮추기",
+    "messy_desk_tray": "자주 쓰는 것만 손 닿는 앞줄에",
+    "messy_desk_monitor": "모니터 아래 공간부터 비우면 넓어져요",
+    "messy_room_box": "라벨 붙이고 세로로 세워 수납",
+    "messy_room_shelf": "높은 칸엔 가벼운 것, 낮은 칸엔 무거운 것",
+    "messy_room_closet": "계절 것부터 압축해 위칸으로",
+    "messy_small_wall": "무타공은 벽 재질 확인이 먼저",
+    "messy_small_multi": "바퀴 달린 걸로 하나만, 이동이 답",
+    "messy_small_hide": "눈에 안 보이는 자리부터 정해 두기",
+    "noise_neighbor_mat": "가구 다리 밑까지 함께 깔기",
+    "noise_neighbor_step": "실내화는 바닥 소리를 줄이는 두께로",
+    "noise_neighbor_ear": "귀마개는 말랑할 때 접어 넣기",
+    "noise_focus_anc": "노이즈캔슬링은 저음에서 먼저 체감",
+    "noise_focus_plug": "작게 말아 천천히 넣고 30초 기다리기",
+    "noise_focus_room": "문틈과 창틈을 먼저 막기",
+    "noise_night_ear": "잠들 때만 착용, 아침엔 꼭 빼기",
+    "noise_night_curtain": "커튼은 창보다 좌우로 20cm 넓게",
+    "noise_night_rug": "발소리 나는 자리만 부분으로",
+    "gift_house_scent": "향은 약하게, 거실엔 1~2개만",
+    "gift_house_cup": "포장 상태로 한 번 열어 확인하기",
+    "gift_house_living": "집에 놓을 땐 크기부터 확인",
+    "gift_food_sweet": "유통기한 짧으니 받는 날 기준으로",
+    "gift_food_health": "개봉 후엔 밀폐 용기에",
+    "gift_food_drink": "원두·티백은 개봉일 표시해 두기",
+    "gift_budget_1": "예산 안에서 개수로 무게감 주기",
+    "gift_budget_3": "3만원대는 포장이 절반이에요",
+    "gift_budget_premium": "특별한 건 하나로, 대신 포장에 힘주기",
+    "car_smell_diffuser": "송풍구에 꽂고 1주일에 한 번 강도 조절",
+    "car_smell_new": "먼저 환기, 그다음 방향제를 약하게",
+    "car_smell_clean": "먼저 흡입, 마지막에 세정 코팅",
+    "car_dirty_dust": "공기구멍·시트 틈 위주로 천천히",
+    "car_dirty_glass": "안쪽은 김서림 방지, 바깥은 유막 제거",
+    "car_drive_mount": "시야 가리지 않는 송풍구·대시보드 끝에",
+    "car_drive_care": "세차 후 유리 → 타이어 순서로 마무리",
+}
+
+
+def attach_tips(data):
+    """처방전 복약 지도 문구를 세부 처방마다 붙인다(없으면 처방 노트로 대신)."""
+    for cat in data.get("categories") or []:
+        for g in cat.get("groups") or []:
+            for lf in g.get("leaves") or []:
+                lf["tip"] = RX_TIPS.get(lf.get("id"), "") or (cat.get("why") or "")
+    return data
+
 
 def fallback_data(products):
     """painpoints.json 이 없을 때 사전에서 바로 최소 트리를 만든다."""
@@ -190,64 +293,113 @@ TEMPLATE = r"""<!DOCTYPE html>
   }
   .pick .n{font-size:10px;font-weight:800;color:#A7A294;letter-spacing:.02em}
   .arrow{position:absolute;right:11px;bottom:11px;color:#BEB6A2;font-size:13px}
-  /* 처방전 */
-  .rx{margin:22px 0 0;position:relative;background:var(--paper-2);border:1px solid var(--line);
-    border-radius:6px 6px 20px 20px;box-shadow:var(--shadow);overflow:hidden}
-  .rx::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;
-    background:repeating-linear-gradient(135deg,var(--green) 0 12px,#127E67 12px 24px)}
-  .rx-head{padding:20px 18px 14px;border-bottom:2px dashed var(--line)}
-  .rx-tag{font-size:10.5px;font-weight:900;letter-spacing:.18em;color:var(--green-dark)}
-  .rx-no{font-size:10px;color:#9A968A;font-weight:700;letter-spacing:.04em;margin-top:3px}
-  .rx-title{display:flex;align-items:center;gap:10px;margin-top:13px}
-  .rx-title .emo{font-size:29px;line-height:1}
-  .rx-title h3{margin:0;font-size:clamp(18px,5vw,23px);letter-spacing:-.03em;font-weight:900;line-height:1.26}
-  .rx-title p{margin:3px 0 0;font-size:12px;color:var(--muted);font-weight:600}
-  .rx-note{margin:13px 0 0;background:#FFF9EC;border:1px dashed #E4D3A5;border-radius:12px;
-    padding:12px 14px 13px;font-family:'Nanum Pen Script', cursive;font-size:17px;line-height:1.6;
-    color:#5B4A28}
-  .rx-note b{font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:900;color:#A9832F;
-    letter-spacing:.1em;display:block;margin-bottom:2px}
-  .rx-people{margin-top:14px;display:inline-flex;align-items:center;gap:6px;background:#F2F8F4;
-    border:1px solid #CEE4D8;color:#2F6350;border-radius:999px;padding:6px 13px 6px 11px;
-    font-size:12px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
-    font-feature-settings:"tnum" 1}
-  .rx-people .em{font-size:12.5px;line-height:1;opacity:.9;transform:translateY(-.5px)}
-  .rx-people .dot{color:#A3BFB2;font-weight:400;margin:0 -1px;font-size:13px}
-  .rx-people b{font-weight:700;color:var(--green-dark);letter-spacing:-.015em}
-  .rx-body{padding:8px 14px 4px}
-  .rx-more{display:flex;align-items:center;gap:9px;padding:14px 18px 4px;color:#7A776C;
-    font-size:11px;font-weight:700;letter-spacing:-.01em}
-  .rx-more::before,.rx-more::after{content:"";flex:1;height:1px;background:var(--line)}
-  .rx-again{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:14px;
-    background:var(--green);border:1px solid var(--green-dark);color:#fff;border-radius:12px;
-    padding:12px 14px;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;cursor:pointer;
-    transition:background .15s,transform .12s}
-  .rx-again:hover{background:var(--green-dark)}
-  .rx-again:active{transform:scale(.985)}
-  .rx-again span{font-size:14px;line-height:1}
-  .rx-item{display:flex;gap:12px;align-items:stretch;padding:13px 4px;border-bottom:1px dashed var(--line)}
+  /* 처방전(Rx) — 진짜 처방전 용지 */
+  .rx{margin:24px 0 0;position:relative;background:#FFFCF3;
+    background-image:repeating-linear-gradient(180deg,rgba(43,48,42,.045) 0 1px,transparent 1px 30px);
+    border:1px solid #E2D8BF;border-radius:3px;padding:0 0 15px;overflow:hidden;color:#22261F;
+    box-shadow:0 1px 0 #fff inset,0 22px 46px -28px rgba(30,35,32,.6)}
+  .rx::before{content:"";position:absolute;left:33px;top:0;bottom:0;width:1px;background:rgba(201,64,58,.26)}
+  .rx::after{content:"";position:absolute;inset:6px;border:1px solid rgba(226,216,191,.85);
+    border-radius:2px;pointer-events:none}
+  .rx-top{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+    padding:17px 16px 12px 44px;border-bottom:1px solid #E2D8BF}
+  .rx-clinic{display:flex;align-items:center;gap:9px;min-width:0}
+  .rx-mark{flex:0 0 auto;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:27px;line-height:.9;
+    color:var(--green-dark);letter-spacing:-.05em}
+  .rx-mark i{font-style:normal;font-size:11px;vertical-align:super;margin-left:1px}
+  .rx-clinic b{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.02em;line-height:1.25}
+  .rx-clinic small{display:block;font-size:8px;letter-spacing:.13em;color:#9A9078;font-weight:800;margin-top:3px}
+  .rx-stamp{flex:0 0 auto;transform:rotate(-9deg);color:var(--stamp);
+    border:2.5px solid var(--stamp);border-radius:4px;padding:5px 9px 4px;text-align:center;line-height:1.05;
+    box-shadow:inset 0 0 0 2px rgba(201,64,58,.13);opacity:.94;mix-blend-mode:multiply}
+  .rx-stamp b{display:block;font-size:12.5px;font-weight:900;letter-spacing:.07em}
+  .rx-stamp span{display:block;font-size:7.5px;font-weight:900;letter-spacing:.05em;margin-top:2px}
+  .rx-titlebar{padding:13px 16px 11px 44px}
+  .rx-titlebar h3{margin:0;font-size:clamp(19px,5.4vw,24px);font-weight:900;letter-spacing:.1em}
+  .rx-titlebar h3 small{font-size:9px;letter-spacing:.18em;color:#9A9078;margin-left:7px;font-weight:900}
+  .rx-titlebar .meta{margin-top:5px;font-size:9.5px;line-height:1.5;color:#8A8271;font-weight:800;
+    letter-spacing:.03em;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .rx-titlebar .meta i{font-style:normal;color:#C6BCA2}
+  .rx-form{margin:0 16px 0 44px;width:calc(100% - 60px);border-collapse:collapse;
+    border-top:1.5px solid #2B302A;border-bottom:1.5px solid #2B302A}
+  .rx-form th,.rx-form td{padding:7px 7px 7px 0;border-bottom:1px solid #E6DEC9;text-align:left;vertical-align:top}
+  .rx-form tr:last-child th,.rx-form tr:last-child td{border-bottom:0}
+  .rx-form th{width:54px;font-size:9.5px;font-weight:900;letter-spacing:.05em;color:#7E7563;white-space:nowrap}
+  .rx-form td{font-size:12.5px;font-weight:700;line-height:1.45;letter-spacing:-.01em}
+  .rx-form td.dx{font-size:14px;font-weight:900;letter-spacing:-.02em;line-height:1.35}
+  .rx-form td.sym{font-size:12.5px;font-weight:800}
+  .rx-form td .sub{display:block;font-size:10px;color:#8A8271;font-weight:600;margin-top:2px;letter-spacing:0}
+  .rx-guide{margin:11px 16px 2px 44px;background:#FFFAE9;border:1px dashed #DCCC9E;
+    border-left:3px solid var(--green);border-radius:2px;padding:9px 11px 10px}
+  .rx-guide b{display:block;font-size:9px;letter-spacing:.15em;color:#A08535;font-weight:900;margin-bottom:2px}
+  .rx-guide p{margin:0;font-family:'Nanum Pen Script',cursive;font-size:16px;
+    line-height:1.45;color:#4A4130}
+  .rx-people{margin:9px 16px 0 44px;display:inline-flex;align-items:center;gap:5px;background:#F1F7F3;
+    border:1px solid #D3E6DB;color:#2F6350;border-radius:999px;padding:4px 10px 4px 8px;
+    font-size:11px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .rx-people .em{font-size:11px;line-height:1;opacity:.9}
+  .rx-people .dot{color:#A3BFB2;font-weight:400;margin:0 -1px;font-size:12px}
+  .rx-people b{font-weight:800;color:var(--green-dark)}
+  .rx-items{margin:10px 16px 0 44px}
+  .rx-items-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    font-size:9px;letter-spacing:.14em;font-weight:900;color:#8A8271;
+    border-bottom:1px solid #C9BFA6;padding-bottom:5px}
+  .rx-item{display:flex;gap:10px;padding:12px 0 11px;border-bottom:1px dashed #DDD3BA}
   .rx-item:last-child{border-bottom:0}
-  .idx{flex:0 0 22px;font-size:11px;font-weight:900;color:#B6AF9D;padding-top:3px;letter-spacing:.04em}
-  .thumb{flex:0 0 74px;width:74px;height:74px;border-radius:12px;overflow:hidden;background:#EFE9DA;
-    border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px}
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
-  .name{font-size:12.8px;font-weight:700;line-height:1.42;letter-spacing:-.01em;
+  .it-no{flex:0 0 26px;text-align:center;padding-top:1px}
+  .it-no b{display:block;font-size:15px;font-weight:900;letter-spacing:-.03em;color:#2B302A;
+    font-variant-numeric:tabular-nums;line-height:1.1}
+  .it-no small{display:block;font-size:7px;letter-spacing:.05em;color:#A29879;font-weight:900;margin-top:2px}
+  .rx-item .thumb{flex:0 0 58px;width:58px;height:58px;border-radius:3px;overflow:hidden;background:#F3EEDF;
+    border:1px solid #E2D8BF;display:flex;align-items:center;justify-content:center;font-size:19px}
+  .rx-item .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .it-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .it-label{font-size:8px;font-weight:900;letter-spacing:.1em;color:#A29879}
+  .it-name{font-size:12.2px;font-weight:700;line-height:1.4;letter-spacing:-.01em;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .price{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
-  .price b{font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
-  .price s{color:#A9A496;font-size:11px}
-  .off{background:#FDECE9;color:var(--stamp);font-weight:900;font-size:10px;padding:2px 6px;border-radius:5px}
-  .pop{color:#8A877C;font-weight:700;font-size:10px}
-  .go{margin-top:auto;display:inline-flex;align-items:center;gap:5px;align-self:flex-start;
-    background:var(--green);color:#fff;font-size:11.5px;font-weight:800;padding:8px 12px;border-radius:9px;
-    border:1px solid var(--green-dark);transition:background .15s}
-  .go:hover{background:var(--green-dark)}
-  .rx-foot{border-top:2px dashed var(--line);padding:13px 18px 18px;background:
-    linear-gradient(180deg,rgba(228,242,236,.3),rgba(228,242,236,.7))}
-  .sign{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;
-    font-size:10.5px;color:var(--muted);font-weight:700}
-  .sign .pen{font-family:'Nanum Pen Script',cursive;font-size:17px;color:#4A5B52}
+  .it-use{font-family:'Nanum Pen Script',cursive;font-size:14.5px;color:#6E6247;line-height:1.35}
+  .it-use::before{content:"용법 · ";font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
+    font-size:8.5px;font-weight:900;color:#B0A383;letter-spacing:.06em}
+  .it-price{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10px;color:#8A8271}
+  .it-price b{font-size:13.5px;font-weight:900;color:#22261F;letter-spacing:-.02em}
+  .it-price s{color:#B3AB96;font-size:10px}
+  .it-price .off{background:#FBE7E4;color:var(--stamp);font-weight:900;font-size:9px;padding:1px 5px;border-radius:3px}
+  .it-price .pop{color:#8A8271;font-weight:700;font-size:9px}
+  .it-go{margin-top:3px;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;
+    background:#232823;color:#FFFCF3;font-size:10.5px;font-weight:800;padding:6px 10px;border-radius:3px;
+    border:1px solid #11150F;letter-spacing:-.01em;transition:background .15s}
+  .it-go:hover{background:#3C4239}
+  .rx-foot{margin:13px 16px 0 44px;border-top:1.5px solid #2B302A;padding-top:9px}
+  .rx-signline{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .rx-signline .clinic{font-size:9.5px;font-weight:800;color:#7E7563;letter-spacing:.01em;line-height:1.5}
+  .rx-signline .sign{font-family:'Nanum Pen Script',cursive;font-size:19px;color:#2F5C4B;text-align:right;line-height:1}
+  .rx-signline .sign small{display:block;font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
+    font-size:8px;font-weight:900;color:#A29879;letter-spacing:.12em;margin-top:3px}
+  .rx-again{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:11px;
+    background:#fff;border:1.5px solid #2B302A;color:#22261F;border-radius:3px;
+    padding:11px 14px;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.01em;cursor:pointer;
+    transition:background .15s,color .15s}
+  .rx-again:hover{background:#232823;color:#FFFCF3}
+  .rx-again span{font-size:13px;line-height:1}
+  @media(max-width:520px){
+    .rx::before{left:26px}
+    .rx-top{padding:15px 13px 11px 34px}
+    .rx-titlebar{padding:12px 13px 10px 34px}
+    .rx-form,.rx-guide,.rx-items,.rx-foot,.rx-people{margin-left:34px;margin-right:13px}
+    .rx-form{width:calc(100% - 47px)}
+    .rx-mark{font-size:23px}
+    .rx-clinic b{font-size:11.5px}
+    .rx-clinic small{font-size:7px;letter-spacing:.1em}
+    .rx-stamp{padding:4px 7px 3px}
+    .rx-stamp b{font-size:11px}
+    .rx-form th{width:48px;font-size:9px}
+    .rx-form td{font-size:11.8px}
+    .rx-form td.dx{font-size:12.8px}
+    .rx-item{gap:8px}
+    .rx-item .thumb{flex:0 0 50px;width:50px;height:50px}
+    .it-no{flex:0 0 22px}
+    .it-no b{font-size:13px}
+  }
   /* 버튼 */
   .nav{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
   .btn{background:var(--paper-2);border:1.5px solid var(--line);border-radius:11px;padding:10px 14px;
@@ -446,22 +598,66 @@ window.__PP = __PP_JSON__;
     }).join("");
   }
 
-  // ---------- 처방전 ----------
-  function itemHtml(it, n) {
+  // ---------- 처방전(Rx) ----------
+  // 진단명 — 상황(2단계)마다 실제 처방전처럼 읽히는 병명을 붙인다.
+  var DX = {
+    cold_room: "원룸 한랭 노출", cold_work: "책상 앞 말초 냉증",
+    cold_car: "출퇴근 차량 한랭 노출", cold_sleep: "침상 냉기",
+    food_meal: "한 끼 결식 위험", food_snack: "입 심심·당 충전 부족", food_drink: "따뜻한 한 잔 갈증",
+    clean_bath: "욕실·주방 위생 피로", clean_floor: "바닥 먼지 축적", clean_laundry: "빨래 건조 지연",
+    ache_neck: "거북목·승모근 과긴장", ache_wrist: "손목 과사용", ache_leg: "종아리 부종·피로",
+    dry_air: "실내 건조", dry_skin: "피부 장벽 건조", dry_static: "정전기·모발 푸석",
+    sleep_cant: "수면 개시 곤란", sleep_wake: "야간 각성", sleep_morning: "비회복성 수면",
+    messy_desk: "책상 혼잡", messy_room: "수납 부족·물건 적체", messy_small: "원룸 공간 압박",
+    noise_neighbor: "층간소음 과민", noise_focus: "집중 방해 소음", noise_night: "야간 소음 각성",
+    gift_house: "집들이 선물 선택 마비", gift_food: "먹거리 선물 고민", gift_budget: "예산 한정 선물 선택",
+    car_smell: "차량 실내 냄새 불쾌", car_dirty: "차량 실내 오염·유리 김서림", car_drive: "차량 운전 편의 결핍"
+  };
+  function dxName(c, g) {
+    var base = DX[g.id];
+    if (!base) {
+      base = String(g.title || "").replace(
+        /\s*(이|가)?\s*(신경 쓰여요|쓰여요|힘들어요|싫어요|필요해요|좋아요|싶어요|없어요|같아요|당겨요|귀찮아요|고민이에요|불편해요|시려워요|차가워요|얇아요|아파요|붓어요|깨요|와요|막막해요|정해져 있어요|쌓여요|넘쳐요|떠요|들려요|집중이 안 돼요)$/,
+        "").trim() || g.title || c.title;
+    }
+    return base + " 증후군";
+  }
+  function rxNo(lf) {
+    var at = String(PP.generated_at || "");
+    var y = at.slice(0, 4) || "0000";
+    var md = (at.slice(5, 7) + at.slice(8, 10)) || "0000";
+    var idx = 0, catsArr = PP.categories || [];
+    for (var i = 0; i < catsArr.length; i++) {
+      var gs = catsArr[i].groups || [];
+      for (var j = 0; j < gs.length; j++) {
+        for (var k = 0; k < gs[j].leaves.length; k++) {
+          idx++;
+          if (gs[j].leaves[k].id === lf.id) {
+            return "RX-" + y + "-" + md + "-" + String(idx).padStart(3, "0");
+          }
+        }
+      }
+    }
+    return "RX-" + y + "-" + md;
+  }
+  function itemHtml(it, n, tip) {
     var img = it.g ? '<img src="' + esc(it.g) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'" />' : "";
     var off = it.rate ? '<span class="off">' + it.rate + '% ↓</span>' : "";
     var orig = (it.o && it.rate) ? '<s>' + won(it.o) + '</s>' : "";
     var pop = (it.clicks && it.clicks > 0) ? '<span class="pop">방문자 클릭 ' + it.clicks + '</span>' : "";
     var u = String(it.u || "");
     var isCoupang = u.indexOf("coupang") > -1 || u.indexOf("coupa.ng") > -1;
+    var no = String(n + 1).padStart(2, "0");
     return '<div class="rx-item">' +
-      '<div class="idx">' + String(n + 1).padStart(2, "0") + '</div>' +
+      '<div class="it-no"><b>' + no + '</b><small>품목</small></div>' +
       '<div class="thumb">' + (img || "🧴") + '</div>' +
-      '<div class="info">' +
-        '<div class="name">' + esc(it.n) + '</div>' +
-        '<div class="price"><b>' + won(it.p) + '</b>' + orig + off + pop + '</div>' +
-        '<a class="go" href="' + esc(it.u) + '" target="_blank" rel="noopener sponsored nofollow" ' +
-           'data-idx="' + esc(it.i) + '">' + (isCoupang ? "쿠팡에서 보기" : "제휴링크로 열기") + ' ↗</a>' +
+      '<div class="it-body">' +
+        '<div class="it-label">처방 품목 ' + no + '</div>' +
+        '<div class="it-name">' + esc(it.n) + '</div>' +
+        (tip ? '<div class="it-use">' + esc(tip) + '</div>' : '') +
+        '<div class="it-price"><b>' + won(it.p) + '</b>' + orig + off + pop + '</div>' +
+        '<a class="it-go" href="' + esc(it.u) + '" target="_blank" rel="noopener sponsored nofollow" ' +
+           'data-idx="' + esc(it.i) + '">' + (isCoupang ? "쿠팡에서 바로 보기" : "제휴링크로 바로 보기") + ' ↗</a>' +
       '</div></div>';
   }
 
@@ -471,25 +667,54 @@ window.__PP = __PP_JSON__;
     var lf = leafById(g, state.l3);
     var wrap = document.getElementById("rxWrap");
     if (!lf) { wrap.innerHTML = ""; return; }
-    var stamp = PP.generated_at ? String(PP.generated_at).slice(0, 10).replace(/-/g, "") : "";
+    var at = String(PP.generated_at || "");
+    var dateDot = at.slice(0, 10).replace(/-/g, ".") || "—";
+    var issued = at ? at.slice(0, 16) + " KST" : (PP.generated_label || "");
+    var no = rxNo(lf);
+    var tip = lf.tip || c.why || "";
+    var items = lf.items || [];
+    var lastNo = items.length ? (items.length < 10 ? "0" : "") + items.length : "—";
     wrap.innerHTML =
-      '<article class="rx fade">' +
-        '<div class="rx-head">' +
-          '<div class="rx-tag">PRESCRIPTION · 결핍 처방전</div>' +
-          '<div class="rx-no">NO. ' + esc(stamp) + '-' + esc(c.id).toUpperCase() + '-' +
-             esc(lf.id).toUpperCase() + ' · 발행 ' + esc(PP.generated_label || "") + ' KST</div>' +
-          '<div class="rx-title"><span class="emo" aria-hidden="true">' + (lf.emoji || c.emoji) + '</span>' +
-            '<div><h3>' + esc(lf.title) + '</h3><p>' + esc(c.title) + ' › ' + esc(g.title) + '</p></div></div>' +
-          '<div class="rx-note"><b>처방 노트</b>' + esc(c.why || "") + '</div>' +
-          peopleLine(c.id, "rx-people") +
+      '<article class="rx fade" aria-label="결핍 처방전">' +
+        '<div class="rx-top">' +
+          '<div class="rx-clinic">' +
+            '<span class="rx-mark" aria-hidden="true">R<i>x</i></span>' +
+            '<div><b>Buying sense 결핍 클리닉</b>' +
+              '<small>BUYING SENSE DEFICIENCY CLINIC</small></div>' +
+          '</div>' +
+          '<div class="rx-stamp" aria-label="처방 완료"><b>처방 완료</b><span>' + esc(dateDot) + '</span></div>' +
         '</div>' +
-        '<div class="rx-body">' + lf.items.map(itemHtml).join("") + '</div>' +
+        '<div class="rx-titlebar">' +
+          '<h3>결핍 처방전<small>PRESCRIPTION</small></h3>' +
+          '<div class="meta"><span>' + esc(no) + '</span><i>·</i><span>발행 ' + esc(issued) + '</span></div>' +
+        '</div>' +
+        '<table class="rx-form"><tbody>' +
+          '<tr><th>병명</th><td class="dx">' + esc(dxName(c, g)) + '</td></tr>' +
+          '<tr><th>주요 증상</th><td class="sym">' + esc(lf.title) +
+            '<span class="sub">' + esc(c.title) + ' › ' + esc(g.title) + '</span></td></tr>' +
+          '<tr><th>처방 품목</th><td>' + items.length + '품목' +
+            '<span class="sub">' + (items.length ? '처방 품목 01 – ' + lastNo : '맞는 상품을 찾는 중') +
+            ' · 복약 지도 참조</span></td></tr>' +
+          '<tr><th>발행처</th><td>Buying sense 결핍 클리닉' +
+            '<span class="sub">담당 · Dr. Buying sense (자동 처방 시스템)</span></td></tr>' +
+        '</tbody></table>' +
+        (tip ? '<div class="rx-guide"><b>복약 지도 · 사용 안내</b><p>' + esc(tip) + '</p></div>' : '') +
+        peopleLine(c.id, "rx-people") +
+        '<div class="rx-items">' +
+          '<div class="rx-items-head"><span>처방 결과 · 처방 품목</span><span>' +
+            (items.length ? '01 – ' + lastNo : '—') + '</span></div>' +
+          (items.length
+            ? items.map(function (it, i) { return itemHtml(it, i, tip); }).join("")
+            : '<div class="empty" style="padding:18px 4px">이 처방은 아직 맞는 상품을 찾지 못했어요.</div>') +
+        '</div>' +
         '<div class="rx-foot">' +
+          '<div class="rx-signline">' +
+            '<span class="clinic">위 처방은 상품 데이터를 바탕으로 자동 구성되었으며,<br />의학적 진단·조언이 아닙니다.</span>' +
+            '<span class="sign">Buying sense<small>CLINICIAN SIGN</small></span>' +
+          '</div>' +
           '<button class="rx-again" type="button" id="rxAgain">' +
             '<span aria-hidden="true">🔄</span>다른 처방전 받기</button>' +
-          '<div class="sign">' +
-          '<span>위 처방은 상품 데이터를 바탕으로 자동 구성되었습니다.</span>' +
-          '<span class="pen">Buying sense 🩺</span></div></div>' +
+        '</div>' +
       '</article>';
     var again = document.getElementById("rxAgain");
     if (again) {
@@ -621,6 +846,7 @@ window.__PP = __PP_JSON__;
 
 def main():
     data, product_count = load()
+    attach_tips(data)
     cats = data["categories"]
     updated = data.get("generated_label") or datetime.now(KST).strftime("%m월 %d일 %H:%M")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
