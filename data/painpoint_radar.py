@@ -150,6 +150,10 @@ def price_of(row):
         return 0
 
 
+TOKEN_RE = re.compile(r"[0-9A-Za-z가-힣]+")
+WEAK_MAX = 2   # 세부 처방 하나에 섞을 수 있는 '한 단어만 스친' 상품 수
+
+
 def pick(products, keywords, avoid, min_price=None, max_price=None, need=MAX_ITEMS,
          exclude=None, require_any=None, primary=None, brand_cap=3, combo_cap=3,
          min_hits=1, guard_any=None):
@@ -177,6 +181,11 @@ def pick(products, keywords, avoid, min_price=None, max_price=None, need=MAX_ITE
             continue
         if guard_any and not any(k in guard_any for k in hits):
             continue  # 1단계 키워드만 스친 상품은 같은 상황·세부 키워드에 한 번도 안 걸리면 뻐진다
+        # 낱말 앞머리에 걸린 키워드(배스룸·문풍지·건조기)는 강한 일치,
+        # '동결건조'의 '건조', '비누향'의 '비누'처럼 낱말 속에 박혀 걸린 키워드는 약한 일치로 본다.
+        tokens = TOKEN_RE.findall(title)
+        strong_hits = [k for k in hits if any(t.startswith(k) for t in tokens)]
+        is_strong = bool(strong_hits)
         price = price_of(row)
         if min_price and price < min_price:
             continue
@@ -185,16 +194,21 @@ def pick(products, keywords, avoid, min_price=None, max_price=None, need=MAX_ITE
         rate = rate_of(row)
         clicks = int(row.get("clicks") or 0)
         early = any(k in title[:26] for k in hits)
-        exact = bool(primary) and any(k in primary for k in hits)
-        score = len(hits) * 10 + (4 if early else 0) + min(rate, 60) * 0.12 + clicks * 1.5
+        exact = bool(primary) and any(k in primary for k in strong_hits)
+        score = (len(strong_hits) * 10 + (len(hits) - len(strong_hits)) * 2
+                 + (4 if early else 0) + min(rate, 60) * 0.12 + clicks * 1.5)
         blocked = bool(exclude) and row.get("i") in exclude
         if blocked:
             score -= 1000  # 같은 그룹의 다른 세부 단계가 이미 보여 준 상품은 맨 뒤로 미룬다
-        scored.append((blocked, exact, score, row, hits))
-    scored.sort(key=lambda x: (x[0], not x[1], -x[2]))
+        scored.append((blocked, not is_strong, not exact, -score, row, hits))
+    scored.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
 
     picked, brands, hit_counts = [], {}, {}
-    for _b, _e, _s, row, hits in scored:
+    weak_used = 0
+    for _b, weak, _e, _s, row, hits in scored:
+        if weak and weak_used >= WEAK_MAX:
+            continue  # 약한 일치만 있는 상품은 몇 개까지만
+        brand = (row.get("s") or "").strip()
         brand = (row.get("s") or "").strip()
         if brand and brands.get(brand, 0) >= brand_cap:
             continue
@@ -209,6 +223,8 @@ def pick(products, keywords, avoid, min_price=None, max_price=None, need=MAX_ITE
         if brand:
             brands[brand] = brands.get(brand, 0) + 1
         hit_counts[hkey] = hit_counts.get(hkey, 0) + 1
+        if weak:
+            weak_used += 1
         if len(picked) >= need:
             break
     return picked

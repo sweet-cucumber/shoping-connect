@@ -167,14 +167,17 @@ TEMPLATE = r"""<!DOCTYPE html>
   .pick .tt{font-size:13.5px;font-weight:900;letter-spacing:-.02em;line-height:1.32}
   .pick .ss{font-size:11px;color:var(--muted);line-height:1.4;font-weight:500}
   .pick .people{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:5px;
-    padding:4px 9px 4px 8px;border-radius:999px;background:#F3F9F5;border:1px solid #D6E7DE;
-    color:#3C6757;font-size:11px;font-weight:600;line-height:1.3;letter-spacing:-.012em;
+    padding:4.5px 10px 4.5px 8px;border-radius:999px;background:#F2F8F4;border:1px solid #D5E7DD;
+    color:#34614F;font-size:11px;font-weight:600;line-height:1.3;letter-spacing:-.01em;
     white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
     transition:background .16s,border-color .16s}
-  .pick .people .em{font-size:11.5px;line-height:1;opacity:.92;transform:translateY(-.5px)}
-  .pick .people b{margin-left:4px;font-weight:700;color:var(--green-dark);letter-spacing:-.015em}
+  .pick .people .em{font-size:11.5px;line-height:1;opacity:.9;transform:translateY(-.5px)}
+  .pick .people .lb{letter-spacing:-.005em}
+  .pick .people .dot{color:#8CAC9D;font-weight:700;margin:0 -1px}
+  .pick .people b{font-weight:700;color:var(--green-dark);letter-spacing:-.015em}
   .pick:hover .people{background:var(--green-soft);border-color:#C4DCCF}
   .pick .people.zero{color:#8C897E;background:#F6F3EA;border-color:#E6E0D1}
+  .pick .people.zero .dot{color:#B3AE9F}
   .pick .people.zero b{color:#77746A}
   .pick .n{font-size:10px;font-weight:800;color:#A7A294;letter-spacing:.02em}
   .arrow{position:absolute;right:11px;bottom:11px;color:#BEB6A2;font-size:13px}
@@ -195,12 +198,13 @@ TEMPLATE = r"""<!DOCTYPE html>
     color:#5B4A28}
   .rx-note b{font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:900;color:#A9832F;
     letter-spacing:.1em;display:block;margin-bottom:2px}
-  .rx-people{margin-top:14px;display:inline-flex;align-items:center;gap:6px;background:#F3F9F5;
-    border:1px solid #CFE5D9;color:#2F6350;border-radius:999px;padding:6px 12px 6px 10px;
-    font-size:12px;font-weight:600;letter-spacing:-.012em;font-variant-numeric:tabular-nums;
+  .rx-people{margin-top:14px;display:inline-flex;align-items:center;gap:6px;background:#F2F8F4;
+    border:1px solid #CEE4D8;color:#2F6350;border-radius:999px;padding:6px 13px 6px 11px;
+    font-size:12px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
     font-feature-settings:"tnum" 1}
-  .rx-people .em{font-size:12.5px;line-height:1;opacity:.92;transform:translateY(-.5px)}
-  .rx-people b{margin-left:4px;font-weight:700;color:var(--green-dark);letter-spacing:-.015em}
+  .rx-people .em{font-size:12.5px;line-height:1;opacity:.9;transform:translateY(-.5px)}
+  .rx-people .dot{color:#8CAC9D;font-weight:700;margin:0 -1px}
+  .rx-people b{font-weight:700;color:var(--green-dark);letter-spacing:-.015em}
   .rx-body{padding:8px 14px 4px}
   .rx-more{display:flex;align-items:center;gap:9px;padding:14px 18px 4px;color:#7A776C;
     font-size:11px;font-weight:700;letter-spacing:-.01em}
@@ -350,7 +354,10 @@ window.__PP = __PP_JSON__;
     var c = catById(id);
     var n = c && c.signals ? c.signals : 0;
     return '<span class="people' + (extra ? " " + extra : "") + '">' +
-      '<span class="em" aria-hidden="true">👥</span>나랑 비슷한 결핍<b>' + n + '건</b></span>';
+      '<span class="em" aria-hidden="true">👥</span>' +
+      '<span class="lb">나랑 비슷한 결핍</span>' +
+      '<span class="dot" aria-hidden="true">·</span>' +
+      '<b>' + n + '건</b></span>';
   }
 
   function renderProgress(step) {

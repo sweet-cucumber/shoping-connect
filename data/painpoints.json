@@ -1,9 +1,9 @@
 {
  "schema": 3,
- "generated_at": "2026-12-09 20:16:57",
- "generated_label": "12월 9일 20:16",
+ "generated_at": "2026-12-09 20:21:46",
+ "generated_label": "12월 9일 20:21",
  "live": true,
- "total_items": 760,
+ "total_items": 757,
  "categories": [
   {
    "id": "clean",
@@ -25,8 +25,8 @@
        "id": "clean_bath_spray",
        "emoji": "🧴",
        "title": "뿌려두면 끝나는 세정제가 필요해요",
-       "count": 5,
-       "widened": true,
+       "count": 4,
+       "widened": false,
        "items": [
         {
          "i": 342,
@@ -40,47 +40,36 @@
          "clicks": 0
         },
         {
-         "i": 476,
-         "n": "핸드솝 손세정제 500ml 2개+핸드워시 리필 400ml 5개",
-         "s": "생활공작소",
-         "p": "22,900",
-         "o": "40,000",
-         "rate": 43,
-         "g": "https://shop-phinf.pstatic.net/20261117_215/1794898310536nBcLz_JPEG/144381923598222617_101411042.jpg",
-         "u": "https://naver.me/FnswtoIQ",
+         "i": 345,
+         "n": "디어커스 화장실 욕실 물기제거 스퀴즈 바닥 유리 창문 청소 길이조절 피니셔 스퀴지",
+         "s": "디어커스",
+         "p": "19,700",
+         "o": "26,900",
+         "rate": 27,
+         "g": "https://shop-phinf.pstatic.net/20260722_276/1784719551683bqSWa_JPEG/39404575564082609_1313932682.jpg",
+         "u": "https://naver.me/xxovhTER",
          "clicks": 0
         },
         {
-         "i": 458,
-         "n": "엄마랑아기랑 우리가족 핸드워시 폼 손세정제 거품비누 핸드솝 1L 2개",
-         "s": "엄마랑아기랑 공식몰",
-         "p": "17,600",
-         "o": "22,000",
+         "i": 251,
+         "n": "바이칸 테이블솔(미디움) 화장실 청소 욕실 틈새 바닥",
+         "s": "바이칸 공식스토어",
+         "p": "14,300",
+         "o": "",
+         "rate": 0,
+         "g": "https://shop-phinf.pstatic.net/20250331_210/1743380038870xjz1Q_JPEG/28902810684258060_1891651542.jpg",
+         "u": "https://naver.me/GzdoLz5r",
+         "clicks": 0
+        },
+        {
+         "i": 68,
+         "n": "하루의공간 comfy 주방 매트 규조토 발매트 빨아쓰는 욕실 현관 블루, 45x180cm",
+         "s": "하루의공간",
+         "p": "31,900",
+         "o": "39,900",
          "rate": 20,
-         "g": "https://shop-phinf.pstatic.net/20260708_276/1783487334167DTDp5_JPEG/4678749642638906_924494134.jpg",
-         "u": "https://naver.me/IFEpTr38",
-         "clicks": 0
-        },
-        {
-         "i": 218,
-         "n": "1+1 헤트라스 퍼퓸 버블 대용량 핸드워시 515ml 2개입 선물세트 손세정제 핸드솝 거품비누 플라워파크",
-         "s": "헤트라스",
-         "p": "9,900",
-         "o": "18,000",
-         "rate": 45,
-         "g": "https://shop-phinf.pstatic.net/20260612_166/1781251442028JtUcP_JPEG/125811330753454854_476244820.jpg",
-         "u": "https://naver.me/GuCFuv6X",
-         "clicks": 0
-        },
-        {
-         "i": 569,
-         "n": "오브보 프리미엄 디퓨저 실내방향제 화장실 사무실 고급 호텔 집 욕실 옷장 시그니처 1개",
-         "s": "오브보",
-         "p": "32,800",
-         "o": "63,100",
-         "rate": 48,
-         "g": "https://shop-phinf.pstatic.net/20240112_2/1705039027190bIC3g_JPEG/30239119892823657_556277401.jpeg",
-         "u": "https://naver.me/xEXEOgAD",
+         "g": "https://shop-phinf.pstatic.net/20251128_51/1764312676971IBK0y_PNG/93403848178964978_1997203181.png",
+         "u": "https://naver.me/xxokkyKe",
          "clicks": 0
         }
        ]
@@ -101,6 +90,17 @@
          "rate": 48,
          "g": "https://shop-phinf.pstatic.net/20261203_132/1796285749920I6vlV_JPEG/59274819022374583_221641029.jpg",
          "u": "https://naver.me/GgUaAZZD",
+         "clicks": 0
+        },
+        {
+         "i": 1170,
+         "n": "릴팡 먼작귀 식기세척기용 스텐컵 MZ8466, 혼합색상, 1개, 260ml",
+         "s": "먼작귀",
+         "p": "10,900",
+         "o": "27,300",
+         "rate": 60,
+         "g": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2024/10/22/10/0/2f93595f-f4aa-40ec-be4c-a0cf1cea31d3.jpg",
+         "u": "https://link.coupang.com/a/jkttRGS936",
          "clicks": 0
         },
         {
@@ -137,28 +137,6 @@
          "clicks": 0
         },
         {
-         "i": 1018,
-         "n": "퍼실 딥클린 초미세세탁 라벤더젤 겸용 액체세제 리필, 2L, 2개",
-         "s": "퍼실",
-         "p": "15,280",
-         "o": "45,800",
-         "rate": 67,
-         "g": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/9166b985-e2eb-482e-b9ed-cb35f31a338f12419303625419161701.png",
-         "u": "https://link.coupang.com/a/jkbrHn9HCS",
-         "clicks": 0
-        },
-        {
-         "i": 1170,
-         "n": "릴팡 먼작귀 식기세척기용 스텐컵 MZ8466, 혼합색상, 1개, 260ml",
-         "s": "먼작귀",
-         "p": "10,900",
-         "o": "27,300",
-         "rate": 60,
-         "g": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2024/10/22/10/0/2f93595f-f4aa-40ec-be4c-a0cf1cea31d3.jpg",
-         "u": "https://link.coupang.com/a/jkttRGS936",
-         "clicks": 0
-        },
-        {
          "i": 544,
          "n": "리본제이 무디타 올스텐 일체형 다용도 주방가위 21cm 1개+1개 / 고기 캠핑가위",
          "s": "리본제이",
@@ -167,6 +145,39 @@
          "rate": 51,
          "g": "https://shop-phinf.pstatic.net/20231026_187/16982808216946Nf3f_JPEG/13872479503496110_1489204538.jpg",
          "u": "https://naver.me/F7FB6KWD",
+         "clicks": 0
+        },
+        {
+         "i": 543,
+         "n": "이지클린 주방가위 분리형 올스텐 가위",
+         "s": "miso lab 공식몰",
+         "p": "16,900",
+         "o": "19,800",
+         "rate": 15,
+         "g": "https://shop-phinf.pstatic.net/20240304_173/170952123165385q66_JPEG/110657065474233306_453540942.jpg",
+         "u": "https://naver.me/x6JHKSmk",
+         "clicks": 0
+        },
+        {
+         "i": 813,
+         "n": "써모스 캐리 핸들 텀블러 600ml / JOW-600K 직장인 대학생 캠핑 피크닉 텀블러 손잡이 보온병 보냉 식기세척기",
+         "s": "부바몰",
+         "p": "36,800",
+         "o": "42,400",
+         "rate": 13,
+         "g": "https://shop-phinf.pstatic.net/20260507_217/17781119490301Bpta_JPEG/2483192152181634_1386486354.jpg",
+         "u": "https://naver.me/GrginN2E",
+         "clicks": 0
+        },
+        {
+         "i": 1018,
+         "n": "퍼실 딥클린 초미세세탁 라벤더젤 겸용 액체세제 리필, 2L, 2개",
+         "s": "퍼실",
+         "p": "15,280",
+         "o": "45,800",
+         "rate": 67,
+         "g": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/9166b985-e2eb-482e-b9ed-cb35f31a338f12419303625419161701.png",
+         "u": "https://link.coupang.com/a/jkbrHn9HCS",
          "clicks": 0
         },
         {
@@ -179,28 +190,6 @@
          "g": "https://shop-phinf.pstatic.net/20261107_247/1794015241772FLQmL_JPEG/19508571887308404_1503511431.jpg",
          "u": "https://naver.me/5l2rDz6y",
          "clicks": 0
-        },
-        {
-         "i": 1017,
-         "n": "포그니 [국내생산] 딥 클린 초고농축 캡슐세탁세제, 1개, 100개입",
-         "s": "포그니",
-         "p": "6,700",
-         "o": "40,000",
-         "rate": 83,
-         "g": "https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/4f87/9e61b47832eaa5659ddbaefbab482da43726581708ebc67cd699f83c9568.png",
-         "u": "https://link.coupang.com/a/jkbqTivIKi",
-         "clicks": 0
-        },
-        {
-         "i": 68,
-         "n": "하루의공간 comfy 주방 매트 규조토 발매트 빨아쓰는 욕실 현관 블루, 45x180cm",
-         "s": "하루의공간",
-         "p": "31,900",
-         "o": "39,900",
-         "rate": 20,
-         "g": "https://shop-phinf.pstatic.net/20251128_51/1764312676971IBK0y_PNG/93403848178964978_1997203181.png",
-         "u": "https://naver.me/xxokkyKe",
-         "clicks": 0
         }
        ]
       },
@@ -211,6 +200,28 @@
        "count": 10,
        "widened": false,
        "items": [
+        {
+         "i": 218,
+         "n": "1+1 헤트라스 퍼퓸 버블 대용량 핸드워시 515ml 2개입 선물세트 손세정제 핸드솝 거품비누 플라워파크",
+         "s": "헤트라스",
+         "p": "9,900",
+         "o": "18,000",
+         "rate": 45,
+         "g": "https://shop-phinf.pstatic.net/20260612_166/1781251442028JtUcP_JPEG/125811330753454854_476244820.jpg",
+         "u": "https://naver.me/GuCFuv6X",
+         "clicks": 0
+        },
+        {
+         "i": 476,
+         "n": "핸드솝 손세정제 500ml 2개+핸드워시 리필 400ml 5개",
+         "s": "생활공작소",
+         "p": "22,900",
+         "o": "40,000",
+         "rate": 43,
+         "g": "https://shop-phinf.pstatic.net/20261117_215/1794898310536nBcLz_JPEG/144381923598222617_101411042.jpg",
+         "u": "https://naver.me/FnswtoIQ",
+         "clicks": 0
+        },
         {
          "i": 478,
          "n": "아이깨끗해 핸드워시 순향 450ml 리필 x 4개+100ml 리필 / 손세정제",
@@ -223,14 +234,14 @@
          "clicks": 0
         },
         {
-         "i": 446,
-         "n": "생활공작소 휴대용 미니손소독제 스프레이 세니타이저 무향 17ml, 6개",
-         "s": "생활공작소",
-         "p": "19,900",
-         "o": "33,000",
-         "rate": 40,
-         "g": "https://shop-phinf.pstatic.net/20260423_259/177691614492527oqE_JPEG/111048998047845049_117687928.jpg",
-         "u": "https://naver.me/FQuk2MXV",
+         "i": 458,
+         "n": "엄마랑아기랑 우리가족 핸드워시 폼 손세정제 거품비누 핸드솝 1L 2개",
+         "s": "엄마랑아기랑 공식몰",
+         "p": "17,600",
+         "o": "22,000",
+         "rate": 20,
+         "g": "https://shop-phinf.pstatic.net/20260708_276/1783487334167DTDp5_JPEG/4678749642638906_924494134.jpg",
+         "u": "https://naver.me/IFEpTr38",
          "clicks": 0
         },
         {
@@ -278,17 +289,6 @@
          "clicks": 0
         },
         {
-         "i": 436,
-         "n": "[거치대패키지] 오아 클린이워터B 구강세정기 휴대용 무선 워터 치간 세척기 치아 물치실",
-         "s": "오아스토어",
-         "p": "41,700",
-         "o": "46,700",
-         "rate": 11,
-         "g": "https://shop-phinf.pstatic.net/20250424_124/17454631071662CEFi_JPEG/21081157635535202_1813889405.jpg",
-         "u": "https://naver.me/GWWgnJQ4",
-         "clicks": 0
-        },
-        {
          "i": 65,
          "n": "더클래스 클린앤코트 자동차 실내 세정 가죽 플라스틱 보호 코팅제 500ml, 2개",
          "s": "THECLASS 더 클래스",
@@ -300,25 +300,14 @@
          "clicks": 0
         },
         {
-         "i": 218,
-         "n": "1+1 헤트라스 퍼퓸 버블 대용량 핸드워시 515ml 2개입 선물세트 손세정제 핸드솝 거품비누 플라워파크",
-         "s": "헤트라스",
-         "p": "9,900",
-         "o": "18,000",
-         "rate": 45,
-         "g": "https://shop-phinf.pstatic.net/20260612_166/1781251442028JtUcP_JPEG/125811330753454854_476244820.jpg",
-         "u": "https://naver.me/GuCFuv6X",
-         "clicks": 0
-        },
-        {
-         "i": 458,
-         "n": "엄마랑아기랑 우리가족 핸드워시 폼 손세정제 거품비누 핸드솝 1L 2개",
-         "s": "엄마랑아기랑 공식몰",
-         "p": "17,600",
-         "o": "22,000",
-         "rate": 20,
-         "g": "https://shop-phinf.pstatic.net/20260708_276/1783487334167DTDp5_JPEG/4678749642638906_924494134.jpg",
-         "u": "https://naver.me/IFEpTr38",
+         "i": 446,
+         "n": "생활공작소 휴대용 미니손소독제 스프레이 세니타이저 무향 17ml, 6개",
+         "s": "생활공작소",
+         "p": "19,900",
+         "o": "33,000",
+         "rate": 40,
+         "g": "https://shop-phinf.pstatic.net/20260423_259/177691614492527oqE_JPEG/111048998047845049_117687928.jpg",
+         "u": "https://naver.me/FQuk2MXV",
          "clicks": 0
         }
        ]
@@ -339,28 +328,6 @@
        "widened": false,
        "items": [
         {
-         "i": 777,
-         "n": "[한정특가] 보랄 파워봇 물걸레 로봇청소기 BR-R1W 올인원 무선 스마트 센서 자동",
-         "s": "보랄",
-         "p": "159,800",
-         "o": "499,800",
-         "rate": 68,
-         "g": "https://shop-phinf.pstatic.net/20261120_261/1795159961985bqbCc_PNG/129292915023460202_1939936259.png",
-         "u": "https://naver.me/xG07eII3",
-         "clicks": 0
-        },
-        {
-         "i": 258,
-         "n": "로보락 Qrevo L Pro 로봇청소기  고온세척건조  자동먼지집진  엉킴방지사이드브러시  흡입력18,500pa 물걸레 리프팅",
-         "s": "로보락판매점",
-         "p": "659,000",
-         "o": "1,190,000",
-         "rate": 45,
-         "g": "https://shop-phinf.pstatic.net/20260324_191/1774337187761emIjo_JPEG/108469964904120718_71510592.jpg",
-         "u": "https://naver.me/GQGbRPbr",
-         "clicks": 0
-        },
-        {
          "i": 7,
          "n": "클래파 초경량 자동먼지비움 청소기 무선 BLDC 차이슨 원룸 가벼운 핸디 + 물걸레키트",
          "s": "클래파 공식스토어",
@@ -369,6 +336,17 @@
          "rate": 40,
          "g": "https://shop-phinf.pstatic.net/20250912_85/1757642121575jVkFJ_JPEG/91775064701409514_690877959.jpg",
          "u": "https://naver.me/5RAgOOjL",
+         "clicks": 0
+        },
+        {
+         "i": 777,
+         "n": "[한정특가] 보랄 파워봇 물걸레 로봇청소기 BR-R1W 올인원 무선 스마트 센서 자동",
+         "s": "보랄",
+         "p": "159,800",
+         "o": "499,800",
+         "rate": 68,
+         "g": "https://shop-phinf.pstatic.net/20261120_261/1795159961985bqbCc_PNG/129292915023460202_1939936259.png",
+         "u": "https://naver.me/xG07eII3",
          "clicks": 0
         },
         {
@@ -381,6 +359,17 @@
          "g": "https://shop-phinf.pstatic.net/20260609_216/1780987290983kAcPl_PNG/61186904873572126_69801588.png",
          "u": "https://naver.me/GbysIWpR",
          "clicks": 1
+        },
+        {
+         "i": 258,
+         "n": "로보락 Qrevo L Pro 로봇청소기  고온세척건조  자동먼지집진  엉킴방지사이드브러시  흡입력18,500pa 물걸레 리프팅",
+         "s": "로보락판매점",
+         "p": "659,000",
+         "o": "1,190,000",
+         "rate": 45,
+         "g": "https://shop-phinf.pstatic.net/20260324_191/1774337187761emIjo_JPEG/108469964904120718_71510592.jpg",
+         "u": "https://naver.me/GQGbRPbr",
+         "clicks": 0
         },
         {
          "i": 73,
@@ -416,17 +405,6 @@
          "clicks": 0
         },
         {
-         "i": 424,
-         "n": "홈리아 로봇청소기 HA-X520WDS 올인원 물걸레 자동먼지비움 더스트봇 클린스테이션",
-         "s": "홈리아",
-         "p": "259,900",
-         "o": "369,000",
-         "rate": 30,
-         "g": "https://shop-phinf.pstatic.net/20251222_91/1766383488697wlwdf_JPEG/44034384462910289_1098216885.jpg",
-         "u": "https://naver.me/5mvDLI2v",
-         "clicks": 0
-        },
-        {
          "i": 267,
          "n": "삼성 2026 신제품 비스포크 AI 스팀 울트라 올인원 로봇청소기 자동 물걸레 물 청소기",
          "s": "삼성공식파트너 우주",
@@ -438,14 +416,25 @@
          "clicks": 0
         },
         {
-         "i": 427,
-         "n": "쿠쿠 파워클론 Slim 무선청소기 CVC-G820NWM 노블화이트",
-         "s": "쿠쿠전자",
-         "p": "199,000",
-         "o": "379,000",
-         "rate": 47,
-         "g": "https://shop-phinf.pstatic.net/20260122_148/1769069995405FsNYU_JPEG/103202801150695919_566135613.jpg",
-         "u": "https://naver.me/GEd0zXcm",
+         "i": 424,
+         "n": "홈리아 로봇청소기 HA-X520WDS 올인원 물걸레 자동먼지비움 더스트봇 클린스테이션",
+         "s": "홈리아",
+         "p": "259,900",
+         "o": "369,000",
+         "rate": 30,
+         "g": "https://shop-phinf.pstatic.net/20251222_91/1766383488697wlwdf_JPEG/44034384462910289_1098216885.jpg",
+         "u": "https://naver.me/5mvDLI2v",
+         "clicks": 0
+        },
+        {
+         "i": 426,
+         "n": "아이닉 무선청소기 아이타워 i50 자동 먼지비움 스테이션 가벼운 BLDC 원룸 청소기",
+         "s": "아이닉샵",
+         "p": "269,000",
+         "o": "499,000",
+         "rate": 46,
+         "g": "https://shop-phinf.pstatic.net/20261204_182/179635297626125UrV_JPEG/52768205387597669_1421576729.jpg",
+         "u": "https://naver.me/Gqfnc8AP",
          "clicks": 0
         }
        ]
@@ -458,14 +447,14 @@
        "widened": false,
        "items": [
         {
-         "i": 426,
-         "n": "아이닉 무선청소기 아이타워 i50 자동 먼지비움 스테이션 가벼운 BLDC 원룸 청소기",
-         "s": "아이닉샵",
-         "p": "269,000",
+         "i": 125,
+         "n": "캐치웰 CX PRO 매직타워 N 자동 먼지비움 무선 청소기",
+         "s": "캐치웰",
+         "p": "299,000",
          "o": "499,000",
-         "rate": 46,
-         "g": "https://shop-phinf.pstatic.net/20261204_182/179635297626125UrV_JPEG/52768205387597669_1421576729.jpg",
-         "u": "https://naver.me/Gqfnc8AP",
+         "rate": 40,
+         "g": "https://shop-phinf.pstatic.net/20241030_62/1730250643953Cwz7L_JPEG/11760677787905778_500096138.jpg",
+         "u": "https://naver.me/GfrI2gpd",
          "clicks": 0
         },
         {
@@ -480,17 +469,6 @@
          "clicks": 0
         },
         {
-         "i": 125,
-         "n": "캐치웰 CX PRO 매직타워 N 자동 먼지비움 무선 청소기",
-         "s": "캐치웰",
-         "p": "299,000",
-         "o": "499,000",
-         "rate": 40,
-         "g": "https://shop-phinf.pstatic.net/20241030_62/1730250643953Cwz7L_JPEG/11760677787905778_500096138.jpg",
-         "u": "https://naver.me/GfrI2gpd",
-         "clicks": 0
-        },
-        {
          "i": 209,
          "n": "UV 초장축 롱 메탈리나 방어지그 풀크롬 고추장 지깅훅 풀세트 150g 대구겸용",
          "s": "유앤아이피싱",
@@ -499,6 +477,17 @@
          "rate": 78,
          "g": "https://shop-phinf.pstatic.net/20261207_292/1796636498396k0Hrz_PNG/123992686386681863_1399724246.png",
          "u": "https://naver.me/FAA4HStX",
+         "clicks": 0
+        },
+        {
+         "i": 428,
+         "n": "아이닉 무선청소기 맥스제로 i90 2.0 자동 먼지비움 오토클린",
+         "s": "아이닉샵",
+         "p": "399,000",
+         "o": "649,000",
+         "rate": 39,
+         "g": "https://shop-phinf.pstatic.net/20261208_108/17966884514497OQt0_JPEG/48260415558125421_2101096017.jpg",
+         "u": "https://naver.me/GRD6kolu",
          "clicks": 0
         },
         {
@@ -557,14 +546,14 @@
          "clicks": 0
         },
         {
-         "i": 57,
-         "n": "홈앤아트 퓨어 스팀청소기 AMS-200",
-         "s": "홈앤아트 스토어",
-         "p": "164,000",
-         "o": "214,000",
-         "rate": 23,
-         "g": "https://shop-phinf.pstatic.net/20260507_118/1778081562437oXdHm_JPEG/4243966240139022_1496328575.jpg",
-         "u": "https://naver.me/xON1qifH",
+         "i": 1171,
+         "n": "먼작귀 미니 지우개똥 청소기 조카 선물, 1개, 블루",
+         "s": "먼작귀",
+         "p": "14,900",
+         "o": "",
+         "rate": 0,
+         "g": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/b973/06670a924509a1bbac728836a9e656d17dc434d643ba1b484089d14cb795.jpg",
+         "u": "https://link.coupang.com/a/jktuFck8gS",
          "clicks": 0
         }
        ]
@@ -577,47 +566,14 @@
        "widened": false,
        "items": [
         {
-         "i": 923,
-         "n": "다니카 시그니처 데스크매트 고급 와이드 철판 가죽 데스크패드 ㄱ자형 책상매트",
-         "s": "다니카",
-         "p": "25,800",
-         "o": "59,000",
-         "rate": 56,
-         "g": "https://shop-phinf.pstatic.net/20261109_147/1794208876041PA8Kb_JPEG/74194235087772825_1228271200.jpg",
-         "u": "https://naver.me/Gah5qeTq",
-         "clicks": 0
-        },
-        {
-         "i": 244,
-         "n": "쿠쿠 DC 카본매트 온열매트 싱글 CHM-CA10S",
-         "s": "쿠쿠전자",
-         "p": "200,000",
-         "o": "419,000",
-         "rate": 52,
-         "g": "https://shop-phinf.pstatic.net/20230915_85/1694736842306swlGk_JPEG/8625700110203923_484966611.jpg",
-         "u": "https://naver.me/FyArEkB8",
-         "clicks": 0
-        },
-        {
-         "i": 40,
-         "n": "온열데스크매트 키보드 히팅 데스크 발열 책상 사무실 데스크패드 온열매트 온열장패드",
-         "s": "미니어처몰",
-         "p": "25,200",
-         "o": "50,400",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20251113_31/1763037109620TDYUq_JPEG/97170086816780274_1683306818.jpg",
-         "u": "https://naver.me/GCJp4FCV",
-         "clicks": 0
-        },
-        {
-         "i": 428,
-         "n": "아이닉 무선청소기 맥스제로 i90 2.0 자동 먼지비움 오토클린",
-         "s": "아이닉샵",
-         "p": "399,000",
-         "o": "649,000",
-         "rate": 39,
-         "g": "https://shop-phinf.pstatic.net/20261208_108/17966884514497OQt0_JPEG/48260415558125421_2101096017.jpg",
-         "u": "https://naver.me/GRD6kolu",
+         "i": 151,
+         "n": "멜킨 TPE 요가매트 스탠다드 6mm 논슬립 층간소음 필라테스 운동 홈트 스트레칭 매트",
+         "s": "멜킨스포츠",
+         "p": "15,800",
+         "o": "30,800",
+         "rate": 49,
+         "g": "https://shop-phinf.pstatic.net/20261127_101/1795744519758I901V_JPEG/129877338890988694_866081216.jpg",
+         "u": "https://naver.me/GRD6nRDh",
          "clicks": 0
         },
         {
@@ -632,6 +588,39 @@
          "clicks": 0
         },
         {
+         "i": 922,
+         "n": "일리안 가죽 데스크 매트 양면 책상 패드 논슬립 대형 마우스 장패드",
+         "s": "일리안",
+         "p": "26,800",
+         "o": "40,000",
+         "rate": 33,
+         "g": "https://shop-phinf.pstatic.net/20240517_89/171592855129450fdb_JPEG/117064439925201720_208167044.jpg",
+         "u": "https://naver.me/x8kmHxEh",
+         "clicks": 0
+        },
+        {
+         "i": 68,
+         "n": "하루의공간 comfy 주방 매트 규조토 발매트 빨아쓰는 욕실 현관 블루, 45x180cm",
+         "s": "하루의공간",
+         "p": "31,900",
+         "o": "39,900",
+         "rate": 20,
+         "g": "https://shop-phinf.pstatic.net/20251128_51/1764312676971IBK0y_PNG/93403848178964978_1997203181.png",
+         "u": "https://naver.me/xxokkyKe",
+         "clicks": 0
+        },
+        {
+         "i": 427,
+         "n": "쿠쿠 파워클론 Slim 무선청소기 CVC-G820NWM 노블화이트",
+         "s": "쿠쿠전자",
+         "p": "199,000",
+         "o": "379,000",
+         "rate": 47,
+         "g": "https://shop-phinf.pstatic.net/20260122_148/1769069995405FsNYU_JPEG/103202801150695919_566135613.jpg",
+         "u": "https://naver.me/GEd0zXcm",
+         "clicks": 0
+        },
+        {
          "i": 429,
          "n": "샤크 무선청소기 에보파워시스템 FIT+ 자동먼지비움 LC152KRIV 초경량청소기",
          "s": "샤크닌자 코리아",
@@ -640,6 +629,17 @@
          "rate": 29,
          "g": "https://shop-phinf.pstatic.net/20260708_231/1783479414346KAQTP_JPEG/117487134398696740_1884899300.jpg",
          "u": "https://naver.me/FAA4a2aE",
+         "clicks": 0
+        },
+        {
+         "i": 7,
+         "n": "클래파 초경량 자동먼지비움 청소기 무선 BLDC 차이슨 원룸 가벼운 핸디 + 물걸레키트",
+         "s": "클래파 공식스토어",
+         "p": "168,000",
+         "o": "278,000",
+         "rate": 40,
+         "g": "https://shop-phinf.pstatic.net/20250912_85/1757642121575jVkFJ_JPEG/91775064701409514_690877959.jpg",
+         "u": "https://naver.me/5RAgOOjL",
          "clicks": 0
         },
         {
@@ -662,17 +662,6 @@
          "rate": 45,
          "g": "https://shop-phinf.pstatic.net/20260324_191/1774337187761emIjo_JPEG/108469964904120718_71510592.jpg",
          "u": "https://naver.me/GQGbRPbr",
-         "clicks": 0
-        },
-        {
-         "i": 7,
-         "n": "클래파 초경량 자동먼지비움 청소기 무선 BLDC 차이슨 원룸 가벼운 핸디 + 물걸레키트",
-         "s": "클래파 공식스토어",
-         "p": "168,000",
-         "o": "278,000",
-         "rate": 40,
-         "g": "https://shop-phinf.pstatic.net/20250912_85/1757642121575jVkFJ_JPEG/91775064701409514_690877959.jpg",
-         "u": "https://naver.me/5RAgOOjL",
          "clicks": 0
         }
        ]
@@ -704,39 +693,6 @@
          "clicks": 0
         },
         {
-         "i": 941,
-         "n": "라슈에뜨 세탁기 자석 접이식 미니 빨래건조대 무타공 마그네틱 수건걸이 측면 선반 행거",
-         "s": "라슈에뜨",
-         "p": "15,900",
-         "o": "19,900",
-         "rate": 20,
-         "g": "https://shop-phinf.pstatic.net/20251017_109/1760687956287Yi4Ww_PNG/43594621873588598_1248526128.png",
-         "u": "https://naver.me/FTdlHLRu",
-         "clicks": 0
-        },
-        {
-         "i": 37,
-         "n": "씨에스리빙 홀직 튼튼한 대형 접이식 빨래건조대 이불건조대",
-         "s": "씨에스리빙",
-         "p": "54,900",
-         "o": "59,400",
-         "rate": 8,
-         "g": "https://shop-phinf.pstatic.net/20261002_71/1790925611756feIWR_JPEG/135837331563349388_16156584.jpg",
-         "u": "https://naver.me/F4WRr7NW",
-         "clicks": 0
-        },
-        {
-         "i": 53,
-         "n": "본앤메이드 브리즈케어 휴대용 신발살균건조기 P300Pro 3세대 싱글팩 1켤레, 크림화이트",
-         "s": "본앤메이드",
-         "p": "119,000",
-         "o": "149,000",
-         "rate": 20,
-         "g": "https://shop-phinf.pstatic.net/20260906_3/1788689824811d8B2e_PNG/122822649533682672_1261900144.png",
-         "u": "https://naver.me/xRgDeNNg",
-         "clicks": 0
-        },
-        {
          "i": 943,
          "n": "숨쉬는 3단빨래바구니 이동식 세탁물 아기 빨래통 수건함",
          "s": "플라팜",
@@ -748,14 +704,14 @@
          "clicks": 0
         },
         {
-         "i": 104,
-         "n": "비트 캡슐세제 울트라콤팩트 실내건조 40입 2개+5개 더",
-         "s": "라이온코리아 브랜드스토어",
-         "p": "19,800",
-         "o": "39,500",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20261107_247/1794015241772FLQmL_JPEG/19508571887308404_1503511431.jpg",
-         "u": "https://naver.me/5l2rDz6y",
+         "i": 941,
+         "n": "라슈에뜨 세탁기 자석 접이식 미니 빨래건조대 무타공 마그네틱 수건걸이 측면 선반 행거",
+         "s": "라슈에뜨",
+         "p": "15,900",
+         "o": "19,900",
+         "rate": 20,
+         "g": "https://shop-phinf.pstatic.net/20251017_109/1760687956287Yi4Ww_PNG/43594621873588598_1248526128.png",
+         "u": "https://naver.me/FTdlHLRu",
          "clicks": 0
         },
         {
@@ -767,6 +723,17 @@
          "rate": 43,
          "g": "https://shop-phinf.pstatic.net/20251017_109/1760666518908yn74a_PNG/94799357992101803_419093896.png",
          "u": "https://naver.me/x4lgml06",
+         "clicks": 0
+        },
+        {
+         "i": 37,
+         "n": "씨에스리빙 홀직 튼튼한 대형 접이식 빨래건조대 이불건조대",
+         "s": "씨에스리빙",
+         "p": "54,900",
+         "o": "59,400",
+         "rate": 8,
+         "g": "https://shop-phinf.pstatic.net/20261002_71/1790925611756feIWR_JPEG/135837331563349388_16156584.jpg",
+         "u": "https://naver.me/F4WRr7NW",
          "clicks": 0
         },
         {
@@ -792,14 +759,36 @@
          "clicks": 0
         },
         {
-         "i": 903,
-         "n": "트러스티푸드 동결건조 야채간식 채소믹스 50g 강아지 저지방 저칼로리 저알러지 다이어트",
-         "s": "트러스티푸드",
-         "p": "17,000",
-         "o": "21,500",
-         "rate": 21,
-         "g": "https://shop-phinf.pstatic.net/20260622_259/1782090670829xw9al_JPEG/12150061106589814_471242353.jpg",
-         "u": "https://naver.me/5imGhxMU",
+         "i": 268,
+         "n": "삼성 비스포크 AI콤보 세탁25kg 건조18kg 26년형 일체형 1등급 WD80H25BHY",
+         "s": "삼성공식파트너 삼성하나로",
+         "p": "3,299,000",
+         "o": "3,399,000",
+         "rate": 3,
+         "g": "https://shop-phinf.pstatic.net/20260408_77/1775633204774XPXnv_JPEG/90641698798979605_209599727.jpg",
+         "u": "https://naver.me/GgUay4rB",
+         "clicks": 0
+        },
+        {
+         "i": 104,
+         "n": "비트 캡슐세제 울트라콤팩트 실내건조 40입 2개+5개 더",
+         "s": "라이온코리아 브랜드스토어",
+         "p": "19,800",
+         "o": "39,500",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20261107_247/1794015241772FLQmL_JPEG/19508571887308404_1503511431.jpg",
+         "u": "https://naver.me/5l2rDz6y",
+         "clicks": 0
+        },
+        {
+         "i": 53,
+         "n": "본앤메이드 브리즈케어 휴대용 신발살균건조기 P300Pro 3세대 싱글팩 1켤레, 크림화이트",
+         "s": "본앤메이드",
+         "p": "119,000",
+         "o": "149,000",
+         "rate": 20,
+         "g": "https://shop-phinf.pstatic.net/20260906_3/1788689824811d8B2e_PNG/122822649533682672_1261900144.png",
+         "u": "https://naver.me/xRgDeNNg",
          "clicks": 0
         }
        ]
@@ -811,17 +800,6 @@
        "count": 10,
        "widened": false,
        "items": [
-        {
-         "i": 808,
-         "n": "한경희 스탠드형 핸디 스팀다리미 HI-750",
-         "s": "한경희 생활과학",
-         "p": "38,000",
-         "o": "79,000",
-         "rate": 52,
-         "g": "https://shop-phinf.pstatic.net/20240927_153/1727396833489Uj9vs_PNG/8432267359030483_1660263707.png",
-         "u": "https://naver.me/GNJapvfl",
-         "clicks": 0
-        },
         {
          "i": 805,
          "n": "이나프 IH3 10초예열 미니 스팀다리미 건식겸용 2in1 핸디형 휴대용 다리미",
@@ -845,14 +823,25 @@
          "clicks": 0
         },
         {
-         "i": 807,
-         "n": "필립스 5000시리즈 스팀다리미 DST5040/80",
-         "s": "필립스생활가전코리아",
-         "p": "77,000",
-         "o": "111,000",
-         "rate": 31,
-         "g": "https://shop-phinf.pstatic.net/20261124_237/1795480361406A6mls_JPEG/34101657427412962_508787896.jpg",
-         "u": "https://naver.me/F6QZpb1k",
+         "i": 806,
+         "n": "테팔 스팀 다리미 에센셜 글리스 FV1056K0",
+         "s": "테팔",
+         "p": "30,900",
+         "o": "42,900",
+         "rate": 28,
+         "g": "https://shop-phinf.pstatic.net/20251231_131/1767150716708tqRtk_JPEG/43612062522024475_2014791168.jpg",
+         "u": "https://naver.me/GGGXx8cY",
+         "clicks": 0
+        },
+        {
+         "i": 5,
+         "n": "라이브박스 진공 흡착 스팀 다리미 브이스팀",
+         "s": "라이브박스",
+         "p": "179,000",
+         "o": "239,000",
+         "rate": 25,
+         "g": "https://shop-phinf.pstatic.net/20260824_51/1787546328964OYBwk_JPEG/3068886087984096_323993809.jpg",
+         "u": "https://naver.me/FsoLPQTL",
          "clicks": 0
         },
         {
@@ -931,72 +920,6 @@
        "widened": false,
        "items": [
         {
-         "i": 1017,
-         "n": "포그니 [국내생산] 딥 클린 초고농축 캡슐세탁세제, 1개, 100개입",
-         "s": "포그니",
-         "p": "6,700",
-         "o": "40,000",
-         "rate": 83,
-         "g": "https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/4f87/9e61b47832eaa5659ddbaefbab482da43726581708ebc67cd699f83c9568.png",
-         "u": "https://link.coupang.com/a/jkbqTivIKi",
-         "clicks": 0
-        },
-        {
-         "i": 1018,
-         "n": "퍼실 딥클린 초미세세탁 라벤더젤 겸용 액체세제 리필, 2L, 2개",
-         "s": "퍼실",
-         "p": "15,280",
-         "o": "45,800",
-         "rate": 67,
-         "g": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/9166b985-e2eb-482e-b9ed-cb35f31a338f12419303625419161701.png",
-         "u": "https://link.coupang.com/a/jkbrHn9HCS",
-         "clicks": 0
-        },
-        {
-         "i": 344,
-         "n": "살림백서 에어 프레쉬 실내 고체탈취제 350g 런드리허그코튼 방향제 집안 화장실 냄새 제거",
-         "s": "살림백서",
-         "p": "12,900",
-         "o": "25,200",
-         "rate": 49,
-         "g": "https://shop-phinf.pstatic.net/20261015_287/1792051937577KQGoY_JPEG/197474562064276_124736197.jpg",
-         "u": "https://naver.me/xHEGLS3D",
-         "clicks": 0
-        },
-        {
-         "i": 347,
-         "n": "생활공작소 1+1 주방세제 대용량 주방세제리필 4L 자몽향",
-         "s": "생활공작소",
-         "p": "22,900",
-         "o": "44,000",
-         "rate": 48,
-         "g": "https://shop-phinf.pstatic.net/20261203_132/1796285749920I6vlV_JPEG/59274819022374583_221641029.jpg",
-         "u": "https://naver.me/GgUaAZZD",
-         "clicks": 0
-        },
-        {
-         "i": 97,
-         "n": "에코버 제로 올인원 식기세척기세제 무향 25개입, 3개",
-         "s": "에코버 공식스토어",
-         "p": "51,900",
-         "o": "84,000",
-         "rate": 38,
-         "g": "https://shop-phinf.pstatic.net/20231205_182/1701751524814AwQFF_JPEG/13401170892981619_631049798.jpg",
-         "u": "https://naver.me/xQJD7Sso",
-         "clicks": 0
-        },
-        {
-         "i": 105,
-         "n": "에코버 제로 올인원 식기세척기세제 무향 25개입, 4개",
-         "s": "에코버 공식스토어",
-         "p": "68,900",
-         "o": "112,000",
-         "rate": 38,
-         "g": "https://shop-phinf.pstatic.net/20240926_299/17273269543406uDfw_JPEG/47951883374455844_1842201991.jpg",
-         "u": "https://naver.me/50Bw8CAX",
-         "clicks": 0
-        },
-        {
          "i": 946,
          "n": "파쿠젠 국산 소프트 빨래 바구니 세탁바구니 빨래통 20L",
          "s": "리빙스토리",
@@ -1019,17 +942,6 @@
          "clicks": 0
         },
         {
-         "i": 268,
-         "n": "삼성 비스포크 AI콤보 세탁25kg 건조18kg 26년형 일체형 1등급 WD80H25BHY",
-         "s": "삼성공식파트너 삼성하나로",
-         "p": "3,299,000",
-         "o": "3,399,000",
-         "rate": 3,
-         "g": "https://shop-phinf.pstatic.net/20260408_77/1775633204774XPXnv_JPEG/90641698798979605_209599727.jpg",
-         "u": "https://naver.me/GgUay4rB",
-         "clicks": 0
-        },
-        {
          "i": 406,
          "n": "놀란고양이 신개념 카사바모래 더 놀란 프라임 샌드 고양이모래 강력 탈취 4.5kg, 3개",
          "s": "놀란고양이",
@@ -1038,6 +950,83 @@
          "rate": 10,
          "g": "https://shop-phinf.pstatic.net/20260413_82/1776038355670wMwsO_JPEG/110171289811859898_893591964.jpg",
          "u": "https://naver.me/F3EqdYFT",
+         "clicks": 0
+        },
+        {
+         "i": 1017,
+         "n": "포그니 [국내생산] 딥 클린 초고농축 캡슐세탁세제, 1개, 100개입",
+         "s": "포그니",
+         "p": "6,700",
+         "o": "40,000",
+         "rate": 83,
+         "g": "https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/4f87/9e61b47832eaa5659ddbaefbab482da43726581708ebc67cd699f83c9568.png",
+         "u": "https://link.coupang.com/a/jkbqTivIKi",
+         "clicks": 0
+        },
+        {
+         "i": 1018,
+         "n": "퍼실 딥클린 초미세세탁 라벤더젤 겸용 액체세제 리필, 2L, 2개",
+         "s": "퍼실",
+         "p": "15,280",
+         "o": "45,800",
+         "rate": 67,
+         "g": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/9166b985-e2eb-482e-b9ed-cb35f31a338f12419303625419161701.png",
+         "u": "https://link.coupang.com/a/jkbrHn9HCS",
+         "clicks": 0
+        },
+        {
+         "i": 56,
+         "n": "풀라스 프리미엄 보풀제거기 세탁소 업소용",
+         "s": "풀라스",
+         "p": "40,890",
+         "o": "74,890",
+         "rate": 45,
+         "g": "https://shop-phinf.pstatic.net/20261029_70/1793244328929piC8T_JPEG/127419553857751547_1142496116.jpg",
+         "u": "https://naver.me/FnsdkYMJ",
+         "clicks": 0
+        },
+        {
+         "i": 208,
+         "n": "글리너 수동 보풀제거기 세탁소 전문가용, 정품보증서 박스 포함 [글리너코리아]",
+         "s": "글리너코리아",
+         "p": "36,800",
+         "o": "45,000",
+         "rate": 18,
+         "g": "https://shop-phinf.pstatic.net/20240716_111/1721113200582rrgfL_JPEG/51900480398017797_1293286687.jpg",
+         "u": "https://naver.me/5T0ruPAH",
+         "clicks": 0
+        },
+        {
+         "i": 943,
+         "n": "숨쉬는 3단빨래바구니 이동식 세탁물 아기 빨래통 수건함",
+         "s": "플라팜",
+         "p": "29,900",
+         "o": "114,500",
+         "rate": 74,
+         "g": "https://shop-phinf.pstatic.net/20260721_258/1784612189314Ws6p8_PNG/118745047357741188_487177072.png",
+         "u": "https://naver.me/xIFRHFzX",
+         "clicks": 0
+        },
+        {
+         "i": 434,
+         "n": "멜리언스 무선 충전식 가정용 여행용 보풀제거기 LED 6중날 니트 의류 보푸라기 관리",
+         "s": "멜리언스 스토어",
+         "p": "25,900",
+         "o": "39,900",
+         "rate": 35,
+         "g": "https://shop-phinf.pstatic.net/20260910_73/17890182236794bnh3_JPEG/123150994467320388_1654190323.jpg",
+         "u": "https://naver.me/G6ReL5nI",
+         "clicks": 0
+        },
+        {
+         "i": 944,
+         "n": "3단 빨래바구니 대용량 세탁물 수거함 빨래통 햄퍼 대형 보관함",
+         "s": "이즈리빙",
+         "p": "29,900",
+         "o": "40,000",
+         "rate": 25,
+         "g": "https://shop-phinf.pstatic.net/20240503_62/1714728575182739PB_JPEG/115864470895212090_356473541.jpg",
+         "u": "https://naver.me/5p0Ih014",
          "clicks": 0
         }
        ]
@@ -1137,17 +1126,6 @@
          "clicks": 0
         },
         {
-         "i": 331,
-         "n": "전투식량 핫앤쿡 비상식량 비화식 발열도시락 라면애밥 짬뽕",
-         "s": "이지밥",
-         "p": "4,230",
-         "o": "4,600",
-         "rate": 8,
-         "g": "https://shop-phinf.pstatic.net/20240227_138/1709003369408ma42Q_JPEG/110139203215421804_1314712402.jpg",
-         "u": "https://naver.me/xm03OgE2",
-         "clicks": 0
-        },
-        {
          "i": 58,
          "n": "보아르 혼요 멀티쿠커 분리형 전기 샤브샤브 전골 냄비 포트 쿠커",
          "s": "보아르샵",
@@ -1179,6 +1157,17 @@
          "g": "https://shop-phinf.pstatic.net/20260401_251/1775015684151h8F98_JPEG/219138225854537_23763267.jpg",
          "u": "https://naver.me/5GcRkHea",
          "clicks": 0
+        },
+        {
+         "i": 331,
+         "n": "전투식량 핫앤쿡 비상식량 비화식 발열도시락 라면애밥 짬뽕",
+         "s": "이지밥",
+         "p": "4,230",
+         "o": "4,600",
+         "rate": 8,
+         "g": "https://shop-phinf.pstatic.net/20240227_138/1709003369408ma42Q_JPEG/110139203215421804_1314712402.jpg",
+         "u": "https://naver.me/xm03OgE2",
+         "clicks": 0
         }
        ]
       },
@@ -1201,39 +1190,6 @@
          "clicks": 0
         },
         {
-         "i": 318,
-         "n": "오뚜기 진라면 매운맛 120g 20개 외 1종",
-         "s": "오뚜기mall",
-         "p": "13,700",
-         "o": "15,680",
-         "rate": 13,
-         "g": "https://shop-phinf.pstatic.net/20260408_197/1775621096598oviv9_JPEG/109754019583477094_366049215.jpg",
-         "u": "https://naver.me/FJOSJZkI",
-         "clicks": 0
-        },
-        {
-         "i": 952,
-         "n": "한누네 펜트리 수납함 팬트리 정리함 펜트리 투명 서랍 수납 정리함 냉장고 라면 1+1중형",
-         "s": "앤슬론",
-         "p": "6,400",
-         "o": "10,900",
-         "rate": 41,
-         "g": "https://shop-phinf.pstatic.net/20260212_174/1770883989628Vhq8L_JPEG/7062631420388821_1708388224.jpg",
-         "u": "https://naver.me/FWTzbTgc",
-         "clicks": 0
-        },
-        {
-         "i": 49,
-         "n": "호박팥차 물 붓기만 하면 땀 빠지는 빼는 카페인 없는 차 임산부 늙은 호박팥차 TEA효능",
-         "s": "청년차농원",
-         "p": "12,900",
-         "o": "57,600",
-         "rate": 78,
-         "g": "https://shop-phinf.pstatic.net/20241129_158/1732880707864XWgFL_JPEG/14953488915876553_1459565514.jpg",
-         "u": "https://naver.me/5l23L8h1",
-         "clicks": 0
-        },
-        {
          "i": 55,
          "n": "[12/10 예약배송]필립스 면도기 S3000 전기면도기 S3243/12+NT1650/16",
          "s": "필립스",
@@ -1245,25 +1201,25 @@
          "clicks": 0
         },
         {
-         "i": 856,
-         "n": "누블 깅엄 체크 워싱 광목천 순면 극세사 겨울 알러지케어 침구 차렵 이불 SS",
-         "s": "누블",
-         "p": "64,800",
-         "o": "169,900",
-         "rate": 62,
-         "g": "https://shop-phinf.pstatic.net/20231026_241/1698250996229Ijfxc_JPEG/6624675081102509_1550560026.jpg",
-         "u": "https://naver.me/GfrIcC3d",
+         "i": 721,
+         "n": "필립스 면도기 SkinIQ 5000 전기면도기 S5889/71",
+         "s": "필립스",
+         "p": "159,000",
+         "o": "384,000",
+         "rate": 59,
+         "g": "https://shop-phinf.pstatic.net/20261130_230/1796017258154Ebz08_PNG/134098115280655771_301000009.png",
+         "u": "https://naver.me/xcg8oJu2",
          "clicks": 0
         },
         {
-         "i": 194,
-         "n": "극소수 순살 뼈해장국 우거지 뼈없는 감자탕 1인분 밀키트 국밥 간편 레토르트 시래기 캠핑",
-         "s": "극소수",
-         "p": "3,990",
-         "o": "7,970",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20250415_296/1744685124408YIiAS_PNG/47323956354432436_1260017254.png",
-         "u": "https://naver.me/xxov8mpq",
+         "i": 61,
+         "n": "슬립앤슬립 아이유 깊은잠 베개 S+면 베개커버 1P",
+         "s": "슬립앤슬립",
+         "p": "95,000",
+         "o": "186,000",
+         "rate": 49,
+         "g": "https://shop-phinf.pstatic.net/20261023_28/1792727756074wc0XD_PNG/86841979017614900_147614256.png",
+         "u": "https://naver.me/FetRayw5",
          "clicks": 0
         },
         {
@@ -1278,14 +1234,14 @@
          "clicks": 0
         },
         {
-         "i": 322,
-         "n": "극소수 육개장 밀키트 소고기 국밥 건더기 폭탄 가마솥 우사골 1인분 혼밥 야식 간편식",
-         "s": "극소수",
-         "p": "3,990",
-         "o": "7,990",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20260903_30/1788430338898Fux14_PNG/15844192927291823_1358415524.png",
-         "u": "https://naver.me/FwGof0wk",
+         "i": 952,
+         "n": "한누네 펜트리 수납함 팬트리 정리함 펜트리 투명 서랍 수납 정리함 냉장고 라면 1+1중형",
+         "s": "앤슬론",
+         "p": "6,400",
+         "o": "10,900",
+         "rate": 41,
+         "g": "https://shop-phinf.pstatic.net/20260212_174/1770883989628Vhq8L_JPEG/7062631420388821_1708388224.jpg",
+         "u": "https://naver.me/FWTzbTgc",
          "clicks": 0
         },
         {
@@ -1297,6 +1253,39 @@
          "rate": 15,
          "g": "https://shop-phinf.pstatic.net/20241030_286/1730266642445zlTxX_JPEG/6753950535195696_977859786.jpg",
          "u": "https://naver.me/GlRQ4BxU",
+         "clicks": 0
+        },
+        {
+         "i": 194,
+         "n": "극소수 순살 뼈해장국 우거지 뼈없는 감자탕 1인분 밀키트 국밥 간편 레토르트 시래기 캠핑",
+         "s": "극소수",
+         "p": "3,990",
+         "o": "7,970",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20250415_296/1744685124408YIiAS_PNG/47323956354432436_1260017254.png",
+         "u": "https://naver.me/xxov8mpq",
+         "clicks": 0
+        },
+        {
+         "i": 318,
+         "n": "오뚜기 진라면 매운맛 120g 20개 외 1종",
+         "s": "오뚜기mall",
+         "p": "13,700",
+         "o": "15,680",
+         "rate": 13,
+         "g": "https://shop-phinf.pstatic.net/20260408_197/1775621096598oviv9_JPEG/109754019583477094_366049215.jpg",
+         "u": "https://naver.me/FJOSJZkI",
+         "clicks": 0
+        },
+        {
+         "i": 118,
+         "n": "극소수 햄폭탄 부대찌개 밀키트 국내산 소세지 전골 1인분 혼밥 야식 캠핑 수제 간편식",
+         "s": "극소수",
+         "p": "3,990",
+         "o": "7,970",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20260427_103/1777260426133RLh7X_JPEG/2299647120314577_1397156785.jpg",
+         "u": "https://naver.me/xiLRjf7r",
          "clicks": 0
         }
        ]
@@ -1342,17 +1331,6 @@
          "clicks": 0
         },
         {
-         "i": 50,
-         "n": "Bear 올스텐 미니 계란찜기 에그 쿠커 달걀삶는 기계 1단 타이머 고구마 호빵",
-         "s": "스핀몰",
-         "p": "31,800",
-         "o": "54,000",
-         "rate": 41,
-         "g": "https://shop-phinf.pstatic.net/20260716_248/1784184245175Ke7tH_JPEG/2948032020731760_1667080700.jpg",
-         "u": "https://naver.me/FjmWpTmi",
-         "clicks": 0
-        },
-        {
          "i": 94,
          "n": "하루의공간 레터링 인덕션 보호 실리콘 매트 냄비 받침 패드 덮개 가리개 화이트 20cm",
          "s": "하루의공간",
@@ -1383,6 +1361,17 @@
          "rate": 63,
          "g": "https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/327302894873232-86d2d6cd-e12f-4e51-8859-fbacb51eb457.jpg",
          "u": "https://link.coupang.com/a/jkbMHvh7T2",
+         "clicks": 0
+        },
+        {
+         "i": 50,
+         "n": "Bear 올스텐 미니 계란찜기 에그 쿠커 달걀삶는 기계 1단 타이머 고구마 호빵",
+         "s": "스핀몰",
+         "p": "31,800",
+         "o": "54,000",
+         "rate": 41,
+         "g": "https://shop-phinf.pstatic.net/20260716_248/1784184245175Ke7tH_JPEG/2948032020731760_1667080700.jpg",
+         "u": "https://naver.me/FjmWpTmi",
          "clicks": 0
         },
         {
@@ -1436,28 +1425,6 @@
        "widened": false,
        "items": [
         {
-         "i": 1014,
-         "n": "모리나가 다스 밀크 초코릿 대용량 일본초콜릿 대용량초콜릿 간식 47g x 6개",
-         "s": "morinaga",
-         "p": "13,550",
-         "o": "24,000",
-         "rate": 44,
-         "g": "https://thumbnail15.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/stage/manual/682af9af6ac330f4df13b54affc1a27beec3a9dd51af5c849625a8d5a6f3_1776158038241.png",
-         "u": "https://link.coupang.com/a/jkbokye4Hc",
-         "clicks": 0
-        },
-        {
-         "i": 695,
-         "n": "카카올라 밀크 다크 수제 파베 생초콜릿 2종 선물세트 크리스마스 파티 디저트 보냉가방 포함",
-         "s": "카카올라",
-         "p": "37,000",
-         "o": "58,000",
-         "rate": 36,
-         "g": "https://shop-phinf.pstatic.net/20231222_289/1703212812948j0xxh_PNG/104348592649148092_1798754131.png",
-         "u": "https://naver.me/xpjh7aAc",
-         "clicks": 0
-        },
-        {
          "i": 191,
          "n": "수제 쿠키 답례품 결혼 답례 쿠키 결혼식 퇴사 시보 선물 세트 디저트 3개",
          "s": "멜리사쿠키",
@@ -1491,6 +1458,17 @@
          "clicks": 2
         },
         {
+         "i": 1014,
+         "n": "모리나가 다스 밀크 초코릿 대용량 일본초콜릿 대용량초콜릿 간식 47g x 6개",
+         "s": "morinaga",
+         "p": "13,550",
+         "o": "24,000",
+         "rate": 44,
+         "g": "https://thumbnail15.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/stage/manual/682af9af6ac330f4df13b54affc1a27beec3a9dd51af5c849625a8d5a6f3_1776158038241.png",
+         "u": "https://link.coupang.com/a/jkbokye4Hc",
+         "clicks": 0
+        },
+        {
          "i": 680,
          "n": "뷰레이터닷컴 캔디 화장품파우치 러브 메이크업 파우치 트라이앵글",
          "s": "뷰레이터닷컴",
@@ -1510,6 +1488,17 @@
          "rate": 55,
          "g": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/prod/60452bce-20c6-4fec-af8a-bbec730dad64_fixing_v2.png",
          "u": "https://link.coupang.com/a/jkbnxdYTWS",
+         "clicks": 0
+        },
+        {
+         "i": 695,
+         "n": "카카올라 밀크 다크 수제 파베 생초콜릿 2종 선물세트 크리스마스 파티 디저트 보냉가방 포함",
+         "s": "카카올라",
+         "p": "37,000",
+         "o": "58,000",
+         "rate": 36,
+         "g": "https://shop-phinf.pstatic.net/20231222_289/1703212812948j0xxh_PNG/104348592649148092_1798754131.png",
+         "u": "https://naver.me/xpjh7aAc",
          "clicks": 0
         },
         {
@@ -1555,17 +1544,6 @@
        "widened": false,
        "items": [
         {
-         "i": 982,
-         "n": "풀무원 프로틴견과 하루견과 20gX25개 호두 헤이즐넛 아몬드 캐슈넛 건블루베리 건크랜베리",
-         "s": "우유팡",
-         "p": "26,800",
-         "o": "48,000",
-         "rate": 44,
-         "g": "https://shop-phinf.pstatic.net/20240227_166/1708999772141CRvfo_JPEG/110135670847321616_1595809644.jpg",
-         "u": "https://naver.me/GXF1VltT",
-         "clicks": 0
-        },
-        {
          "i": 985,
          "n": "넛츠넛 견과류 선물세트 하루견과 4종 헬로우네이처 A세트 (아몬드 호두 피칸 캐슈넛)",
          "s": "넛츠넛",
@@ -1577,14 +1555,14 @@
          "clicks": 0
         },
         {
-         "i": 697,
-         "n": "예다움 상주 곶감 반건시 크림치즈호두말이 곶감단지 가정용 디저트 선물세트 와인안주",
-         "s": "예다움곶감",
-         "p": "14,500",
-         "o": "83,000",
-         "rate": 83,
-         "g": "https://shop-phinf.pstatic.net/20250921_200/17584249991982AJxB_JPEG/12936374783479185_1251118802.jpg",
-         "u": "https://naver.me/xKyAKWiw",
+         "i": 982,
+         "n": "풀무원 프로틴견과 하루견과 20gX25개 호두 헤이즐넛 아몬드 캐슈넛 건블루베리 건크랜베리",
+         "s": "우유팡",
+         "p": "26,800",
+         "o": "48,000",
+         "rate": 44,
+         "g": "https://shop-phinf.pstatic.net/20240227_166/1708999772141CRvfo_JPEG/110135670847321616_1595809644.jpg",
+         "u": "https://naver.me/GXF1VltT",
          "clicks": 0
         },
         {
@@ -1643,14 +1621,14 @@
          "clicks": 0
         },
         {
-         "i": 989,
-         "n": "[리뷰좋은순No1] 비티일렉스 배김방지 온수매트 숙면 특허 자연순환식 침대형 바닥형 싱글",
-         "s": "비티일렉스",
-         "p": "144,000",
-         "o": "269,000",
-         "rate": 46,
-         "g": "https://shop-phinf.pstatic.net/20250924_260/1758695183872IMpq7_JPEG/44539522822116328_613238430.jpg",
-         "u": "https://naver.me/FFqUyla1",
+         "i": 107,
+         "n": "더클래스 안티포그 김서림방지제 120ml, 2개",
+         "s": "THECLASS 더 클래스",
+         "p": "16,900",
+         "o": "29,800",
+         "rate": 43,
+         "g": "https://shop-phinf.pstatic.net/20261119_81/1795078583378JkwNj_JPEG/144562196436982283_1254177743.jpg",
+         "u": "https://naver.me/xTyoZMgn",
          "clicks": 0
         },
         {
@@ -1662,6 +1640,17 @@
          "rate": 17,
          "g": "https://shop-phinf.pstatic.net/20231106_164/16992187781261GPIN_JPEG/5767191104587442_1020068276.jpg",
          "u": "https://naver.me/G5k4lANK",
+         "clicks": 0
+        },
+        {
+         "i": 697,
+         "n": "예다움 상주 곶감 반건시 크림치즈호두말이 곶감단지 가정용 디저트 선물세트 와인안주",
+         "s": "예다움곶감",
+         "p": "14,500",
+         "o": "83,000",
+         "rate": 83,
+         "g": "https://shop-phinf.pstatic.net/20250921_200/17584249991982AJxB_JPEG/12936374783479185_1251118802.jpg",
+         "u": "https://naver.me/xKyAKWiw",
          "clicks": 0
         }
        ]
@@ -1685,17 +1674,6 @@
          "clicks": 0
         },
         {
-         "i": 363,
-         "n": "극소수 소곱창전골 국내산 밀키트 술안주 간단 국물요리 레토르트 홈파티",
-         "s": "극소수",
-         "p": "4,990",
-         "o": "9,900",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20231204_192/1701667293618WhLOu_JPEG/7574985443380093_1663054537.jpg",
-         "u": "https://naver.me/xYN8uUFi",
-         "clicks": 0
-        },
-        {
          "i": 324,
          "n": "극소수 순살 닭볶음탕 밀키트 다리살 닭도리탕 1인분 캠핑 곱도리 혼밥 야식 간편조리 안주",
          "s": "극소수",
@@ -1707,14 +1685,14 @@
          "clicks": 0
         },
         {
-         "i": 323,
-         "n": "집에서먹자 곱이고운 소곱창 160g 막창 대창 특양 캠핑 초벌 술안주 통대창",
-         "s": "집에서 먹자",
-         "p": "6,900",
-         "o": "9,900",
-         "rate": 30,
-         "g": "https://shop-phinf.pstatic.net/20240306_177/1709715787308Mxwng_JPEG/110851621108753213_218155120.jpg",
-         "u": "https://naver.me/x0Ov9Nzb",
+         "i": 193,
+         "n": "햄킷 마라탕 밀키트 1인분 즉석조리 300g 매콤 로제 냉동 훠궈 간편조리 야식 캠핑",
+         "s": "극소수",
+         "p": "3,990",
+         "o": "9,500",
+         "rate": 58,
+         "g": "https://shop-phinf.pstatic.net/20260707_155/1783402978466TpUsM_JPEG/7775461673342429_1670991039.jpg",
+         "u": "https://naver.me/FwGocLjf",
          "clicks": 0
         },
         {
@@ -1773,6 +1751,17 @@
          "clicks": 0
         },
         {
+         "i": 323,
+         "n": "집에서먹자 곱이고운 소곱창 160g 막창 대창 특양 캠핑 초벌 술안주 통대창",
+         "s": "집에서 먹자",
+         "p": "6,900",
+         "o": "9,900",
+         "rate": 30,
+         "g": "https://shop-phinf.pstatic.net/20240306_177/1709715787308Mxwng_JPEG/110851621108753213_218155120.jpg",
+         "u": "https://naver.me/x0Ov9Nzb",
+         "clicks": 0
+        },
+        {
          "i": 697,
          "n": "예다움 상주 곶감 반건시 크림치즈호두말이 곶감단지 가정용 디저트 선물세트 와인안주",
          "s": "예다움곶감",
@@ -1812,6 +1801,39 @@
          "clicks": 0
         },
         {
+         "i": 839,
+         "n": "레꼴뜨 레인드립 커피메이커 커피머신 원두커피",
+         "s": "레꼴뜨 공식스토어",
+         "p": "69,000",
+         "o": "99,000",
+         "rate": 30,
+         "g": "https://shop-phinf.pstatic.net/20241118_182/1731894790126uqHos_JPEG/66027706789085117_969341220.jpg",
+         "u": "https://naver.me/5Z16NSfu",
+         "clicks": 0
+        },
+        {
+         "i": 842,
+         "n": "쿠쿠 전자동 커피머신 더크레마 에스프레소 루미브라운 CCM-CAE2010LB",
+         "s": "쿠쿠전자",
+         "p": "359,000",
+         "o": "499,000",
+         "rate": 28,
+         "g": "https://shop-phinf.pstatic.net/20250917_58/1758096225289fRHSM_JPEG/34060899423259596_1727072250.jpg",
+         "u": "https://naver.me/54KAn6aj",
+         "clicks": 0
+        },
+        {
+         "i": 703,
+         "n": "커스프 프리미엄 드립백 커피 선물세트 from 뉴욕 커스프",
+         "s": "커스프",
+         "p": "39,900",
+         "o": "",
+         "rate": 0,
+         "g": "https://shop-phinf.pstatic.net/20260708_254/1783475012900T9t0Y_PNG/117607906007127502_1680709986.png",
+         "u": "https://naver.me/5vJTFYXs",
+         "clicks": 0
+        },
+        {
          "i": 841,
          "n": "필립스 라떼고 전자동 커피머신 3000시리즈 EP3347/93 +전광수커피원두",
          "s": "필립스생활가전코리아",
@@ -1834,25 +1856,14 @@
          "clicks": 0
         },
         {
-         "i": 354,
-         "n": "원두커피 1kg 고소한 베트남 로부스타 G1 홀빈",
-         "s": "하와이스커피",
-         "p": "8,900",
-         "o": "13,300",
-         "rate": 33,
-         "g": "https://shop-phinf.pstatic.net/20260107_199/1767770850387A9FEa_PNG/17382382878296732_246627996.png",
-         "u": "https://naver.me/5ulEZcOG",
-         "clicks": 0
-        },
-        {
-         "i": 842,
-         "n": "쿠쿠 전자동 커피머신 더크레마 에스프레소 루미브라운 CCM-CAE2010LB",
-         "s": "쿠쿠전자",
-         "p": "359,000",
-         "o": "499,000",
-         "rate": 28,
-         "g": "https://shop-phinf.pstatic.net/20250917_58/1758096225289fRHSM_JPEG/34060899423259596_1727072250.jpg",
-         "u": "https://naver.me/54KAn6aj",
+         "i": 916,
+         "n": "캔들워머세트 라지자 커피 (캔들500g+조명1개) 탈취 냄새제거 향초",
+         "s": "아로니카",
+         "p": "29,900",
+         "o": "49,000",
+         "rate": 39,
+         "g": "https://shop-phinf.pstatic.net/20251226_153/1766711918706URczL_JPEG/5558177812724463_1252305840.jpg",
+         "u": "https://naver.me/GRD6x8dA",
          "clicks": 0
         },
         {
@@ -1864,28 +1875,6 @@
          "rate": 20,
          "g": "https://shop-phinf.pstatic.net/20190401_258/coffee8288_1554094623139TqFsn_JPEG/77401802779465343_1537902905.jpg",
          "u": "https://naver.me/5fdfYjM2",
-         "clicks": 0
-        },
-        {
-         "i": 703,
-         "n": "커스프 프리미엄 드립백 커피 선물세트 from 뉴욕 커스프",
-         "s": "커스프",
-         "p": "39,900",
-         "o": "",
-         "rate": 0,
-         "g": "https://shop-phinf.pstatic.net/20260708_254/1783475012900T9t0Y_PNG/117607906007127502_1680709986.png",
-         "u": "https://naver.me/5vJTFYXs",
-         "clicks": 0
-        },
-        {
-         "i": 916,
-         "n": "캔들워머세트 라지자 커피 (캔들500g+조명1개) 탈취 냄새제거 향초",
-         "s": "아로니카",
-         "p": "29,900",
-         "o": "49,000",
-         "rate": 39,
-         "g": "https://shop-phinf.pstatic.net/20251226_153/1766711918706URczL_JPEG/5558177812724463_1252305840.jpg",
-         "u": "https://naver.me/GRD6x8dA",
          "clicks": 0
         },
         {
@@ -1916,20 +1905,9 @@
        "id": "food_drink_tea",
        "emoji": "🍵",
        "title": "차 한 잔으로 쉬고 싶어요",
-       "count": 6,
+       "count": 5,
        "widened": false,
        "items": [
-        {
-         "i": 977,
-         "n": "쌍계명차 마스터클래스 프리미엄 전통차 선물세트 8종 40티백",
-         "s": "쌍계명차",
-         "p": "56,000",
-         "o": "70,000",
-         "rate": 20,
-         "g": "https://shop-phinf.pstatic.net/20260831_287/1788136896883CpSPR_JPEG/61123750030628871_433411905.jpg",
-         "u": "https://naver.me/5FDVTKtI",
-         "clicks": 0
-        },
         {
          "i": 976,
          "n": "생과방 블렌딩 전통차 선물세트 24개입(6종 x 4개) 티세트 티백 고급차 저카페인",
@@ -1939,6 +1917,17 @@
          "rate": 10,
          "g": "https://shop-phinf.pstatic.net/20260610_177/1781076288047aKWl6_PNG/3598318040129598_1145663015.png",
          "u": "https://naver.me/F2L2m7Dg",
+         "clicks": 0
+        },
+        {
+         "i": 977,
+         "n": "쌍계명차 마스터클래스 프리미엄 전통차 선물세트 8종 40티백",
+         "s": "쌍계명차",
+         "p": "56,000",
+         "o": "70,000",
+         "rate": 20,
+         "g": "https://shop-phinf.pstatic.net/20260831_287/1788136896883CpSPR_JPEG/61123750030628871_433411905.jpg",
+         "u": "https://naver.me/5FDVTKtI",
          "clicks": 0
         },
         {
@@ -1973,17 +1962,6 @@
          "g": "https://shop-phinf.pstatic.net/20261127_73/1795759402582g4bFV_JPEG/14523189457544532_1827342625.jpg",
          "u": "https://naver.me/xaTcOZ83",
          "clicks": 0
-        },
-        {
-         "i": 795,
-         "n": "벨르아망 시그니쳐 메탈 차량용 방향제 명품 자동차 송풍구 디퓨저 새차 선물 블랙 블랙체리",
-         "s": "BELLE AMANT",
-         "p": "24,800",
-         "o": "",
-         "rate": 0,
-         "g": "https://shop-phinf.pstatic.net/20221003_78/1664797944472yTvM5_JPEG/65933778227988181_422074897.jpg",
-         "u": "https://naver.me/xSBXoFud",
-         "clicks": 0
         }
        ]
       },
@@ -1994,6 +1972,39 @@
        "count": 10,
        "widened": false,
        "items": [
+        {
+         "i": 812,
+         "n": "써모스 뉴 데일리 원터치 텀블러 750ml JNL-755K / 초경량 보온병 보냉병 야외 캠핑 나들이",
+         "s": "부바몰",
+         "p": "32,630",
+         "o": "52,660",
+         "rate": 38,
+         "g": "https://shop-phinf.pstatic.net/20250331_148/1743399891970OQUVr_JPEG/74371185106358611_795064295.jpg",
+         "u": "https://naver.me/xm03ntYK",
+         "clicks": 0
+        },
+        {
+         "i": 811,
+         "n": "락앤락 리틀럽 베베 보온병 텀블러 470ml",
+         "s": "락앤락",
+         "p": "19,900",
+         "o": "28,500",
+         "rate": 30,
+         "g": "https://shop-phinf.pstatic.net/20260608_157/1780901455873BEAO4_JPEG/60295402957169116_47830254.jpeg",
+         "u": "https://naver.me/5B0lUkpu",
+         "clicks": 0
+        },
+        {
+         "i": 813,
+         "n": "써모스 캐리 핸들 텀블러 600ml / JOW-600K 직장인 대학생 캠핑 피크닉 텀블러 손잡이 보온병 보냉 식기세척기",
+         "s": "부바몰",
+         "p": "36,800",
+         "o": "42,400",
+         "rate": 13,
+         "g": "https://shop-phinf.pstatic.net/20260507_217/17781119490301Bpta_JPEG/2483192152181634_1386486354.jpg",
+         "u": "https://naver.me/GrginN2E",
+         "clicks": 0
+        },
         {
          "i": 67,
          "n": "각인텀블러 손이들어가는 락앤락 머그컵 뚜껑있는 손잡이텀블러 스탠컵 대용량",
@@ -2028,50 +2039,6 @@
          "clicks": 0
         },
         {
-         "i": 812,
-         "n": "써모스 뉴 데일리 원터치 텀블러 750ml JNL-755K / 초경량 보온병 보냉병 야외 캠핑 나들이",
-         "s": "부바몰",
-         "p": "32,630",
-         "o": "52,660",
-         "rate": 38,
-         "g": "https://shop-phinf.pstatic.net/20250331_148/1743399891970OQUVr_JPEG/74371185106358611_795064295.jpg",
-         "u": "https://naver.me/xm03ntYK",
-         "clicks": 0
-        },
-        {
-         "i": 837,
-         "n": "테팔 써모 프로텍트 1.5L 전기포트 무선주전자 라이즈 KO140AK0",
-         "s": "테팔",
-         "p": "37,000",
-         "o": "54,000",
-         "rate": 31,
-         "g": "https://shop-phinf.pstatic.net/20250820_162/1755671729822qHf6f_JPEG/82165035648572350_1463833541.jpg",
-         "u": "https://naver.me/IDkvO3h2",
-         "clicks": 0
-        },
-        {
-         "i": 811,
-         "n": "락앤락 리틀럽 베베 보온병 텀블러 470ml",
-         "s": "락앤락",
-         "p": "19,900",
-         "o": "28,500",
-         "rate": 30,
-         "g": "https://shop-phinf.pstatic.net/20260608_157/1780901455873BEAO4_JPEG/60295402957169116_47830254.jpeg",
-         "u": "https://naver.me/5B0lUkpu",
-         "clicks": 0
-        },
-        {
-         "i": 813,
-         "n": "써모스 캐리 핸들 텀블러 600ml / JOW-600K 직장인 대학생 캠핑 피크닉 텀블러 손잡이 보온병 보냉 식기세척기",
-         "s": "부바몰",
-         "p": "36,800",
-         "o": "42,400",
-         "rate": 13,
-         "g": "https://shop-phinf.pstatic.net/20260507_217/17781119490301Bpta_JPEG/2483192152181634_1386486354.jpg",
-         "u": "https://naver.me/GrginN2E",
-         "clicks": 0
-        },
-        {
          "i": 1041,
          "n": "ChillX 완전밀폐 텀블러 + 빨대 + 세척제 + 세척솔 + 빨대솔 + 미끄럼방지캡, 1개, 749ml, 어반 블랙",
          "s": "ChillX",
@@ -2102,6 +2069,17 @@
          "rate": 59,
          "g": "https://shop-phinf.pstatic.net/20260606_43/1780749286640dauwi_PNG/46343735784157959_1772711514.png",
          "u": "https://naver.me/FHOfMAU1",
+         "clicks": 0
+        },
+        {
+         "i": 676,
+         "n": "(선물포장) 소롭 국산 도자기 머그컵2P+오발접시1P 세트 신혼",
+         "s": "윤도자기 연구소",
+         "p": "37,900",
+         "o": "80,000",
+         "rate": 53,
+         "g": "https://shop-phinf.pstatic.net/20251202_186/1764644172830CBpCV_JPEG/111609473735024583_1860267240.jpg",
+         "u": "https://naver.me/x2YpT2jX",
          "clicks": 0
         }
        ]
@@ -2146,17 +2124,6 @@
          "clicks": 0
         },
         {
-         "i": 948,
-         "n": "두껍고 튼튼한 밀폐 옷정리함 플라스틱 리빙박스 26L 옷장정리 보관함 정리수납함",
-         "s": "플라팜",
-         "p": "23,900",
-         "o": "96,000",
-         "rate": 75,
-         "g": "https://shop-phinf.pstatic.net/20260811_111/1786427261761qnAxk_PNG/84073663597228392_629400399.png",
-         "u": "https://naver.me/xjYsCYId",
-         "clicks": 0
-        },
-        {
          "i": 1021,
          "n": "NOVAY 4단 적층형 철제 와이어 수납 바구니, 화이트",
          "s": "NOVAY",
@@ -2179,17 +2146,6 @@
          "clicks": 0
         },
         {
-         "i": 1176,
-         "n": "문구보따리 치이카와휴지통 책상 수납 화장대정리함, 1개, 하치와레",
-         "s": "하치와레",
-         "p": "9,000",
-         "o": "15,000",
-         "rate": 40,
-         "g": "https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/a483/7a560db5ba1258d9b362e2df2c96e1ed75cc28a9cfb5b09168b8e8950f62.jpg",
-         "u": "https://link.coupang.com/a/jktzNQkxRk",
-         "clicks": 0
-        },
-        {
          "i": 520,
          "n": "큐데스크 메탈 모니터 받침대 철제 키보드 수납 정리 선반 높이8cm",
          "s": "큐데스크",
@@ -2201,14 +2157,25 @@
          "clicks": 0
         },
         {
-         "i": 538,
-         "n": "데스커 모니터받침대(수납형) 1000mm, 화이트",
-         "s": "데스커",
-         "p": "54,000",
-         "o": "62,000",
-         "rate": 13,
-         "g": "https://shop-phinf.pstatic.net/20250829_244/1756431709756OTHF5_JPEG/102247_1.jpg",
-         "u": "https://naver.me/5ECoVYJh",
+         "i": 947,
+         "n": "코모도 리빙박스 수납 정리함 투명 팬트리 폴딩 박스 정리 S 28L",
+         "s": "이안리빙",
+         "p": "19,800",
+         "o": "31,000",
+         "rate": 36,
+         "g": "https://shop-phinf.pstatic.net/20230911_9/1694421221197lJb44_JPEG/2794900054075914_98944194.jpg",
+         "u": "https://naver.me/FLErWEmQ",
+         "clicks": 0
+        },
+        {
+         "i": 954,
+         "n": "코드86 펜트리수납함 리빙박스 팬트리 수납 정리함 박스 트롤리 4호",
+         "s": "코드86 CODE86",
+         "p": "5,380",
+         "o": "8,280",
+         "rate": 35,
+         "g": "https://shop-phinf.pstatic.net/20241115_180/1731631882628EIsjE_PNG/55972911457782034_1436770219.png",
+         "u": "https://naver.me/Gah5qhIO",
          "clicks": 0
         },
         {
@@ -2234,14 +2201,25 @@
          "clicks": 0
         },
         {
-         "i": 167,
-         "n": "[멀티거치]스톤힐 모니터받침대 컴퓨터 메탈스탠드 MS01 400 8",
-         "s": "스톤힐",
-         "p": "13,400",
-         "o": "25,900",
-         "rate": 48,
-         "g": "https://shop-phinf.pstatic.net/20260721_206/17845879955561X08Y_JPEG/105905332551418806_1706811673.jpg",
-         "u": "https://naver.me/FVFM4R9M",
+         "i": 951,
+         "n": "클리나 리빙박스 수납함 플라스틱 접이식 폴딩박스 28L",
+         "s": "클리나",
+         "p": "14,900",
+         "o": "25,000",
+         "rate": 40,
+         "g": "https://shop-phinf.pstatic.net/20230518_298/1684391540640zwMva_JPEG/9584413435813837_1394702778.jpg",
+         "u": "https://naver.me/5qLZ5LQa",
+         "clicks": 0
+        },
+        {
+         "i": 538,
+         "n": "데스커 모니터받침대(수납형) 1000mm, 화이트",
+         "s": "데스커",
+         "p": "54,000",
+         "o": "62,000",
+         "rate": 13,
+         "g": "https://shop-phinf.pstatic.net/20250829_244/1756431709756OTHF5_JPEG/102247_1.jpg",
+         "u": "https://naver.me/5ECoVYJh",
          "clicks": 0
         }
        ]
@@ -2342,25 +2320,25 @@
          "clicks": 0
         },
         {
-         "i": 384,
-         "n": "7NC 와이드 듀얼 모니터받침대 더잘난 1000",
-         "s": "엄지척오피스",
-         "p": "22,800",
-         "o": "29,800",
-         "rate": 23,
-         "g": "https://shop-phinf.pstatic.net/20260528_240/1779933707851TVHMo_JPEG/56158681729126573_75294513.jpg",
-         "u": "https://naver.me/5dhLBZeT",
+         "i": 167,
+         "n": "[멀티거치]스톤힐 모니터받침대 컴퓨터 메탈스탠드 MS01 400 8",
+         "s": "스톤힐",
+         "p": "13,400",
+         "o": "25,900",
+         "rate": 48,
+         "g": "https://shop-phinf.pstatic.net/20260721_206/17845879955561X08Y_JPEG/105905332551418806_1706811673.jpg",
+         "u": "https://naver.me/FVFM4R9M",
          "clicks": 0
         },
         {
-         "i": 92,
-         "n": "노르잇 투명독서대 높이조절 아크릴 책받침대 북스탠드 PR02A",
-         "s": "노르잇",
-         "p": "54,800",
-         "o": "65,000",
-         "rate": 16,
-         "g": "https://shop-phinf.pstatic.net/20261001_150/1790827527675XQ7Gf_JPEG/59252122787531996_1382452730.jpg",
-         "u": "https://naver.me/Ge7c0JpY",
+         "i": 379,
+         "n": "모락 알루미늄 메탈 접이식 맥북 게이밍 노트북 거치대 받침대",
+         "s": "모락스토어",
+         "p": "21,900",
+         "o": "34,900",
+         "rate": 37,
+         "g": "https://shop-phinf.pstatic.net/20260804_137/1785823203486wuA7F_JPEG/6015468595087648_1177784559.jpg",
+         "u": "https://naver.me/G7NIbxXQ",
          "clicks": 0
         }
        ]
@@ -2381,17 +2359,6 @@
        "widened": false,
        "items": [
         {
-         "i": 948,
-         "n": "두껍고 튼튼한 밀폐 옷정리함 플라스틱 리빙박스 26L 옷장정리 보관함 정리수납함",
-         "s": "플라팜",
-         "p": "23,900",
-         "o": "96,000",
-         "rate": 75,
-         "g": "https://shop-phinf.pstatic.net/20260811_111/1786427261761qnAxk_PNG/84073663597228392_629400399.png",
-         "u": "https://naver.me/xjYsCYId",
-         "clicks": 0
-        },
-        {
          "i": 953,
          "n": "생활탐구 리빙박스 수납 정리함 손잡이L 팬트리 정리 수납함 옷장 옷 트롤리 보관 투명 박스",
          "s": "생활탐구",
@@ -2411,6 +2378,17 @@
          "rate": 36,
          "g": "https://shop-phinf.pstatic.net/20230911_9/1694421221197lJb44_JPEG/2794900054075914_98944194.jpg",
          "u": "https://naver.me/FLErWEmQ",
+         "clicks": 0
+        },
+        {
+         "i": 954,
+         "n": "코드86 펜트리수납함 리빙박스 팬트리 수납 정리함 박스 트롤리 4호",
+         "s": "코드86 CODE86",
+         "p": "5,380",
+         "o": "8,280",
+         "rate": 35,
+         "g": "https://shop-phinf.pstatic.net/20241115_180/1731631882628EIsjE_PNG/55972911457782034_1436770219.png",
+         "u": "https://naver.me/Gah5qhIO",
          "clicks": 0
         },
         {
@@ -2436,28 +2414,6 @@
          "clicks": 0
         },
         {
-         "i": 1176,
-         "n": "문구보따리 치이카와휴지통 책상 수납 화장대정리함, 1개, 하치와레",
-         "s": "하치와레",
-         "p": "9,000",
-         "o": "15,000",
-         "rate": 40,
-         "g": "https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/a483/7a560db5ba1258d9b362e2df2c96e1ed75cc28a9cfb5b09168b8e8950f62.jpg",
-         "u": "https://link.coupang.com/a/jktzNQkxRk",
-         "clicks": 0
-        },
-        {
-         "i": 639,
-         "n": "[더블 백만박스 판매 축제] 닥터파이토 비건 멀티비타민 미네랄 종합비타민 영양제 남녀노소 어린이 산모 120정, 4개",
-         "s": "닥터파이토",
-         "p": "89,000",
-         "o": "276,000",
-         "rate": 68,
-         "g": "https://shop-phinf.pstatic.net/20250107_115/1736223197964dTaEM_JPEG/70356076102660622_1724722937.jpg",
-         "u": "https://naver.me/5bC92336",
-         "clicks": 0
-        },
-        {
          "i": 1021,
          "n": "NOVAY 4단 적층형 철제 와이어 수납 바구니, 화이트",
          "s": "NOVAY",
@@ -2480,6 +2436,17 @@
          "clicks": 0
         },
         {
+         "i": 1176,
+         "n": "문구보따리 치이카와휴지통 책상 수납 화장대정리함, 1개, 하치와레",
+         "s": "하치와레",
+         "p": "9,000",
+         "o": "15,000",
+         "rate": 40,
+         "g": "https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/a483/7a560db5ba1258d9b362e2df2c96e1ed75cc28a9cfb5b09168b8e8950f62.jpg",
+         "u": "https://link.coupang.com/a/jktzNQkxRk",
+         "clicks": 0
+        },
+        {
          "i": 520,
          "n": "큐데스크 메탈 모니터 받침대 철제 키보드 수납 정리 선반 높이8cm",
          "s": "큐데스크",
@@ -2488,6 +2455,17 @@
          "rate": 37,
          "g": "https://shop-phinf.pstatic.net/20200815_293/1597460388778YluYz_JPEG/34820223098264663_545847361.jpg",
          "u": "https://naver.me/x4lgy6vM",
+         "clicks": 0
+        },
+        {
+         "i": 538,
+         "n": "데스커 모니터받침대(수납형) 1000mm, 화이트",
+         "s": "데스커",
+         "p": "54,000",
+         "o": "62,000",
+         "rate": 13,
+         "g": "https://shop-phinf.pstatic.net/20250829_244/1756431709756OTHF5_JPEG/102247_1.jpg",
+         "u": "https://naver.me/5ECoVYJh",
          "clicks": 0
         }
        ]
@@ -2519,17 +2497,6 @@
          "rate": 54,
          "g": "https://t2a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/809f/9202ede91c643044eca5c9b439cd0cdbf4daaaabc8b843e2edd8207a167e.jpg",
          "u": "https://link.coupang.com/a/jkbtkIEOL6",
-         "clicks": 0
-        },
-        {
-         "i": 954,
-         "n": "코드86 펜트리수납함 리빙박스 팬트리 수납 정리함 박스 트롤리 4호",
-         "s": "코드86 CODE86",
-         "p": "5,380",
-         "o": "8,280",
-         "rate": 35,
-         "g": "https://shop-phinf.pstatic.net/20241115_180/1731631882628EIsjE_PNG/55972911457782034_1436770219.png",
-         "u": "https://naver.me/Gah5qhIO",
          "clicks": 0
         },
         {
@@ -2575,6 +2542,17 @@
          "g": "https://shop-phinf.pstatic.net/20200815_293/1597460388778YluYz_JPEG/34820223098264663_545847361.jpg",
          "u": "https://naver.me/x4lgy6vM",
          "clicks": 0
+        },
+        {
+         "i": 954,
+         "n": "코드86 펜트리수납함 리빙박스 팬트리 수납 정리함 박스 트롤리 4호",
+         "s": "코드86 CODE86",
+         "p": "5,380",
+         "o": "8,280",
+         "rate": 35,
+         "g": "https://shop-phinf.pstatic.net/20241115_180/1731631882628EIsjE_PNG/55972911457782034_1436770219.png",
+         "u": "https://naver.me/Gah5qhIO",
+         "clicks": 0
         }
        ]
       },
@@ -2605,6 +2583,17 @@
          "rate": 85,
          "g": "https://shop-phinf.pstatic.net/20230905_119/1693893114485OuDnu_JPEG/18234143319105676_1955844715.jpg",
          "u": "https://naver.me/xdMNBVIj",
+         "clicks": 0
+        },
+        {
+         "i": 948,
+         "n": "두껍고 튼튼한 밀폐 옷정리함 플라스틱 리빙박스 26L 옷장정리 보관함 정리수납함",
+         "s": "플라팜",
+         "p": "23,900",
+         "o": "96,000",
+         "rate": 75,
+         "g": "https://shop-phinf.pstatic.net/20260811_111/1786427261761qnAxk_PNG/84073663597228392_629400399.png",
+         "u": "https://naver.me/xjYsCYId",
          "clicks": 0
         },
         {
@@ -2683,17 +2672,6 @@
          "g": "https://shop-phinf.pstatic.net/20240112_2/1705039027190bIC3g_JPEG/30239119892823657_556277401.jpeg",
          "u": "https://naver.me/xEXEOgAD",
          "clicks": 0
-        },
-        {
-         "i": 948,
-         "n": "두껍고 튼튼한 밀폐 옷정리함 플라스틱 리빙박스 26L 옷장정리 보관함 정리수납함",
-         "s": "플라팜",
-         "p": "23,900",
-         "o": "96,000",
-         "rate": 75,
-         "g": "https://shop-phinf.pstatic.net/20260811_111/1786427261761qnAxk_PNG/84073663597228392_629400399.png",
-         "u": "https://naver.me/xjYsCYId",
-         "clicks": 0
         }
        ]
       }
@@ -2713,28 +2691,6 @@
        "widened": false,
        "items": [
         {
-         "i": 1019,
-         "n": "루이자몰 행거 튼튼한 이동식 스탠드 옷걸이 1500, 오브제 블랙",
-         "s": "루이자몰",
-         "p": "15,800",
-         "o": "78,500",
-         "rate": 80,
-         "g": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/583b/a747b43628584269b290dabcc94d96408c1e98495f9f7dde1bc40c1fac73.jpg",
-         "u": "https://link.coupang.com/a/jkbsvr7ijA",
-         "clicks": 0
-        },
-        {
-         "i": 148,
-         "n": "숀리 문틀 철봉 가정용 턱걸이 운동 기구 실내 풀업바 방문 단축 블랙 도어짐 홈트 홈트레이닝",
-         "s": "스포틀러",
-         "p": "25,600",
-         "o": "37,000",
-         "rate": 31,
-         "g": "https://shop-phinf.pstatic.net/20240524_45/1716539662452p0c8r_JPEG/117675561155401025_334924680.jpg",
-         "u": "https://naver.me/xaTckHG4",
-         "clicks": 0
-        },
-        {
          "i": 108,
          "n": "1+1 더클래스 차량용 방향제 피치바흐 20g 자동차 디퓨저 걸이형 퍼퓸 사쉐 새차선물",
          "s": "THECLASS 더 클래스",
@@ -2743,6 +2699,28 @@
          "rate": 50,
          "g": "https://shop-phinf.pstatic.net/20260813_127/1786607874243a5RgU_JPEG/114814013035371313_1026029394.jpg",
          "u": "https://naver.me/xnO7ppVZ",
+         "clicks": 0
+        },
+        {
+         "i": 527,
+         "n": "식물행성 원숭이꼬리선인장 투명화분 - 행잉플랜트 공중 걸이식물",
+         "s": "식물행성",
+         "p": "28,900",
+         "o": "",
+         "rate": 0,
+         "g": "https://shop-phinf.pstatic.net/20260212_264/177086260696631XpP_JPEG/80902100121880501_711381398.jpg",
+         "u": "https://naver.me/xnO7u0BT",
+         "clicks": 0
+        },
+        {
+         "i": 1019,
+         "n": "루이자몰 행거 튼튼한 이동식 스탠드 옷걸이 1500, 오브제 블랙",
+         "s": "루이자몰",
+         "p": "15,800",
+         "o": "78,500",
+         "rate": 80,
+         "g": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/583b/a747b43628584269b290dabcc94d96408c1e98495f9f7dde1bc40c1fac73.jpg",
+         "u": "https://link.coupang.com/a/jkbsvr7ijA",
          "clicks": 0
         }
        ]
@@ -2852,17 +2830,6 @@
        "widened": false,
        "items": [
         {
-         "i": 948,
-         "n": "두껍고 튼튼한 밀폐 옷정리함 플라스틱 리빙박스 26L 옷장정리 보관함 정리수납함",
-         "s": "플라팜",
-         "p": "23,900",
-         "o": "96,000",
-         "rate": 75,
-         "g": "https://shop-phinf.pstatic.net/20260811_111/1786427261761qnAxk_PNG/84073663597228392_629400399.png",
-         "u": "https://naver.me/xjYsCYId",
-         "clicks": 0
-        },
-        {
          "i": 947,
          "n": "코모도 리빙박스 수납 정리함 투명 팬트리 폴딩 박스 정리 S 28L",
          "s": "이안리빙",
@@ -2871,17 +2838,6 @@
          "rate": 36,
          "g": "https://shop-phinf.pstatic.net/20230911_9/1694421221197lJb44_JPEG/2794900054075914_98944194.jpg",
          "u": "https://naver.me/FLErWEmQ",
-         "clicks": 0
-        },
-        {
-         "i": 950,
-         "n": "라이피스트 이지 블랙 대용량 수납 정리함 리빙박스 120L 2P 팬트리 베란다 옷 이불",
-         "s": "라이피스트",
-         "p": "49,900",
-         "o": "68,900",
-         "rate": 28,
-         "g": "https://shop-phinf.pstatic.net/20240104_25/1704330881382zSYmG_JPEG/105466715182845209_1923485474.jpg",
-         "u": "https://naver.me/GzdojdW2",
          "clicks": 0
         },
         {
@@ -2896,14 +2852,25 @@
          "clicks": 0
         },
         {
-         "i": 1176,
-         "n": "문구보따리 치이카와휴지통 책상 수납 화장대정리함, 1개, 하치와레",
-         "s": "하치와레",
-         "p": "9,000",
-         "o": "15,000",
-         "rate": 40,
-         "g": "https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/a483/7a560db5ba1258d9b362e2df2c96e1ed75cc28a9cfb5b09168b8e8950f62.jpg",
-         "u": "https://link.coupang.com/a/jktzNQkxRk",
+         "i": 950,
+         "n": "라이피스트 이지 블랙 대용량 수납 정리함 리빙박스 120L 2P 팬트리 베란다 옷 이불",
+         "s": "라이피스트",
+         "p": "49,900",
+         "o": "68,900",
+         "rate": 28,
+         "g": "https://shop-phinf.pstatic.net/20240104_25/1704330881382zSYmG_JPEG/105466715182845209_1923485474.jpg",
+         "u": "https://naver.me/GzdojdW2",
+         "clicks": 0
+        },
+        {
+         "i": 949,
+         "n": "올지 슬라이딩 리빙박스 대형 투명 정리함 수납 60x37x41cm, 68L, 2개",
+         "s": "올지 공식스토어",
+         "p": "112,900",
+         "o": "150,000",
+         "rate": 25,
+         "g": "https://shop-phinf.pstatic.net/20240906_16/17256193904864LlSO_JPEG/15972808512572390_1100576608.jpg",
+         "u": "https://naver.me/GP21I2iQ",
          "clicks": 0
         },
         {
@@ -2915,17 +2882,6 @@
          "rate": 35,
          "g": "https://shop-phinf.pstatic.net/20250210_25/1739114635317Iv9iM_JPEG/14732703829354229_309110351.jpg",
          "u": "https://naver.me/xeFMoBom",
-         "clicks": 0
-        },
-        {
-         "i": 639,
-         "n": "[더블 백만박스 판매 축제] 닥터파이토 비건 멀티비타민 미네랄 종합비타민 영양제 남녀노소 어린이 산모 120정, 4개",
-         "s": "닥터파이토",
-         "p": "89,000",
-         "o": "276,000",
-         "rate": 68,
-         "g": "https://shop-phinf.pstatic.net/20250107_115/1736223197964dTaEM_JPEG/70356076102660622_1724722937.jpg",
-         "u": "https://naver.me/5bC92336",
          "clicks": 0
         },
         {
@@ -2951,6 +2907,17 @@
          "clicks": 0
         },
         {
+         "i": 1176,
+         "n": "문구보따리 치이카와휴지통 책상 수납 화장대정리함, 1개, 하치와레",
+         "s": "하치와레",
+         "p": "9,000",
+         "o": "15,000",
+         "rate": 40,
+         "g": "https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/a483/7a560db5ba1258d9b362e2df2c96e1ed75cc28a9cfb5b09168b8e8950f62.jpg",
+         "u": "https://link.coupang.com/a/jktzNQkxRk",
+         "clicks": 0
+        },
+        {
          "i": 844,
          "n": "풀리오 목 어깨 라이트 마사지기 선물세트 파우치 쇼핑백 M",
          "s": "풀리오",
@@ -2959,6 +2926,17 @@
          "rate": 45,
          "g": "https://shop-phinf.pstatic.net/20260604_225/1780540044958kt9KE_JPEG/103349755618183672_30299314.jpg",
          "u": "https://naver.me/5WUKL9vf",
+         "clicks": 0
+        },
+        {
+         "i": 683,
+         "n": "헬로키티 실버 리본 퀼팅 파우치 데일리 화장품 여행용 여성 보조가방",
+         "s": "21세기 문방구",
+         "p": "10,900",
+         "o": "15,900",
+         "rate": 31,
+         "g": "https://shop-phinf.pstatic.net/20260319_139/1773915075266M2nkk_PNG/77565523058441724_1957283573.png",
+         "u": "https://naver.me/GhwhjPvg",
          "clicks": 0
         }
        ]
@@ -2992,6 +2970,17 @@
        "widened": false,
        "items": [
         {
+         "i": 567,
+         "n": "1+1 헤트라스 오브제 디퓨저 200mlx2개 선물세트 갤러리 실내 방향제 인테리어 화장실 대용량 블랙체리",
+         "s": "헤트라스",
+         "p": "13,800",
+         "o": "25,000",
+         "rate": 45,
+         "g": "https://shop-phinf.pstatic.net/20241206_50/1733474425691X5smX_PNG/57951645646410034_462888095.png",
+         "u": "https://naver.me/F4W79iL8",
+         "clicks": 0
+        },
+        {
          "i": 417,
          "n": "헤트라스 프리미엄 대용량 디퓨저 500mlx2개 선물세트 실내방향제",
          "s": "헤트라스",
@@ -3012,39 +3001,6 @@
          "g": "https://shop-phinf.pstatic.net/20260914_250/1789363336915Jf4re_JPEG/38942492806296910_1018596519.jpg",
          "u": "https://naver.me/FsoBdFR4",
          "clicks": 2
-        },
-        {
-         "i": 60,
-         "n": "헤트라스 프리미엄 대용량 디퓨저 500mlx3개 선물세트 실내방향제",
-         "s": "헤트라스",
-         "p": "25,800",
-         "o": "52,500",
-         "rate": 51,
-         "g": "https://shop-phinf.pstatic.net/20260108_293/1767851278752jlc72_JPEG/47437196183963075_158421702.jpg",
-         "u": "https://naver.me/FBMXdAbU",
-         "clicks": 0
-        },
-        {
-         "i": 918,
-         "n": "양키캔들 워머세트 할로겐 높이조절 향초 워머 전기 램프 MANTIC",
-         "s": "코지마을",
-         "p": "24,900",
-         "o": "96,900",
-         "rate": 74,
-         "g": "https://shop-phinf.pstatic.net/20240801_263/1722512339930vqIM9_PNG/4282111567075440_1637113938.png",
-         "u": "https://naver.me/FvT9J8T6",
-         "clicks": 0
-        },
-        {
-         "i": 920,
-         "n": "모노 양키캔들워머 다이얼 타이머 리모콘 높이조절+전구2개+마스크 세트 집들이 이사 선물",
-         "s": "더스윗 홈",
-         "p": "20,900",
-         "o": "70,000",
-         "rate": 70,
-         "g": "https://shop-phinf.pstatic.net/20240903_119/1725349628551cMHqm_JPEG/6131865103534281_782062166.jpg",
-         "u": "https://naver.me/574EJOQR",
-         "clicks": 0
         },
         {
          "i": 1035,
@@ -3088,6 +3044,28 @@
          "rate": 49,
          "g": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/551530495555423-0dc90fb6-fc37-4648-96cd-0006f1eeb969.jpg",
          "u": "https://link.coupang.com/a/jkbGph6qgm",
+         "clicks": 0
+        },
+        {
+         "i": 916,
+         "n": "캔들워머세트 라지자 커피 (캔들500g+조명1개) 탈취 냄새제거 향초",
+         "s": "아로니카",
+         "p": "29,900",
+         "o": "49,000",
+         "rate": 39,
+         "g": "https://shop-phinf.pstatic.net/20251226_153/1766711918706URczL_JPEG/5558177812724463_1252305840.jpg",
+         "u": "https://naver.me/GRD6x8dA",
+         "clicks": 0
+        },
+        {
+         "i": 915,
+         "n": "캔들워머 아로니카 밝기조절 무드등(전구1개포함)",
+         "s": "아로니카",
+         "p": "18,900",
+         "o": "30,000",
+         "rate": 37,
+         "g": "https://shop-phinf.pstatic.net/20251015_250/1760501551373Vq7et_JPEG/4141678244930393_2139097573.jpg",
+         "u": "https://naver.me/x9VP4nIb",
          "clicks": 0
         },
         {
@@ -3177,17 +3155,6 @@
          "clicks": 0
         },
         {
-         "i": 1170,
-         "n": "릴팡 먼작귀 식기세척기용 스텐컵 MZ8466, 혼합색상, 1개, 260ml",
-         "s": "먼작귀",
-         "p": "10,900",
-         "o": "27,300",
-         "rate": 60,
-         "g": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2024/10/22/10/0/2f93595f-f4aa-40ec-be4c-a0cf1cea31d3.jpg",
-         "u": "https://link.coupang.com/a/jkttRGS936",
-         "clicks": 0
-        },
-        {
          "i": 1184,
          "n": "316 스테인리스 대용량 보온보냉 텀블러 먼작귀 치이카와 굿즈 소품 1개, 640ml",
          "s": "치이카와",
@@ -3196,6 +3163,17 @@
          "rate": 43,
          "g": "https://thumbnail6.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/65ed/fd99f065bbbd803c1378960e99b21a24238114487e48fbe2ae80dd696f6a.jpeg",
          "u": "https://link.coupang.com/a/jktImGMTqC",
+         "clicks": 0
+        },
+        {
+         "i": 1170,
+         "n": "릴팡 먼작귀 식기세척기용 스텐컵 MZ8466, 혼합색상, 1개, 260ml",
+         "s": "먼작귀",
+         "p": "10,900",
+         "o": "27,300",
+         "rate": 60,
+         "g": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2024/10/22/10/0/2f93595f-f4aa-40ec-be4c-a0cf1cea31d3.jpg",
+         "u": "https://link.coupang.com/a/jkttRGS936",
          "clicks": 0
         },
         {
@@ -3230,28 +3208,6 @@
          "clicks": 0
         },
         {
-         "i": 1093,
-         "n": "치이카와 모몽가 무드등 LED 수면등 침실 집들이선물, momonga",
-         "s": "치이카와",
-         "p": "18,980",
-         "o": "39,800",
-         "rate": 52,
-         "g": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1329/4bc26f4d6ed51b9597b8b6410e5106190bf30327bc5cfe67a09a7e9ada4f.jpg",
-         "u": "https://link.coupang.com/a/jkrbwWRHKC",
-         "clicks": 0
-        },
-        {
-         "i": 1108,
-         "n": "치이카와 우사치 인형 귀여운 안고자는 롱쿠션 어린이 생일 선물 인형쿠션 애착인형 바디필로우",
-         "s": "치이카와",
-         "p": "16,000",
-         "o": "29,300",
-         "rate": 45,
-         "g": "https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/stage/manual/6de1b67e-eee2-4229-9129-ac7a5ee3b251_1792386228785.jpeg",
-         "u": "https://link.coupang.com/a/jkrwVcKYTY",
-         "clicks": 0
-        },
-        {
          "i": 1138,
          "n": "먼작귀 대형 봉제 인형 쿠션 침실 거실 홈데코 인테리어 소품, 하치와레",
          "s": "하치와레",
@@ -3274,17 +3230,6 @@
          "clicks": 0
         },
         {
-         "i": 567,
-         "n": "1+1 헤트라스 오브제 디퓨저 200mlx2개 선물세트 갤러리 실내 방향제 인테리어 화장실 대용량 블랙체리",
-         "s": "헤트라스",
-         "p": "13,800",
-         "o": "25,000",
-         "rate": 45,
-         "g": "https://shop-phinf.pstatic.net/20241206_50/1733474425691X5smX_PNG/57951645646410034_462888095.png",
-         "u": "https://naver.me/F4W79iL8",
-         "clicks": 0
-        },
-        {
          "i": 955,
          "n": "나무 무드등 수유등 수면등 취침등 무선 침실 LED 불멍 집들이 금나무",
          "s": "빛내는 사람들",
@@ -3296,14 +3241,25 @@
          "clicks": 2
         },
         {
-         "i": 24,
-         "n": "원목 플랜테리어 식물 LED 무선 무드등 집들이선물 네추럴베이지 이오난사기본",
-         "s": "모던포인트",
-         "p": "59,800",
+         "i": 1092,
+         "n": "모몽가 인형 봉제 인형 귀여운 선물 인테리어 데스크테리어 꾸미기 장식XQ, 1개, 파란색, 10cm",
+         "s": "치이카와",
+         "p": "16,900",
          "o": "",
          "rate": 0,
-         "g": "https://shop-phinf.pstatic.net/20250213_295/1739421803694BIfBV_JPEG/15386477842923391_832965451.jpg",
-         "u": "https://naver.me/x4lj6tBg",
+         "g": "https://thumbnail12.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/a09f/c63ab84d4d8250db9c0504680efef3d9d2827732a186c3e3f531888915e4.jpg",
+         "u": "https://link.coupang.com/a/jkraBKGZKC",
+         "clicks": 0
+        },
+        {
+         "i": 1093,
+         "n": "치이카와 모몽가 무드등 LED 수면등 침실 집들이선물, momonga",
+         "s": "치이카와",
+         "p": "18,980",
+         "o": "39,800",
+         "rate": 52,
+         "g": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1329/4bc26f4d6ed51b9597b8b6410e5106190bf30327bc5cfe67a09a7e9ada4f.jpg",
+         "u": "https://link.coupang.com/a/jkrbwWRHKC",
          "clicks": 0
         },
         {
@@ -3327,6 +3283,28 @@
          "g": "https://shop-phinf.pstatic.net/20241008_284/1728379626922x56Jw_JPEG/4866935018007594_723879137.jpg",
          "u": "https://naver.me/G5k4D2nW",
          "clicks": 0
+        },
+        {
+         "i": 844,
+         "n": "풀리오 목 어깨 라이트 마사지기 선물세트 파우치 쇼핑백 M",
+         "s": "풀리오",
+         "p": "99,000",
+         "o": "180,000",
+         "rate": 45,
+         "g": "https://shop-phinf.pstatic.net/20260604_225/1780540044958kt9KE_JPEG/103349755618183672_30299314.jpg",
+         "u": "https://naver.me/5WUKL9vf",
+         "clicks": 0
+        },
+        {
+         "i": 981,
+         "n": "지리산모향골 자연 벌꿀 선물세트 250g 3병 아카시아 야생화 밤꿀 답례품",
+         "s": "지리산 모향골",
+         "p": "33,900",
+         "o": "60,000",
+         "rate": 44,
+         "g": "https://shop-phinf.pstatic.net/20241210_30/17338230347174w7bo_JPEG/63238076732234309_1742341145.jpg",
+         "u": "https://naver.me/GQGbqg32",
+         "clicks": 0
         }
        ]
       }
@@ -3345,17 +3323,6 @@
        "count": 10,
        "widened": false,
        "items": [
-        {
-         "i": 695,
-         "n": "카카올라 밀크 다크 수제 파베 생초콜릿 2종 선물세트 크리스마스 파티 디저트 보냉가방 포함",
-         "s": "카카올라",
-         "p": "37,000",
-         "o": "58,000",
-         "rate": 36,
-         "g": "https://shop-phinf.pstatic.net/20231222_289/1703212812948j0xxh_PNG/104348592649148092_1798754131.png",
-         "u": "https://naver.me/xpjh7aAc",
-         "clicks": 0
-        },
         {
          "i": 191,
          "n": "수제 쿠키 답례품 결혼 답례 쿠키 결혼식 퇴사 시보 선물 세트 디저트 3개",
@@ -3412,6 +3379,17 @@
          "clicks": 0
         },
         {
+         "i": 695,
+         "n": "카카올라 밀크 다크 수제 파베 생초콜릿 2종 선물세트 크리스마스 파티 디저트 보냉가방 포함",
+         "s": "카카올라",
+         "p": "37,000",
+         "o": "58,000",
+         "rate": 36,
+         "g": "https://shop-phinf.pstatic.net/20231222_289/1703212812948j0xxh_PNG/104348592649148092_1798754131.png",
+         "u": "https://naver.me/xpjh7aAc",
+         "clicks": 0
+        },
+        {
          "i": 1009,
          "n": "마이프로틴 드링크 시그니처 초콜릿, 24개, 340ml",
          "s": "마이프로틴",
@@ -3461,20 +3439,9 @@
        "id": "gift_food_health",
        "emoji": "🥜",
        "title": "건강한 견과·차 선물",
-       "count": 9,
+       "count": 8,
        "widened": false,
        "items": [
-        {
-         "i": 977,
-         "n": "쌍계명차 마스터클래스 프리미엄 전통차 선물세트 8종 40티백",
-         "s": "쌍계명차",
-         "p": "56,000",
-         "o": "70,000",
-         "rate": 20,
-         "g": "https://shop-phinf.pstatic.net/20260831_287/1788136896883CpSPR_JPEG/61123750030628871_433411905.jpg",
-         "u": "https://naver.me/5FDVTKtI",
-         "clicks": 0
-        },
         {
          "i": 976,
          "n": "생과방 블렌딩 전통차 선물세트 24개입(6종 x 4개) 티세트 티백 고급차 저카페인",
@@ -3484,17 +3451,6 @@
          "rate": 10,
          "g": "https://shop-phinf.pstatic.net/20260610_177/1781076288047aKWl6_PNG/3598318040129598_1145663015.png",
          "u": "https://naver.me/F2L2m7Dg",
-         "clicks": 0
-        },
-        {
-         "i": 636,
-         "n": "[3개월] 안국건강 아이원30 루테인지아잔틴 아스타잔틴 3012 30캡슐, 3개",
-         "s": "안국건강",
-         "p": "63,100",
-         "o": "150,000",
-         "rate": 58,
-         "g": "https://shop-phinf.pstatic.net/20260806_28/17859776395166ULLn_JPEG/26147577628648956_2023562665.jpg",
-         "u": "https://naver.me/5Jq8EHpc",
          "clicks": 0
         },
         {
@@ -3531,25 +3487,14 @@
          "clicks": 0
         },
         {
-         "i": 634,
-         "n": "[4개월] 동국제약 마이핏V 루테인지아잔틴 아스타잔틴 눈건강 30캡슐, 4개",
-         "s": "동국제약 뉴트리션",
-         "p": "46,900",
-         "o": "140,000",
-         "rate": 66,
-         "g": "https://shop-phinf.pstatic.net/20260731_246/1785489379557Lp1tE_JPEG/119622199693845706_1088100625.jpg",
-         "u": "https://naver.me/xTyon1yW",
-         "clicks": 0
-        },
-        {
-         "i": 632,
-         "n": "듀얼 초임계 루테인 아스타잔틴 빌베리 100mg (3개월분) 눈건강 90캡슐, 1개",
-         "s": "내추럴이믹스",
-         "p": "32,980",
-         "o": "59,000",
-         "rate": 44,
-         "g": "https://shop-phinf.pstatic.net/20240223_230/1708675358265wY3Ew_JPEG/109811256964617747_547786336.jpg",
-         "u": "https://naver.me/FwGoYNtt",
+         "i": 977,
+         "n": "쌍계명차 마스터클래스 프리미엄 전통차 선물세트 8종 40티백",
+         "s": "쌍계명차",
+         "p": "56,000",
+         "o": "70,000",
+         "rate": 20,
+         "g": "https://shop-phinf.pstatic.net/20260831_287/1788136896883CpSPR_JPEG/61123750030628871_433411905.jpg",
+         "u": "https://naver.me/5FDVTKtI",
          "clicks": 0
         },
         {
@@ -3561,6 +3506,28 @@
          "rate": 10,
          "g": "https://shop-phinf.pstatic.net/20230608_29/1686188899596n6Btr_JPEG/491801422432263_143209065.jpg",
          "u": "https://naver.me/5c8ldAXR",
+         "clicks": 0
+        },
+        {
+         "i": 636,
+         "n": "[3개월] 안국건강 아이원30 루테인지아잔틴 아스타잔틴 3012 30캡슐, 3개",
+         "s": "안국건강",
+         "p": "63,100",
+         "o": "150,000",
+         "rate": 58,
+         "g": "https://shop-phinf.pstatic.net/20260806_28/17859776395166ULLn_JPEG/26147577628648956_2023562665.jpg",
+         "u": "https://naver.me/5Jq8EHpc",
+         "clicks": 0
+        },
+        {
+         "i": 634,
+         "n": "[4개월] 동국제약 마이핏V 루테인지아잔틴 아스타잔틴 눈건강 30캡슐, 4개",
+         "s": "동국제약 뉴트리션",
+         "p": "46,900",
+         "o": "140,000",
+         "rate": 66,
+         "g": "https://shop-phinf.pstatic.net/20260731_246/1785489379557Lp1tE_JPEG/119622199693845706_1088100625.jpg",
+         "u": "https://naver.me/xTyon1yW",
          "clicks": 0
         }
        ]
@@ -3581,6 +3548,28 @@
          "rate": 34,
          "g": "https://shop-phinf.pstatic.net/20251121_171/1763718461255qrwXx_JPEG/18399196126913083_945689370.jpg",
          "u": "https://naver.me/5IfWIsaF",
+         "clicks": 0
+        },
+        {
+         "i": 839,
+         "n": "레꼴뜨 레인드립 커피메이커 커피머신 원두커피",
+         "s": "레꼴뜨 공식스토어",
+         "p": "69,000",
+         "o": "99,000",
+         "rate": 30,
+         "g": "https://shop-phinf.pstatic.net/20241118_182/1731894790126uqHos_JPEG/66027706789085117_969341220.jpg",
+         "u": "https://naver.me/5Z16NSfu",
+         "clicks": 0
+        },
+        {
+         "i": 703,
+         "n": "커스프 프리미엄 드립백 커피 선물세트 from 뉴욕 커스프",
+         "s": "커스프",
+         "p": "39,900",
+         "o": "",
+         "rate": 0,
+         "g": "https://shop-phinf.pstatic.net/20260708_254/1783475012900T9t0Y_PNG/117607906007127502_1680709986.png",
+         "u": "https://naver.me/5vJTFYXs",
          "clicks": 0
         },
         {
@@ -3606,14 +3595,14 @@
          "clicks": 0
         },
         {
-         "i": 354,
-         "n": "원두커피 1kg 고소한 베트남 로부스타 G1 홀빈",
-         "s": "하와이스커피",
-         "p": "8,900",
-         "o": "13,300",
-         "rate": 33,
-         "g": "https://shop-phinf.pstatic.net/20260107_199/1767770850387A9FEa_PNG/17382382878296732_246627996.png",
-         "u": "https://naver.me/5ulEZcOG",
+         "i": 916,
+         "n": "캔들워머세트 라지자 커피 (캔들500g+조명1개) 탈취 냄새제거 향초",
+         "s": "아로니카",
+         "p": "29,900",
+         "o": "49,000",
+         "rate": 39,
+         "g": "https://shop-phinf.pstatic.net/20251226_153/1766711918706URczL_JPEG/5558177812724463_1252305840.jpg",
+         "u": "https://naver.me/GRD6x8dA",
          "clicks": 0
         },
         {
@@ -3625,28 +3614,6 @@
          "rate": 20,
          "g": "https://shop-phinf.pstatic.net/20190401_258/coffee8288_1554094623139TqFsn_JPEG/77401802779465343_1537902905.jpg",
          "u": "https://naver.me/5fdfYjM2",
-         "clicks": 0
-        },
-        {
-         "i": 703,
-         "n": "커스프 프리미엄 드립백 커피 선물세트 from 뉴욕 커스프",
-         "s": "커스프",
-         "p": "39,900",
-         "o": "",
-         "rate": 0,
-         "g": "https://shop-phinf.pstatic.net/20260708_254/1783475012900T9t0Y_PNG/117607906007127502_1680709986.png",
-         "u": "https://naver.me/5vJTFYXs",
-         "clicks": 0
-        },
-        {
-         "i": 916,
-         "n": "캔들워머세트 라지자 커피 (캔들500g+조명1개) 탈취 냄새제거 향초",
-         "s": "아로니카",
-         "p": "29,900",
-         "o": "49,000",
-         "rate": 39,
-         "g": "https://shop-phinf.pstatic.net/20251226_153/1766711918706URczL_JPEG/5558177812724463_1252305840.jpg",
-         "u": "https://naver.me/GRD6x8dA",
          "clicks": 0
         },
         {
@@ -3672,14 +3639,14 @@
          "clicks": 0
         },
         {
-         "i": 977,
-         "n": "쌍계명차 마스터클래스 프리미엄 전통차 선물세트 8종 40티백",
-         "s": "쌍계명차",
-         "p": "56,000",
-         "o": "70,000",
-         "rate": 20,
-         "g": "https://shop-phinf.pstatic.net/20260831_287/1788136896883CpSPR_JPEG/61123750030628871_433411905.jpg",
-         "u": "https://naver.me/5FDVTKtI",
+         "i": 976,
+         "n": "생과방 블렌딩 전통차 선물세트 24개입(6종 x 4개) 티세트 티백 고급차 저카페인",
+         "s": "생과방 SEOUL",
+         "p": "37,800",
+         "o": "42,000",
+         "rate": 10,
+         "g": "https://shop-phinf.pstatic.net/20260610_177/1781076288047aKWl6_PNG/3598318040129598_1145663015.png",
+         "u": "https://naver.me/F2L2m7Dg",
          "clicks": 0
         }
        ]
@@ -3699,6 +3666,39 @@
        "count": 10,
        "widened": false,
        "items": [
+        {
+         "i": 575,
+         "n": "[7종 택1] 이니스프리 마이 퍼퓸드 핸드크림 30mL 파우치용 선물추천 데일리 향수핸드크림 향수대용",
+         "s": "이니스프리",
+         "p": "4,200",
+         "o": "6,000",
+         "rate": 30,
+         "g": "https://shop-phinf.pstatic.net/20250509_71/1746772108063KiGxk_JPEG/1307883485950814_520306630.jpg",
+         "u": "https://naver.me/G6ReUYKH",
+         "clicks": 0
+        },
+        {
+         "i": 574,
+         "n": "아로마티카 서렌 핸드크림 라벤더 & 마조람 30ML 고보습 미니 핸드 로션 케어 선물",
+         "s": "AROMATICA",
+         "p": "9,750",
+         "o": "13,000",
+         "rate": 25,
+         "g": "https://shop-phinf.pstatic.net/20260831_258/1788143160733o4jfm_JPEG/3472584024603955_622328965.jpg",
+         "u": "https://naver.me/FHOfMZZ2",
+         "clicks": 0
+        },
+        {
+         "i": 191,
+         "n": "수제 쿠키 답례품 결혼 답례 쿠키 결혼식 퇴사 시보 선물 세트 디저트 3개",
+         "s": "멜리사쿠키",
+         "p": "3,200",
+         "o": "4,100",
+         "rate": 22,
+         "g": "https://shop-phinf.pstatic.net/20260822_180/1787408405798Sp7Qg_JPEG/71863766583029605_1623035903.jpg",
+         "u": "https://naver.me/xxov8m4F",
+         "clicks": 1
+        },
         {
          "i": 1031,
          "n": "핸드크림 퍼퓸 끈적이지않는 승무원핸드크림 촉촉 고보습 5종류 x 1세트, 5개, 30ml",
@@ -3733,61 +3733,6 @@
          "clicks": 0
         },
         {
-         "i": 575,
-         "n": "[7종 택1] 이니스프리 마이 퍼퓸드 핸드크림 30mL 파우치용 선물추천 데일리 향수핸드크림 향수대용",
-         "s": "이니스프리",
-         "p": "4,200",
-         "o": "6,000",
-         "rate": 30,
-         "g": "https://shop-phinf.pstatic.net/20250509_71/1746772108063KiGxk_JPEG/1307883485950814_520306630.jpg",
-         "u": "https://naver.me/G6ReUYKH",
-         "clicks": 0
-        },
-        {
-         "i": 574,
-         "n": "아로마티카 서렌 핸드크림 라벤더 & 마조람 30ML 고보습 미니 핸드 로션 케어 선물",
-         "s": "AROMATICA",
-         "p": "9,750",
-         "o": "13,000",
-         "rate": 25,
-         "g": "https://shop-phinf.pstatic.net/20260831_258/1788143160733o4jfm_JPEG/3472584024603955_622328965.jpg",
-         "u": "https://naver.me/FHOfMZZ2",
-         "clicks": 0
-        },
-        {
-         "i": 797,
-         "n": "1+1 헤트라스 차량용 방향제 디퓨저 77ml 플라워파크 선물세트 자동차 고급 차량 명품",
-         "s": "헤트라스",
-         "p": "9,900",
-         "o": "21,000",
-         "rate": 53,
-         "g": "https://shop-phinf.pstatic.net/20251022_97/1761126654332d2Mfb_PNG/14721566477662320_862374576.png",
-         "u": "https://naver.me/GUT4HwEU",
-         "clicks": 0
-        },
-        {
-         "i": 218,
-         "n": "1+1 헤트라스 퍼퓸 버블 대용량 핸드워시 515ml 2개입 선물세트 손세정제 핸드솝 거품비누 플라워파크",
-         "s": "헤트라스",
-         "p": "9,900",
-         "o": "18,000",
-         "rate": 45,
-         "g": "https://shop-phinf.pstatic.net/20260612_166/1781251442028JtUcP_JPEG/125811330753454854_476244820.jpg",
-         "u": "https://naver.me/GuCFuv6X",
-         "clicks": 0
-        },
-        {
-         "i": 191,
-         "n": "수제 쿠키 답례품 결혼 답례 쿠키 결혼식 퇴사 시보 선물 세트 디저트 3개",
-         "s": "멜리사쿠키",
-         "p": "3,200",
-         "o": "4,100",
-         "rate": 22,
-         "g": "https://shop-phinf.pstatic.net/20260822_180/1787408405798Sp7Qg_JPEG/71863766583029605_1623035903.jpg",
-         "u": "https://naver.me/xxov8m4F",
-         "clicks": 1
-        },
-        {
          "i": 1032,
          "n": "메디플라워 퍼퓸 핸드크림 아망떼, 80g, 3개",
          "s": "메디플라워",
@@ -3799,14 +3744,36 @@
          "clicks": 0
         },
         {
-         "i": 1049,
-         "n": "양과말 털빠짐없는 무압박 수면양말 4P",
-         "s": "세라밴드",
-         "p": "6,900",
-         "o": "31,900",
-         "rate": 78,
-         "g": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/8137/6654ce614c862fb08365cbb98121bfc994bfe8e1b857b5f6557bf35d84b4.jpg",
-         "u": "https://link.coupang.com/a/jkbQDSu7NI",
+         "i": 395,
+         "n": "더 리더스 노트 퍼퓸 고보습 핸드크림 여자 남자 향기 좋은 시어버터 핸드로션 원더링갤러리",
+         "s": "더리더스노트",
+         "p": "7,500",
+         "o": "15,000",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20260805_233/1785914514381sAoyu_JPEG/40497256038922813_165328985.jpg",
+         "u": "https://naver.me/5t7pQ7QS",
+         "clicks": 0
+        },
+        {
+         "i": 755,
+         "n": "발가락 수면 양말 무압박 실내 귀여운 고양이발 양말",
+         "s": "강변상회",
+         "p": "2,500",
+         "o": "5,000",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20261201_232/1796089393573NnKis_JPEG/134170250683055838_136574367.jpg",
+         "u": "https://naver.me/xy7ovl5y",
+         "clicks": 0
+        },
+        {
+         "i": 179,
+         "n": "제로웨이트 등산양말 메리노울 두꺼운 기능성 중목 장목 울 양말",
+         "s": "제로웨이트",
+         "p": "11,900",
+         "o": "18,900",
+         "rate": 37,
+         "g": "https://shop-phinf.pstatic.net/20261003_220/1791014677264Yddir_JPEG/30615885259115887_1303061905.jpg",
+         "u": "https://naver.me/5wrqVqNp",
          "clicks": 0
         }
        ]
@@ -3819,17 +3786,6 @@
        "widened": false,
        "items": [
         {
-         "i": 873,
-         "n": "[퀑카네] 콰삭 두바이초콜릿-네모의 꿈 다크 일반 어린이날 선물세트",
-         "s": "퀑카네 초콜릿",
-         "p": "19,500",
-         "o": "34,500",
-         "rate": 43,
-         "g": "https://shop-phinf.pstatic.net/20240828_77/1724833795746IRCT7_JPEG/70688968208109527_871553252.jpg",
-         "u": "https://naver.me/5Yo7VoGR",
-         "clicks": 0
-        },
-        {
          "i": 881,
          "n": "[니블스] 수제 초콜릿 선물 세트 9가지 맛",
          "s": "니블스 초콜릿",
@@ -3841,47 +3797,25 @@
          "clicks": 1
         },
         {
-         "i": 878,
-         "n": "김보람초콜릿 밀크 생초콜릿 & 아망드 쇼콜라(유리병) 선물세트",
+         "i": 877,
+         "n": "김보람초콜릿 수제 초콜릿 쇼콜라 3종 답례품 선물 세트",
          "s": "김보람 초콜릿",
-         "p": "20,500",
-         "o": "22,000",
-         "rate": 7,
-         "g": "https://shop-phinf.pstatic.net/20260923_6/1790136981723mnnH3_JPEG/38775012869955217_646364027.jpg",
-         "u": "https://naver.me/5Jq8Eqp1",
-         "clicks": 1
-        },
-        {
-         "i": 984,
-         "n": "넛츠피아 견과류 실속형선물세트 3구 4구 믹스넛 답례품 결혼식 합격",
-         "s": "넛츠피아",
-         "p": "17,900",
-         "o": "36,000",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20260727_143/1785133328024iUGpf_JPEG/119266175817861018_693699664.jpg",
-         "u": "https://naver.me/5HyeAp2V",
+         "p": "26,500",
+         "o": "31,000",
+         "rate": 15,
+         "g": "https://shop-phinf.pstatic.net/20261104_83/1793776060650z1S8k_PNG/48324451963446300_614716209.png",
+         "u": "https://naver.me/5Yo7VoSd",
          "clicks": 0
         },
         {
-         "i": 1108,
-         "n": "치이카와 우사치 인형 귀여운 안고자는 롱쿠션 어린이 생일 선물 인형쿠션 애착인형 바디필로우",
-         "s": "치이카와",
-         "p": "16,000",
-         "o": "29,300",
-         "rate": 45,
-         "g": "https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/stage/manual/6de1b67e-eee2-4229-9129-ac7a5ee3b251_1792386228785.jpeg",
-         "u": "https://link.coupang.com/a/jkrwVcKYTY",
-         "clicks": 0
-        },
-        {
-         "i": 677,
-         "n": "집순이 커플컵 머그컵세트 집들이선물 머그",
-         "s": "집순이네 홈카페",
-         "p": "31,900",
-         "o": "56,900",
-         "rate": 44,
-         "g": "https://shop-phinf.pstatic.net/20230516_18/1684213159293Pfn9y_JPEG/1884643725795664_934097439.JPG",
-         "u": "https://naver.me/5vJTFM40",
+         "i": 880,
+         "n": "[니블스] 수제 초콜릿 스페셜 선물 세트 10가지 맛",
+         "s": "니블스 초콜릿",
+         "p": "29,900",
+         "o": "34,000",
+         "rate": 12,
+         "g": "https://shop-phinf.pstatic.net/20251229_238/1766978377470MiN8v_PNG/84233251674052220_684566573.png",
+         "u": "https://naver.me/GEd07dXR",
          "clicks": 0
         },
         {
@@ -3894,6 +3828,28 @@
          "g": "https://shop-phinf.pstatic.net/20261114_268/1794636091556ybs2d_PNG/108571772469971629_1479879529.png",
          "u": "https://naver.me/Gow0qDrb",
          "clicks": 1
+        },
+        {
+         "i": 696,
+         "n": "디저트래 호두 아몬드 견과류 정과 설 추석 선물 세트 답례 포장",
+         "s": "디저트래",
+         "p": "14,000",
+         "o": "20,000",
+         "rate": 30,
+         "g": "https://shop-phinf.pstatic.net/20260907_75/178875304836322qYp_PNG/1290541281794994_40120777.png",
+         "u": "https://naver.me/GdTp91LS",
+         "clicks": 0
+        },
+        {
+         "i": 706,
+         "n": "선물세트 맥널티 핸드드립 커피 버라이어티 세트 30개입",
+         "s": "한국맥널티",
+         "p": "18,900",
+         "o": "25,900",
+         "rate": 27,
+         "g": "https://shop-phinf.pstatic.net/20260820_256/1787205045871Uz4WJ_JPEG/144815719795277925_1171431076.jpg",
+         "u": "https://naver.me/xdMNBkJc",
+         "clicks": 0
         },
         {
          "i": 814,
@@ -3918,14 +3874,25 @@
          "clicks": 0
         },
         {
-         "i": 271,
-         "n": "크리스마스트리 나무 장식 풀세트 에델린레드 1.2M",
-         "s": "조아트",
-         "p": "29,900",
-         "o": "259,000",
-         "rate": 88,
-         "g": "https://shop-phinf.pstatic.net/20251015_61/1760511203462GhyXw_JPEG/4755177962313032_434956830.jpg",
-         "u": "https://naver.me/52aH7dWr",
+         "i": 1108,
+         "n": "치이카와 우사치 인형 귀여운 안고자는 롱쿠션 어린이 생일 선물 인형쿠션 애착인형 바디필로우",
+         "s": "치이카와",
+         "p": "16,000",
+         "o": "29,300",
+         "rate": 45,
+         "g": "https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/stage/manual/6de1b67e-eee2-4229-9129-ac7a5ee3b251_1792386228785.jpeg",
+         "u": "https://link.coupang.com/a/jkrwVcKYTY",
+         "clicks": 0
+        },
+        {
+         "i": 804,
+         "n": "온가족 바디워시 대용량 세트 지아자 산양유 바디워시 약산성 샤워젤 베이비파우더, 500ml, 4개",
+         "s": "지아자 공식몰",
+         "p": "18,900",
+         "o": "84,000",
+         "rate": 78,
+         "g": "https://shop-phinf.pstatic.net/20261015_87/1792048696596qvL5q_JPEG/9249658499214322_1618880554.jpg",
+         "u": "https://naver.me/F5sUIDG8",
          "clicks": 0
         }
        ]
@@ -3949,36 +3916,25 @@
          "clicks": 0
         },
         {
-         "i": 844,
-         "n": "풀리오 목 어깨 라이트 마사지기 선물세트 파우치 쇼핑백 M",
-         "s": "풀리오",
-         "p": "99,000",
-         "o": "180,000",
-         "rate": 45,
-         "g": "https://shop-phinf.pstatic.net/20260604_225/1780540044958kt9KE_JPEG/103349755618183672_30299314.jpg",
-         "u": "https://naver.me/5WUKL9vf",
+         "i": 615,
+         "n": "라미 사파리 만년필 카트리지 2개 세트 커스텀 각인 기업선물 선물포장",
+         "s": "펜마스터",
+         "p": "59,150",
+         "o": "91,000",
+         "rate": 35,
+         "g": "https://shop-phinf.pstatic.net/20240521_206/1716280303315C9oBO_JPEG/7051164257381539_2118169974.jpeg",
+         "u": "https://naver.me/5T0rcvwN",
          "clicks": 0
         },
         {
-         "i": 981,
-         "n": "지리산모향골 자연 벌꿀 선물세트 250g 3병 아카시아 야생화 밤꿀 답례품",
-         "s": "지리산 모향골",
-         "p": "33,900",
-         "o": "60,000",
-         "rate": 44,
-         "g": "https://shop-phinf.pstatic.net/20241210_30/17338230347174w7bo_JPEG/63238076732234309_1742341145.jpg",
-         "u": "https://naver.me/GQGbqg32",
-         "clicks": 0
-        },
-        {
-         "i": 24,
-         "n": "원목 플랜테리어 식물 LED 무선 무드등 집들이선물 네추럴베이지 이오난사기본",
-         "s": "모던포인트",
-         "p": "59,800",
-         "o": "",
-         "rate": 0,
-         "g": "https://shop-phinf.pstatic.net/20250213_295/1739421803694BIfBV_JPEG/15386477842923391_832965451.jpg",
-         "u": "https://naver.me/x4lj6tBg",
+         "i": 704,
+         "n": "홀리넨 드립백 커피 선물 세트 - 산미 낮은 원두 7종 28개 콜롬비아, 과테말라 등",
+         "s": "holinen",
+         "p": "35,800",
+         "o": "54,600",
+         "rate": 34,
+         "g": "https://shop-phinf.pstatic.net/20251121_171/1763718461255qrwXx_JPEG/18399196126913083_945689370.jpg",
+         "u": "https://naver.me/5IfWIsaF",
          "clicks": 0
         },
         {
@@ -4037,14 +3993,25 @@
          "clicks": 0
         },
         {
-         "i": 22,
-         "n": "텀스 스텐 보온도시락 4P세트 직장인 학생 수능 도시락",
-         "s": "TUMS",
-         "p": "45,900",
-         "o": "73,900",
+         "i": 812,
+         "n": "써모스 뉴 데일리 원터치 텀블러 750ml JNL-755K / 초경량 보온병 보냉병 야외 캠핑 나들이",
+         "s": "부바몰",
+         "p": "32,630",
+         "o": "52,660",
          "rate": 38,
-         "g": "https://shop-phinf.pstatic.net/20241104_26/1730689041794YtDi1_JPEG/64821876931177682_1652269614.jpg",
-         "u": "https://naver.me/5Mv4Soqm",
+         "g": "https://shop-phinf.pstatic.net/20250331_148/1743399891970OQUVr_JPEG/74371185106358611_795064295.jpg",
+         "u": "https://naver.me/xm03ntYK",
+         "clicks": 0
+        },
+        {
+         "i": 535,
+         "n": "멜킨 무게조절 덤벨 프레스 24kg 세트 15단계 조립식 아령",
+         "s": "멜킨스포츠",
+         "p": "89,000",
+         "o": "140,000",
+         "rate": 36,
+         "g": "https://shop-phinf.pstatic.net/20260721_255/1784615772086DW1Si_JPEG/69800737883089439_565121148.jpg",
+         "u": "https://naver.me/xk9Yb81r",
          "clicks": 0
         }
        ]
@@ -4111,17 +4078,6 @@
          "clicks": 0
         },
         {
-         "i": 12,
-         "n": "듀플렉스 무드등 초음파 통세척 대용량 무소음 원룸 사무실 가습기 3.5L DP-G50UH",
-         "s": "듀플렉스몰",
-         "p": "23,800",
-         "o": "36,900",
-         "rate": 36,
-         "g": "https://shop-phinf.pstatic.net/20241024_156/1729728775596Dc9IO_JPEG/63861706691149030_1727533048.jpg",
-         "u": "https://naver.me/xfb7yBvF",
-         "clicks": 0
-        },
-        {
          "i": 10,
          "n": "다룸 퓨어 가열식 가습기 6L 대용량 올 스텐 간편 통세척 신생아 안전 살균",
          "s": "다룸 스토어",
@@ -4152,6 +4108,17 @@
          "rate": 57,
          "g": "https://shop-phinf.pstatic.net/20241029_140/1730163445057CYJqr_JPEG/14618805826627247_516603747.jpg",
          "u": "https://naver.me/GUTqMLsi",
+         "clicks": 0
+        },
+        {
+         "i": 12,
+         "n": "듀플렉스 무드등 초음파 통세척 대용량 무소음 원룸 사무실 가습기 3.5L DP-G50UH",
+         "s": "듀플렉스몰",
+         "p": "23,800",
+         "o": "36,900",
+         "rate": 36,
+         "g": "https://shop-phinf.pstatic.net/20241024_156/1729728775596Dc9IO_JPEG/63861706691149030_1727533048.jpg",
+         "u": "https://naver.me/xfb7yBvF",
          "clicks": 0
         },
         {
@@ -4219,28 +4186,6 @@
          "clicks": 0
         },
         {
-         "i": 129,
-         "n": "스테나 하토 레인 1L 초음파가습기 탁상용 사무실 소형 미니",
-         "s": "STENA",
-         "p": "139,000",
-         "o": "199,000",
-         "rate": 30,
-         "g": "https://shop-phinf.pstatic.net/20261117_280/1794881670666h5aLT_JPEG/40986842937937881_561715172.jpg",
-         "u": "https://naver.me/FjmuGSGV",
-         "clicks": 0
-        },
-        {
-         "i": 256,
-         "n": "르젠 퓨어미스트 4L 대용량 저소음 완전 분리세척 완벽살균 의료용 316 스테인리스 자동세척 맞춤 습도조절 리모컨 신생아 아기 가열식가습기",
-         "s": "르젠 LEZEN",
-         "p": "229,000",
-         "o": "289,000",
-         "rate": 21,
-         "g": "https://shop-phinf.pstatic.net/20261115_134/1794730339671hJKV9_PNG/128863158734845894_346347549.png",
-         "u": "https://naver.me/5K6KfgmY",
-         "clicks": 0
-        },
-        {
          "i": 955,
          "n": "나무 무드등 수유등 수면등 취침등 무선 침실 LED 불멍 집들이 금나무",
          "s": "빛내는 사람들",
@@ -4305,6 +4250,28 @@
          "g": "https://shop-phinf.pstatic.net/20260806_48/1785994761490YLnsH_PNG/120127602701163181_1625480622.png",
          "u": "https://naver.me/GWWgxWaV",
          "clicks": 0
+        },
+        {
+         "i": 1093,
+         "n": "치이카와 모몽가 무드등 LED 수면등 침실 집들이선물, momonga",
+         "s": "치이카와",
+         "p": "18,980",
+         "o": "39,800",
+         "rate": 52,
+         "g": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1329/4bc26f4d6ed51b9597b8b6410e5106190bf30327bc5cfe67a09a7e9ada4f.jpg",
+         "u": "https://link.coupang.com/a/jkrbwWRHKC",
+         "clicks": 0
+        },
+        {
+         "i": 40,
+         "n": "온열데스크매트 키보드 히팅 데스크 발열 책상 사무실 데스크패드 온열매트 온열장패드",
+         "s": "미니어처몰",
+         "p": "25,200",
+         "o": "50,400",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20251113_31/1763037109620TDYUq_JPEG/97170086816780274_1683306818.jpg",
+         "u": "https://naver.me/GCJp4FCV",
+         "clicks": 0
         }
        ]
       },
@@ -4335,39 +4302,6 @@
          "rate": 39,
          "g": "https://shop-phinf.pstatic.net/20260430_148/1777549284756UuRys_JPEG/111682223877567140_1971033348.jpg",
          "u": "https://naver.me/IFEpXto2",
-         "clicks": 0
-        },
-        {
-         "i": 66,
-         "n": "[강소라 PICK] 블루밍 방수 자동 안심세척 스텐레스노즐 필터가 필요없는 비데 IPX500APLUS",
-         "s": "블루밍비데",
-         "p": "169,000",
-         "o": "219,000",
-         "rate": 23,
-         "g": "https://shop-phinf.pstatic.net/20250623_49/17506588378564p8m6_JPEG/6641554991634265_1213546501.jpg",
-         "u": "https://naver.me/FyAIiyom",
-         "clicks": 0
-        },
-        {
-         "i": 779,
-         "n": "[출시특가] 르젠 듀웰 시그니처 1.5L 저소음 완벽살균 가열식가습기 LZHD-D150",
-         "s": "르젠 LEZEN",
-         "p": "39,800",
-         "o": "89,800",
-         "rate": 56,
-         "g": "https://shop-phinf.pstatic.net/20261115_71/1794730884179zUXV4_PNG/40836056432044367_1044812100.png",
-         "u": "https://naver.me/xgXn4Nut",
-         "clicks": 0
-        },
-        {
-         "i": 245,
-         "n": "케어팟 큐브 프로 X55V 스마트IoT 안전한 저온가열 자동살균 스텐 대용량 신생아 가습기",
-         "s": "carepod",
-         "p": "299,000",
-         "o": "369,000",
-         "rate": 19,
-         "g": "https://shop-phinf.pstatic.net/20261002_80/1790933134988qeeLy_JPEG/59357730091629205_1148420262.jpg",
-         "u": "https://naver.me/GIIgZORw",
          "clicks": 0
         },
         {
@@ -4404,25 +4338,58 @@
          "clicks": 0
         },
         {
-         "i": 544,
-         "n": "리본제이 무디타 올스텐 일체형 다용도 주방가위 21cm 1개+1개 / 고기 캠핑가위",
-         "s": "리본제이",
-         "p": "19,900",
-         "o": "40,900",
-         "rate": 51,
-         "g": "https://shop-phinf.pstatic.net/20231026_187/16982808216946Nf3f_JPEG/13872479503496110_1489204538.jpg",
-         "u": "https://naver.me/F7FB6KWD",
+         "i": 623,
+         "n": "마이어 6in1 논스틱 스텐 인덕션 멀티팬 20cm+24cm",
+         "s": "마이어코리아 직영몰",
+         "p": "55,900",
+         "o": "109,800",
+         "rate": 49,
+         "g": "https://shop-phinf.pstatic.net/20250618_113/17502336232571rXyr_JPEG/5526955267428558_51484275.jpg",
+         "u": "https://naver.me/xB7iuYk8",
          "clicks": 0
         },
         {
-         "i": 29,
-         "n": "지티스 올스텐 여행용 접이식 전기포트 휴대용 분유 커피 미니 햇반 GT-037KR",
-         "s": "지티스몰",
-         "p": "65,800",
-         "o": "129,600",
-         "rate": 49,
-         "g": "https://shop-phinf.pstatic.net/20260629_169/1782727437473vTUej_JPEG/3918852944998075_888408915.jpg",
-         "u": "https://naver.me/GDQYT1eP",
+         "i": 66,
+         "n": "[강소라 PICK] 블루밍 방수 자동 안심세척 스텐레스노즐 필터가 필요없는 비데 IPX500APLUS",
+         "s": "블루밍비데",
+         "p": "169,000",
+         "o": "219,000",
+         "rate": 23,
+         "g": "https://shop-phinf.pstatic.net/20250623_49/17506588378564p8m6_JPEG/6641554991634265_1213546501.jpg",
+         "u": "https://naver.me/FyAIiyom",
+         "clicks": 0
+        },
+        {
+         "i": 779,
+         "n": "[출시특가] 르젠 듀웰 시그니처 1.5L 저소음 완벽살균 가열식가습기 LZHD-D150",
+         "s": "르젠 LEZEN",
+         "p": "39,800",
+         "o": "89,800",
+         "rate": 56,
+         "g": "https://shop-phinf.pstatic.net/20261115_71/1794730884179zUXV4_PNG/40836056432044367_1044812100.png",
+         "u": "https://naver.me/xgXn4Nut",
+         "clicks": 0
+        },
+        {
+         "i": 22,
+         "n": "텀스 스텐 보온도시락 4P세트 직장인 학생 수능 도시락",
+         "s": "TUMS",
+         "p": "45,900",
+         "o": "73,900",
+         "rate": 38,
+         "g": "https://shop-phinf.pstatic.net/20241104_26/1730689041794YtDi1_JPEG/64821876931177682_1652269614.jpg",
+         "u": "https://naver.me/5Mv4Soqm",
+         "clicks": 0
+        },
+        {
+         "i": 809,
+         "n": "보만 살균 25초 퀵 터보 핸디형 스팀다리미 2in1 브러쉬 그레이",
+         "s": "보만코리아",
+         "p": "48,000",
+         "o": "69,900",
+         "rate": 31,
+         "g": "https://shop-phinf.pstatic.net/20241118_12/17318926413017XA6Q_JPEG/13392995169141146_160412271.jpg",
+         "u": "https://naver.me/x2YpTh9c",
          "clicks": 0
         }
        ]
@@ -4465,17 +4432,6 @@
          "clicks": 0
         },
         {
-         "i": 216,
-         "n": "더유나 오리지널 립밤 보루피린 5% 입술 볼륨 고보습 각질 케어",
-         "s": "더유나 스킨케어",
-         "p": "13,500",
-         "o": "18,000",
-         "rate": 25,
-         "g": "https://shop-phinf.pstatic.net/20261125_300/1795600168281NSLFn_PNG/129732990414473234_1014519619.png",
-         "u": "https://naver.me/56XS2hb9",
-         "clicks": 0
-        },
-        {
          "i": 1033,
          "n": "버츠비 모이스춰 라이징 립밤, 핑크 그레이프 후르츠, 4.25g, 3개",
          "s": "버츠비",
@@ -4484,17 +4440,6 @@
          "rate": 75,
          "g": "https://thumbnail6.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/70496481059081-32f434aa-1f07-4621-b61e-7a6791a30198.jpg",
          "u": "https://link.coupang.com/a/jkbD96zFw4",
-         "clicks": 0
-        },
-        {
-         "i": 440,
-         "n": "[슈퍼적립/대용량]+크림2개,팩2매) 아누아 PDRN 히알루론산 캡슐 주름케어 보습 세럼 50ml, 3개",
-         "s": "아누아",
-         "p": "79,900",
-         "o": "179,700",
-         "rate": 56,
-         "g": "https://shop-phinf.pstatic.net/20261001_194/1790821444118Uv2fl_JPEG/63753575400407001_744980048.jpg",
-         "u": "https://naver.me/5UVuAso9",
          "clicks": 0
         },
         {
@@ -4509,6 +4454,17 @@
          "clicks": 1
         },
         {
+         "i": 216,
+         "n": "더유나 오리지널 립밤 보루피린 5% 입술 볼륨 고보습 각질 케어",
+         "s": "더유나 스킨케어",
+         "p": "13,500",
+         "o": "18,000",
+         "rate": 25,
+         "g": "https://shop-phinf.pstatic.net/20261125_300/1795600168281NSLFn_PNG/129732990414473234_1014519619.png",
+         "u": "https://naver.me/56XS2hb9",
+         "clicks": 0
+        },
+        {
          "i": 785,
          "n": "아떼 어센틱 립밤 3.4g+립펜슬+스파출라 키링 SET",
          "s": "athe",
@@ -4520,36 +4476,47 @@
          "clicks": 0
         },
         {
-         "i": 55,
-         "n": "[12/10 예약배송]필립스 면도기 S3000 전기면도기 S3243/12+NT1650/16",
-         "s": "필립스",
-         "p": "74,000",
-         "o": "201,000",
-         "rate": 63,
-         "g": "https://shop-phinf.pstatic.net/20250418_298/1744960149705XKOVD_JPEG/24899296547726833_1681094580.jpg",
-         "u": "https://naver.me/GDQf6aUe",
+         "i": 440,
+         "n": "[슈퍼적립/대용량]+크림2개,팩2매) 아누아 PDRN 히알루론산 캡슐 주름케어 보습 세럼 50ml, 3개",
+         "s": "아누아",
+         "p": "79,900",
+         "o": "179,700",
+         "rate": 56,
+         "g": "https://shop-phinf.pstatic.net/20261001_194/1790821444118Uv2fl_JPEG/63753575400407001_744980048.jpg",
+         "u": "https://naver.me/5UVuAso9",
          "clicks": 0
         },
         {
-         "i": 59,
-         "n": "미라클뮤즈아하바하메디크림 [약국보습 재생기미미백 착색색소침착스티바a 멜라논멜라토닌멜라토닝]",
-         "s": "미라클뮤즈",
-         "p": "28,900",
-         "o": "149,800",
-         "rate": 81,
-         "g": "https://shop-phinf.pstatic.net/20240910_209/1725933555363hwA9h_JPEG/60066400658776356_98057.jpg",
-         "u": "https://naver.me/5c868RQG",
+         "i": 500,
+         "n": "아누아 PDRN 히알루론산 캡슐 주름케어 보습 세럼 50ml, 2개",
+         "s": "아누아",
+         "p": "54,400",
+         "o": "119,800",
+         "rate": 55,
+         "g": "https://shop-phinf.pstatic.net/20261207_37/1796642997762bEnXQ_JPEG/86996415806208539_963994570.jpg",
+         "u": "https://naver.me/G7NIbnOJ",
          "clicks": 0
         },
         {
-         "i": 782,
-         "n": "[슈퍼적립] 피캄 데일리 뽑아쓰는 마스크팩 30매, 1개",
-         "s": "피캄 P.CALM",
-         "p": "15,500",
-         "o": "39,000",
-         "rate": 60,
-         "g": "https://shop-phinf.pstatic.net/20261130_20/179600048643188VWS_PNG/134081343558392096_1660873668.png",
-         "u": "https://naver.me/G9UnSrhl",
+         "i": 309,
+         "n": "뉴트로지나 고보습 바디로션 시카에멀젼 보습제 향료무첨가, 450ml, 2개",
+         "s": "켄뷰 공식몰",
+         "p": "32,800",
+         "o": "59,800",
+         "rate": 45,
+         "g": "https://shop-phinf.pstatic.net/20261206_223/1796551870376qUln5_JPEG/8347885161085173_1934785928.jpg",
+         "u": "https://naver.me/xKyA7OiM",
+         "clicks": 0
+        },
+        {
+         "i": 788,
+         "n": "[1+1/총2개] 멜릭서 비건 립 버터",
+         "s": "멜릭서",
+         "p": "20,900",
+         "o": "32,000",
+         "rate": 35,
+         "g": "https://shop-phinf.pstatic.net/20260802_126/178567811423949U45_JPEG/37885908115258749_2129786923.jpg",
+         "u": "https://naver.me/5IfWISx8",
          "clicks": 0
         }
        ]
@@ -4562,17 +4529,6 @@
        "widened": false,
        "items": [
         {
-         "i": 395,
-         "n": "더 리더스 노트 퍼퓸 고보습 핸드크림 여자 남자 향기 좋은 시어버터 핸드로션 원더링갤러리",
-         "s": "더리더스노트",
-         "p": "7,500",
-         "o": "15,000",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20260805_233/1785914514381sAoyu_JPEG/40497256038922813_165328985.jpg",
-         "u": "https://naver.me/5t7pQ7QS",
-         "clicks": 0
-        },
-        {
          "i": 574,
          "n": "아로마티카 서렌 핸드크림 라벤더 & 마조람 30ML 고보습 미니 핸드 로션 케어 선물",
          "s": "AROMATICA",
@@ -4581,6 +4537,17 @@
          "rate": 25,
          "g": "https://shop-phinf.pstatic.net/20260831_258/1788143160733o4jfm_JPEG/3472584024603955_622328965.jpg",
          "u": "https://naver.me/FHOfMZZ2",
+         "clicks": 0
+        },
+        {
+         "i": 395,
+         "n": "더 리더스 노트 퍼퓸 고보습 핸드크림 여자 남자 향기 좋은 시어버터 핸드로션 원더링갤러리",
+         "s": "더리더스노트",
+         "p": "7,500",
+         "o": "15,000",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20260805_233/1785914514381sAoyu_JPEG/40497256038922813_165328985.jpg",
+         "u": "https://naver.me/5t7pQ7QS",
          "clicks": 0
         },
         {
@@ -4606,28 +4573,6 @@
          "clicks": 0
         },
         {
-         "i": 309,
-         "n": "뉴트로지나 고보습 바디로션 시카에멀젼 보습제 향료무첨가, 450ml, 2개",
-         "s": "켄뷰 공식몰",
-         "p": "32,800",
-         "o": "59,800",
-         "rate": 45,
-         "g": "https://shop-phinf.pstatic.net/20261206_223/1796551870376qUln5_JPEG/8347885161085173_1934785928.jpg",
-         "u": "https://naver.me/xKyA7OiM",
-         "clicks": 0
-        },
-        {
-         "i": 462,
-         "n": "1+1 살림백서 오푼티아 바디로션 500ml 향좋은 퍼퓸 보습 대용량 천연지수72% 무향",
-         "s": "살림백서",
-         "p": "15,900",
-         "o": "25,800",
-         "rate": 38,
-         "g": "https://shop-phinf.pstatic.net/20261126_258/1795652823218G3EKA_JPEG/133733680318828981_932322766.jpg",
-         "u": "https://naver.me/G6ReLdCf",
-         "clicks": 0
-        },
-        {
          "i": 575,
          "n": "[7종 택1] 이니스프리 마이 퍼퓸드 핸드크림 30mL 파우치용 선물추천 데일리 향수핸드크림 향수대용",
          "s": "이니스프리",
@@ -4636,17 +4581,6 @@
          "rate": 30,
          "g": "https://shop-phinf.pstatic.net/20250509_71/1746772108063KiGxk_JPEG/1307883485950814_520306630.jpg",
          "u": "https://naver.me/G6ReUYKH",
-         "clicks": 0
-        },
-        {
-         "i": 297,
-         "n": "오프온 향좋은 퍼퓸보습제 바디밀크 살냄새 천연보습 명품 백화점 남자여자 올리브영 로션1개",
-         "s": "오프온 offon",
-         "p": "23,800",
-         "o": "32,000",
-         "rate": 26,
-         "g": "https://shop-phinf.pstatic.net/20251117_48/1763366625212AgFRY_PNG/17537446041694164_549889438.png",
-         "u": "https://naver.me/GSQOSG09",
          "clicks": 0
         },
         {
@@ -4661,14 +4595,47 @@
          "clicks": 0
         },
         {
-         "i": 500,
-         "n": "아누아 PDRN 히알루론산 캡슐 주름케어 보습 세럼 50ml, 2개",
-         "s": "아누아",
-         "p": "54,400",
-         "o": "119,800",
-         "rate": 55,
-         "g": "https://shop-phinf.pstatic.net/20261207_37/1796642997762bEnXQ_JPEG/86996415806208539_963994570.jpg",
-         "u": "https://naver.me/G7NIbnOJ",
+         "i": 462,
+         "n": "1+1 살림백서 오푼티아 바디로션 500ml 향좋은 퍼퓸 보습 대용량 천연지수72% 무향",
+         "s": "살림백서",
+         "p": "15,900",
+         "o": "25,800",
+         "rate": 38,
+         "g": "https://shop-phinf.pstatic.net/20261126_258/1795652823218G3EKA_JPEG/133733680318828981_932322766.jpg",
+         "u": "https://naver.me/G6ReLdCf",
+         "clicks": 0
+        },
+        {
+         "i": 729,
+         "n": "미프 비타맥스 남자 올인원 로션 스킨 본품 200ml 남성 화장품 기초",
+         "s": "미프",
+         "p": "16,900",
+         "o": "32,000",
+         "rate": 47,
+         "g": "https://shop-phinf.pstatic.net/20261130_135/1796033414551wYujM_JPEG/130166306053224416_1407472785.jpg",
+         "u": "https://naver.me/5qLZ5AS0",
+         "clicks": 0
+        },
+        {
+         "i": 218,
+         "n": "1+1 헤트라스 퍼퓸 버블 대용량 핸드워시 515ml 2개입 선물세트 손세정제 핸드솝 거품비누 플라워파크",
+         "s": "헤트라스",
+         "p": "9,900",
+         "o": "18,000",
+         "rate": 45,
+         "g": "https://shop-phinf.pstatic.net/20260612_166/1781251442028JtUcP_JPEG/125811330753454854_476244820.jpg",
+         "u": "https://naver.me/GuCFuv6X",
+         "clicks": 0
+        },
+        {
+         "i": 476,
+         "n": "핸드솝 손세정제 500ml 2개+핸드워시 리필 400ml 5개",
+         "s": "생활공작소",
+         "p": "22,900",
+         "o": "40,000",
+         "rate": 43,
+         "g": "https://shop-phinf.pstatic.net/20261117_215/1794898310536nBcLz_JPEG/144381923598222617_101411042.jpg",
+         "u": "https://naver.me/FnswtoIQ",
          "clicks": 0
         }
        ]
@@ -4689,17 +4656,6 @@
          "rate": 50,
          "g": "https://shop-phinf.pstatic.net/20260305_3/1772637310133a0xKO_PNG/106770194254703915_1022495893.png",
          "u": "https://naver.me/xeFM8FEj",
-         "clicks": 0
-        },
-        {
-         "i": 508,
-         "n": "[단독/핫딜] 이니스프리 그린티 씨드 히알루론산 수분세럼 / 진정 보습 속건조 화잘먹 50ml, 1개 [라운지 전용]",
-         "s": "이니스프리",
-         "p": "11,500",
-         "o": "23,000",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20261120_4/1795159015574E6ITj_PNG/32158283519323837_1086766475.png",
-         "u": "https://naver.me/5jXtMVL1",
          "clicks": 0
         },
         {
@@ -4736,14 +4692,14 @@
          "clicks": 0
         },
         {
-         "i": 658,
-         "n": "EGF+ 리페어 인텐시브 아이크림 EGF재생크림 세럼 주름개선 20ml, 3개",
-         "s": "프레티",
-         "p": "16,800",
-         "o": "24,000",
-         "rate": 30,
-         "g": "https://shop-phinf.pstatic.net/20260720_255/1784526698525EQbgm_JPEG/1717061420368077_1242014136.jpg",
-         "u": "https://naver.me/Gah5qzsx",
+         "i": 508,
+         "n": "[단독/핫딜] 이니스프리 그린티 씨드 히알루론산 수분세럼 / 진정 보습 속건조 화잘먹 50ml, 1개 [라운지 전용]",
+         "s": "이니스프리",
+         "p": "11,500",
+         "o": "23,000",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20261120_4/1795159015574E6ITj_PNG/32158283519323837_1086766475.png",
+         "u": "https://naver.me/5jXtMVL1",
          "clicks": 0
         },
         {
@@ -4755,17 +4711,6 @@
          "rate": 20,
          "g": "https://shop-phinf.pstatic.net/20261126_239/1795672596989zFwrR_JPEG/7565809045880543_1713703976.jpg",
          "u": "https://naver.me/5imGCeKh",
-         "clicks": 0
-        },
-        {
-         "i": 394,
-         "n": "✨신규향 출시 헤트라스 호텔 테라피 퍼퓸 바디로션 대용량 1013ml 향좋은 고보습 바디 크림 어메니티 호텔우드",
-         "s": "헤트라스",
-         "p": "9,900",
-         "o": "19,000",
-         "rate": 48,
-         "g": "https://shop-phinf.pstatic.net/20260814_244/1786700714230xb1a6_JPEG/120833524355702650_517379701.jpg",
-         "u": "https://naver.me/5MvLevGE",
          "clicks": 0
         },
         {
@@ -4788,6 +4733,28 @@
          "rate": 0,
          "g": "https://shop-phinf.pstatic.net/20261008_42/1791441162295T0oqi_JPEG/21441615403231239_1767903306.jpg",
          "u": "https://naver.me/xM5p4axu",
+         "clicks": 0
+        },
+        {
+         "i": 516,
+         "n": "동국제약 센텔리안24 더 마데카크림 주름개선 보습 크림세트 50ml 4개+15ml 2개",
+         "s": "동국제약 센텔리안24",
+         "p": "45,600",
+         "o": "",
+         "rate": 0,
+         "g": "https://shop-phinf.pstatic.net/20250224_274/1740382308679qiPbr_JPEG/2752775809748426_176986166.jpg",
+         "u": "https://naver.me/FAA4a9CK",
+         "clicks": 0
+        },
+        {
+         "i": 506,
+         "n": "아이오페 비타민C 엑스퍼트 25% 항산화 토닝 앰플 세럼 23ml, 1개",
+         "s": "아이오페",
+         "p": "41,250",
+         "o": "55,000",
+         "rate": 25,
+         "g": "https://shop-phinf.pstatic.net/20251112_45/1762932635727rWivl_JPEG/9566437008808005_570921097.jpg",
+         "u": "https://naver.me/G5k4Ol3d",
          "clicks": 0
         }
        ]
@@ -4927,28 +4894,6 @@
        "widened": false,
        "items": [
         {
-         "i": 256,
-         "n": "르젠 퓨어미스트 4L 대용량 저소음 완전 분리세척 완벽살균 의료용 316 스테인리스 자동세척 맞춤 습도조절 리모컨 신생아 아기 가열식가습기",
-         "s": "르젠 LEZEN",
-         "p": "229,000",
-         "o": "289,000",
-         "rate": 21,
-         "g": "https://shop-phinf.pstatic.net/20261115_134/1794730339671hJKV9_PNG/128863158734845894_346347549.png",
-         "u": "https://naver.me/5K6KfgmY",
-         "clicks": 0
-        },
-        {
-         "i": 207,
-         "n": "오아 듀얼미스트 무선 미니 사무실 탁상용 차량 휴대용 책상 가습기 USB 텀블러 충전식",
-         "s": "오아스토어",
-         "p": "29,800",
-         "o": "",
-         "rate": 0,
-         "g": "https://shop-phinf.pstatic.net/20210302_203/1614643993850iyXpQ_JPEG/15779889577880537_527070725.jpg",
-         "u": "https://naver.me/G8f2pFov",
-         "clicks": 0
-        },
-        {
          "i": 491,
          "n": "(+미스트 증정) [화잘먹 치트키] 앰플엔 세라마이드샷 보습장벽 앰플 100ml, 1개",
          "s": "앰플엔",
@@ -5035,6 +4980,28 @@
          "g": "https://shop-phinf.pstatic.net/20260605_55/178062835519814Ut8_JPEG/33328929326644775_1195048445.jpg",
          "u": "https://naver.me/FiP5NhkE",
          "clicks": 0
+        },
+        {
+         "i": 439,
+         "n": "[1+1기획][국민바디트러블미스트]낫포유 클리어 바디 미스트 200ml",
+         "s": "낫포유 공식스토어",
+         "p": "33,900",
+         "o": "43,800",
+         "rate": 23,
+         "g": "https://shop-phinf.pstatic.net/20260914_145/1789348733098iYnfA_JPEG/65117035208672865_2045949892.jpg",
+         "u": "https://naver.me/xIFRyjvg",
+         "clicks": 0
+        },
+        {
+         "i": 21,
+         "n": "삼성 공기청정기 블루스카이 3100 10평 가정용 원룸 어스브라운 AP70F03102RTD",
+         "s": "삼성공식파트너 보보",
+         "p": "252,000",
+         "o": "319,000",
+         "rate": 21,
+         "g": "https://shop-phinf.pstatic.net/20260514_98/1778726419258tanH9_JPEG/62537318147949620_1486807367.jpg",
+         "u": "https://naver.me/5SKVyIfl",
+         "clicks": 0
         }
        ]
       }
@@ -5078,17 +5045,6 @@
          "clicks": 0
         },
         {
-         "i": 412,
-         "n": "워셔블 방수러그 거실카페트 식탁 대형 제작 사이잘룩 고양이러그 170x230",
-         "s": "체고케어",
-         "p": "110,800",
-         "o": "188,800",
-         "rate": 41,
-         "g": "https://shop-phinf.pstatic.net/20261021_300/1792590631558DDyNz_PNG/10800050318341780_1714560048.png",
-         "u": "https://naver.me/5XcsFpGZ",
-         "clicks": 0
-        },
-        {
          "i": 886,
          "n": "타미나 케틀벨 말랑말랑 층간소음 없는 홈트레이닝 4kg 6kg 8kg",
          "s": "Lucero",
@@ -5108,6 +5064,17 @@
          "rate": 30,
          "g": "https://shop-phinf.pstatic.net/20260917_48/1789637427788xynin_JPEG/36629243981612817_1528755231.jpeg",
          "u": "https://naver.me/GGGbpLD0",
+         "clicks": 0
+        },
+        {
+         "i": 412,
+         "n": "워셔블 방수러그 거실카페트 식탁 대형 제작 사이잘룩 고양이러그 170x230",
+         "s": "체고케어",
+         "p": "110,800",
+         "o": "188,800",
+         "rate": 41,
+         "g": "https://shop-phinf.pstatic.net/20261021_300/1792590631558DDyNz_PNG/10800050318341780_1714560048.png",
+         "u": "https://naver.me/5XcsFpGZ",
          "clicks": 0
         }
        ]
@@ -5245,17 +5212,6 @@
          "clicks": 0
         },
         {
-         "i": 933,
-         "n": "블라우풍트 무선 블루투스이어폰 AAC ENC노이즈캔슬링 오픈형",
-         "s": "블라우풍트",
-         "p": "29,800",
-         "o": "42,900",
-         "rate": 31,
-         "g": "https://shop-phinf.pstatic.net/20260827_118/178781231665608bGC_JPEG/42378564611480592_30515355.jpg",
-         "u": "https://naver.me/xwo1ruUk",
-         "clicks": 0
-        },
-        {
          "i": 935,
          "n": "필립스 커널형 무선 블루투스 이어폰 TAT1109 블랙",
          "s": "필립스 오디오 공식몰",
@@ -5286,6 +5242,17 @@
          "rate": 10,
          "g": "https://shop-phinf.pstatic.net/20260618_192/1781741458616yqw47_JPEG/115874292756815109_416523526.jpg",
          "u": "https://naver.me/FkaoOQIy",
+         "clicks": 0
+        },
+        {
+         "i": 933,
+         "n": "블라우풍트 무선 블루투스이어폰 AAC ENC노이즈캔슬링 오픈형",
+         "s": "블라우풍트",
+         "p": "29,800",
+         "o": "42,900",
+         "rate": 31,
+         "g": "https://shop-phinf.pstatic.net/20260827_118/178781231665608bGC_JPEG/42378564611480592_30515355.jpg",
+         "u": "https://naver.me/xwo1ruUk",
          "clicks": 0
         },
         {
@@ -5412,17 +5379,6 @@
        "widened": false,
        "items": [
         {
-         "i": 412,
-         "n": "워셔블 방수러그 거실카페트 식탁 대형 제작 사이잘룩 고양이러그 170x230",
-         "s": "체고케어",
-         "p": "110,800",
-         "o": "188,800",
-         "rate": 41,
-         "g": "https://shop-phinf.pstatic.net/20261021_300/1792590631558DDyNz_PNG/10800050318341780_1714560048.png",
-         "u": "https://naver.me/5XcsFpGZ",
-         "clicks": 0
-        },
-        {
          "i": 151,
          "n": "멜킨 TPE 요가매트 스탠다드 6mm 논슬립 층간소음 필라테스 운동 홈트 스트레칭 매트",
          "s": "멜킨스포츠",
@@ -5431,6 +5387,17 @@
          "rate": 49,
          "g": "https://shop-phinf.pstatic.net/20261127_101/1795744519758I901V_JPEG/129877338890988694_866081216.jpg",
          "u": "https://naver.me/GRD6nRDh",
+         "clicks": 0
+        },
+        {
+         "i": 412,
+         "n": "워셔블 방수러그 거실카페트 식탁 대형 제작 사이잘룩 고양이러그 170x230",
+         "s": "체고케어",
+         "p": "110,800",
+         "o": "188,800",
+         "rate": 41,
+         "g": "https://shop-phinf.pstatic.net/20261021_300/1792590631558DDyNz_PNG/10800050318341780_1714560048.png",
+         "u": "https://naver.me/5XcsFpGZ",
          "clicks": 0
         }
        ]
@@ -5464,17 +5431,6 @@
        "widened": false,
        "items": [
         {
-         "i": 63,
-         "n": "모레아 온열안대 무선 C타입 눈찜질 냉온 안구 아이마스크 수면",
-         "s": "morea life",
-         "p": "36,800",
-         "o": "59,700",
-         "rate": 38,
-         "g": "https://shop-phinf.pstatic.net/20261113_212/1794570845455XaJ9p_PNG/40676017696967734_1344916759.png",
-         "u": "https://naver.me/x2YQUpow",
-         "clicks": 0
-        },
-        {
          "i": 414,
          "n": "뷰하우스 더블레이어 방한 방풍 패딩 암막 커튼 거실 브라운 아일렛 중형 145x240cm",
          "s": "뷰하우스",
@@ -5483,6 +5439,17 @@
          "rate": 23,
          "g": "https://shop-phinf.pstatic.net/20260917_111/1789604491808Mq6ls_JPEG/5127048928727286_223875317.jpeg",
          "u": "https://naver.me/FBM84aeZ",
+         "clicks": 0
+        },
+        {
+         "i": 63,
+         "n": "모레아 온열안대 무선 C타입 눈찜질 냉온 안구 아이마스크 수면",
+         "s": "morea life",
+         "p": "36,800",
+         "o": "59,700",
+         "rate": 38,
+         "g": "https://shop-phinf.pstatic.net/20261113_212/1794570845455XaJ9p_PNG/40676017696967734_1344916759.png",
+         "u": "https://naver.me/x2YQUpow",
          "clicks": 0
         },
         {
@@ -5561,28 +5528,6 @@
          "clicks": 0
         },
         {
-         "i": 918,
-         "n": "양키캔들 워머세트 할로겐 높이조절 향초 워머 전기 램프 MANTIC",
-         "s": "코지마을",
-         "p": "24,900",
-         "o": "96,900",
-         "rate": 74,
-         "g": "https://shop-phinf.pstatic.net/20240801_263/1722512339930vqIM9_PNG/4282111567075440_1637113938.png",
-         "u": "https://naver.me/FvT9J8T6",
-         "clicks": 0
-        },
-        {
-         "i": 920,
-         "n": "모노 양키캔들워머 다이얼 타이머 리모콘 높이조절+전구2개+마스크 세트 집들이 이사 선물",
-         "s": "더스윗 홈",
-         "p": "20,900",
-         "o": "70,000",
-         "rate": 70,
-         "g": "https://shop-phinf.pstatic.net/20240903_119/1725349628551cMHqm_JPEG/6131865103534281_782062166.jpg",
-         "u": "https://naver.me/574EJOQR",
-         "clicks": 0
-        },
-        {
          "i": 937,
          "n": "3단 접이식 토퍼 매트리스 원룸 1인용 수면매트 멀티싱글",
          "s": "완소간소",
@@ -5624,6 +5569,28 @@
          "rate": 54,
          "g": "https://shop-phinf.pstatic.net/20221118_115/16687512532549emhF_JPEG/69887087039640441_1710929019.jpg",
          "u": "https://naver.me/F4W79oWi",
+         "clicks": 0
+        },
+        {
+         "i": 956,
+         "n": "불멍 무드등 벽난로 불타는 LED 조명 수유등 할로윈 크리스마스 A형",
+         "s": "빛내는 사람들",
+         "p": "14,900",
+         "o": "29,800",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20241008_284/1728379626922x56Jw_JPEG/4866935018007594_723879137.jpg",
+         "u": "https://naver.me/G5k4D2nW",
+         "clicks": 0
+        },
+        {
+         "i": 916,
+         "n": "캔들워머세트 라지자 커피 (캔들500g+조명1개) 탈취 냄새제거 향초",
+         "s": "아로니카",
+         "p": "29,900",
+         "o": "49,000",
+         "rate": 39,
+         "g": "https://shop-phinf.pstatic.net/20251226_153/1766711918706URczL_JPEG/5558177812724463_1252305840.jpg",
+         "u": "https://naver.me/GRD6x8dA",
          "clicks": 0
         }
        ]
@@ -5669,14 +5636,14 @@
          "clicks": 0
         },
         {
-         "i": 938,
-         "n": "탑토퍼 매트리스 단단한 딱딱한 바닥 허리에좋은 침대 원룸 디스크 하드 싱글 베이지",
-         "s": "탑토퍼",
-         "p": "159,000",
-         "o": "429,000",
-         "rate": 63,
-         "g": "https://shop-phinf.pstatic.net/20250311_14/17416411668637Oldk_JPEG/10149183846717907_538898699.jpg",
-         "u": "https://naver.me/xEXEON9D",
+         "i": 940,
+         "n": "024홈 국민토퍼 3단 접이식 토퍼 매트리스 푹신한 바닥 침대 8cm 멀티싱글",
+         "s": "024홈",
+         "p": "51,900",
+         "o": "230,000",
+         "rate": 77,
+         "g": "https://shop-phinf.pstatic.net/20260803_175/1785739600075vBGKk_JPEG/38452483190616207_99603799.jpg",
+         "u": "https://naver.me/GkISn4MY",
          "clicks": 0
         },
         {
@@ -5688,17 +5655,6 @@
          "rate": 53,
          "g": "https://shop-phinf.pstatic.net/20250218_42/17398628201576DcKa_JPEG/92634782421752171_386595760.jpeg",
          "u": "https://naver.me/x9VPRXgD",
-         "clicks": 0
-        },
-        {
-         "i": 988,
-         "n": "일월 무동력 100% 프리미엄 순면토퍼 전기 온수매트 싱글",
-         "s": "재핑타임",
-         "p": "169,000",
-         "o": "396,000",
-         "rate": 57,
-         "g": "https://shop-phinf.pstatic.net/20260626_271/1782448636429OMeeM_JPEG/6821119639958823_787216090.jpg",
-         "u": "https://naver.me/G0pN70p0",
          "clicks": 0
         },
         {
@@ -5744,6 +5700,17 @@
          "g": "https://shop-phinf.pstatic.net/20250619_134/1750298759284zqvDt_JPEG/98659394101784143_180382118.jpg",
          "u": "https://naver.me/xQJDSiVm",
          "clicks": 0
+        },
+        {
+         "i": 158,
+         "n": "[ 안주미 Pick ] ZIP 탄탄한 3단 접이식 매트리스 8cm MS",
+         "s": "센스맘 SENSEMOM",
+         "p": "59,000",
+         "o": "328,000",
+         "rate": 82,
+         "g": "https://shop-phinf.pstatic.net/20260811_221/1786422311128YB4Hz_JPEG/1633147165815468_1631649195.jpg",
+         "u": "https://naver.me/FiPwf0ae",
+         "clicks": 0
         }
        ]
       }
@@ -5771,17 +5738,6 @@
          "rate": 40,
          "g": "https://shop-phinf.pstatic.net/20250512_76/1747013110211ID2iO_JPEG/81145887748151344_863642015.jpg",
          "u": "https://naver.me/FRoS0CdM",
-         "clicks": 0
-        },
-        {
-         "i": 933,
-         "n": "블라우풍트 무선 블루투스이어폰 AAC ENC노이즈캔슬링 오픈형",
-         "s": "블라우풍트",
-         "p": "29,800",
-         "o": "42,900",
-         "rate": 31,
-         "g": "https://shop-phinf.pstatic.net/20260827_118/178781231665608bGC_JPEG/42378564611480592_30515355.jpg",
-         "u": "https://naver.me/xwo1ruUk",
          "clicks": 0
         },
         {
@@ -5815,6 +5771,17 @@
          "rate": 43,
          "g": "https://shop-phinf.pstatic.net/20260702_259/1782979398058bIWIa_JPEG/25055430999253027_1125573189.jpg",
          "u": "https://naver.me/FwGoY91P",
+         "clicks": 0
+        },
+        {
+         "i": 933,
+         "n": "블라우풍트 무선 블루투스이어폰 AAC ENC노이즈캔슬링 오픈형",
+         "s": "블라우풍트",
+         "p": "29,800",
+         "o": "42,900",
+         "rate": 31,
+         "g": "https://shop-phinf.pstatic.net/20260827_118/178781231665608bGC_JPEG/42378564611480592_30515355.jpg",
+         "u": "https://naver.me/xwo1ruUk",
          "clicks": 0
         }
        ]
@@ -5893,28 +5860,6 @@
          "clicks": 0
         },
         {
-         "i": 988,
-         "n": "일월 무동력 100% 프리미엄 순면토퍼 전기 온수매트 싱글",
-         "s": "재핑타임",
-         "p": "169,000",
-         "o": "396,000",
-         "rate": 57,
-         "g": "https://shop-phinf.pstatic.net/20260626_271/1782448636429OMeeM_JPEG/6821119639958823_787216090.jpg",
-         "u": "https://naver.me/G0pN70p0",
-         "clicks": 0
-        },
-        {
-         "i": 161,
-         "n": "1+1 빨아쓰는 경추베개 경추 목베개 일자목 목디스크 거북목베개 40x60 화이트",
-         "s": "집앤콕",
-         "p": "32,900",
-         "o": "69,900",
-         "rate": 53,
-         "g": "https://shop-phinf.pstatic.net/20250218_42/17398628201576DcKa_JPEG/92634782421752171_386595760.jpeg",
-         "u": "https://naver.me/x9VPRXgD",
-         "clicks": 0
-        },
-        {
          "i": 418,
          "n": "올인홈 침대 매트리스 메모리폼 포켓 스프링 바닥매트 22cm, SS 슈퍼싱글",
          "s": "올인홈 스탠다드",
@@ -5935,6 +5880,28 @@
          "g": "https://shop-phinf.pstatic.net/20261023_28/1792727756074wc0XD_PNG/86841979017614900_147614256.png",
          "u": "https://naver.me/FetRayw5",
          "clicks": 0
+        },
+        {
+         "i": 89,
+         "n": "한일의료기 프리볼트 온열찜질기 전기 찜질팩 허리 복부 배 무릎 어깨 원적외선 라이트 그레이",
+         "s": "한일의료기 공식스토어",
+         "p": "53,800",
+         "o": "99,000",
+         "rate": 46,
+         "g": "https://shop-phinf.pstatic.net/20251117_168/1763352617589hNUGo_JPEG/110396681288562841_1064497531.jpg",
+         "u": "https://naver.me/xIFRWHRz",
+         "clicks": 0
+        },
+        {
+         "i": 368,
+         "n": "굿스터치 허리보호대 허리복대 의료용 지지대 7700 디스크 밴드 통증",
+         "s": "굿스터치",
+         "p": "34,900",
+         "o": "64,000",
+         "rate": 45,
+         "g": "https://shop-phinf.pstatic.net/20260401_202/1775025869303M0pAf_JPEG/29552201659016606_362806407.jpg",
+         "u": "https://naver.me/GRD6kfDA",
+         "clicks": 0
         }
        ]
       },
@@ -5945,28 +5912,6 @@
        "count": 7,
        "widened": false,
        "items": [
-        {
-         "i": 256,
-         "n": "르젠 퓨어미스트 4L 대용량 저소음 완전 분리세척 완벽살균 의료용 316 스테인리스 자동세척 맞춤 습도조절 리모컨 신생아 아기 가열식가습기",
-         "s": "르젠 LEZEN",
-         "p": "229,000",
-         "o": "289,000",
-         "rate": 21,
-         "g": "https://shop-phinf.pstatic.net/20261115_134/1794730339671hJKV9_PNG/128863158734845894_346347549.png",
-         "u": "https://naver.me/5K6KfgmY",
-         "clicks": 0
-        },
-        {
-         "i": 207,
-         "n": "오아 듀얼미스트 무선 미니 사무실 탁상용 차량 휴대용 책상 가습기 USB 텀블러 충전식",
-         "s": "오아스토어",
-         "p": "29,800",
-         "o": "",
-         "rate": 0,
-         "g": "https://shop-phinf.pstatic.net/20210302_203/1614643993850iyXpQ_JPEG/15779889577880537_527070725.jpg",
-         "u": "https://naver.me/G8f2pFov",
-         "clicks": 0
-        },
         {
          "i": 491,
          "n": "(+미스트 증정) [화잘먹 치트키] 앰플엔 세라마이드샷 보습장벽 앰플 100ml, 1개",
@@ -6012,6 +5957,17 @@
          "clicks": 0
         },
         {
+         "i": 256,
+         "n": "르젠 퓨어미스트 4L 대용량 저소음 완전 분리세척 완벽살균 의료용 316 스테인리스 자동세척 맞춤 습도조절 리모컨 신생아 아기 가열식가습기",
+         "s": "르젠 LEZEN",
+         "p": "229,000",
+         "o": "289,000",
+         "rate": 21,
+         "g": "https://shop-phinf.pstatic.net/20261115_134/1794730339671hJKV9_PNG/128863158734845894_346347549.png",
+         "u": "https://naver.me/5K6KfgmY",
+         "clicks": 0
+        },
+        {
          "i": 439,
          "n": "[1+1기획][국민바디트러블미스트]낫포유 클리어 바디 미스트 200ml",
          "s": "낫포유 공식스토어",
@@ -6020,6 +5976,17 @@
          "rate": 23,
          "g": "https://shop-phinf.pstatic.net/20260914_145/1789348733098iYnfA_JPEG/65117035208672865_2045949892.jpg",
          "u": "https://naver.me/xIFRyjvg",
+         "clicks": 0
+        },
+        {
+         "i": 207,
+         "n": "오아 듀얼미스트 무선 미니 사무실 탁상용 차량 휴대용 책상 가습기 USB 텀블러 충전식",
+         "s": "오아스토어",
+         "p": "29,800",
+         "o": "",
+         "rate": 0,
+         "g": "https://shop-phinf.pstatic.net/20210302_203/1614643993850iyXpQ_JPEG/15779889577880537_527070725.jpg",
+         "u": "https://naver.me/G8f2pFov",
          "clicks": 0
         }
        ]
@@ -6059,17 +6026,6 @@
          "rate": 52,
          "g": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1329/4bc26f4d6ed51b9597b8b6410e5106190bf30327bc5cfe67a09a7e9ada4f.jpg",
          "u": "https://link.coupang.com/a/jkrbwWRHKC",
-         "clicks": 0
-        },
-        {
-         "i": 63,
-         "n": "모레아 온열안대 무선 C타입 눈찜질 냉온 안구 아이마스크 수면",
-         "s": "morea life",
-         "p": "36,800",
-         "o": "59,700",
-         "rate": 38,
-         "g": "https://shop-phinf.pstatic.net/20261113_212/1794570845455XaJ9p_PNG/40676017696967734_1344916759.png",
-         "u": "https://naver.me/x2YQUpow",
          "clicks": 0
         },
         {
@@ -6114,6 +6070,17 @@
          "rate": 75,
          "g": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/4e9f/72915c15f65799da27d6ff4ba6057648e6dfdd934d4cfbddb007af7636ce.jpg",
          "u": "https://link.coupang.com/a/jkbRn2T4Nw",
+         "clicks": 0
+        },
+        {
+         "i": 63,
+         "n": "모레아 온열안대 무선 C타입 눈찜질 냉온 안구 아이마스크 수면",
+         "s": "morea life",
+         "p": "36,800",
+         "o": "59,700",
+         "rate": 38,
+         "g": "https://shop-phinf.pstatic.net/20261113_212/1794570845455XaJ9p_PNG/40676017696967734_1344916759.png",
+         "u": "https://naver.me/x2YQUpow",
          "clicks": 0
         },
         {
@@ -6203,17 +6170,6 @@
          "clicks": 1
         },
         {
-         "i": 855,
-         "n": "호무로 필굿 웜&릴렉스 그래피트 리커버리 알러지케어 차렵이불 SS",
-         "s": "호무로 HOMURO",
-         "p": "113,000",
-         "o": "619,000",
-         "rate": 82,
-         "g": "https://shop-phinf.pstatic.net/20261203_125/1796275570145zUzHc_JPEG/52690799274840518_662923208.jpg",
-         "u": "https://naver.me/574EJVSE",
-         "clicks": 0
-        },
-        {
          "i": 936,
          "n": "국내생산 3단 단단한 접이식 매트리스 원룸 바닥 침대 자취 매트릭스 토퍼 6cm MS",
          "s": "몽스홈",
@@ -6225,14 +6181,14 @@
          "clicks": 0
         },
         {
-         "i": 938,
-         "n": "탑토퍼 매트리스 단단한 딱딱한 바닥 허리에좋은 침대 원룸 디스크 하드 싱글 베이지",
-         "s": "탑토퍼",
-         "p": "159,000",
-         "o": "429,000",
-         "rate": 63,
-         "g": "https://shop-phinf.pstatic.net/20250311_14/17416411668637Oldk_JPEG/10149183846717907_538898699.jpg",
-         "u": "https://naver.me/xEXEON9D",
+         "i": 940,
+         "n": "024홈 국민토퍼 3단 접이식 토퍼 매트리스 푹신한 바닥 침대 8cm 멀티싱글",
+         "s": "024홈",
+         "p": "51,900",
+         "o": "230,000",
+         "rate": 77,
+         "g": "https://shop-phinf.pstatic.net/20260803_175/1785739600075vBGKk_JPEG/38452483190616207_99603799.jpg",
+         "u": "https://naver.me/GkISn4MY",
          "clicks": 0
         },
         {
@@ -6247,25 +6203,36 @@
          "clicks": 0
         },
         {
-         "i": 164,
-         "n": "웰어베드 알러씰 고주파 무봉제 누빔 방수 진드기차단 올인원 매트리스커버 SS",
-         "s": "웰어베드",
-         "p": "29,900",
-         "o": "49,900",
-         "rate": 40,
-         "g": "https://shop-phinf.pstatic.net/20251013_266/1760316297705V1zkR_JPEG/3956424600047607_1239847959.jpg",
-         "u": "https://naver.me/GsBtbkpl",
+         "i": 418,
+         "n": "올인홈 침대 매트리스 메모리폼 포켓 스프링 바닥매트 22cm, SS 슈퍼싱글",
+         "s": "올인홈 스탠다드",
+         "p": "119,000",
+         "o": "236,000",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20260713_169/1783935621551u6f1M_JPEG/118068453675913504_585845494.jpg",
+         "u": "https://naver.me/GIIgXGl7",
          "clicks": 0
         },
         {
-         "i": 988,
-         "n": "일월 무동력 100% 프리미엄 순면토퍼 전기 온수매트 싱글",
-         "s": "재핑타임",
-         "p": "169,000",
-         "o": "396,000",
-         "rate": 57,
-         "g": "https://shop-phinf.pstatic.net/20260626_271/1782448636429OMeeM_JPEG/6821119639958823_787216090.jpg",
-         "u": "https://naver.me/G0pN70p0",
+         "i": 83,
+         "n": "[네이버단독] 바자르 이불 냉감 썸머빌리지 먼지없는 양면 여름 차렵이불 SS",
+         "s": "바자르",
+         "p": "34,900",
+         "o": "68,900",
+         "rate": 49,
+         "g": "https://shop-phinf.pstatic.net/20260619_83/178185594361241L52_PNG/67378715417965046_863200167.png",
+         "u": "https://naver.me/FAAHBsuc",
+         "clicks": 0
+        },
+        {
+         "i": 854,
+         "n": "알러지케어 차렵이불 모달 사계절 봄 가을 겨울 먼지없는 이불 종류 소미ss",
+         "s": "달콤한하루 대림침장",
+         "p": "47,900",
+         "o": "93,800",
+         "rate": 49,
+         "g": "https://shop-phinf.pstatic.net/20241025_205/17298430826155go5I_JPEG/13616903129066134_256877149.jpg",
+         "u": "https://naver.me/xwo1rmz9",
          "clicks": 0
         }
        ]
@@ -6297,28 +6264,6 @@
          "rate": 0,
          "g": "https://thumbnail1.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/cec3/bcc1324e766201c0c7dcda3d9f8ca6feb57c07492d242bc5eb9c6eab5e88.png",
          "u": "https://link.coupang.com/a/jktFblUDe0",
-         "clicks": 0
-        },
-        {
-         "i": 918,
-         "n": "양키캔들 워머세트 할로겐 높이조절 향초 워머 전기 램프 MANTIC",
-         "s": "코지마을",
-         "p": "24,900",
-         "o": "96,900",
-         "rate": 74,
-         "g": "https://shop-phinf.pstatic.net/20240801_263/1722512339930vqIM9_PNG/4282111567075440_1637113938.png",
-         "u": "https://naver.me/FvT9J8T6",
-         "clicks": 0
-        },
-        {
-         "i": 920,
-         "n": "모노 양키캔들워머 다이얼 타이머 리모콘 높이조절+전구2개+마스크 세트 집들이 이사 선물",
-         "s": "더스윗 홈",
-         "p": "20,900",
-         "o": "70,000",
-         "rate": 70,
-         "g": "https://shop-phinf.pstatic.net/20240903_119/1725349628551cMHqm_JPEG/6131865103534281_782062166.jpg",
-         "u": "https://naver.me/574EJOQR",
          "clicks": 0
         },
         {
@@ -6363,6 +6308,28 @@
          "rate": 47,
          "g": "https://shop-phinf.pstatic.net/20250917_111/1758098479443n5kz5_JPEG/92231327228031019_1363623449.jpg",
          "u": "https://naver.me/xNpwbmkF",
+         "clicks": 0
+        },
+        {
+         "i": 916,
+         "n": "캔들워머세트 라지자 커피 (캔들500g+조명1개) 탈취 냄새제거 향초",
+         "s": "아로니카",
+         "p": "29,900",
+         "o": "49,000",
+         "rate": 39,
+         "g": "https://shop-phinf.pstatic.net/20251226_153/1766711918706URczL_JPEG/5558177812724463_1252305840.jpg",
+         "u": "https://naver.me/GRD6x8dA",
+         "clicks": 0
+        },
+        {
+         "i": 917,
+         "n": "(집들이선물) 하리보캔들 라지자 캔들워머 세트 빛조절 높이조절 레몬프루츠+화이트",
+         "s": "양지앤코",
+         "p": "61,500",
+         "o": "82,000",
+         "rate": 25,
+         "g": "https://shop-phinf.pstatic.net/20250808_114/1754615917646wsuz1_JPEG/92696774745941554_1760432197.jpg",
+         "u": "https://naver.me/xG07effg",
          "clicks": 0
         },
         {
@@ -6623,28 +6590,6 @@
          "clicks": 0
         },
         {
-         "i": 63,
-         "n": "모레아 온열안대 무선 C타입 눈찜질 냉온 안구 아이마스크 수면",
-         "s": "morea life",
-         "p": "36,800",
-         "o": "59,700",
-         "rate": 38,
-         "g": "https://shop-phinf.pstatic.net/20261113_212/1794570845455XaJ9p_PNG/40676017696967734_1344916759.png",
-         "u": "https://naver.me/x2YQUpow",
-         "clicks": 0
-        },
-        {
-         "i": 1001,
-         "n": "한일온열기 극세사 벨보아 인조퍼 1인용 전기방석 MTS-100, 아이보리, 45 x 45 cm",
-         "s": "한일온열기",
-         "p": "25,110",
-         "o": "59,900",
-         "rate": 58,
-         "g": "https://thumbnail1.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2024/11/12/9/5/ab0fc0c3-7800-488d-acaf-cdf5f22dedb2.jpg",
-         "u": "https://link.coupang.com/a/jkbVv1DzkO",
-         "clicks": 0
-        },
-        {
          "i": 20,
          "n": "[N배송] 아이리버 전기방석 휴대용 원적외선 엉뜨 USB 온열 1인용",
          "s": "드림프라이스",
@@ -6667,6 +6612,17 @@
          "clicks": 1
         },
         {
+         "i": 279,
+         "n": "한일의료기 탄소매트 온열 전기매트 침대용 전자파차단 전기장판 바람개비 1인용 싱글",
+         "s": "한일의료기 공식스토어",
+         "p": "109,000",
+         "o": "190,000",
+         "rate": 43,
+         "g": "https://shop-phinf.pstatic.net/20240830_60/1725002178096Mo2Mn_JPEG/5784414662739816_1846258476.jpg",
+         "u": "https://naver.me/FfsI76j6",
+         "clicks": 0
+        },
+        {
          "i": 8,
          "n": "바툼 욕실 온풍기 4.0 벽걸이 전기 가정용 화장실 온풍기 욕실난방기",
          "s": "바툼",
@@ -6687,6 +6643,17 @@
          "g": "https://shop-phinf.pstatic.net/20241028_240/1730095964249IYOgi_JPEG/64228769335911225_887665719.jpg",
          "u": "https://naver.me/F5sl2ZWb",
          "clicks": 2
+        },
+        {
+         "i": 63,
+         "n": "모레아 온열안대 무선 C타입 눈찜질 냉온 안구 아이마스크 수면",
+         "s": "morea life",
+         "p": "36,800",
+         "o": "59,700",
+         "rate": 38,
+         "g": "https://shop-phinf.pstatic.net/20261113_212/1794570845455XaJ9p_PNG/40676017696967734_1344916759.png",
+         "u": "https://naver.me/x2YQUpow",
+         "clicks": 0
         },
         {
          "i": 819,
@@ -6803,28 +6770,6 @@
          "clicks": 0
         },
         {
-         "i": 40,
-         "n": "온열데스크매트 키보드 히팅 데스크 발열 책상 사무실 데스크패드 온열매트 온열장패드",
-         "s": "미니어처몰",
-         "p": "25,200",
-         "o": "50,400",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20251113_31/1763037109620TDYUq_JPEG/97170086816780274_1683306818.jpg",
-         "u": "https://naver.me/GCJp4FCV",
-         "clicks": 0
-        },
-        {
-         "i": 41,
-         "n": "온열장패드 마우스패드 키보드 마우스 테이블 마우스온열패드 발열 온열 장패드 데스크 온열매트",
-         "s": "미니어처몰",
-         "p": "18,100",
-         "o": "36,200",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20251020_145/1760968553360LKhKw_JPEG/6925627168604899_702614252.jpg",
-         "u": "https://naver.me/FCZ0TQOt",
-         "clicks": 0
-        },
-        {
          "i": 149,
          "n": "[26년형]듀링 종아리 스트레칭 보드 발목 경사대 아킬레스건 햄스트링 다리 운동 기구",
          "s": "듀링.",
@@ -6833,17 +6778,6 @@
          "rate": 44,
          "g": "https://shop-phinf.pstatic.net/20250121_15/1737444650252g2Ci2_PNG/3037999341213949_222992027.png",
          "u": "https://naver.me/FSvkJoN8",
-         "clicks": 0
-        },
-        {
-         "i": 921,
-         "n": "룸랩스 펠트데스크매트 코르크 장패드 마우스패드 키보드매트 그레이",
-         "s": "룸랩스",
-         "p": "15,900",
-         "o": "24,900",
-         "rate": 36,
-         "g": "https://shop-phinf.pstatic.net/20250308_132/1741362866974ys5wq_PNG/75495843348022607_1516331160.png",
-         "u": "https://naver.me/IFEpm9gc",
          "clicks": 0
         },
         {
@@ -6858,17 +6792,6 @@
          "clicks": 0
         },
         {
-         "i": 39,
-         "n": "곰표한일 탄소매트 EMF 카본 전자파없는 전기요 캠핑 심플블랙그레이 미니싱글",
-         "s": "친구사이",
-         "p": "42,900",
-         "o": "114,000",
-         "rate": 62,
-         "g": "https://shop-phinf.pstatic.net/20241028_240/1730095964249IYOgi_JPEG/64228769335911225_887665719.jpg",
-         "u": "https://naver.me/F5sl2ZWb",
-         "clicks": 2
-        },
-        {
          "i": 163,
          "n": "024홈 국민토퍼 매트리스 푹신한 접이식 손님용 바닥 침대 토퍼 5cm 멀티싱글",
          "s": "024홈",
@@ -6878,6 +6801,50 @@
          "g": "https://shop-phinf.pstatic.net/20260803_27/1785739657094b22Qv_JPEG/41559588190751335_2118017014.jpg",
          "u": "https://naver.me/G8f2poDr",
          "clicks": 1
+        },
+        {
+         "i": 936,
+         "n": "국내생산 3단 단단한 접이식 매트리스 원룸 바닥 침대 자취 매트릭스 토퍼 6cm MS",
+         "s": "몽스홈",
+         "p": "68,900",
+         "o": "350,000",
+         "rate": 80,
+         "g": "https://shop-phinf.pstatic.net/20260605_119/1780625390098Pjmx5_JPEG/47414938215890170_1399378398.jpg",
+         "u": "https://naver.me/GkISn4FX",
+         "clicks": 0
+        },
+        {
+         "i": 937,
+         "n": "3단 접이식 토퍼 매트리스 원룸 1인용 수면매트 멀티싱글",
+         "s": "완소간소",
+         "p": "54,900",
+         "o": "680,000",
+         "rate": 92,
+         "g": "https://shop-phinf.pstatic.net/20261105_66/1793859444451W0aT7_JPEG/22900015248761371_644909656.jpg",
+         "u": "https://naver.me/FYrHmt0K",
+         "clicks": 0
+        },
+        {
+         "i": 180,
+         "n": "멜킨 필라테스 양말 토삭스 요가 논슬립 삭스 홈트 보니따 베이직무발",
+         "s": "멜킨스포츠",
+         "p": "3,900",
+         "o": "4,800",
+         "rate": 19,
+         "g": "https://shop-phinf.pstatic.net/20240617_21/1718582771922noWbT_JPEG/69352744831690304_1913804264.jpg",
+         "u": "https://naver.me/Gi0373ba",
+         "clicks": 0
+        },
+        {
+         "i": 40,
+         "n": "온열데스크매트 키보드 히팅 데스크 발열 책상 사무실 데스크패드 온열매트 온열장패드",
+         "s": "미니어처몰",
+         "p": "25,200",
+         "o": "50,400",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20251113_31/1763037109620TDYUq_JPEG/97170086816780274_1683306818.jpg",
+         "u": "https://naver.me/GCJp4FCV",
+         "clicks": 0
         }
        ]
       },
@@ -6933,17 +6900,6 @@
          "clicks": 0
         },
         {
-         "i": 1001,
-         "n": "한일온열기 극세사 벨보아 인조퍼 1인용 전기방석 MTS-100, 아이보리, 45 x 45 cm",
-         "s": "한일온열기",
-         "p": "25,110",
-         "o": "59,900",
-         "rate": 58,
-         "g": "https://thumbnail1.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2024/11/12/9/5/ab0fc0c3-7800-488d-acaf-cdf5f22dedb2.jpg",
-         "u": "https://link.coupang.com/a/jkbVv1DzkO",
-         "clicks": 0
-        },
-        {
          "i": 1002,
          "n": "한경희 실리콘 양면 발열 USB 온열 방석 HP-400R, 400x400x20mm, 그레이",
          "s": "한경희생활과학",
@@ -6974,6 +6930,17 @@
          "rate": 52,
          "g": "https://shop-phinf.pstatic.net/20230915_85/1694736842306swlGk_JPEG/8625700110203923_484966611.jpg",
          "u": "https://naver.me/FyArEkB8",
+         "clicks": 0
+        },
+        {
+         "i": 41,
+         "n": "온열장패드 마우스패드 키보드 마우스 테이블 마우스온열패드 발열 온열 장패드 데스크 온열매트",
+         "s": "미니어처몰",
+         "p": "18,100",
+         "o": "36,200",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20251020_145/1760968553360LKhKw_JPEG/6925627168604899_702614252.jpg",
+         "u": "https://naver.me/FCZ0TQOt",
          "clicks": 0
         },
         {
@@ -7104,17 +7071,6 @@
          "clicks": 0
         },
         {
-         "i": 676,
-         "n": "(선물포장) 소롭 국산 도자기 머그컵2P+오발접시1P 세트 신혼",
-         "s": "윤도자기 연구소",
-         "p": "37,900",
-         "o": "80,000",
-         "rate": 53,
-         "g": "https://shop-phinf.pstatic.net/20251202_186/1764644172830CBpCV_JPEG/111609473735024583_1860267240.jpg",
-         "u": "https://naver.me/x2YpT2jX",
-         "clicks": 0
-        },
-        {
          "i": 185,
          "n": "코노피 LED EMS 복코 콧볼 축소 마사지기 900샷",
          "s": "뷰티영",
@@ -7123,6 +7079,17 @@
          "rate": 52,
          "g": "https://shop-phinf.pstatic.net/20260408_276/1775640168113Wm9di_JPEG/109773091065519829_1789158836.jpg",
          "u": "https://naver.me/5l2rDJGf",
+         "clicks": 0
+        },
+        {
+         "i": 40,
+         "n": "온열데스크매트 키보드 히팅 데스크 발열 책상 사무실 데스크패드 온열매트 온열장패드",
+         "s": "미니어처몰",
+         "p": "25,200",
+         "o": "50,400",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20251113_31/1763037109620TDYUq_JPEG/97170086816780274_1683306818.jpg",
+         "u": "https://naver.me/GCJp4FCV",
          "clicks": 0
         }
        ]
@@ -7221,17 +7188,6 @@
          "clicks": 0
         },
         {
-         "i": 39,
-         "n": "곰표한일 탄소매트 EMF 카본 전자파없는 전기요 캠핑 심플블랙그레이 미니싱글",
-         "s": "친구사이",
-         "p": "42,900",
-         "o": "114,000",
-         "rate": 62,
-         "g": "https://shop-phinf.pstatic.net/20241028_240/1730095964249IYOgi_JPEG/64228769335911225_887665719.jpg",
-         "u": "https://naver.me/F5sl2ZWb",
-         "clicks": 2
-        },
-        {
          "i": 163,
          "n": "024홈 국민토퍼 매트리스 푹신한 접이식 손님용 바닥 침대 토퍼 5cm 멀티싱글",
          "s": "024홈",
@@ -7251,6 +7207,17 @@
          "rate": 80,
          "g": "https://shop-phinf.pstatic.net/20260605_119/1780625390098Pjmx5_JPEG/47414938215890170_1399378398.jpg",
          "u": "https://naver.me/GkISn4FX",
+         "clicks": 0
+        },
+        {
+         "i": 937,
+         "n": "3단 접이식 토퍼 매트리스 원룸 1인용 수면매트 멀티싱글",
+         "s": "완소간소",
+         "p": "54,900",
+         "o": "680,000",
+         "rate": 92,
+         "g": "https://shop-phinf.pstatic.net/20261105_66/1793859444451W0aT7_JPEG/22900015248761371_644909656.jpg",
+         "u": "https://naver.me/FYrHmt0K",
          "clicks": 0
         },
         {
@@ -7339,26 +7306,26 @@
          "clicks": 0
         },
         {
-         "i": 417,
-         "n": "헤트라스 프리미엄 대용량 디퓨저 500mlx2개 선물세트 실내방향제",
+         "i": 797,
+         "n": "1+1 헤트라스 차량용 방향제 디퓨저 77ml 플라워파크 선물세트 자동차 고급 차량 명품",
          "s": "헤트라스",
-         "p": "18,800",
-         "o": "43,800",
-         "rate": 57,
-         "g": "https://shop-phinf.pstatic.net/20260108_142/1767849543396zSb03_JPEG/81338801770110221_516238256.jpg",
-         "u": "https://naver.me/G8f2Bh0N",
+         "p": "9,900",
+         "o": "21,000",
+         "rate": 53,
+         "g": "https://shop-phinf.pstatic.net/20251022_97/1761126654332d2Mfb_PNG/14721566477662320_862374576.png",
+         "u": "https://naver.me/GUT4HwEU",
          "clicks": 0
         },
         {
-         "i": 568,
-         "n": "코코도르 그란데 디퓨저 집들이선물 실내방향제 인테리어 양재동꽃시장, 500ml, 2개",
-         "s": "코코도르",
-         "p": "18,800",
-         "o": "27,800",
-         "rate": 32,
-         "g": "https://shop-phinf.pstatic.net/20260914_250/1789363336915Jf4re_JPEG/38942492806296910_1018596519.jpg",
-         "u": "https://naver.me/FsoBdFR4",
-         "clicks": 2
+         "i": 108,
+         "n": "1+1 더클래스 차량용 방향제 피치바흐 20g 자동차 디퓨저 걸이형 퍼퓸 사쉐 새차선물",
+         "s": "THECLASS 더 클래스",
+         "p": "10,900",
+         "o": "21,800",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20260813_127/1786607874243a5RgU_JPEG/114814013035371313_1026029394.jpg",
+         "u": "https://naver.me/xnO7ppVZ",
+         "clicks": 0
         },
         {
          "i": 1035,
@@ -7394,17 +7361,6 @@
          "clicks": 0
         },
         {
-         "i": 799,
-         "n": "캘리포니아센트 캔 차량용방향제 코로나도 체리x6개",
-         "s": "캘리포니아센트 본사직영몰",
-         "p": "21,900",
-         "o": "39,000",
-         "rate": 44,
-         "g": "https://shop-phinf.pstatic.net/20240314_235/1710380505830rHPY8_JPEG/111516339638411679_1345919982.jpg",
-         "u": "https://naver.me/xPY6s8ja",
-         "clicks": 0
-        },
-        {
          "i": 344,
          "n": "살림백서 에어 프레쉬 실내 고체탈취제 350g 런드리허그코튼 방향제 집안 화장실 냄새 제거",
          "s": "살림백서",
@@ -7413,6 +7369,17 @@
          "rate": 49,
          "g": "https://shop-phinf.pstatic.net/20261015_287/1792051937577KQGoY_JPEG/197474562064276_124736197.jpg",
          "u": "https://naver.me/xHEGLS3D",
+         "clicks": 0
+        },
+        {
+         "i": 799,
+         "n": "캘리포니아센트 캔 차량용방향제 코로나도 체리x6개",
+         "s": "캘리포니아센트 본사직영몰",
+         "p": "21,900",
+         "o": "39,000",
+         "rate": 44,
+         "g": "https://shop-phinf.pstatic.net/20240314_235/1710380505830rHPY8_JPEG/111516339638411679_1345919982.jpg",
+         "u": "https://naver.me/xPY6s8ja",
          "clicks": 0
         }
        ]
@@ -7424,28 +7391,6 @@
        "count": 10,
        "widened": false,
        "items": [
-        {
-         "i": 108,
-         "n": "1+1 더클래스 차량용 방향제 피치바흐 20g 자동차 디퓨저 걸이형 퍼퓸 사쉐 새차선물",
-         "s": "THECLASS 더 클래스",
-         "p": "10,900",
-         "o": "21,800",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20260813_127/1786607874243a5RgU_JPEG/114814013035371313_1026029394.jpg",
-         "u": "https://naver.me/xnO7ppVZ",
-         "clicks": 0
-        },
-        {
-         "i": 797,
-         "n": "1+1 헤트라스 차량용 방향제 디퓨저 77ml 플라워파크 선물세트 자동차 고급 차량 명품",
-         "s": "헤트라스",
-         "p": "9,900",
-         "o": "21,000",
-         "rate": 53,
-         "g": "https://shop-phinf.pstatic.net/20251022_97/1761126654332d2Mfb_PNG/14721566477662320_862374576.png",
-         "u": "https://naver.me/GUT4HwEU",
-         "clicks": 0
-        },
         {
          "i": 796,
          "n": "1+1 살림백서 차량용 방향제 디퓨저 80ml 포레스트가든 고급 자동차 차량 명품",
@@ -7502,6 +7447,50 @@
          "clicks": 0
         },
         {
+         "i": 567,
+         "n": "1+1 헤트라스 오브제 디퓨저 200mlx2개 선물세트 갤러리 실내 방향제 인테리어 화장실 대용량 블랙체리",
+         "s": "헤트라스",
+         "p": "13,800",
+         "o": "25,000",
+         "rate": 45,
+         "g": "https://shop-phinf.pstatic.net/20241206_50/1733474425691X5smX_PNG/57951645646410034_462888095.png",
+         "u": "https://naver.me/F4W79iL8",
+         "clicks": 0
+        },
+        {
+         "i": 916,
+         "n": "캔들워머세트 라지자 커피 (캔들500g+조명1개) 탈취 냄새제거 향초",
+         "s": "아로니카",
+         "p": "29,900",
+         "o": "49,000",
+         "rate": 39,
+         "g": "https://shop-phinf.pstatic.net/20251226_153/1766711918706URczL_JPEG/5558177812724463_1252305840.jpg",
+         "u": "https://naver.me/GRD6x8dA",
+         "clicks": 0
+        },
+        {
+         "i": 406,
+         "n": "놀란고양이 신개념 카사바모래 더 놀란 프라임 샌드 고양이모래 강력 탈취 4.5kg, 3개",
+         "s": "놀란고양이",
+         "p": "66,150",
+         "o": "73,500",
+         "rate": 10,
+         "g": "https://shop-phinf.pstatic.net/20260413_82/1776038355670wMwsO_JPEG/110171289811859898_893591964.jpg",
+         "u": "https://naver.me/F3EqdYFT",
+         "clicks": 0
+        },
+        {
+         "i": 568,
+         "n": "코코도르 그란데 디퓨저 집들이선물 실내방향제 인테리어 양재동꽃시장, 500ml, 2개",
+         "s": "코코도르",
+         "p": "18,800",
+         "o": "27,800",
+         "rate": 32,
+         "g": "https://shop-phinf.pstatic.net/20260914_250/1789363336915Jf4re_JPEG/38942492806296910_1018596519.jpg",
+         "u": "https://naver.me/FsoBdFR4",
+         "clicks": 2
+        },
+        {
          "i": 569,
          "n": "오브보 프리미엄 디퓨저 실내방향제 화장실 사무실 고급 호텔 집 욕실 옷장 시그니처 1개",
          "s": "오브보",
@@ -7510,28 +7499,6 @@
          "rate": 48,
          "g": "https://shop-phinf.pstatic.net/20240112_2/1705039027190bIC3g_JPEG/30239119892823657_556277401.jpeg",
          "u": "https://naver.me/xEXEOgAD",
-         "clicks": 0
-        },
-        {
-         "i": 33,
-         "n": "다룸 스마트 자동 센서 미니 쓰레기통 10L 냄새차단 인테리어 휴지통",
-         "s": "다룸 스토어",
-         "p": "34,500",
-         "o": "129,000",
-         "rate": 73,
-         "g": "https://shop-phinf.pstatic.net/20250530_266/1748571227598dvkfl_JPEG/11549755250344056_580408847.jpg",
-         "u": "https://naver.me/GuCJ0Fo8",
-         "clicks": 0
-        },
-        {
-         "i": 60,
-         "n": "헤트라스 프리미엄 대용량 디퓨저 500mlx3개 선물세트 실내방향제",
-         "s": "헤트라스",
-         "p": "25,800",
-         "o": "52,500",
-         "rate": 51,
-         "g": "https://shop-phinf.pstatic.net/20260108_293/1767851278752jlc72_JPEG/47437196183963075_158421702.jpg",
-         "u": "https://naver.me/FBMXdAbU",
          "clicks": 0
         }
        ]
@@ -7715,28 +7682,6 @@
          "clicks": 0
         },
         {
-         "i": 428,
-         "n": "아이닉 무선청소기 맥스제로 i90 2.0 자동 먼지비움 오토클린",
-         "s": "아이닉샵",
-         "p": "399,000",
-         "o": "649,000",
-         "rate": 39,
-         "g": "https://shop-phinf.pstatic.net/20261208_108/17966884514497OQt0_JPEG/48260415558125421_2101096017.jpg",
-         "u": "https://naver.me/GRD6kolu",
-         "clicks": 0
-        },
-        {
-         "i": 124,
-         "n": "[의사개발] 에어르 슬릭 무선 청소기 + 자동먼지비움",
-         "s": "에어르",
-         "p": "246,000",
-         "o": "399,000",
-         "rate": 38,
-         "g": "https://shop-phinf.pstatic.net/20260609_25/17809872519475sOwi_PNG/60381199046775747_1388813053.png",
-         "u": "https://naver.me/F3EqMCDh",
-         "clicks": 0
-        },
-        {
          "i": 798,
          "n": "[1+1이벤트]불스원 그라스 디퓨저 블루 차량용 방향제 100ml 블랙베리",
          "s": "Bullsone공식몰",
@@ -7759,6 +7704,28 @@
          "clicks": 0
         },
         {
+         "i": 428,
+         "n": "아이닉 무선청소기 맥스제로 i90 2.0 자동 먼지비움 오토클린",
+         "s": "아이닉샵",
+         "p": "399,000",
+         "o": "649,000",
+         "rate": 39,
+         "g": "https://shop-phinf.pstatic.net/20261208_108/17966884514497OQt0_JPEG/48260415558125421_2101096017.jpg",
+         "u": "https://naver.me/GRD6kolu",
+         "clicks": 0
+        },
+        {
+         "i": 124,
+         "n": "[의사개발] 에어르 슬릭 무선 청소기 + 자동먼지비움",
+         "s": "에어르",
+         "p": "246,000",
+         "o": "399,000",
+         "rate": 38,
+         "g": "https://shop-phinf.pstatic.net/20260609_25/17809872519475sOwi_PNG/60381199046775747_1388813053.png",
+         "u": "https://naver.me/F3EqMCDh",
+         "clicks": 0
+        },
+        {
          "i": 797,
          "n": "1+1 헤트라스 차량용 방향제 디퓨저 77ml 플라워파크 선물세트 자동차 고급 차량 명품",
          "s": "헤트라스",
@@ -7770,14 +7737,14 @@
          "clicks": 0
         },
         {
-         "i": 427,
-         "n": "쿠쿠 파워클론 Slim 무선청소기 CVC-G820NWM 노블화이트",
-         "s": "쿠쿠전자",
-         "p": "199,000",
-         "o": "379,000",
-         "rate": 47,
-         "g": "https://shop-phinf.pstatic.net/20260122_148/1769069995405FsNYU_JPEG/103202801150695919_566135613.jpg",
-         "u": "https://naver.me/GEd0zXcm",
+         "i": 410,
+         "n": "먼지없는모래 오리지날 벤토나이트 고양이모래 14kg",
+         "s": "가또블랑코",
+         "p": "25,800",
+         "o": "41,000",
+         "rate": 37,
+         "g": "https://shop-phinf.pstatic.net/20260810_197/1786323692535nlH6D_JPEG/9588578595119139_72715349.jpg",
+         "u": "https://naver.me/xzHq0lJZ",
          "clicks": 0
         }
        ]
@@ -7823,28 +7790,6 @@
          "clicks": 0
         },
         {
-         "i": 989,
-         "n": "[리뷰좋은순No1] 비티일렉스 배김방지 온수매트 숙면 특허 자연순환식 침대형 바닥형 싱글",
-         "s": "비티일렉스",
-         "p": "144,000",
-         "o": "269,000",
-         "rate": 46,
-         "g": "https://shop-phinf.pstatic.net/20250924_260/1758695183872IMpq7_JPEG/44539522822116328_613238430.jpg",
-         "u": "https://naver.me/FFqUyla1",
-         "clicks": 0
-        },
-        {
-         "i": 884,
-         "n": "이노이 케틀벨 강철 PVC 근력운동 미끄럼방지 홈트 캐틀벨 파워스윙 4kg, 1개",
-         "s": "INNOI",
-         "p": "15,900",
-         "o": "25,800",
-         "rate": 38,
-         "g": "https://shop-phinf.pstatic.net/20260122_21/1769048245531rbkM9_JPEG/5086012356024454_1007416892.jpg",
-         "u": "https://naver.me/5o0Mt0QW",
-         "clicks": 0
-        },
-        {
          "i": 627,
          "n": "델라고 프라이팬 베로 세라믹 코팅 인덕션 후라이팬 24cm",
          "s": "델라고",
@@ -7853,17 +7798,6 @@
          "rate": 34,
          "g": "https://shop-phinf.pstatic.net/20250830_38/1756553449258eQXcL_PNG/70881554122506831_581833876.png",
          "u": "https://naver.me/5SKl2FTx",
-         "clicks": 0
-        },
-        {
-         "i": 541,
-         "n": "[브랜든] 세이프 백팩 도난방지 가방",
-         "s": "Branden",
-         "p": "89,000",
-         "o": "127,000",
-         "rate": 30,
-         "g": "https://shop-phinf.pstatic.net/20251129_16/1764426422826HuSMC_JPEG/82430089624401779_1991942126.jpg",
-         "u": "https://naver.me/xWI4kqfC",
          "clicks": 0
         },
         {
@@ -7897,6 +7831,39 @@
          "rate": 36,
          "g": "https://shop-phinf.pstatic.net/20250324_85/1742801816778MenT2_JPEG/52276944801239892_1939633027.jpg",
          "u": "https://naver.me/IDkvDOuA",
+         "clicks": 0
+        },
+        {
+         "i": 301,
+         "n": "[100% 환불보장] 마르시끄 링클 리페어 미간 주름 패치 60매 -수면 인상 방지 테이프",
+         "s": "마르시끄",
+         "p": "19,900",
+         "o": "30,000",
+         "rate": 34,
+         "g": "https://shop-phinf.pstatic.net/20260511_79/1778493768277sj6IB_JPEG/110072565220364340_1942805891.jpg",
+         "u": "https://naver.me/xXnj8CBo",
+         "clicks": 0
+        },
+        {
+         "i": 532,
+         "n": "신윤복 변색 술잔 유리잔 2p 세트 맥주잔 하이볼 변온 소맥 집들이선물 인생술잔",
+         "s": "인생술잔",
+         "p": "29,900",
+         "o": "30,000",
+         "rate": 0,
+         "g": "https://shop-phinf.pstatic.net/20260225_59/1771999835639rsEmd_JPEG/40659270510719358_1653170.jpg",
+         "u": "https://naver.me/xbKeyUzW",
+         "clicks": 0
+        },
+        {
+         "i": 386,
+         "n": "에가든 와이어 스마트폰 체인 해외 여행용 도난 분실 방지 줄 핸드폰 고리 태그홀더 스트랩",
+         "s": "에가든",
+         "p": "12,000",
+         "o": "15,000",
+         "rate": 20,
+         "g": "https://shop-phinf.pstatic.net/20260417_148/1776409146280XnUJH_JPEG/32391863374897026_1170794227.jpg",
+         "u": "https://naver.me/xeFM8vs3",
          "clicks": 0
         }
        ]
@@ -8016,14 +7983,14 @@
          "clicks": 0
         },
         {
-         "i": 1023,
-         "n": "일체형 보조배터리 고속충전 30000mAh 대용량 PD 22.5W QC3.0 잔량표시+ 4개 케이블 멀티단자, 블랙, N6",
-         "s": "우폰",
-         "p": "23,900",
-         "o": "159,000",
-         "rate": 85,
-         "g": "https://thumbnail1.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/3d43/996c21bfe6c21034d7f0a3858f9ac851eda328c691856c0fdc4ad33dd609.jpg",
-         "u": "https://link.coupang.com/a/jkbvWAhFfM",
+         "i": 1025,
+         "n": "홈플래닛 25W PPS PD 3.0 초고속 충전기 + CtoC 케이블 1.2m, 블랙, 1개",
+         "s": "홈플래닛",
+         "p": "5,890",
+         "o": "20,000",
+         "rate": 71,
+         "g": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/58539290267260-b96c9ab3-df68-4ea0-b471-9aa12014135d.jpg",
+         "u": "https://link.coupang.com/a/jkbxym0rU4",
          "clicks": 0
         }
        ]
@@ -8035,28 +8002,6 @@
        "count": 10,
        "widened": false,
        "items": [
-        {
-         "i": 43,
-         "n": "[전차종] 럭스블레이드 PRO 실리콘 발수코팅 고성능 와이퍼 국산차 수입차 호환 01/350mm",
-         "s": "럭스mall",
-         "p": "26,280",
-         "o": "38,800",
-         "rate": 32,
-         "g": "https://shop-phinf.pstatic.net/20250529_237/1748502674923lHujN_JPEG/42329045722885005_684299819.jpg",
-         "u": "https://naver.me/GuC1WH6D",
-         "clicks": 0
-        },
-        {
-         "i": 333,
-         "n": "웁시 와이퍼 자동차 발수코팅 실리콘 날교체형",
-         "s": "블레이드신",
-         "p": "19,900",
-         "o": "24,900",
-         "rate": 20,
-         "g": "https://shop-phinf.pstatic.net/20251205_274/1764899912699iEHeY_PNG/37434356978911677_250437491.png",
-         "u": "https://naver.me/xzHq0kFC",
-         "clicks": 0
-        },
         {
          "i": 73,
          "n": "벤딕트 차량용 청소기 무선 에어건 자동차 휴대용 진공 미니 실내 핸디 더스트픽",
@@ -8091,6 +8036,28 @@
          "clicks": 0
         },
         {
+         "i": 43,
+         "n": "[전차종] 럭스블레이드 PRO 실리콘 발수코팅 고성능 와이퍼 국산차 수입차 호환 01/350mm",
+         "s": "럭스mall",
+         "p": "26,280",
+         "o": "38,800",
+         "rate": 32,
+         "g": "https://shop-phinf.pstatic.net/20250529_237/1748502674923lHujN_JPEG/42329045722885005_684299819.jpg",
+         "u": "https://naver.me/GuC1WH6D",
+         "clicks": 0
+        },
+        {
+         "i": 333,
+         "n": "웁시 와이퍼 자동차 발수코팅 실리콘 날교체형",
+         "s": "블레이드신",
+         "p": "19,900",
+         "o": "24,900",
+         "rate": 20,
+         "g": "https://shop-phinf.pstatic.net/20251205_274/1764899912699iEHeY_PNG/37434356978911677_250437491.png",
+         "u": "https://naver.me/xzHq0kFC",
+         "clicks": 0
+        },
+        {
          "i": 627,
          "n": "델라고 프라이팬 베로 세라믹 코팅 인덕션 후라이팬 24cm",
          "s": "델라고",
@@ -8099,17 +8066,6 @@
          "rate": 34,
          "g": "https://shop-phinf.pstatic.net/20250830_38/1756553449258eQXcL_PNG/70881554122506831_581833876.png",
          "u": "https://naver.me/5SKl2FTx",
-         "clicks": 0
-        },
-        {
-         "i": 451,
-         "n": "메드커버 샴푸캡 바디워시글러브 샤워티슈 제왕절개 샴푸 물없이샤워 환자용 출산 입원 준비물",
-         "s": "MEDCOVER",
-         "p": "5,300",
-         "o": "7,900",
-         "rate": 33,
-         "g": "https://shop-phinf.pstatic.net/20250707_26/1751858102581Bv83S_PNG/6431161674737706_1402737565.png",
-         "u": "https://naver.me/FZoPhnjO",
          "clicks": 0
         },
         {
@@ -8124,17 +8080,6 @@
          "clicks": 1
         },
         {
-         "i": 187,
-         "n": "모두봄 올데이 헤어틴트 새치커버스틱 헤어마스카라 흰머리커버",
-         "s": "모두봄 MODUBOM",
-         "p": "16,900",
-         "o": "21,000",
-         "rate": 20,
-         "g": "https://shop-phinf.pstatic.net/20250422_124/1745307201606Hn6En_PNG/94694999360882890_1884039078.png",
-         "u": "https://naver.me/Grgi4KBT",
-         "clicks": 0
-        },
-        {
          "i": 337,
          "n": "불렛 T001 더블랙 유성 타이어 광택제 코팅제 드레싱제 300ml",
          "s": "THECLASS 더 클래스",
@@ -8143,6 +8088,28 @@
          "rate": 20,
          "g": "https://shop-phinf.pstatic.net/20261126_56/1795693401403vsrMA_JPEG/7586613451330072_1173355381.jpg",
          "u": "https://naver.me/F6QZNFOg",
+         "clicks": 0
+        },
+        {
+         "i": 443,
+         "n": "[BEST] 비레디 트루톤 커버로션 24H 롱웨어 40ml",
+         "s": "비레디 스토어",
+         "p": "28,800",
+         "o": "32,000",
+         "rate": 10,
+         "g": "https://shop-phinf.pstatic.net/20261125_8/1795581979368ASGLC_JPEG/9818574484935556_1072536009.jpg",
+         "u": "https://naver.me/5jXtMkSs",
+         "clicks": 0
+        },
+        {
+         "i": 98,
+         "n": "[불스원]NEW 레인OK 이지그립 SET 유막 제거제120ml+발수 코팅제120ml",
+         "s": "Bullsone공식몰",
+         "p": "22,900",
+         "o": "35,800",
+         "rate": 36,
+         "g": "https://shop-phinf.pstatic.net/20250324_85/1742801816778MenT2_JPEG/52276944801239892_1939633027.jpg",
+         "u": "https://naver.me/IDkvDOuA",
          "clicks": 0
         }
        ]
@@ -8176,17 +8143,6 @@
        "widened": false,
        "items": [
         {
-         "i": 230,
-         "n": "사계절용 프리미엄 단열뽁뽁이 베란다 창문 단열 시트 에어캡 7중 은나노 100x5M",
-         "s": "썬나노",
-         "p": "22,000",
-         "o": "24,000",
-         "rate": 8,
-         "g": "https://shop-phinf.pstatic.net/20250617_212/17501418927581hx1v_JPEG/84274833854583331_948406478.jpg",
-         "u": "https://naver.me/5OlrfAgs",
-         "clicks": 0
-        },
-        {
          "i": 338,
          "n": "온데 끼우는 문풍지 창문 틈새막이 벌레 소음 창틀 바람 막이 샷시 틈막이",
          "s": "에코와이드",
@@ -8195,6 +8151,17 @@
          "rate": 43,
          "g": "https://shop-phinf.pstatic.net/20250902_238/1756816767240xtyjf_PNG/90949535349747212_1790872840.png",
          "u": "https://naver.me/F1aiNjv4",
+         "clicks": 0
+        },
+        {
+         "i": 230,
+         "n": "사계절용 프리미엄 단열뽁뽁이 베란다 창문 단열 시트 에어캡 7중 은나노 100x5M",
+         "s": "썬나노",
+         "p": "22,000",
+         "o": "24,000",
+         "rate": 8,
+         "g": "https://shop-phinf.pstatic.net/20250617_212/17501418927581hx1v_JPEG/84274833854583331_948406478.jpg",
+         "u": "https://naver.me/5OlrfAgs",
          "clicks": 0
         },
         {
@@ -8240,17 +8207,6 @@
          "clicks": 0
         },
         {
-         "i": 9,
-         "n": "듀플렉스 가정용 캠핑용 사무실 발난로 PTC 미니 온풍기 전기히터 DP-AK15FH",
-         "s": "듀플렉스몰",
-         "p": "29,800",
-         "o": "52,900",
-         "rate": 44,
-         "g": "https://shop-phinf.pstatic.net/20241121_173/1732168901295BQC3A_JPEG/14601599440113014_1154399405.jpg",
-         "u": "https://naver.me/GKIANezx",
-         "clicks": 0
-        },
-        {
          "i": 818,
          "n": "벤딕트 온풍기 욕실 화장실 가정용 전기 미니 캠핑 난방 히터 PTC 난로 IoT 헤온",
          "s": "벤딕트 공식몰",
@@ -8284,37 +8240,37 @@
          "clicks": 2
         },
         {
-         "i": 241,
-         "n": "한일 미니온풍기 가정용 욕실 난방기 캠핑 사무실 ptc히터 101",
-         "s": "한일공식몰",
-         "p": "54,900",
-         "o": "109,000",
+         "i": 13,
+         "n": "한일 온풍기 가정용 미니 PTC 사무실 업소용 거실 캠핑 스마트 저소음 히터 26년 신제품",
+         "s": "한일공식스토어",
+         "p": "63,900",
+         "o": "89,000",
+         "rate": 28,
+         "g": "https://shop-phinf.pstatic.net/20261106_271/1793961684046Emc8S_JPEG/25933305734856240_407119481.jpg",
+         "u": "https://naver.me/xUZMhXxc",
+         "clicks": 0
+        },
+        {
+         "i": 9,
+         "n": "듀플렉스 가정용 캠핑용 사무실 발난로 PTC 미니 온풍기 전기히터 DP-AK15FH",
+         "s": "듀플렉스몰",
+         "p": "29,800",
+         "o": "52,900",
+         "rate": 44,
+         "g": "https://shop-phinf.pstatic.net/20241121_173/1732168901295BQC3A_JPEG/14601599440113014_1154399405.jpg",
+         "u": "https://naver.me/GKIANezx",
+         "clicks": 0
+        },
+        {
+         "i": 819,
+         "n": "홈리아 가정용 온풍기 전기 사무실 PTC 소형 거실 미니 캠핑 원룸 저전력",
+         "s": "홈리아",
+         "p": "49,800",
+         "o": "99,800",
          "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20260625_136/1782384255753oqkMu_JPEG/25754034692908544_308226989.jpeg",
-         "u": "https://naver.me/FkaoOQvL",
-         "clicks": 0
-        },
-        {
-         "i": 126,
-         "n": "[27년형 초절전 AI]거실용 PTC온풍기 실내 가정용난방기 사무실온풍기이동식 아기방아기",
-         "s": "추천난방기 국산1등급유통점",
-         "p": "79,900",
-         "o": "149,900",
-         "rate": 47,
-         "g": "https://shop-phinf.pstatic.net/20261020_138/17924242803469iw69_PNG/9625242195900038_1250429796.png",
-         "u": "https://naver.me/5B0lsIpf",
-         "clicks": 0
-        },
-        {
-         "i": 128,
-         "n": "에디르 오방난로 가정용 전기히터 카본 사무실 전기난로 난방기",
-         "s": "에디르",
-         "p": "158,000",
-         "o": "239,000",
-         "rate": 34,
-         "g": "https://shop-phinf.pstatic.net/20261105_198/1793862164430MQ2qI_JPEG/24450091571042854_644707818.jpg",
-         "u": "https://naver.me/5VxyFYie",
-         "clicks": 0
+         "g": "https://shop-phinf.pstatic.net/20251030_9/1761809972921LIhHl_JPEG/24786717042300578_245473853.jpg",
+         "u": "https://naver.me/x6JH6AFW",
+         "clicks": 1
         },
         {
          "i": 131,
@@ -8325,6 +8281,17 @@
          "rate": 32,
          "g": "https://shop-phinf.pstatic.net/20261104_18/1793720013164H0z0w_JPEG/16250623033924494_1365308286.jpg",
          "u": "https://naver.me/5nhUGkvA",
+         "clicks": 0
+        },
+        {
+         "i": 816,
+         "n": "[27년형] 넥스코 온풍기 미니 PTC 가정용 욕실 휴대용 캠핑 사무실 소형 전기 온풍기",
+         "s": "넥스코 공식 스토어",
+         "p": "45,800",
+         "o": "70,000",
+         "rate": 35,
+         "g": "https://shop-phinf.pstatic.net/20260928_209/1790593368364qj1WP_JPEG/13146649489749683_1941102785.jpg",
+         "u": "https://naver.me/IDkvOo7U",
          "clicks": 0
         }
        ]
@@ -8497,28 +8464,6 @@
          "clicks": 2
         },
         {
-         "i": 241,
-         "n": "한일 미니온풍기 가정용 욕실 난방기 캠핑 사무실 ptc히터 101",
-         "s": "한일공식몰",
-         "p": "54,900",
-         "o": "109,000",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20260625_136/1782384255753oqkMu_JPEG/25754034692908544_308226989.jpeg",
-         "u": "https://naver.me/FkaoOQvL",
-         "clicks": 0
-        },
-        {
-         "i": 757,
-         "n": "2켤레 메리노 울 양털 기모양말 남녀 겨울 방한 발열양말 무압박 N배송",
-         "s": "삭피엔스",
-         "p": "6,500",
-         "o": "10,900",
-         "rate": 40,
-         "g": "https://shop-phinf.pstatic.net/20251020_63/17609202338616Uitb_JPEG/12492197976990374_1445617287.jpg",
-         "u": "https://naver.me/G0pN7lVJ",
-         "clicks": 0
-        },
-        {
          "i": 1078,
          "n": "먼작귀 치이카와 하치와레 우사치 털신발 슬리퍼 털 실내화 거실화 남녀공용 캐릭터 사무실 학생 귀여운 거실실내화 방한 학생실내화 겨울 입체 털슬리퍼",
          "s": "swygsqql",
@@ -8527,6 +8472,17 @@
          "rate": 39,
          "g": "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/6f47/721a39b3785b9b2a6166ded7e3b92b633d139982a160d9885d6a0dc71b11.jpg",
          "u": "https://link.coupang.com/a/jkgRz9tQsK",
+         "clicks": 0
+        },
+        {
+         "i": 818,
+         "n": "벤딕트 온풍기 욕실 화장실 가정용 전기 미니 캠핑 난방 히터 PTC 난로 IoT 헤온",
+         "s": "벤딕트 공식몰",
+         "p": "69,900",
+         "o": "110,000",
+         "rate": 36,
+         "g": "https://shop-phinf.pstatic.net/20251105_88/1762312525815xv65h_JPEG/36874459922287280_1499457047.jpg",
+         "u": "https://naver.me/Gah5q25N",
          "clicks": 0
         },
         {
@@ -8563,14 +8519,25 @@
          "clicks": 0
         },
         {
-         "i": 1049,
-         "n": "양과말 털빠짐없는 무압박 수면양말 4P",
-         "s": "세라밴드",
-         "p": "6,900",
-         "o": "31,900",
-         "rate": 78,
-         "g": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/8137/6654ce614c862fb08365cbb98121bfc994bfe8e1b857b5f6557bf35d84b4.jpg",
-         "u": "https://link.coupang.com/a/jkbQDSu7NI",
+         "i": 1002,
+         "n": "한경희 실리콘 양면 발열 USB 온열 방석 HP-400R, 400x400x20mm, 그레이",
+         "s": "한경희생활과학",
+         "p": "29,900",
+         "o": "69,900",
+         "rate": 57,
+         "g": "https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/stage/manual/bab88d6e915246ffb9ace011dfce2ac0ef9fa693014308ec4ba5fd960bc5_1796359088881.jpg",
+         "u": "https://link.coupang.com/a/jkba048FGK",
+         "clicks": 0
+        },
+        {
+         "i": 757,
+         "n": "2켤레 메리노 울 양털 기모양말 남녀 겨울 방한 발열양말 무압박 N배송",
+         "s": "삭피엔스",
+         "p": "6,500",
+         "o": "10,900",
+         "rate": 40,
+         "g": "https://shop-phinf.pstatic.net/20251020_63/17609202338616Uitb_JPEG/12492197976990374_1445617287.jpg",
+         "u": "https://naver.me/G0pN7lVJ",
          "clicks": 0
         }
        ]
@@ -8660,17 +8627,6 @@
          "clicks": 0
         },
         {
-         "i": 346,
-         "n": "핸즈핏 니트릴장갑 100매 요리용 식품용",
-         "s": "핸즈핏",
-         "p": "6,500",
-         "o": "15,900",
-         "rate": 59,
-         "g": "https://shop-phinf.pstatic.net/20220730_139/1659144767533Oznsg_JPEG/60280601354182158_811523087.jpg",
-         "u": "https://naver.me/F7FB6wOb",
-         "clicks": 0
-        },
-        {
          "i": 750,
          "n": "비스트모드 데일리 기모 맨투맨 헬스 오버핏 짐웨어 긴팔 티셔츠 블랙 BSMD",
          "s": "비스트모드",
@@ -8691,6 +8647,17 @@
          "g": "https://shop-phinf.pstatic.net/20261013_240/1791894642536kjbn6_JPEG/11888200536789243_1785072430.jpg",
          "u": "https://naver.me/GuCF4di3",
          "clicks": 0
+        },
+        {
+         "i": 851,
+         "n": "겨울 보온 발열내의 기모 남자 여성 성인내복 라운드 상의 하의 세트 B018",
+         "s": "벤디스",
+         "p": "8,900",
+         "o": "16,900",
+         "rate": 47,
+         "g": "https://shop-phinf.pstatic.net/20260915_11/1789454208315hNSQP_JPEG/123587049510589534_1001034052.jpg",
+         "u": "https://naver.me/GdTp9yXI",
+         "clicks": 0
         }
        ]
       },
@@ -8701,39 +8668,6 @@
        "count": 10,
        "widened": false,
        "items": [
-        {
-         "i": 1001,
-         "n": "한일온열기 극세사 벨보아 인조퍼 1인용 전기방석 MTS-100, 아이보리, 45 x 45 cm",
-         "s": "한일온열기",
-         "p": "25,110",
-         "o": "59,900",
-         "rate": 58,
-         "g": "https://thumbnail1.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2024/11/12/9/5/ab0fc0c3-7800-488d-acaf-cdf5f22dedb2.jpg",
-         "u": "https://link.coupang.com/a/jkbVv1DzkO",
-         "clicks": 0
-        },
-        {
-         "i": 1002,
-         "n": "한경희 실리콘 양면 발열 USB 온열 방석 HP-400R, 400x400x20mm, 그레이",
-         "s": "한경희생활과학",
-         "p": "29,900",
-         "o": "69,900",
-         "rate": 57,
-         "g": "https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/stage/manual/bab88d6e915246ffb9ace011dfce2ac0ef9fa693014308ec4ba5fd960bc5_1796359088881.jpg",
-         "u": "https://link.coupang.com/a/jkba048FGK",
-         "clicks": 0
-        },
-        {
-         "i": 20,
-         "n": "[N배송] 아이리버 전기방석 휴대용 원적외선 엉뜨 USB 온열 1인용",
-         "s": "드림프라이스",
-         "p": "37,900",
-         "o": "74,000",
-         "rate": 49,
-         "g": "https://shop-phinf.pstatic.net/20261028_127/1793175172400BfGwH_PNG/56153700027537509_119772454.png",
-         "u": "https://naver.me/5ulJjprT",
-         "clicks": 0
-        },
         {
          "i": 89,
          "n": "한일의료기 프리볼트 온열찜질기 전기 찜질팩 허리 복부 배 무릎 어깨 원적외선 라이트 그레이",
@@ -8754,6 +8688,28 @@
          "rate": 35,
          "g": "https://shop-phinf.pstatic.net/20211216_215/1639641295252zXR72_JPEG/40777123071032131_588461801.jpg",
          "u": "https://naver.me/GtYAP8h9",
+         "clicks": 0
+        },
+        {
+         "i": 1001,
+         "n": "한일온열기 극세사 벨보아 인조퍼 1인용 전기방석 MTS-100, 아이보리, 45 x 45 cm",
+         "s": "한일온열기",
+         "p": "25,110",
+         "o": "59,900",
+         "rate": 58,
+         "g": "https://thumbnail1.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2024/11/12/9/5/ab0fc0c3-7800-488d-acaf-cdf5f22dedb2.jpg",
+         "u": "https://link.coupang.com/a/jkbVv1DzkO",
+         "clicks": 0
+        },
+        {
+         "i": 20,
+         "n": "[N배송] 아이리버 전기방석 휴대용 원적외선 엉뜨 USB 온열 1인용",
+         "s": "드림프라이스",
+         "p": "37,900",
+         "o": "74,000",
+         "rate": 49,
+         "g": "https://shop-phinf.pstatic.net/20261028_127/1793175172400BfGwH_PNG/56153700027537509_119772454.png",
+         "u": "https://naver.me/5ulJjprT",
          "clicks": 0
         },
         {
@@ -8809,6 +8765,17 @@
          "rate": 45,
          "g": "https://shop-phinf.pstatic.net/20261103_73/1793681304774g4SAc_PNG/127814147848303506_1302596995.png",
          "u": "https://naver.me/xiLRjTbF",
+         "clicks": 0
+        },
+        {
+         "i": 1138,
+         "n": "먼작귀 대형 봉제 인형 쿠션 침실 거실 홈데코 인테리어 소품, 하치와레",
+         "s": "하치와레",
+         "p": "14,810",
+         "o": "26,800",
+         "rate": 45,
+         "g": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/607e/a97a0ded87bf052cc7beef942591aa26903387b4f75bb7e02280115950fb.jpg",
+         "u": "https://link.coupang.com/a/jksQWbFEyG",
          "clicks": 0
         }
        ]
@@ -8928,14 +8895,14 @@
          "clicks": 0
         },
         {
-         "i": 346,
-         "n": "핸즈핏 니트릴장갑 100매 요리용 식품용",
-         "s": "핸즈핏",
-         "p": "6,500",
-         "o": "15,900",
-         "rate": 59,
-         "g": "https://shop-phinf.pstatic.net/20220730_139/1659144767533Oznsg_JPEG/60280601354182158_811523087.jpg",
-         "u": "https://naver.me/F7FB6wOb",
+         "i": 183,
+         "n": "네파 겨울 목토시 방한 넥워머 골프 러닝 자전거 목도리 야구 멀티스카프 넥게이터",
+         "s": "힐링스토리샵",
+         "p": "14,900",
+         "o": "30,000",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20241111_260/1731308325684dNEl2_JPEG/11390297410402845_1069816326.jpg",
+         "u": "https://naver.me/xJcK6KDS",
          "clicks": 0
         }
        ]
@@ -8948,28 +8915,6 @@
        "widened": false,
        "items": [
         {
-         "i": 183,
-         "n": "네파 겨울 목토시 방한 넥워머 골프 러닝 자전거 목도리 야구 멀티스카프 넥게이터",
-         "s": "힐링스토리샵",
-         "p": "14,900",
-         "o": "30,000",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20241111_260/1731308325684dNEl2_JPEG/11390297410402845_1069816326.jpg",
-         "u": "https://naver.me/xJcK6KDS",
-         "clicks": 0
-        },
-        {
-         "i": 772,
-         "n": "노팅힐 최상급 캐시미어울 3초스타일링 남자여자커플목도리 니트겨울방한용바람막이 숏롱간머플러",
-         "s": "러쉬룸",
-         "p": "69,900",
-         "o": "109,900",
-         "rate": 36,
-         "g": "https://shop-phinf.pstatic.net/20240124_174/1706104623238d5wSR_JPEG/107240451057627723_698437513.jpg",
-         "u": "https://naver.me/FOROVhkD",
-         "clicks": 0
-        },
-        {
          "i": 1080,
          "n": "치이카와 먼작귀 우사기 하치와레 캐릭터 후드 목도리 일체형 겨울 방한 털 모자 넥워머",
          "s": "치이카와",
@@ -8978,17 +8923,6 @@
          "rate": 0,
          "g": "https://thumbnail4.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/153f/011f8417b531d47a09ea6c13060c9999e2dc100c8ef396eda1c67bd55423.jpg",
          "u": "https://link.coupang.com/a/jkgURgy924",
-         "clicks": 0
-        },
-        {
-         "i": 771,
-         "n": "봉봉울 램스울100캐시미어감촉 남자여자커플목도리 니트숏머플러 가을겨울간절기 미니쁘띠 울봉봉",
-         "s": "러쉬룸",
-         "p": "44,900",
-         "o": "79,000",
-         "rate": 43,
-         "g": "https://shop-phinf.pstatic.net/20231223_178/1703338118381HPODX_JPEG/104473952189598844_1551288326.jpg",
-         "u": "https://naver.me/GkISnJxu",
          "clicks": 0
         },
         {
@@ -9055,6 +8989,39 @@
          "rate": 40,
          "g": "https://shop-phinf.pstatic.net/20251020_63/17609202338616Uitb_JPEG/12492197976990374_1445617287.jpg",
          "u": "https://naver.me/G0pN7lVJ",
+         "clicks": 0
+        },
+        {
+         "i": 761,
+         "n": "대두비니 남자비니 여성 겨울 울 니트 방한 털 빅사이즈 모자 8color",
+         "s": "위드올리비아",
+         "p": "17,900",
+         "o": "29,000",
+         "rate": 38,
+         "g": "https://shop-phinf.pstatic.net/20261111_143/1794363795434K0wk6_PNG/19857125512681734_369321532.png",
+         "u": "https://naver.me/FUivMzNg",
+         "clicks": 0
+        },
+        {
+         "i": 176,
+         "n": "락브로스 방한마스크 방한바라클라바 겨울자전거마스크 LF7345",
+         "s": "락브로스 공식몰",
+         "p": "6,900",
+         "o": "10,900",
+         "rate": 37,
+         "g": "https://shop-phinf.pstatic.net/20260219_208/1771463178215H1ppp_JPEG/18824743071893593_731801199.jpg",
+         "u": "https://naver.me/5ajGkGeM",
+         "clicks": 0
+        },
+        {
+         "i": 774,
+         "n": "[킹스로드] 최상급 명품 캐시미어 남자여자커플울머플러 따뜻한 겨울체크 긴롱 목도리패션코디",
+         "s": "러쉬룸",
+         "p": "79,000",
+         "o": "119,000",
+         "rate": 34,
+         "g": "https://shop-phinf.pstatic.net/20241120_151/1732086989994mkvpn_JPEG/622457133424198_1984730807.jpg",
+         "u": "https://naver.me/xYN8eTHz",
          "clicks": 0
         }
        ]
@@ -9335,17 +9302,6 @@
          "clicks": 0
         },
         {
-         "i": 672,
-         "n": "주디앤 데이즐 커플잠옷 긴팔 파자마 상하의 세트 홈웨어",
-         "s": "주디앤",
-         "p": "19,900",
-         "o": "44,900",
-         "rate": 56,
-         "g": "https://shop-phinf.pstatic.net/20261118_144/1794971882649y5KxR_JPEG/71459190769285909_1082007855.jpg",
-         "u": "https://naver.me/x0OviGZi",
-         "clicks": 0
-        },
-        {
          "i": 673,
          "n": "잠옷 바지 여성 파자마 가을 겨울 커플 잠옷 체크 홈웨어",
          "s": "토토와모모",
@@ -9365,6 +9321,17 @@
          "rate": 38,
          "g": "https://shop-phinf.pstatic.net/20260910_135/17890015192201rhSz_JPEG/20904670848532674_943921504.jpg",
          "u": "https://naver.me/xEXEOMXk",
+         "clicks": 0
+        },
+        {
+         "i": 671,
+         "n": "HUWA 커플 잠옷 긴팔 22종 세트 피치 밍크 홈웨어 실크 파자마",
+         "s": "HUWA 후와",
+         "p": "25,900",
+         "o": "31,900",
+         "rate": 19,
+         "g": "https://shop-phinf.pstatic.net/20260903_107/1788398508234flFyl_JPEG/37036100313740461_1818016418.jpg",
+         "u": "https://naver.me/GQGbqyOc",
          "clicks": 0
         },
         {
