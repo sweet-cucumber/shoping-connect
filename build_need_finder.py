@@ -157,8 +157,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
   .pick{position:relative;text-align:left;cursor:pointer;background:var(--paper-2);
-    border:1.5px solid var(--line);border-radius:16px;padding:13px 12px 12px;min-height:120px;
-    display:flex;flex-direction:column;gap:7px;font-family:inherit;color:inherit;
+    border:1.5px solid var(--line);border-radius:16px;padding:14px 13px 14px;min-height:86px;
+    display:flex;flex-direction:column;gap:6px;font-family:inherit;color:inherit;
     transition:transform .16s,border-color .16s,box-shadow .16s;overflow:hidden}
   .pick:hover{transform:translateY(-2px);border-color:#B9CDBF;box-shadow:0 10px 20px -16px rgba(30,35,32,.5)}
   .pick:active{transform:translateY(0)}
