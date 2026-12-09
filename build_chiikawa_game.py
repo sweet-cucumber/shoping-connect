@@ -492,8 +492,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   var W = 320, GH = 300, chuteRatio = 0.86;
   var mode = 'sweep';           // sweep | aim | travel | hold
   var sweepX = 0.34, dir = 1;
-  var SPEED = 0.00105;          // 집게 좌우 왕복 속도(기존 대비 2.5배)
-  var EDGE_HOLD = 90;           // 좌우 끝에서 잠깐 멈췄다가 튕겨 나가는 리듬
+  var SPEED = 0.0021;           // 집게 좌우 왕복 속도(기존 0.00105 대비 2배)
+  var EDGE_HOLD = 45;           // 좌우 끝 정지 45ms — 빠른 속도에서도 끊김 없이 휙휙 왕복
   var edgeHold = 0;
   var aimTarget = 0.5, travelTarget = 0.5;
   var prizes = [];
