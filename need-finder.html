@@ -108,7 +108,7 @@
   .arrow{position:absolute;right:11px;bottom:11px;color:#BEB6A2;font-size:13px}
   /* 처방전(Rx) — 진짜 처방전 용지 */
   .rx{margin:24px 0 0;position:relative;background:#FFFCF3;
-    background-image:repeating-linear-gradient(180deg,rgba(43,48,42,.045) 0 1px,transparent 1px 30px);
+    background-image:repeating-linear-gradient(180deg,rgba(43,48,42,.038) 0 1px,transparent 1px 32px);
     border:1px solid #E2D8BF;border-radius:3px;padding:0 0 15px;overflow:hidden;color:#22261F;
     box-shadow:0 1px 0 #fff inset,0 22px 46px -28px rgba(30,35,32,.6)}
   .rx::before{content:"";position:absolute;left:33px;top:0;bottom:0;width:1px;background:rgba(201,64,58,.26)}
@@ -118,8 +118,8 @@
     padding:17px 16px 12px 44px;border-bottom:1px solid #E2D8BF}
   .rx-clinic{display:flex;align-items:center;gap:9px;min-width:0}
   .rx-mark{flex:0 0 auto;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:27px;line-height:.9;
-    color:var(--green-dark);letter-spacing:-.05em}
-  .rx-mark i{font-style:normal;font-size:11px;vertical-align:super;margin-left:1px}
+    color:var(--green-dark);letter-spacing:-.02em;position:relative}
+  .rx-mark i{font-style:normal;font-size:12px;vertical-align:7px;margin-left:-1px;letter-spacing:0}
   .rx-clinic b{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.02em;line-height:1.25}
   .rx-clinic small{display:block;font-size:8px;letter-spacing:.13em;color:#9A9078;font-weight:800;margin-top:3px}
   .rx-stamp{flex:0 0 auto;transform:rotate(-9deg);color:var(--stamp);
@@ -145,8 +145,8 @@
   .rx-guide{margin:11px 16px 2px 44px;background:#FFFAE9;border:1px dashed #DCCC9E;
     border-left:3px solid var(--green);border-radius:2px;padding:9px 11px 10px}
   .rx-guide b{display:block;font-size:9px;letter-spacing:.15em;color:#A08535;font-weight:900;margin-bottom:2px}
-  .rx-guide p{margin:0;font-family:'Nanum Pen Script',cursive;font-size:16px;
-    line-height:1.45;color:#4A4130}
+  .rx-guide p{margin:0;font-family:'Nanum Pen Script',cursive;font-size:17.5px;
+    line-height:1.4;color:#4A4130}
   .rx-people{margin:9px 16px 0 44px;display:inline-flex;align-items:center;gap:5px;background:#F1F7F3;
     border:1px solid #D3E6DB;color:#2F6350;border-radius:999px;padding:4px 10px 4px 8px;
     font-size:11px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
@@ -162,7 +162,7 @@
   .it-no{flex:0 0 26px;text-align:center;padding-top:1px}
   .it-no b{display:block;font-size:15px;font-weight:900;letter-spacing:-.03em;color:#2B302A;
     font-variant-numeric:tabular-nums;line-height:1.1}
-  .it-no small{display:block;font-size:7px;letter-spacing:.05em;color:#A29879;font-weight:900;margin-top:2px}
+  .it-no small{display:block;font-size:7px;letter-spacing:.05em;color:#A29879;font-weight:900;margin-top:3px}
   .rx-item .thumb{flex:0 0 58px;width:58px;height:58px;border-radius:3px;overflow:hidden;background:#F3EEDF;
     border:1px solid #E2D8BF;display:flex;align-items:center;justify-content:center;font-size:19px}
   .rx-item .thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -170,7 +170,7 @@
   .it-label{font-size:8px;font-weight:900;letter-spacing:.1em;color:#A29879}
   .it-name{font-size:12.2px;font-weight:700;line-height:1.4;letter-spacing:-.01em;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .it-use{font-family:'Nanum Pen Script',cursive;font-size:14.5px;color:#6E6247;line-height:1.35}
+  .it-use{font-family:'Nanum Pen Script',cursive;font-size:15px;color:#6E6247;line-height:1.3}
   .it-use::before{content:"용법 · ";font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
     font-size:8.5px;font-weight:900;color:#B0A383;letter-spacing:.06em}
   .it-price{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10px;color:#8A8271}
@@ -462,7 +462,7 @@ window.__PP = {"schema":3,"generated_at":"2026-12-09 20:58:53","generated_label"
     var isCoupang = u.indexOf("coupang") > -1 || u.indexOf("coupa.ng") > -1;
     var no = String(n + 1).padStart(2, "0");
     return '<div class="rx-item">' +
-      '<div class="it-no"><b>' + no + '</b><small>품목</small></div>' +
+      '<div class="it-no"><b>' + no + '</b></div>' +
       '<div class="thumb">' + (img || "🧴") + '</div>' +
       '<div class="it-body">' +
         '<div class="it-label">처방 품목 ' + no + '</div>' +
