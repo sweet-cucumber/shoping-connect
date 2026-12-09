@@ -173,7 +173,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     transition:background .16s,border-color .16s}
   .pick .people .em{font-size:11.5px;line-height:1;opacity:.9;transform:translateY(-.5px)}
   .pick .people .lb{letter-spacing:-.005em}
-  .pick .people .dot{color:#8CAC9D;font-weight:700;margin:0 -1px}
+  .pick .people .dot{color:#A3BFB2;font-weight:400;margin:0 -1px;font-size:12px}
   .pick .people b{font-weight:700;color:var(--green-dark);letter-spacing:-.015em}
   .pick:hover .people{background:var(--green-soft);border-color:#C4DCCF}
   .pick .people.zero{color:#8C897E;background:#F6F3EA;border-color:#E6E0D1}
@@ -203,7 +203,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     font-size:12px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
     font-feature-settings:"tnum" 1}
   .rx-people .em{font-size:12.5px;line-height:1;opacity:.9;transform:translateY(-.5px)}
-  .rx-people .dot{color:#8CAC9D;font-weight:700;margin:0 -1px}
+  .rx-people .dot{color:#A3BFB2;font-weight:400;margin:0 -1px;font-size:13px}
   .rx-people b{font-weight:700;color:var(--green-dark);letter-spacing:-.015em}
   .rx-body{padding:8px 14px 4px}
   .rx-more{display:flex;align-items:center;gap:9px;padding:14px 18px 4px;color:#7A776C;
