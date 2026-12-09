@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-"""data/painpoints.json + data/products.json → need-finder.html
+"""data/painpoints.json(+data/pain_taxonomy.py) + data/products.json → need-finder.html
 
-'결핍 처방전' 한 장. 방문자가 지금 제일 불편한 것을 고르면
-painpoint_radar.py 가 실제 검색 신호로 매칭해 둔 꿀템 3~5개를 처방한다.
-데이터가 없으면 products.json 만으로 즉석에서 최소 처방을 만든다(빌드가 죽지 않게).
+3단계 드릴다운: 1) 큰 결핍  2) 구체적 상황  3) 세부 해결 방식 → 꿀템 2~4개 처방.
+결핍별 '나랑 비슷한 결핍을 겪는 사람들' 숫자는 abacus need_{id} 카운터를 그대로 읽는다.
+데이터가 없으면 products.json 만으로 최소 처방을 만든다(빌드가 죽지 않게).
 """
 import json
 import os
-import re
+import sys
 from datetime import datetime, timedelta, timezone
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -17,75 +17,57 @@ PRODUCTS = os.path.join(DATA, "products.json")
 OUT = os.path.join(BASE, "need-finder.html")
 KST = timezone(timedelta(hours=9))
 
-FALLBACK_PAIN = [
-    dict(id="cold", emoji="🥶", title="원룸 외풍·냉기", sub="문틈으로 새는 바람, 발끝부터 시린 방",
-         why="외풍은 틈을 막고, 몸은 국소적으로 데우는 쪽이 체감이 빠릅니다.",
-         keywords=["문풍지", "단열", "온풍기", "히터", "전기요", "핫팩"]),
-    dict(id="ache", emoji="🦴", title="목·어깨·손목 뻐근함", sub="하루 종일 앉아 있어 굳은 목과 손목",
-         why="굳은 곳을 풀어 주는 도구 하나면 매일 10분이 달라집니다.",
-         keywords=["마사지", "안마", "목베개", "찜질", "폼롤러"]),
-    dict(id="dry", emoji="💧", title="건조함·정전기", sub="입술 갈라지고 손잡이 잡을 때 따끔",
-         why="습도는 가습기로 올리고, 피부는 보습으로 막는 조합이 기본입니다.",
-         keywords=["가습", "보습", "핸드크림", "립밤"]),
-    dict(id="car", emoji="🚗", title="차 안 냄새·먼지", sub="시동 걸 때마다 올라오는 퀴퀴함",
-         why="냄새는 발생원 청소 + 환기, 먼지는 흡입, 마무리는 은은한 방향으로 잡습니다.",
-         keywords=["차량", "방향제", "디퓨저", "에어건"]),
-    dict(id="cook", emoji="🍳", title="자취 밥·간식 귀찮음", sub="배는 고픈데 설거지가 싫은 밤",
-         why="한 그릇 요리를 기계에 맡기면 설거지까지 줄어듭니다.",
-         keywords=["밀키트", "에어프라이어", "찜기", "쿠커"]),
-    dict(id="desk", emoji="💻", title="책상·수납 난장판", sub="넘치는 케이블, 갈 곳 없는 잡동사니",
-         why="'넣을 자리'를 먼저 만들면 정리는 그다음에 저절로 됩니다.",
-         keywords=["정리", "수납", "선반", "트롤리"]),
-    dict(id="gift", emoji="🎁", title="선물 고르기 막막함", sub="연말인데 뭘 줘야 할지 모르겠을 때",
-         why="예산과 대상만 정하면 남는 건 '무난하게 실패 없는' 세트입니다.",
-         keywords=["선물", "세트", "머그", "텀블러"]),
-    dict(id="noise", emoji="🎧", title="소음·집중 안 됨", sub="윗집 발소리, 옆방 통화 소리",
-         why="소리는 '막는 것'과 '덮는 것' 두 갈래로 나눠 접근하면 답이 빨리 나옵니다.",
-         keywords=["층간소음", "귀마개", "노이즈캔슬링", "매트"]),
-    dict(id="laundry", emoji="🧺", title="빨래·청소 귀찮음", sub="말릴 곳도 없고 매일 쌓이는 빨래",
-         why="'매일 조금'이 어려우면 기계에 넘기는 게 결국 오래 갑니다.",
-         keywords=["건조기", "청소기", "다리미", "빨래"]),
-    dict(id="sleep", emoji="😴", title="잠이 안 오는 밤", sub="누워서 뒤척이는 새벽 2시",
-         why="빛·소리·온도를 하나씩 막으면 잠드는 시간이 앞당겨집니다.",
-         keywords=["베개", "안대", "무드등", "커튼"]),
-]
-
-
-def rate_of(row):
-    try:
-        p = int(str(row.get("p", "0")).replace(",", "") or 0)
-        o = int(str(row.get("o", "0")).replace(",", "") or 0)
-        if o > p > 0:
-            return round((1 - p / o) * 100)
-    except Exception:
-        pass
-    return 0
+sys.path.insert(0, DATA)
 
 
 def fallback_data(products):
+    """painpoints.json 이 없을 때 사전에서 바로 최소 트리를 만든다."""
+    from pain_taxonomy import TAXONOMY
+
+    def rate(row):
+        try:
+            p = int(str(row.get("p", "0")).replace(",", "") or 0)
+            o = int(str(row.get("o", "0")).replace(",", "") or 0)
+            if o > p > 0:
+                return round((1 - p / o) * 100)
+        except Exception:
+            pass
+        return 0
+
     cats = []
-    for rank, cat in enumerate(FALLBACK_PAIN, 1):
-        items = []
-        for row in products:
-            t = row.get("n") or ""
-            hits = [k for k in cat["keywords"] if k in t]
-            if not hits or not row.get("u") or not row.get("g"):
-                continue
-            items.append((len(hits), rate_of(row), row))
-        items.sort(key=lambda x: (-x[0], -x[1]))
-        picks = []
-        for _h, rate, row in items[:4]:
-            picks.append(dict(i=row.get("i"), n=row.get("n"), s=row.get("s") or "",
-                              p=row.get("p"), o=row.get("o") or "", rate=rate,
-                              g=row.get("g"), u=row.get("u"),
-                              clicks=int(row.get("clicks") or 0)))
-        cats.append(dict(id=cat["id"], emoji=cat["emoji"], title=cat["title"],
-                         sub=cat["sub"], why=cat["why"], score=0.0, rank=rank,
-                         search_signals=0, trend_hits=[], chips=[], items=picks))
+    for cat in TAXONOMY:
+        groups = []
+        for g in cat["groups"]:
+            leaves = []
+            for lf in g["leaves"]:
+                picks = []
+                for row in products:
+                    t = row.get("n") or ""
+                    if not t or not row.get("u") or not row.get("g"):
+                        continue
+                    if not any(k in t for k in lf["kw"]):
+                        continue
+                    picks.append(dict(i=row.get("i"), n=row.get("n"), s=row.get("s") or "",
+                                      p=row.get("p"), o=row.get("o") or "", rate=rate(row),
+                                      g=row.get("g"), u=row.get("u"),
+                                      clicks=int(row.get("clicks") or 0)))
+                if len(picks) >= 2:
+                    leaves.append(dict(id=lf["id"], emoji=lf.get("emoji") or "•",
+                                       title=lf["title"], count=len(picks[:4]), widened=False,
+                                       items=picks[:4]))
+            if leaves:
+                groups.append(dict(id=g["id"], emoji=g.get("emoji") or "•", title=g["title"],
+                                   count=len(leaves), leaves=leaves))
+        if groups:
+            cats.append(dict(id=cat["id"], emoji=cat["emoji"], title=cat["title"], sub=cat["sub"],
+                             why=cat["why"], score=0.0, people_key=f"need_{cat['id']}",
+                             groups=groups, leaves=sum(len(g["leaves"]) for g in groups)))
     now = datetime.now(KST)
-    return dict(schema=2, generated_at=now.strftime("%Y-%m-%d %H:%M:%S"),
+    return dict(schema=3, generated_at=now.strftime("%Y-%m-%d %H:%M:%S"),
                 generated_label=now.strftime("%m월 %d일 %H:%M").replace(" 0", " "),
-                live=False, total_signals=0, sources={}, top=None, categories=cats)
+                live=False, total_items=sum(len(l["items"]) for c in cats
+                                            for g in c["groups"] for l in g["leaves"]),
+                categories=cats)
 
 
 def load():
@@ -96,9 +78,6 @@ def load():
             raise ValueError("empty")
     except Exception:
         data = fallback_data(products)
-    # 상품이 3개 미만인 결핍은 처방전으로 내보내지 않는다.
-    cats = [c for c in data["categories"] if len(c.get("items") or []) >= 3]
-    data["categories"] = cats or data["categories"]
     return data, len(products)
 
 
@@ -108,10 +87,10 @@ TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>결핍 처방전 | 지금 제일 불편한 것 고르면 꿀템 3초 처방</title>
-<meta name="description" content="외풍 때문에 추울 때, 목·손목이 뻐근할 때, 차 안이 꿉꿉할 때. 지금 제일 불편한 것을 고르면 제휴 꿀템 3~5개를 바로 처방합니다. 매일 아침 자동 갱신." />
-<meta property="og:title" content="🩺 오늘의 결핍 처방전 | Buying sense" />
-<meta property="og:description" content="지금 제일 불편한 결핍을 고르면 꿀템 3~5개를 바로 처방합니다." />
+<title>결핍 처방전 | 지금 제일 불편한 것 고르면 꿀템 처방</title>
+<meta name="description" content="외풍 때문에 추울 때, 밥 차리기 귀찮을 때, 청소가 싫을 때. 지금 제일 불편한 것을 3단계로 좁혀서 딱 맞는 꿀템을 처방합니다. 매일 아침 자동 갱신." />
+<meta property="og:title" content="🩺 결핍 처방전 | Buying sense" />
+<meta property="og:description" content="큰 결핍 → 상황 → 해결 방식, 3단계로 좁혀 딱 맞는 꿀템을 처방합니다." />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -136,9 +115,9 @@ TEMPLATE = r"""<!DOCTYPE html>
   }
   a{color:inherit;text-decoration:none}
   .wrap{max-width:980px;margin:0 auto;padding:0 16px}
-  /* ---------- 상단 바 ---------- */
+  /* 상단 바 */
   .topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);
-    background:rgba(251,247,236,.86);border-bottom:1px solid var(--line)}
+    background:rgba(251,247,236,.9);border-bottom:1px solid var(--line)}
   .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:10px;
     max-width:980px;margin:0 auto;padding:10px 16px}
   .brand{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:-.02em;font-size:15px}
@@ -146,70 +125,71 @@ TEMPLATE = r"""<!DOCTYPE html>
   .brand span small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0}
   .btn-store{flex:0 0 auto;background:var(--green);color:#fff;font-size:12px;font-weight:800;
     padding:9px 13px;border-radius:11px;border:1px solid var(--green-dark);white-space:nowrap}
-  .btn-store:hover{background:var(--green-dark)}
-  /* ---------- 히어로 ---------- */
-  .hero{padding:26px 0 6px}
+  /* 히어로 */
+  .hero{padding:24px 0 4px}
   .kicker{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;
-    letter-spacing:.06em;color:var(--green-dark);background:var(--green-soft);
+    letter-spacing:.04em;color:var(--green-dark);background:var(--green-soft);
     border:1px solid #C9E3D8;border-radius:999px;padding:6px 11px}
   .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(14,124,102,.5);
     animation:pulse 2.2s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(14,124,102,.45)}70%{box-shadow:0 0 0 9px rgba(14,124,102,0)}100%{box-shadow:0 0 0 0 rgba(14,124,102,0)}}
-  h1{margin:14px 0 0;font-size:clamp(27px,7.2vw,42px);line-height:1.16;letter-spacing:-.035em;font-weight:900}
+  h1{margin:13px 0 0;font-size:clamp(25px,6.8vw,38px);line-height:1.18;letter-spacing:-.035em;font-weight:900}
   h1 em{font-style:normal;position:relative;white-space:nowrap}
   h1 em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:2px;height:9px;
     background:linear-gradient(90deg,rgba(232,168,59,.55),rgba(232,168,59,.22));z-index:-1;border-radius:3px}
-  .lede{margin:11px 0 0;color:#4B4A44;font-size:14.5px;line-height:1.62;max-width:34em}
-  .meta-line{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:11.5px;color:var(--muted)}
-  .meta-line span{background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-weight:600}
-  .meta-line b{color:var(--ink);font-weight:800}
-  /* ---------- STEP 1 ---------- */
-  .step{display:flex;align-items:baseline;gap:9px;margin:30px 0 12px}
-  .step .no{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--stamp)}
-  .step h2{margin:0;font-size:16.5px;letter-spacing:-.02em;font-weight:900}
-  .step p{margin:0;font-size:11.5px;color:var(--muted);font-weight:600}
+  .lede{margin:10px 0 0;color:#4B4A44;font-size:14px;line-height:1.62;max-width:36em}
+  /* 진행 표시 */
+  .progress-wrap{position:sticky;top:52px;z-index:30;background:linear-gradient(180deg,rgba(251,247,236,.97),rgba(251,247,236,.86));
+    padding:10px 0 8px;margin-top:16px;border-bottom:1px solid rgba(222,213,194,.7)}
+  .progress{display:flex;align-items:center;gap:10px;max-width:980px;margin:0 auto;padding:0 16px}
+  .steps{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+  .seg{height:5px;border-radius:3px;background:#E7DFCD;flex:1;overflow:hidden}
+  .seg i{display:block;height:100%;width:0;background:var(--green);border-radius:3px;transition:width .3s}
+  .seg.on i{width:100%}
+  .stepno{font-size:11.5px;font-weight:900;color:var(--green-dark);letter-spacing:.06em;white-space:nowrap}
+  .crumb{font-size:11px;color:var(--muted);font-weight:700;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;max-width:52%}
+  /* 선택 카드 */
+  .qhead{display:flex;align-items:baseline;gap:8px;margin:20px 0 10px}
+  .qhead .q{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--stamp)}
+  .qhead h2{margin:0;font-size:16px;letter-spacing:-.02em;font-weight:900}
   .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  @media(min-width:900px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-  .tile{position:relative;text-align:left;cursor:pointer;background:var(--paper-2);
-    border:1.5px solid var(--line);border-radius:16px;padding:13px 12px 12px;min-height:132px;
-    display:flex;flex-direction:column;gap:6px;transition:transform .16s,border-color .16s,box-shadow .16s;
-    font-family:inherit;color:inherit;overflow:hidden}
-  .tile:hover{transform:translateY(-2px);border-color:#B9CDBF;box-shadow:0 10px 20px -16px rgba(30,35,32,.5)}
-  .tile[aria-pressed="true"]{border-color:var(--green);background:#F3FAF6;
-    box-shadow:0 0 0 3px rgba(14,124,102,.14)}
-  .tile .emo{font-size:25px;line-height:1}
-  .tile .tt{font-size:13.5px;font-weight:900;letter-spacing:-.02em;line-height:1.28}
-  .tile .ss{font-size:11px;color:var(--muted);line-height:1.4;font-weight:500}
-  .tile .base{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:10px;
-    font-weight:800;color:#8A877C;letter-spacing:.01em}
-  .bar{height:4px;border-radius:3px;background:#EAE2D0;flex:1;overflow:hidden}
-  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#5FB79B);border-radius:3px}
-  .flag{position:absolute;top:0;right:0;background:var(--stamp);color:#fff;font-size:9px;font-weight:900;
-    letter-spacing:.04em;padding:3px 7px;border-bottom-left-radius:9px}
-  .tile[aria-pressed="true"] .flag{background:var(--green-dark)}
-  /* ---------- 처방전 ---------- */
-  .rx{margin:26px 0 0;position:relative;background:var(--paper-2);border:1px solid var(--line);
+  @media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .pick{position:relative;text-align:left;cursor:pointer;background:var(--paper-2);
+    border:1.5px solid var(--line);border-radius:16px;padding:13px 12px 12px;min-height:120px;
+    display:flex;flex-direction:column;gap:7px;font-family:inherit;color:inherit;
+    transition:transform .16s,border-color .16s,box-shadow .16s;overflow:hidden}
+  .pick:hover{transform:translateY(-2px);border-color:#B9CDBF;box-shadow:0 10px 20px -16px rgba(30,35,32,.5)}
+  .pick:active{transform:translateY(0)}
+  .pick .emo{font-size:24px;line-height:1}
+  .pick .tt{font-size:13.5px;font-weight:900;letter-spacing:-.02em;line-height:1.32}
+  .pick .ss{font-size:11px;color:var(--muted);line-height:1.4;font-weight:500}
+  .pick .people{margin-top:auto;font-size:10.5px;font-weight:800;color:var(--green-dark);
+    display:flex;align-items:center;gap:4px}
+  .pick .people b{font-weight:900}
+  .pick .people.zero{color:#9B978A}
+  .pick .n{font-size:10px;font-weight:800;color:#A7A294;letter-spacing:.02em}
+  .arrow{position:absolute;right:11px;bottom:11px;color:#BEB6A2;font-size:13px}
+  /* 처방전 */
+  .rx{margin:22px 0 0;position:relative;background:var(--paper-2);border:1px solid var(--line);
     border-radius:6px 6px 20px 20px;box-shadow:var(--shadow);overflow:hidden}
   .rx::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;
     background:repeating-linear-gradient(135deg,var(--green) 0 12px,#127E67 12px 24px)}
-  .rx-head{padding:20px 18px 14px;border-bottom:2px dashed var(--line);position:relative}
-  .rx-head .row1{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .rx-head{padding:20px 18px 14px;border-bottom:2px dashed var(--line)}
   .rx-tag{font-size:10.5px;font-weight:900;letter-spacing:.18em;color:var(--green-dark)}
-  .rx-no{font-size:10px;color:#9A968A;font-weight:700;letter-spacing:.06em;margin-top:3px}
-  .stamp{transform:rotate(-7deg);border:2.5px solid var(--stamp);color:var(--stamp);
-    border-radius:10px;padding:5px 9px;font-size:10.5px;font-weight:900;letter-spacing:.06em;
-    line-height:1.2;text-align:center;opacity:.9;white-space:nowrap}
-  .stamp b{display:block;font-size:15px;letter-spacing:.02em}
-  .rx-title{display:flex;align-items:center;gap:10px;margin-top:14px}
-  .rx-title .emo{font-size:30px;line-height:1}
-  .rx-title h3{margin:0;font-size:clamp(19px,5.2vw,25px);letter-spacing:-.03em;font-weight:900;line-height:1.24}
+  .rx-no{font-size:10px;color:#9A968A;font-weight:700;letter-spacing:.04em;margin-top:3px}
+  .rx-title{display:flex;align-items:center;gap:10px;margin-top:13px}
+  .rx-title .emo{font-size:29px;line-height:1}
+  .rx-title h3{margin:0;font-size:clamp(18px,5vw,23px);letter-spacing:-.03em;font-weight:900;line-height:1.26}
   .rx-title p{margin:3px 0 0;font-size:12px;color:var(--muted);font-weight:600}
-  .rx-note{margin:14px 0 0;background:#FFF9EC;border:1px dashed #E4D3A5;border-radius:12px;
+  .rx-note{margin:13px 0 0;background:#FFF9EC;border:1px dashed #E4D3A5;border-radius:12px;
     padding:12px 14px 13px;font-family:'Nanum Pen Script', cursive;font-size:17px;line-height:1.6;
     color:#5B4A28}
   .rx-note b{font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:900;color:#A9832F;
-    letter-spacing:.1em;display:block;margin-bottom:3px}
+    letter-spacing:.1em;display:block;margin-bottom:2px}
+  .rx-people{margin-top:12px;display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);
+    border:1px solid #C9E3D8;color:#175C4B;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:800}
   .rx-body{padding:8px 14px 4px}
   .rx-item{display:flex;gap:12px;align-items:stretch;padding:13px 4px;border-bottom:1px dashed var(--line)}
   .rx-item:last-child{border-bottom:0}
@@ -229,24 +209,30 @@ TEMPLATE = r"""<!DOCTYPE html>
     background:var(--green);color:#fff;font-size:11.5px;font-weight:800;padding:8px 12px;border-radius:9px;
     border:1px solid var(--green-dark);transition:background .15s}
   .go:hover{background:var(--green-dark)}
-  .rx-foot{border-top:2px dashed var(--line);padding:14px 18px 18px;background:
-    linear-gradient(180deg,rgba(228,242,236,.35),rgba(228,242,236,.75))}
-  .sign{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;
+  .rx-foot{border-top:2px dashed var(--line);padding:13px 18px 18px;background:
+    linear-gradient(180deg,rgba(228,242,236,.3),rgba(228,242,236,.7))}
+  .sign{display:flex;align-items:center;justify-content:space-between;gap:10px;
     font-size:10.5px;color:var(--muted);font-weight:700}
   .sign .pen{font-family:'Nanum Pen Script',cursive;font-size:17px;color:#4A5B52}
-  /* ---------- 하단 ---------- */
+  /* 버튼 */
+  .nav{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .btn{background:var(--paper-2);border:1.5px solid var(--line);border-radius:11px;padding:10px 14px;
+    font-size:12px;font-weight:800;color:#4B4A44;cursor:pointer;font-family:inherit}
+  .btn:hover{border-color:#B9CDBF;background:#fff}
+  .btn.primary{background:var(--green);color:#fff;border-color:var(--green-dark)}
+  .btn.primary:hover{background:var(--green-dark)}
+  /* 하단 */
   .tail{margin:26px 0 0;display:grid;gap:10px}
   .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#1E2320;color:#fff;
     border-radius:16px;padding:16px 18px}
   .cta .t{font-size:11px;font-weight:800;color:#9EE0CB;letter-spacing:.08em}
   .cta .d{font-size:14px;font-weight:900;margin-top:3px;letter-spacing:-.02em}
-  .cta span.arrow{font-size:18px}
   .small{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted);font-weight:600}
   .small a{background:var(--paper-2);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
   .disclaimer{margin:16px 0 0;font-size:10.5px;line-height:1.7;color:#8A877C}
   .disclaimer b{color:#5F5D55}
   .empty{padding:26px 18px;text-align:center;color:var(--muted);font-size:13px}
-  .fade{animation:fade .35s ease-out both}
+  .fade{animation:fade .3s ease-out both}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -263,29 +249,29 @@ TEMPLATE = r"""<!DOCTYPE html>
   </div>
 </div>
 
-<main class="wrap">
-  <section class="hero">
-    <span class="kicker"><i class="dot"></i>오늘의 추천 · __UPDATED__ KST</span>
-    <h1>지금 제일 불편한 거,<br /><em>3초 만에 처방</em>해 드립니다</h1>
-    <p class="lede">
-      요즘 자주 겪는 불편을 <b>결핍 __CAT_COUNT__종</b>으로 정리했습니다.
-      하나만 누르면 그 불편을 덜어 줄 꿀템 3~5개를 바로 꺼내 드립니다.
-    </p>
-    <div class="meta-line">
-      <span>엄선한 꿀템 <b>__PRODUCT_COUNT__개</b> 중에서</span>
-      <span>결핍 <b>__CAT_COUNT__종</b></span>
-      <span>매일 아침 자동 갱신</span>
+<div class="progress-wrap" id="progressWrap" hidden>
+  <div class="progress">
+    <span class="stepno" id="stepNo">1 / 3</span>
+    <div class="steps" aria-hidden="true">
+      <span class="seg" id="seg1"><i></i></span>
+      <span class="seg" id="seg2"><i></i></span>
+      <span class="seg" id="seg3"><i></i></span>
     </div>
+    <span class="crumb" id="crumb"></span>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <span class="kicker"><i class="dot"></i>오늘의 추천 · __UPDATED__ KST</span>
+    <h1>지금 제일 불편한 거,<br /><em>3단계로 좁혀</em> 처방해 드립니다</h1>
+    <p class="lede">
+      큰 결핍에서 시작해 <b>상황 → 해결 방식</b>까지 세 번만 고르면,
+      그 자리에 딱 맞는 꿀템 2~4개만 골라 드립니다.
+    </p>
   </section>
 
-  <div class="step">
-    <span class="no">STEP 1</span>
-    <h2>지금 제일 불편한 결핍을 고르세요</h2>
-    <p class="hide-sm">인기 순</p>
-  </div>
-  <div class="grid" id="tiles" role="group" aria-label="결핍 선택"></div>
-
-  <section id="rxWrap" aria-live="polite"></section>
+  <section id="stage" aria-live="polite"></section>
 
   <div class="tail">
     <a class="cta" href="./store.html">
@@ -293,7 +279,7 @@ TEMPLATE = r"""<!DOCTYPE html>
         <div class="t">MORE GOODS</div>
         <div class="d">처방템 말고 더 둘러보기 — 전체 __PRODUCT_COUNT__개 상품관</div>
       </div>
-      <span class="arrow" aria-hidden="true">→</span>
+      <span aria-hidden="true">→</span>
     </a>
     <div class="small">
       <a href="./index.html">← 홈</a>
@@ -318,10 +304,13 @@ window.__PP = __PP_JSON__;
   "use strict";
   var PP = window.__PP || { categories: [] };
   var cats = PP.categories || [];
-  var maxScore = cats.reduce(function (m, c) { return Math.max(m, Number(c.score) || 0); }, 1);
-  var tilesEl = document.getElementById("tiles");
-  var rxWrap = document.getElementById("rxWrap");
-  var current = null;
+  var stage = document.getElementById("stage");
+  var stepNo = document.getElementById("stepNo");
+  var crumb = document.getElementById("crumb");
+  var progressWrap = document.getElementById("progressWrap");
+  var segs = [document.getElementById("seg1"), document.getElementById("seg2"), document.getElementById("seg3")];
+  var state = { l1: null, l2: null, l3: null };
+  var counts = {};
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -332,33 +321,108 @@ window.__PP = __PP_JSON__;
     if (v == null || v === "") return "";
     return String(v).replace(/[^0-9]/g, "").replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
   }
-  function emojiFor(cat) { return cat.emoji || "🩺"; }
+  function catById(id) { return cats.filter(function (c) { return c.id === id; })[0]; }
+  function groupById(c, id) { return (c.groups || []).filter(function (g) { return g.id === id; })[0]; }
+  function leafById(g, id) { return (g.leaves || []).filter(function (l) { return l.id === id; })[0]; }
 
-  if (!cats.length) {
-    tilesEl.innerHTML = '<div class="empty">처방 데이터를 준비 중입니다. 잠시 뒤 새로고침해 주세요.</div>';
-    return;
+  function peopleLine(id, compact) {
+    var n = counts[id];
+    if (n === undefined || n === null) {
+      return '<span class="people' + (compact ? "" : "") + '">👥 나랑 비슷한 결핍을 겪는 사람들 · …</span>';
+    }
+    if (!n) {
+      return '<span class="people zero">👥 아직 0명 · 첫 번째로 골라 주세요</span>';
+    }
+    return '<span class="people">👥 나랑 비슷한 결핍을 겪는 사람들 · <b>' + n + '명</b></span>';
   }
 
-  // ---- STEP 1: 결핍 타일 ----
-  tilesEl.innerHTML = cats.map(function (c, i) {
-    var pct = Math.max(12, Math.round((Number(c.score) || 0) / maxScore * 100));
-    var flag = i === 0 ? '<span class="flag">오늘 1위</span>' : "";
-    return '<button class="tile" type="button" data-cat="' + esc(c.id) + '" aria-pressed="false" id="tile-' + esc(c.id) + '">' +
-      flag +
-      '<span class="emo" aria-hidden="true">' + emojiFor(c) + '</span>' +
-      '<span class="tt">' + esc(c.title) + '</span>' +
-      '<span class="ss">' + esc(c.sub || "") + '</span>' +
-      '<span class="base"><span class="bar"><i style="width:' + pct + '%"></i></span>' +
-      '꿀템 ' + (c.items ? c.items.length : 0) + '개</span>' +
-      '</button>';
-  }).join("");
+  function renderProgress(step) {
+    progressWrap.hidden = step < 1;
+    stepNo.textContent = step + " / 3";
+    segs.forEach(function (s, i) { s.classList.toggle("on", i < step); });
+    var parts = [];
+    if (state.l1 && step > 1) parts.push(catById(state.l1).title);
+    if (state.l2 && step > 2) parts.push(groupById(catById(state.l1), state.l2).title);
+    crumb.textContent = parts.join(" › ");
+  }
 
+  // ---------- 1단계 ----------
+  function renderStep1() {
+    state = { l1: null, l2: null, l3: null };
+    document.getElementById("hero").hidden = false;
+    renderProgress(1);
+    stage.innerHTML =
+      '<div class="qhead"><span class="q">STEP 1</span><h2>지금 제일 불편한 건 뭐예요?</h2></div>' +
+      '<div class="grid" id="g1"></div>';
+    document.getElementById("g1").innerHTML = cats.map(function (c) {
+      return '<button class="pick" type="button" data-l1="' + esc(c.id) + '">' +
+        '<span class="emo" aria-hidden="true">' + (c.emoji || "🩺") + '</span>' +
+        '<span class="tt">' + esc(c.title) + '</span>' +
+        '<span class="ss">' + esc(c.sub || "") + '</span>' +
+        peopleLine(c.id, true) +
+        '<span class="arrow" aria-hidden="true">›</span>' +
+        '</button>';
+    }).join("");
+  }
+
+  // ---------- 2단계 ----------
+  function renderStep2() {
+    var c = catById(state.l1);
+    document.getElementById("hero").hidden = true;
+    renderProgress(2);
+    stage.innerHTML =
+      '<div class="qhead"><span class="q">STEP 2</span><h2>' + esc(c.title) + ' — 어떤 상황이에요?</h2></div>' +
+      '<div class="grid" id="g2"></div>' +
+      '<div class="nav"><button class="btn" type="button" id="back1">← 이전 단계</button></div>';
+    document.getElementById("g2").innerHTML = c.groups.map(function (g) {
+      return '<button class="pick" type="button" data-l2="' + esc(g.id) + '">' +
+        '<span class="emo" aria-hidden="true">' + (g.emoji || "•") + '</span>' +
+        '<span class="tt">' + esc(g.title) + '</span>' +
+        '<span class="n">세부 ' + g.count + '가지</span>' +
+        '<span class="arrow" aria-hidden="true">›</span>' +
+        '</button>';
+    }).join("");
+    document.getElementById("back1").onclick = renderStep1;
+  }
+
+  // ---------- 3단계 ----------
+  function renderStep3() {
+    var c = catById(state.l1);
+    var g = groupById(c, state.l2);
+    renderProgress(3);
+    stage.innerHTML =
+      '<div class="qhead"><span class="q">STEP 3</span><h2>' + esc(g.title) + ' — 어떤 쪽이에요?</h2></div>' +
+      '<div class="grid" id="g3"></div>' +
+      '<div id="rxWrap"></div>' +
+      '<div class="nav"><button class="btn" type="button" id="back2">← 이전 단계</button></div>';
+    renderLeaves();
+    document.getElementById("back2").onclick = renderStep2;
+  }
+
+  function renderLeaves() {
+    var c = catById(state.l1);
+    var g = groupById(c, state.l2);
+    var box = document.getElementById("g3");
+    box.innerHTML = g.leaves.map(function (lf) {
+      var on = state.l3 === lf.id;
+      return '<button class="pick" type="button" data-l3="' + esc(lf.id) + '"' +
+        (on ? ' style="border-color:var(--green);background:#F3FAF6;box-shadow:0 0 0 3px rgba(14,124,102,.14)"' : '') + '>' +
+        '<span class="emo" aria-hidden="true">' + (lf.emoji || "•") + '</span>' +
+        '<span class="tt">' + esc(lf.title) + '</span>' +
+        '<span class="n">꿀템 ' + lf.items.length + '개 처방</span>' +
+        (on ? '<span class="arrow" style="color:var(--green)" aria-hidden="true">✓</span>' : '') +
+        '</button>';
+    }).join("");
+  }
+
+  // ---------- 처방전 ----------
   function itemHtml(it, n) {
     var img = it.g ? '<img src="' + esc(it.g) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'" />' : "";
     var off = it.rate ? '<span class="off">' + it.rate + '% ↓</span>' : "";
     var orig = (it.o && it.rate) ? '<s>' + won(it.o) + '</s>' : "";
     var pop = (it.clicks && it.clicks > 0) ? '<span class="pop">방문자 클릭 ' + it.clicks + '</span>' : "";
-    var isCoupang = String(it.u || "").indexOf("coupang") > -1 || String(it.u || "").indexOf("coupa.ng") > -1;
+    var u = String(it.u || "");
+    var isCoupang = u.indexOf("coupang") > -1 || u.indexOf("coupa.ng") > -1;
     return '<div class="rx-item">' +
       '<div class="idx">' + String(n + 1).padStart(2, "0") + '</div>' +
       '<div class="thumb">' + (img || "🧴") + '</div>' +
@@ -370,57 +434,103 @@ window.__PP = __PP_JSON__;
       '</div></div>';
   }
 
-  function render(cat) {
-    var items = cat.items || [];
-    if (!items.length) {
-      rxWrap.innerHTML = '<div class="rx fade"><div class="empty">이 결핍은 아직 처방할 상품을 고르는 중입니다.</div></div>';
+  function renderRx() {
+    var c = catById(state.l1);
+    var g = groupById(c, state.l2);
+    var lf = leafById(g, state.l3);
+    var wrap = document.getElementById("rxWrap");
+    if (!lf) { wrap.innerHTML = ""; return; }
+    var stamp = PP.generated_at ? String(PP.generated_at).slice(0, 10).replace(/-/g, "") : "";
+    wrap.innerHTML =
+      '<article class="rx fade">' +
+        '<div class="rx-head">' +
+          '<div class="rx-tag">PRESCRIPTION · 결핍 처방전</div>' +
+          '<div class="rx-no">NO. ' + esc(stamp) + '-' + esc(c.id).toUpperCase() + '-' +
+             esc(lf.id).toUpperCase() + ' · 발행 ' + esc(PP.generated_label || "") + ' KST</div>' +
+          '<div class="rx-title"><span class="emo" aria-hidden="true">' + (lf.emoji || c.emoji) + '</span>' +
+            '<div><h3>' + esc(lf.title) + '</h3><p>' + esc(c.title) + ' › ' + esc(g.title) + '</p></div></div>' +
+          '<div class="rx-note"><b>처방 노트</b>' + esc(c.why || "") + '</div>' +
+          peopleLine(c.id) +
+        '</div>' +
+        '<div class="rx-body">' + lf.items.map(itemHtml).join("") + '</div>' +
+        '<div class="rx-foot"><div class="sign">' +
+          '<span>위 처방은 상품 데이터를 바탕으로 자동 구성되었습니다.</span>' +
+          '<span class="pen">Buying sense 🩺</span></div></div>' +
+      '</article>';
+    wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ---------- 이벤트 ----------
+  stage.addEventListener("click", function (e) {
+    var b1 = e.target.closest("[data-l1]");
+    if (b1) {
+      state.l1 = b1.getAttribute("data-l1");
+      state.l2 = null; state.l3 = null;
+      hit(state.l1);
+      counts[state.l1] = (counts[state.l1] || 0) + (IS_ME ? 0 : 1);
+      renderStep2();
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    var stamp = cat.rank === 1
-      ? '<div class="stamp"><b>1위</b>결핍</div>'
-      : '<div class="stamp"><b>' + (cat.rank || "") + '</b>위 결핍</div>';
-
-    rxWrap.innerHTML =
-      '<article class="rx fade" aria-labelledby="rxTitle">' +
-        '<div class="rx-head">' +
-          '<div class="row1">' +
-            '<div><div class="rx-tag">PRESCRIPTION · 결핍 처방전</div>' +
-              '<div class="rx-no">NO. ' + esc(PP.generated_at ? String(PP.generated_at).slice(0, 10).replace(/-/g, "") : "") +
-              '-' + esc(cat.id).toUpperCase() + ' · 발행 ' + esc(PP.generated_label || "") + ' KST</div></div>' +
-            stamp +
-          '</div>' +
-          '<div class="rx-title"><span class="emo" aria-hidden="true">' + emojiFor(cat) + '</span>' +
-            '<div><h3 id="rxTitle">' + esc(cat.title) + '</h3><p>' + esc(cat.sub || "") + '</p></div></div>' +
-          '<div class="rx-note"><b>처방 노트</b>' + esc(cat.why || "지금 가장 자주 겪는 불편에 맞춰 골랐습니다.") + '</div>' +
-        '</div>' +
-        '<div class="rx-body">' + items.map(itemHtml).join("") + '</div>' +
-        '<div class="rx-foot">' +
-          '<div class="sign"><span>위 처방은 상품 데이터를 바탕으로 자동 구성되었습니다.</span>' +
-          '<span class="pen">Buying sense 🩺</span></div>' +
-        '</div>' +
-      '</article>';
-  }
-
-  function select(id) {
-    var cat = cats.filter(function (c) { return c.id === id; })[0];
-    if (!cat) return;
-    current = id;
-    Array.prototype.forEach.call(tilesEl.querySelectorAll(".tile"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-cat") === id ? "true" : "false");
-    });
-    render(cat);
-    var y = rxWrap.getBoundingClientRect().top + window.pageYOffset - 64;
-    window.scrollTo({ top: y, behavior: "smooth" });
-  }
-
-  tilesEl.addEventListener("click", function (e) {
-    var b = e.target.closest(".tile");
-    if (b) select(b.getAttribute("data-cat"));
+    var b2 = e.target.closest("[data-l2]");
+    if (b2) {
+      state.l2 = b2.getAttribute("data-l2");
+      state.l3 = null;
+      renderStep3();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    var b3 = e.target.closest("[data-l3]");
+    if (b3) {
+      state.l3 = b3.getAttribute("data-l3");
+      renderLeaves();
+      renderRx();
+    }
   });
 
-  // 첫 화면부터 처방 한 장이 보이게 (가장 뜨거운 결핍)
-  select(cats[0].id);
-  window.scrollTo({ top: 0, behavior: "auto" });
+  // ---------- 사람 수 집계 (abacus need_{id}) ----------
+  var IS_ME = false;
+  try {
+    // ?me=1 로 처음 들어온 경우엔 아래 집계 스크립트가 플래그를 세팅하기 전이므로
+    // 쿼리도 함께 본다(본인 클릭이 사람 수에 섞이지 않게).
+    IS_ME = localStorage.getItem("sc_ignore_me") === "1" ||
+            new URLSearchParams(location.search).get("me") === "1";
+  } catch (e) {}
+  var NS = "sweet-cucumber-shoping-v1";
+  var GET = "https://abacus.jasoncameron.dev/get/" + NS + "/";
+  var HIT = "https://abacus.jasoncameron.dev/hit/" + NS + "/";
+
+  function hit(id) {
+    if (IS_ME) return;
+    fetch(HIT + "need_" + id, { mode: "no-cors", keepalive: true }).catch(function () {});
+  }
+  function loadCounts() {
+    cats.forEach(function (c) {
+      fetch(GET + c.people_key, { mode: "cors" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          counts[c.id] = (d && d.value) || 0;
+          var card = stage.querySelector('[data-l1="' + c.id + '"]');
+          if (card) {
+            var old = card.querySelector(".people");
+            if (old) old.outerHTML = peopleLine(c.id, true);
+          }
+          var rx = document.getElementById("rxWrap");
+          if (rx && state.l1 === c.id) {
+            var op = rx.querySelector(".rx-people, .rx-head .people");
+            if (op) op.outerHTML = peopleLine(c.id);
+          }
+        })
+        .catch(function () {});
+    });
+  }
+
+  if (!cats.length) {
+    stage.innerHTML = '<div class="empty">처방 데이터를 준비 중입니다. 잠시 뒤 새로고침해 주세요.</div>';
+    return;
+  }
+  renderStep1();
+  loadCounts();
 })();
 </script>
 
@@ -460,7 +570,7 @@ window.__PP = __PP_JSON__;
       ping("unique_visitors");
     }
     var last = 0;
-    // 링크 클릭은 click 이벤트로만 집계한다(pointerdown 사용 안 함).
+    // 상품 링크 클릭은 click 이벤트로만 집계한다(pointerdown 사용 안 함).
     document.addEventListener("click", function (e) {
       var a = e.target && e.target.closest ? e.target.closest("a[data-idx]") : null;
       if (!a) return;
@@ -487,25 +597,26 @@ window.__PP = __PP_JSON__;
 def main():
     data, product_count = load()
     cats = data["categories"]
-    signs = data.get("total_signals") or 0
     updated = data.get("generated_label") or datetime.now(KST).strftime("%m월 %d일 %H:%M")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     html = (TEMPLATE
             .replace("__PP_JSON__", payload)
             .replace("__UPDATED__", updated)
-            .replace("__SIGNALS__", f"{signs:,}")
-            .replace("__PRODUCT_COUNT__", f"{product_count:,}")
-            .replace("__CAT_COUNT__", str(len(cats))))
+            .replace("__PRODUCT_COUNT__", f"{product_count:,}"))
 
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(html)
 
-    print("need-finder.html:", len(html), "bytes ·", len(cats), "deficiencies ·",
-          sum(len(c["items"]) for c in cats), "prescription items")
+    groups = sum(len(c["groups"]) for c in cats)
+    leaves = sum(len(g["leaves"]) for c in cats for g in c["groups"])
+    items = sum(len(l["items"]) for c in cats for g in c["groups"] for l in g["leaves"])
+    print(f"need-finder.html: {len(html):,} chars · {len(cats)} 결핍 · {groups} 상황 · "
+          f"{leaves} 세부 · {items} 상품")
     for c in cats:
-        if len(c["items"]) < 3:
-            print("[warn] 처방 3개 미만:", c["title"], len(c["items"]))
+        for g in c["groups"]:
+            if len(g["leaves"]) < 2:
+                print("[warn] 세부 단계 2개 미만:", c["title"], ">", g["title"])
 
 
 if __name__ == "__main__":

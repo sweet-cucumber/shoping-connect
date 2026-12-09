@@ -91,12 +91,14 @@ def load_partial():
         return {}
 
 
-def save_partial(out, total):
+def save_partial(out, total, pass_started=None, full=False):
     counts = {k: {"raw": v, "clicks": max(0, v - TEST_OFFSETS.get(k, 0))} for k, v in out.items()}
     res = {
         "scanned_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "total": total,
         "done": len(out),
+        "full": bool(full),
+        "pass_started": pass_started or time.time(),
         "nonzero": {k: v for k, v in counts.items() if v["clicks"] > 0},
         "counts": counts,
     }
@@ -106,11 +108,30 @@ def save_partial(out, total):
     os.replace(tmp, OUT)
 
 
+def load_meta():
+    try:
+        with open(OUT, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
 def main():
     total = len(json.load(open(PRODUCTS, encoding="utf-8")))
-    # FULL_RESCAN=1 이면 지난 스캔 결과를 이어 쓰지 않고 0번부터 다시 전수 조회한다.
-    # (매일 도는 자동 갱신은 누적 클릭수를 처음부터 다시 읽어야 최신값이 된다.)
-    out = {} if os.environ.get("FULL_RESCAN") == "1" else load_partial()
+    # FULL_RESCAN=1: 하루 한 번 '전수 조회'를 새로 시작한다.
+    #  - 지난 전수 조회가 아직 덜 끝났으면(예: 셸 300초 제한으로 나눠 돌 때) 이어서 조회한다.
+    #  - 완료됐거나 6시간이 지났으면 0번부터 새로 읽는다.
+    partial = load_partial()
+    meta = load_meta()
+    full = os.environ.get("FULL_RESCAN") == "1"
+    out = partial
+    pass_started = float(meta.get("pass_started") or 0)
+    if full:
+        complete = len(partial) >= total
+        stale = (time.time() - pass_started) > 6 * 3600
+        if not partial or complete or stale:
+            out = {}
+            pass_started = time.time()
     pending = [str(i) for i in range(total) if str(i) not in out]
     deadline = time.time() + float(os.environ.get("SCAN_SECONDS", "240"))
     pool = ThreadPoolExecutor(max_workers=8)
@@ -140,11 +161,12 @@ def main():
                 out[i] = v
             else:
                 retries.append(i)
-        save_partial(out, total)
+        save_partial(out, total, pass_started, full)
         with open(OUT + ".progress", "w", encoding="utf-8") as f:
             json.dump({"done": len(out), "total": total, "left": len(pending) + len(retries),
                        "elapsed": round(time.time() - t0, 1)}, f)
     pool.shutdown(wait=False)
+    save_partial(out, total, pass_started, full)
     print("scanned", len(out), "/", total, "left", len(pending) + len(retries))
 
 
