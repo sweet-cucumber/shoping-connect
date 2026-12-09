@@ -1,7 +1,7 @@
 {
  "schema": 3,
- "generated_at": "2026-12-09 20:00:58",
- "generated_label": "12월 9일 20:00",
+ "generated_at": "2026-12-09 20:02:28",
+ "generated_label": "12월 9일 20:02",
  "live": true,
  "total_items": 343,
  "categories": [
@@ -12,6 +12,7 @@
    "sub": "쌓이는 먼지, 마르지 않는 빨래",
    "why": "'매일 조금'이 어려우면 기계와 소모품에 넘기는 게 결국 오래 갑니다.",
    "score": 147.2,
+   "signals": 46,
    "people_key": "need_clean",
    "groups": [
     {
@@ -514,6 +515,7 @@
    "sub": "배는 고픈데 설거지가 싫은 밤",
    "why": "한 그릇 요리를 기계나 간편식에 맡기면 설거지까지 줄어듭니다.",
    "score": 144.0,
+   "signals": 45,
    "people_key": "need_food",
    "groups": [
     {
@@ -1027,6 +1029,7 @@
    "sub": "넘치는 케이블, 갈 곳 없는 잡동사니",
    "why": "'넣을 자리'를 먼저 만들면 정리는 그다음에 저절로 됩니다.",
    "score": 134.4,
+   "signals": 42,
    "people_key": "need_messy",
    "groups": [
     {
@@ -1487,6 +1490,7 @@
    "sub": "연말인데 뭘 줘야 할지 모르겠을 때",
    "why": "예산과 대상만 정하면 남는 건 '무난하게 실패 없는' 세트입니다.",
    "score": 124.8,
+   "signals": 39,
    "people_key": "need_gift",
    "groups": [
     {
@@ -2000,6 +2004,7 @@
    "sub": "입술 갈라지고 목이 칼칼한 밤",
    "why": "습도는 기계로 올리고, 피부는 보습으로 막는 조합이 기본입니다.",
    "score": 111.8,
+   "signals": 48,
    "people_key": "need_dry",
    "groups": [
     {
@@ -2460,6 +2465,7 @@
    "sub": "누워서 뒤척이는 새벽 두 시",
    "why": "빛·소리·온도를 하나씩 막으면 잠드는 시간이 앞당겨집니다.",
    "score": 100.6,
+   "signals": 36,
    "people_key": "need_sleep",
    "groups": [
     {
@@ -2973,6 +2979,7 @@
    "sub": "윗집 발소리, 옆방 통화 소리",
    "why": "소리는 '막는 것'과 '덮는 것' 두 갈래로 나눠 접근하면 답이 빨리 나옵니다.",
    "score": 99.6,
+   "signals": 38,
    "people_key": "need_noise",
    "groups": [
     {
@@ -3389,6 +3396,7 @@
    "sub": "하루 종일 앉아 있어 굳은 몸",
    "why": "굳은 곳을 풀어 주는 도구 하나면 매일 10분이 달라집니다.",
    "score": 91.8,
+   "signals": 50,
    "people_key": "need_ache",
    "groups": [
     {
@@ -3869,6 +3877,7 @@
    "sub": "시동 걸 때마다 올라오는 퀴퀴함",
    "why": "냄새는 발생원 청소 + 환기, 먼지는 흡입, 마무리는 은은한 방향으로 잡습니다.",
    "score": 75.0,
+   "signals": 31,
    "people_key": "need_car",
    "groups": [
     {
@@ -4276,6 +4285,7 @@
    "sub": "바람이 새고 손발이 시린 계절",
    "why": "틈을 막고, 몸은 국소적으로 데우는 쪽이 체감이 빠릅니다.",
    "score": 68.6,
+   "signals": 29,
    "people_key": "need_cold",
    "groups": [
     {

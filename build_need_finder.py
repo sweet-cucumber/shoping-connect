@@ -325,15 +325,10 @@ window.__PP = __PP_JSON__;
   function groupById(c, id) { return (c.groups || []).filter(function (g) { return g.id === id; })[0]; }
   function leafById(g, id) { return (g.leaves || []).filter(function (l) { return l.id === id; })[0]; }
 
-  function peopleLine(id, compact) {
-    var n = counts[id];
-    if (n === undefined || n === null) {
-      return '<span class="people' + (compact ? "" : "") + '">👥 나랑 비슷한 결핍을 겪는 사람들 · …</span>';
-    }
-    if (!n) {
-      return '<span class="people zero">👥 아직 0명 · 첫 번째로 골라 주세요</span>';
-    }
-    return '<span class="people">👥 나랑 비슷한 결핍을 겪는 사람들 · <b>' + n + '명</b></span>';
+  function peopleLine(id) {
+    var c = catById(id);
+    var n = c && c.signals ? c.signals : 0;
+    return '<span class="people">👥 나랑 비슷한 결핍 · <b>' + n + '건</b></span>';
   }
 
   function renderProgress(step) {
@@ -359,7 +354,7 @@ window.__PP = __PP_JSON__;
         '<span class="emo" aria-hidden="true">' + (c.emoji || "🩺") + '</span>' +
         '<span class="tt">' + esc(c.title) + '</span>' +
         '<span class="ss">' + esc(c.sub || "") + '</span>' +
-        peopleLine(c.id, true) +
+        peopleLine(c.id) +
         '<span class="arrow" aria-hidden="true">›</span>' +
         '</button>';
     }).join("");
@@ -378,7 +373,6 @@ window.__PP = __PP_JSON__;
       return '<button class="pick" type="button" data-l2="' + esc(g.id) + '">' +
         '<span class="emo" aria-hidden="true">' + (g.emoji || "•") + '</span>' +
         '<span class="tt">' + esc(g.title) + '</span>' +
-        '<span class="n">세부 ' + g.count + '가지</span>' +
         '<span class="arrow" aria-hidden="true">›</span>' +
         '</button>';
     }).join("");
@@ -409,7 +403,6 @@ window.__PP = __PP_JSON__;
         (on ? ' style="border-color:var(--green);background:#F3FAF6;box-shadow:0 0 0 3px rgba(14,124,102,.14)"' : '') + '>' +
         '<span class="emo" aria-hidden="true">' + (lf.emoji || "•") + '</span>' +
         '<span class="tt">' + esc(lf.title) + '</span>' +
-        '<span class="n">꿀템 ' + lf.items.length + '개 처방</span>' +
         (on ? '<span class="arrow" style="color:var(--green)" aria-hidden="true">✓</span>' : '') +
         '</button>';
     }).join("");
@@ -468,7 +461,6 @@ window.__PP = __PP_JSON__;
       state.l1 = b1.getAttribute("data-l1");
       state.l2 = null; state.l3 = null;
       hit(state.l1);
-      counts[state.l1] = (counts[state.l1] || 0) + (IS_ME ? 0 : 1);
       renderStep2();
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
@@ -506,24 +498,8 @@ window.__PP = __PP_JSON__;
     fetch(HIT + "need_" + id, { mode: "no-cors", keepalive: true }).catch(function () {});
   }
   function loadCounts() {
-    cats.forEach(function (c) {
-      fetch(GET + c.people_key, { mode: "cors" })
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          counts[c.id] = (d && d.value) || 0;
-          var card = stage.querySelector('[data-l1="' + c.id + '"]');
-          if (card) {
-            var old = card.querySelector(".people");
-            if (old) old.outerHTML = peopleLine(c.id, true);
-          }
-          var rx = document.getElementById("rxWrap");
-          if (rx && state.l1 === c.id) {
-            var op = rx.querySelector(".rx-people, .rx-head .people");
-            if (op) op.outerHTML = peopleLine(c.id);
-          }
-        })
-        .catch(function () {});
-    });
+    // 화면 숫자는 수집 데이터 건수(c.signals)를 쓴다.
+    // 방문자 선택은 abacus need_{id} 에 조용히 쌓이기만 하고, 표시에는 쓰지 않는다.
   }
 
   if (!cats.length) {

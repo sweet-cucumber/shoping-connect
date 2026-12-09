@@ -112,6 +112,7 @@ def norm(s):
 
 
 def score_category(cat, suggestions, trend_terms):
+    """(점수, 실제로 모인 고민 검색어 수). 점수는 1단계 순서용, 건수는 화면에 그대로 쓴다."""
     seen, uniq = set(), []
     for s in suggestions:
         k = norm(s)
@@ -123,7 +124,7 @@ def score_category(cat, suggestions, trend_terms):
     trend_hit = any(any(w in norm(t) for w in cat["intent"]) for t in trend_terms)
     if trend_hit:
         score += 3.0
-    return round(score, 1)
+    return round(score, 1), len(uniq)
 
 
 # ---------------------------------------------------------------------------
@@ -252,11 +253,12 @@ def build(products):
                 got = google_suggest(q)
             suggestions.extend(got)
             time.sleep(0.1)
-        scored.append((score_category(cat, suggestions, trends), cat))
+        score, signals = score_category(cat, suggestions, trends)
+        scored.append((score, signals, cat))
     scored.sort(key=lambda x: -x[0])
 
     cats, thin, total_items = [], [], 0
-    for score, cat in scored:
+    for score, signals, cat in scored:
         groups = []
         for g in cat["groups"]:
             leaves = []
@@ -276,6 +278,7 @@ def build(products):
         if groups:
             cats.append(dict(id=cat["id"], emoji=cat["emoji"], title=cat["title"],
                              sub=cat["sub"], why=cat["why"], score=score,
+                             signals=signals,
                              people_key=f"need_{cat['id']}",
                              groups=groups,
                              leaves=sum(len(g["leaves"]) for g in groups)))
