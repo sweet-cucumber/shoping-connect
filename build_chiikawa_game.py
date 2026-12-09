@@ -12,9 +12,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 PRODUCTS_PATH = os.path.join(BASE, 'data', 'products.json')
 OUT_PATH = os.path.join(BASE, 'chiikawa-game.html')
 
-CHAR_LABEL = dict(base.CHARACTERS)
 KIND_LABEL = dict(base.KINDS)
-
 
 def build_items():
     raw = json.loads(open(PRODUCTS_PATH, encoding='utf-8').read())
@@ -38,7 +36,6 @@ def build_items():
             'u': p['u'],
             'c': char,
             'k': kind,
-            'cl': CHAR_LABEL.get(char, ''),
             'kl': KIND_LABEL.get(kind, ''),
             'cta': label,
             'cc': color,
@@ -199,7 +196,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .head.wobble{animation:wobble .5s ease-in-out 2}
   @keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}
   .held{
-    position:absolute;left:50%;top:24px;width:46px;height:46px;border-radius:12px;overflow:hidden;
+    position:absolute;left:50%;top:24px;width:58px;height:58px;border-radius:14px;overflow:hidden;
     background:#fff;border:2px solid #fff;box-shadow:0 6px 12px -6px rgba(90,50,70,.6);
     transform:translate(-50%,0) scale(.3);opacity:0;transition:transform .26s cubic-bezier(.2,1.6,.4,1),opacity .18s;
   }
@@ -215,14 +212,14 @@ TEMPLATE = r"""<!DOCTYPE html>
     will-change:transform;
   }
   .prize .pwrap{
-    width:100%;height:100%;border-radius:15px;overflow:hidden;background:#fff;
+    width:100%;height:100%;border-radius:18px;overflow:hidden;background:#fff;
     border:2px solid #ffe4ee;
     box-shadow:0 7px 13px -7px rgba(120,70,95,.6), inset 0 -3px 0 rgba(255,255,255,.95);
     display:grid;place-items:center;
   }
   .prize img{width:100%;height:100%;object-fit:cover;display:block}
   .prize.aimed{
-    transform:translate(-50%,-50%) rotate(var(--r,0deg)) translateY(-7px) scale(1.08);
+    transform:translate(-50%,-50%) rotate(var(--r,0deg)) translateY(-6px) scale(1.04);
     z-index:6 !important;
   }
   .prize.aimed .pwrap{
@@ -238,7 +235,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .prize.gone{opacity:0;transform:translate(-50%,-70%) rotate(var(--r,0deg)) scale(.5);transition:opacity .14s,transform .2s}
 
   .chute{
-    position:absolute;right:2.8%;bottom:2.6%;width:16.5%;height:13.5%;z-index:6;
+    position:absolute;right:2.8%;bottom:2.2%;width:15.5%;height:12%;z-index:6;
     border-radius:11px;background:linear-gradient(180deg,#8f6377,#5a414d 55%,#43323b);
     box-shadow:inset 0 5px 9px rgba(0,0,0,.5), 0 0 0 2.5px #fff, 0 2px 5px rgba(90,60,75,.3);
     display:grid;place-items:center;overflow:hidden;
@@ -319,7 +316,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .main-card .meta{padding:9px 3px 3px}
   .chips{display:flex;gap:5px;margin-bottom:5px}
   .chip{font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:6px}
-  .chip.char{background:#fff0f5;color:#d1507a}
+
   .chip.kind{background:#f2f4f7;color:#7a8794}
   .main-card .name{margin:0 0 7px;font-size:13.5px;line-height:1.4;font-weight:900;letter-spacing:-.02em;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -430,7 +427,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="legend">
       <span>🎯 원하는 굿즈 앞에</span>
       <span>👇 뽑기 한 번</span>
-      <span>🎲 __COUNT__ 중 6개 진열</span>
+      <span>🎲 __COUNT__ 중 4개 진열</span>
     </div>
     <a class="all-link" href="./chiikawa.html">🐹 치이카와 __COUNT__ 전체 보기 →</a>
     <p class="disclaimer">
@@ -489,13 +486,15 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   var COLS = [0.145, 0.388, 0.632, 0.86];
   var ROWS = [0.775];
-  // 바닥 진열 자리(좌→우). 마지막 자리는 배출구와 겹치지 않게 0.72에서 멈춘다.
-  var FLOOR_SLOTS = [0.10, 0.225, 0.35, 0.475, 0.60, 0.72];
+  // 바닥 진열 자리(좌→우). 4개를 화면 폭에 꽉 차게 균등 배치한다.
+  var FLOOR_SLOTS = [0.14, 0.38, 0.62, 0.86];
 
   var W = 320, GH = 300, chuteRatio = 0.86;
   var mode = 'sweep';           // sweep | aim | travel | hold
   var sweepX = 0.34, dir = 1;
-  var SPEED = 0.00042;
+  var SPEED = 0.00105;          // 집게 좌우 왕복 속도(기존 대비 2.5배)
+  var EDGE_HOLD = 90;           // 좌우 끝에서 잠깐 멈췄다가 튕겨 나가는 리듬
+  var edgeHold = 0;
   var aimTarget = 0.5, travelTarget = 0.5;
   var prizes = [];
   var busy = false, current = null, resizeTimer = null;
@@ -601,27 +600,28 @@ TEMPLATE = r"""<!DOCTYPE html>
       prizeLayer.appendChild(cap);
     }
 
-    // 기계 바닥에만 6개를 좌우로 엇갈려 진열 (배출구 오른쪽 자리는 비워 둔다)
-    var pool = shuffle(ITEMS.slice()).slice(0, 6);
-    var base = clamp(W * 0.152, 40, 60);
+    // 기계 바닥에 4개를 큼직하게 진열 (배출구 오른쪽 자리는 살짝 비워 둔다)
+    var pool = shuffle(ITEMS.slice()).slice(0, FLOOR_SLOTS.length);
+    var base = Math.round(clamp(W * 0.225, 56, 88));
+    var floorBottom = GH * 0.855;
     for (var k = 0; k < FLOOR_SLOTS.length; k++){
       var it = pool[k];
       if (!it) break;
-      var size = Math.round(base * (k % 2 === 0 ? 1.06 : 0.98));
-      var lp = FLOOR_SLOTS[k] * 100 + (Math.random() * 1.6 - 0.8);
-      var tp = (76.4 + (k % 2 === 0 ? 0.9 : -1.4) + (Math.random() * 1.0 - 0.5));
+      var size = base;
+      var lp = FLOOR_SLOTS[k] * 100 + (Math.random() * 0.7 - 0.35);
+      var tp = Math.round(floorBottom - size / 2 + (Math.random() * 4 - 2));
       var el = document.createElement('div');
       el.className = 'prize';
       el.dataset.i = it.i;
       el.style.width = size + 'px';
       el.style.height = size + 'px';
       el.style.left = lp.toFixed(2) + '%';
-      el.style.top = tp.toFixed(2) + '%';
+      el.style.top = tp + 'px';
       el.style.zIndex = String(3 + (k % 2));
       el.style.setProperty('--r', (Math.random() * 10 - 5).toFixed(1) + 'deg');
       el.innerHTML = '<div class="pwrap"><img alt="' + esc(it.n) + '" src="' + esc(it.g) + '" loading="lazy" decoding="async"></div>';
       prizeLayer.appendChild(el);
-      prizes.push({ el: el, item: it, row: 2, size: size, cx: lp / 100 * W, cy: tp / 100 * GH });
+      prizes.push({ el: el, item: it, row: 2, size: size, cx: lp / 100 * W, cy: tp });
     }
   }
 
@@ -656,9 +656,13 @@ TEMPLATE = r"""<!DOCTYPE html>
     lastT = ts;
 
     if (mode === 'sweep'){
-      sweepX += dir * SPEED * dt;
-      if (sweepX >= 1){ sweepX = 1; dir = -1; }
-      if (sweepX <= 0){ sweepX = 0; dir = 1; }
+      if (edgeHold > 0){
+        edgeHold -= dt;
+      } else {
+        sweepX += dir * SPEED * dt;
+        if (sweepX >= 1){ sweepX = 1; dir = -1; edgeHold = EDGE_HOLD; }
+        if (sweepX <= 0){ sweepX = 0; dir = 1; edgeHold = EDGE_HOLD; }
+      }
     } else if (mode === 'aim'){
       sweepX += (aimTarget - sweepX) * Math.min(1, dt / 70);
       if (Math.abs(aimTarget - sweepX) < 0.002) sweepX = aimTarget;
@@ -675,6 +679,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   function nudge(d){
     if (busy) return;
     mode = 'sweep';
+    edgeHold = 0;
     sweepX = clamp(sweepX + d * 0.075, 0, 1);
     dir = d > 0 ? 1 : -1;
     sfx('tick');
@@ -778,7 +783,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     return '' +
       '<div class="ph"><img alt="' + esc(it.n) + '" src="' + esc(it.g) + '"></div>' +
       '<div class="meta">' +
-        '<div class="chips"><span class="chip char">' + esc(it.cl) + '</span><span class="chip kind">' + esc(it.kl) + '</span></div>' +
+        '<div class="chips"><span class="chip kind">' + esc(it.kl) + '</span></div>' +
         '<h2 class="name">' + esc(it.n) + '</h2>' +
         '<div class="price-line">' + disc + '<b>' + fmt(it.p) + '원</b>' + orig + '</div>' +
       '</div>' +
@@ -856,7 +861,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     busy = false;
     grabBtn.disabled = false;
     grabBtn.textContent = '👇 뽑기!';
-    sweepX = 0.4; dir = 1; mode = 'sweep';
+    sweepX = 0.4; dir = 1; mode = 'sweep'; edgeHold = 0;
     layout();
   }
   againBtn.addEventListener('click', reset);
