@@ -24282,15 +24282,11 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            // 예전 방문자 브라우저에 저장된 목록에는 clicks 가 0 으로 남아 있다.
-            // 새로 빌드하며 상품별 실제 클릭수를 채웠으니, 저장본보다 크면 그 값을 쓴다.
-            const baseClicks = {};
-            DEFAULT_PRODUCTS.forEach(p => { baseClicks[p.id] = Number(p.clicks || 0) || 0; });
-            parsed.forEach(p => {
-              const base = baseClicks[p.id];
-              if (typeof base === 'number' && base > (Number(p.clicks || 0) || 0)) p.clicks = base;
-            });
-            products = parsed;
+            // 예전 방문자 브라우저에 저장된 목록은 상품 수·카테고리가 낡아 있다.
+            // 새 빌드의 기본 목록을 기준으로 맞추고(카테고리 개편·신상품 추가 반입),
+            // 클릭수만 저장본과 기본값 중 큰 쪽을 남긴다.
+            products = mergeWithDefaults(parsed);
+            saveProducts();
             return;
           }
         }
@@ -24299,6 +24295,27 @@
       }
       products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
       saveProducts();
+    }
+
+    function mergeWithDefaults(savedList) {
+      const byId = {};
+      const order = {};
+      DEFAULT_PRODUCTS.forEach((p, i) => { byId[p.id] = p; order[p.id] = i; });
+      const seen = {};
+      const merged = savedList.map(p => {
+        const base = byId[p.id];
+        if (!base) return p; // 직접 추가한 상품은 그대로 둔다
+        seen[p.id] = true;
+        const next = Object.assign({}, base);
+        next.clicks = Math.max(Number(base.clicks || 0) || 0, Number(p.clicks || 0) || 0);
+        return next;
+      });
+      DEFAULT_PRODUCTS.forEach(p => {
+        if (!seen[p.id]) merged.push(JSON.parse(JSON.stringify(p)));
+      });
+      // 기본 목록 순서대로 정렬(직접 추가한 상품은 뒤로)
+      merged.sort((a, b) => (order[a.id] === undefined ? 1e9 : order[a.id]) - (order[b.id] === undefined ? 1e9 : order[b.id]));
+      return merged;
     }
 
     function saveProducts() {
