@@ -709,7 +709,7 @@ html = re.sub(r'(꿀템 상품 <strong class="text-zinc-900">)[\d,]+개',
 
 # 6) 관리자 폼 카테고리 옵션 갱신
 opts = '\n'.join('                  <option value="%s">%s</option>' % (c, c) for c in CATEGORIES[1:])
-html = re.sub(r'(<select\s+id="inputCategory"\s+required\s+class="[^"]*">).*?(</select>)',
+html = re.sub(r'(<select\s+id="inputCategory"[^>]*>).*?(</select>)',
               lambda m: m.group(1) + '\n' + opts + '\n                ' + m.group(2), html, flags=re.S)
 
 open(STORE, 'w', encoding='utf-8').write(html)
