@@ -53,7 +53,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>🕹️ 치이카와 인형뽑기 (5초 완결) | Buying sense</title>
-<meta name="description" content="5초면 끝나는 치이카와 굿즈 인형뽑기. 집게를 움직여 굿즈를 뽑고, 뽑힌 굿즈를 바로 구경하세요. 인형·키링·문구·홈웨어 42개." />
+<meta name="description" content="5초면 끝나는 치이카와 굿즈 인형뽑기. 집게를 움직여 굿즈를 뽑고, 뽑힌 굿즈를 바로 구경하세요. 인형·키링·문구·홈웨어 __COUNT__." />
 <meta name="theme-color" content="#ffe3ee" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -387,7 +387,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <span>Buying sense</span>
     </a>
     <div class="topbar-right">
-      <a class="mini-link" href="./chiikawa.html">🐹 굿즈 42개</a>
+      <a class="mini-link" href="./chiikawa.html">🐹 굿즈 __COUNT__</a>
       <button id="soundBtn" class="icon-btn" type="button" aria-label="소리 켜기/끄기">🔊</button>
     </div>
   </header>
@@ -430,9 +430,9 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="legend">
       <span>🎯 원하는 굿즈 앞에</span>
       <span>👇 뽑기 한 번</span>
-      <span>🎲 42개 중 6개 진열</span>
+      <span>🎲 __COUNT__ 중 6개 진열</span>
     </div>
-    <a class="all-link" href="./chiikawa.html">🐹 치이카와 42개 전체 보기 →</a>
+    <a class="all-link" href="./chiikawa.html">🐹 치이카와 __COUNT__ 전체 보기 →</a>
     <p class="disclaimer">
       본 게임은 재미로 즐기는 콘텐츠이며 실제 상품 증정이 아닙니다.<br />
       뽑힌 굿즈는 제휴 링크에서 구경·구매할 수 있고, 구매 시 일정액의 수수료를 받습니다.
@@ -448,8 +448,8 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="more" id="more"></div>
     <div class="actions">
       <button class="btn btn-primary" id="againBtn" type="button">다시 뽑기 🔄</button>
-      <button class="btn btn-ghost" id="shareBtn" type="button">결과 공유하기 📤</button>
-      <a class="btn btn-ghost" href="./chiikawa.html">치이카와 42개 전체 보기 →</a>
+      <button class="btn btn-ghost" id="shareBtn" type="button">이거 사줘!! 결과 공유하기 📤</button>
+      <a class="btn btn-ghost" href="./chiikawa.html">치이카와 __COUNT__ 전체 보기 →</a>
     </div>
     <p class="tiny">
       재미용 게임이며 실제 상품 증정 이벤트가 아닙니다.<br />
@@ -864,7 +864,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   function share(){
     if (!current) return;
     var url = location.origin + location.pathname;
-    var text = '🕹️ 치이카와 인형뽑기에서 "' + current.n + ' (' + fmt(current.p) + '원)" 뽑았다!\n5초면 끝나는 굿즈 뽑기 👉 ' + url;
+    var text = '나 치이카와 인형뽑기에서 "' + current.n + '" 뽑았어! 이거 사줘!! 🐹🎁\n' + fmt(current.p) + '원짜리 굿즈, 5초면 뽑을 수 있어 👉 ' + url;
     if (navigator.share){
       navigator.share({ title: '치이카와 인형뽑기', text: text, url: url }).catch(function(){});
       return;
@@ -952,7 +952,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 def build():
     items = build_items()
     data_js = json.dumps(items, ensure_ascii=False, separators=(',', ':'))
-    html = TEMPLATE.replace('__ITEMS__', data_js).replace('42개', f'{len(items)}개')
+    html = TEMPLATE.replace('__ITEMS__', data_js).replace('__COUNT__', f'{len(items)}개')
     open(OUT_PATH, 'w', encoding='utf-8').write(html)
     print(f"Generated chiikawa-game.html with {len(items)} items ({len(html):,} bytes)")
 
