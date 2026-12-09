@@ -699,6 +699,12 @@ TEMPLATE = r"""<!DOCTYPE html>
   }
 
   function layout(pool){
+    if (!pool){
+      // 화면 크기가 바뀌어 다시 그릴 때는 지금 진열된 4개를 그대로 유지한다
+      var keep = [];
+      for (var q = 0; q < prizes.length; q++) keep.push(prizes[q].item);
+      pool = keep.length ? keep : shuffle(ITEMS.slice()).slice(0, FLOOR_SLOTS.length);
+    }
     measure();
     prizeLayer.innerHTML = '';
     prizes = [];
@@ -718,7 +724,6 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
 
     // 기계 바닥에 4개를 큼직하게 균등 진열 (배출구는 유리창 밖 아래 트레이로 빼서 절대 가리지 않는다)
-    if (!pool) pool = shuffle(ITEMS.slice()).slice(0, FLOOR_SLOTS.length);
     var base = Math.round(clamp(W * 0.225, 56, 88));
     var floorBottom = GH * 0.855;
     for (var k = 0; k < FLOOR_SLOTS.length; k++){
@@ -778,8 +783,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   shuffleBtn.addEventListener('click', function(){ shufflePrizes(); });
   if (shuffleAgainBtn){
     shuffleAgainBtn.addEventListener('click', function(){
-      reset();
-      setTimeout(shufflePrizes, 80);
+      closeOverlay();
+      setTimeout(shufflePrizes, 60);
     });
   }
 
@@ -1058,9 +1063,13 @@ TEMPLATE = r"""<!DOCTYPE html>
     if (navigator.vibrate) navigator.vibrate([20, 40, 60]);
   }
 
-  function reset(){
+  function closeOverlay(){
     overlay.classList.remove('show');
     setTimeout(function(){ overlay.hidden = true; }, 240);
+  }
+
+  function reset(){
+    closeOverlay();
     var won = chute.querySelectorAll('.won');
     for (var i = 0; i < won.length; i++) won[i].remove();
     cable.style.height = '14px';
@@ -1073,7 +1082,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     grabBtn.textContent = '👇 뽑기!';
     shuffleBtn.disabled = false;
     sweepX = 0.4; dir = 1; mode = 'sweep'; edgeHold = 0;
-    layout();
+    layout(shuffle(ITEMS.slice()).slice(0, FLOOR_SLOTS.length));
   }
   againBtn.addEventListener('click', reset);
 
