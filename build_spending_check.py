@@ -369,7 +369,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
       return sign + parts.join(".");
     }
-    function won(n) { return fmt(n) + "원"; }
+    function won(n) { return fmt(Math.round(n)) + "원"; }
     function manwon(n) {
       if (n >= 10000) {
         var m = n / 10000;
