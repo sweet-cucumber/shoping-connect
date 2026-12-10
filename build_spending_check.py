@@ -100,6 +100,30 @@ TEMPLATE = r"""<!DOCTYPE html>
   <title>지출 팩트폭격기 | 내 습관 지출 1년치 계산기 | Buying sense</title>
   <meta name="description" content="주 3회 배달, 하루 한 잔 커피… 무심코 쓰는 습관 지출이 1년이면 얼마인지 5초 만에 계산하고, 그 돈을 아끼는 대체템과 본전 회수 횟수까지 확인하세요." />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF9F6',
+            naver: {
+              DEFAULT: '#03C75A',
+              dark: '#02B150',
+              light: '#E8F9F0',
+            },
+            ink: {
+              DEFAULT: '#18181B',
+              muted: '#52525B',
+              subtle: '#A1A1AA',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
