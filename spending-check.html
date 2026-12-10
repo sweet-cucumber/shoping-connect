@@ -134,7 +134,7 @@
       </div>
 
       <div id="fixedNote" class="hidden text-[11px] text-zinc-500 bg-stone-50 border border-stone-200 rounded-xl px-3 py-2">
-        매달 자동결제되는 회비 기준으로 계산합니다.
+        매달 나가는 요금 기준으로 계산합니다.
       </div>
     </section>
 
@@ -219,7 +219,7 @@
 
   <script>
   (function () {
-    var PRODUCTS = [{"i":32,"n":"자일렉 오븐형 에어프라이어 대용량 18L 광파오븐 에어프라이기 ZL-2514AF","p":"69,900","o":"159,000","u":"https://naver.me/FAA8JXNS","g":"https://shop-phinf.pstatic.net/20241206_267/1733448085531QujYs_PNG/67580921429832061_1939092258.png","why":"배달 튀김·구이를 기름 없이 집에서","c":"delivery"},{"i":58,"n":"보아르 혼요 멀티쿠커 분리형 전기 샤브샤브 전골 냄비 포트 쿠커","p":"54,800","o":"","u":"https://naver.me/xVRDL7Ku","g":"https://shop-phinf.pstatic.net/20221205_121/16702193785617ho7W_JPEG/71355162257913578_1436530611.jpg","why":"1인 전골·샤브샤브를 집에서","c":"delivery"},{"i":1043,"n":"락앤락 하드앤라이트 프라이팬, 28cm, 1개","p":"23,630","o":"73,000","u":"https://link.coupang.com/a/jkbLVEKjvM","g":"https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/186501864921681-4c9f0c80-4a35-4b76-9e29-b7fa6ee0b54e.jpg","why":"볶음·구이 한 끼는 프라이팬으로","c":"delivery"},{"i":192,"n":"극소수 순살 소 갈비탕 1팩 뼈없는 보양식 맑은 사골 소고기 밀키트 간편조리 국밥 우사골","p":"4,990","o":"9,900","u":"https://naver.me/5kPSVbpn","g":"https://shop-phinf.pstatic.net/20250917_120/1758067435559PlJoq_PNG/12724784425256199_1384942866.png","why":"배달 국밥 대신 4,990원 사골탕","c":"delivery"},{"i":67,"n":"각인텀블러 손이들어가는 락앤락 머그컵 뚜껑있는 손잡이텀블러 스탠컵 대용량","p":"20,500","o":"","u":"https://naver.me/xiLzM0WT","g":"https://shop-phinf.pstatic.net/20230905_191/16938993900970TxuR_JPEG/4825507953927150_166566014.jpg","why":"집커피 담아 나가면 카페값은 0원","c":"cafe"},{"i":835,"n":"테팔 전기포트 올레아 1.7L KI160DKR 스텐 무선주전자","p":"38,000","o":"69,000","u":"https://naver.me/GJZyM5YM","g":"https://shop-phinf.pstatic.net/20261001_9/1790829908675GBfdu_JPEG/124962840953941985_780949493.jpg","why":"드립백·스틱커피 물 끓일 때","c":"cafe"},{"i":1012,"n":"곰곰 아메리카노 다크로스트, 1g, 100개입, 1개","p":"10,570","o":"20,060","u":"https://link.coupang.com/a/jkbj3vYrq8","g":"https://thumbnail11.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/239020931555227-00946862-808e-4606-9b89-4b1e82271067.jpg","why":"스틱 100개입 = 카페 2~3잔 값","c":"cafe"},{"i":354,"n":"원두커피 1kg 고소한 베트남 로부스타 G1 홀빈","p":"8,900","o":"13,300","u":"https://naver.me/5ulEZcOG","g":"https://shop-phinf.pstatic.net/20260107_199/1767770850387A9FEa_PNG/17382382878296732_246627996.png","why":"원두 1kg로 홈카페 시작","c":"cafe"},{"i":37,"n":"씨에스리빙 홀직 튼튼한 대형 접이식 빨래건조대 이불건조대","p":"54,900","o":"59,400","u":"https://naver.me/F4WRr7NW","g":"https://shop-phinf.pstatic.net/20261002_71/1790925611756feIWR_JPEG/135837331563349388_16156584.jpg","why":"빨래방 건조 대신 실내 대형 건조","c":"laundry"},{"i":4,"n":"에스틸로 MIDI 미니건조기 5kg 빨래 수건 원룸 아기옷 의류","p":"298,000","o":"519,000","u":"https://naver.me/FXnfOxx2","g":"https://shop-phinf.pstatic.net/20260728_237/1785210183383eibmD_PNG/119343031116260081_1744759459.png","why":"건조까지 집에서 끝내는 미니건조기","c":"laundry"},{"i":54,"n":"보만 살균 25초 퀵 터보 핸디형 스팀다리미 2in1 브러쉬 화이트","p":"49,000","o":"69,900","u":"https://naver.me/xuFXNP7a","g":"https://shop-phinf.pstatic.net/20260205_9/1770259995033YfQgM_JPEG/104392842178253908_2017838210.jpg","why":"세탁소 맡기던 셔츠를 집에서","c":"laundry"},{"i":434,"n":"멜리언스 무선 충전식 가정용 여행용 보풀제거기 LED 6중날 니트 의류 보푸라기 관리","p":"25,900","o":"39,900","u":"https://naver.me/G6ReL5nI","g":"https://shop-phinf.pstatic.net/20260910_73/17890182236794bnh3_JPEG/123150994467320388_1654190323.jpg","why":"세탁소 맡기던 니트 보풀을 집에서","c":"laundry"},{"i":1017,"n":"포그니 [국내생산] 딥 클린 초고농축 캡슐세탁세제, 1개, 100개입","p":"6,700","o":"40,000","u":"https://link.coupang.com/a/jkbqTivIKi","g":"https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/4f87/9e61b47832eaa5659ddbaefbab482da43726581708ebc67cd699f83c9568.png","why":"세탁세제 100개입 한 통으로 한 학기","c":"laundry"},{"i":151,"n":"멜킨 TPE 요가매트 스탠다드 6mm 논슬립 층간소음 필라테스 운동 홈트 스트레칭 매트","p":"15,800","o":"30,800","u":"https://naver.me/GRD6nRDh","g":"https://shop-phinf.pstatic.net/20261127_101/1795744519758I901V_JPEG/129877338890988694_866081216.jpg","why":"헬스장 대신 집에서 스트레칭·홈트","c":"gym"},{"i":152,"n":"고무나라 루프밴드 5종세트 멀티 라텍스 힙업 스쿼트 운동 힙딥 엉짱 요가 필라테스 스트레칭 근력 튜빙밴드 헬스 요가용품","p":"6,200","o":"12,000","u":"https://naver.me/F7FBoKb9","g":"https://shop-phinf.pstatic.net/20260430_112/1777512355638DeNzm_JPEG/24791999274274899_807498684.jpg","why":"맨몸 운동 강도 올리는 밴드","c":"gym"},{"i":148,"n":"숀리 문틀 철봉 가정용 턱걸이 운동 기구 실내 풀업바 방문 단축 블랙 도어짐 홈트 홈트레이닝","p":"25,600","o":"37,000","u":"https://naver.me/xaTckHG4","g":"https://shop-phinf.pstatic.net/20240524_45/1716539662452p0c8r_JPEG/117675561155401025_334924680.jpg","why":"턱걸이 한 세트는 집에서","c":"gym"},{"i":371,"n":"멜킨 폼롤러 EVA 91cm 필라테스 종아리 마사지 스트레칭 요가 홈트 원형","p":"19,900","o":"29,770","u":"https://naver.me/xXnj8Pdv","g":"https://shop-phinf.pstatic.net/20230421_166/1682073964889LMrpP_JPEG/377271843303293_982453042.jpg","why":"운동 후 종아리·허벅지 풀기","c":"gym"},{"i":536,"n":"스포틀러 무게조절 덤벨 바벨 세트 조립식 아령 20kg, 1개","p":"31,900","o":"58,000","u":"https://naver.me/5NeEc8Lz","g":"https://shop-phinf.pstatic.net/20250721_117/1753079201191NyC5J_JPEG/87211980332145007_1188104961.jpg","why":"덤벨 대신 무게조절 세트","c":"gym"}];
+    var PRODUCTS = [{"i":32,"n":"자일렉 오븐형 에어프라이어 대용량 18L 광파오븐 에어프라이기 ZL-2514AF","p":"69,900","o":"159,000","u":"https://naver.me/FAA8JXNS","g":"https://shop-phinf.pstatic.net/20241206_267/1733448085531QujYs_PNG/67580921429832061_1939092258.png","why":"배달 튀김·구이를 기름 없이 집에서","c":"delivery"},{"i":58,"n":"보아르 혼요 멀티쿠커 분리형 전기 샤브샤브 전골 냄비 포트 쿠커","p":"54,800","o":"","u":"https://naver.me/xVRDL7Ku","g":"https://shop-phinf.pstatic.net/20221205_121/16702193785617ho7W_JPEG/71355162257913578_1436530611.jpg","why":"1인 전골·샤브샤브를 집에서","c":"delivery"},{"i":1043,"n":"락앤락 하드앤라이트 프라이팬, 28cm, 1개","p":"23,630","o":"73,000","u":"https://link.coupang.com/a/jkbLVEKjvM","g":"https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/186501864921681-4c9f0c80-4a35-4b76-9e29-b7fa6ee0b54e.jpg","why":"볶음·구이 한 끼는 프라이팬으로","c":"delivery"},{"i":192,"n":"극소수 순살 소 갈비탕 1팩 뼈없는 보양식 맑은 사골 소고기 밀키트 간편조리 국밥 우사골","p":"4,990","o":"9,900","u":"https://naver.me/5kPSVbpn","g":"https://shop-phinf.pstatic.net/20250917_120/1758067435559PlJoq_PNG/12724784425256199_1384942866.png","why":"배달 국밥 대신 4,990원 사골탕","c":"delivery"},{"i":67,"n":"각인텀블러 손이들어가는 락앤락 머그컵 뚜껑있는 손잡이텀블러 스탠컵 대용량","p":"20,500","o":"","u":"https://naver.me/xiLzM0WT","g":"https://shop-phinf.pstatic.net/20230905_191/16938993900970TxuR_JPEG/4825507953927150_166566014.jpg","why":"집커피 담아 나가면 카페값은 0원","c":"cafe"},{"i":835,"n":"테팔 전기포트 올레아 1.7L KI160DKR 스텐 무선주전자","p":"38,000","o":"69,000","u":"https://naver.me/GJZyM5YM","g":"https://shop-phinf.pstatic.net/20261001_9/1790829908675GBfdu_JPEG/124962840953941985_780949493.jpg","why":"드립백·스틱커피 물 끓일 때","c":"cafe"},{"i":1012,"n":"곰곰 아메리카노 다크로스트, 1g, 100개입, 1개","p":"10,570","o":"20,060","u":"https://link.coupang.com/a/jkbj3vYrq8","g":"https://thumbnail11.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/239020931555227-00946862-808e-4606-9b89-4b1e82271067.jpg","why":"스틱 100개입 = 카페 2~3잔 값","c":"cafe"},{"i":354,"n":"원두커피 1kg 고소한 베트남 로부스타 G1 홀빈","p":"8,900","o":"13,300","u":"https://naver.me/5ulEZcOG","g":"https://shop-phinf.pstatic.net/20260107_199/1767770850387A9FEa_PNG/17382382878296732_246627996.png","why":"원두 1kg로 홈카페 시작","c":"cafe"},{"i":37,"n":"씨에스리빙 홀직 튼튼한 대형 접이식 빨래건조대 이불건조대","p":"54,900","o":"59,400","u":"https://naver.me/F4WRr7NW","g":"https://shop-phinf.pstatic.net/20261002_71/1790925611756feIWR_JPEG/135837331563349388_16156584.jpg","why":"빨래방 건조 대신 실내 대형 건조","c":"laundry"},{"i":4,"n":"에스틸로 MIDI 미니건조기 5kg 빨래 수건 원룸 아기옷 의류","p":"298,000","o":"519,000","u":"https://naver.me/FXnfOxx2","g":"https://shop-phinf.pstatic.net/20260728_237/1785210183383eibmD_PNG/119343031116260081_1744759459.png","why":"건조까지 집에서 끝내는 미니건조기","c":"laundry"},{"i":54,"n":"보만 살균 25초 퀵 터보 핸디형 스팀다리미 2in1 브러쉬 화이트","p":"49,000","o":"69,900","u":"https://naver.me/xuFXNP7a","g":"https://shop-phinf.pstatic.net/20260205_9/1770259995033YfQgM_JPEG/104392842178253908_2017838210.jpg","why":"세탁소 맡기던 셔츠를 집에서","c":"laundry"},{"i":434,"n":"멜리언스 무선 충전식 가정용 여행용 보풀제거기 LED 6중날 니트 의류 보푸라기 관리","p":"25,900","o":"39,900","u":"https://naver.me/G6ReL5nI","g":"https://shop-phinf.pstatic.net/20260910_73/17890182236794bnh3_JPEG/123150994467320388_1654190323.jpg","why":"세탁소 맡기던 니트 보풀을 집에서","c":"laundry"},{"i":1017,"n":"포그니 [국내생산] 딥 클린 초고농축 캡슐세탁세제, 1개, 100개입","p":"6,700","o":"40,000","u":"https://link.coupang.com/a/jkbqTivIKi","g":"https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/4f87/9e61b47832eaa5659ddbaefbab482da43726581708ebc67cd699f83c9568.png","why":"세탁세제 100개입 한 통으로 한 학기","c":"laundry"},{"i":338,"n":"온데 끼우는 문풍지 창문 틈새막이 벌레 소음 창틀 바람 막이 샷시 틈막이","p":"2,900","o":"5,100","u":"https://naver.me/F1aiNjv4","g":"https://shop-phinf.pstatic.net/20250902_238/1756816767240xtyjf_PNG/90949535349747212_1790872840.png","why":"창문 틈으로 새는 바람부터 막기","c":"heating"},{"i":230,"n":"사계절용 프리미엄 단열뽁뽁이 베란다 창문 단열 시트 에어캡 7중 은나노 100x5M","p":"22,000","o":"24,000","u":"https://naver.me/5OlrfAgs","g":"https://shop-phinf.pstatic.net/20250617_212/17501418927581hx1v_JPEG/84274833854583331_948406478.jpg","why":"창문 단열시트 한 장으로","c":"heating"},{"i":157,"n":"소르르 데일리 형상기억 암막커튼 방한 방풍 거실 맞춤제작 민자형 안방 반창 170","p":"20,900","o":"25,900","u":"https://naver.me/xy7oy3JU","g":"https://shop-phinf.pstatic.net/20261125_79/1795613630364JU4L0_PNG/58602699404608627_405250297.png","why":"방한 암막커튼으로 열 손실 줄이기","c":"heating"},{"i":52,"n":"뜨숨 1인용 전기매트 싱글 전기장판 캠핑 탄소매트 카본 전기요 차콜","p":"45,900","o":"99,000","u":"https://naver.me/xD8XHBlO","g":"https://shop-phinf.pstatic.net/20261123_300/1795427953837SkdHK_PNG/1464417889664590_79683357.png","why":"보일러 대신 침대만 따뜻하게","c":"heating"},{"i":849,"n":"BYC 내복 보디히트 성인 남자 여자 발열내의 기모 히트텍 동내의 상의 하의 세트","p":"15,900","o":"26,500","u":"https://naver.me/FKGo95n3","g":"https://shop-phinf.pstatic.net/20251204_206/1764822954460WivYw_JPEG/98955819606676167_812806665.jpg","why":"실내 온도 1도 낮추는 발열내복","c":"heating"}];
 
     // 비교 기준 금액(아래 푸터에 기준 명시)
     var IPHONE = 1550000; // 아이폰 신형 기준가(아래 푸터에 기준 명시)
@@ -267,14 +267,15 @@
         }
       },
       {
-        id: "gym", emoji: "🏋️", short: "헬스", title: "헬스장·운동",
-        amtLabel: "한 달 회비", amtHint: "등록·PT 포함 월 결제액",
-        amounts: [30000, 50000, 60000, 80000], unit: 60000,
-        period: "month", min: 1, max: 1, count: 1, fixed: true,
+        id: "heating", emoji: "⚡", short: "난방비", title: "겨울 난방비·전기세",
+        amtLabel: "한 달 전기·가스 요금", amtHint: "1년 평균 월 요금",
+        amounts: [80000, 120000, 180000, 250000], unit: 120000,
+        period: "month", min: 1, max: 1, count: 1, fixed: true, dayBadge: true,
+        fixedNote: "매달 나가는 전기·가스 요금(연평균) 기준으로 계산합니다.",
         freqLabel: "", freqTail: ["", "", ""],
-        word: "헬스장",
+        word: "난방비",
         punch: function (c, y) {
-          return "회비가 <b class='text-white'>12번</b> 빠져나갔습니다. 운동은 그만큼 했는지 돌아보세요.";
+          return "겨울엔 이보다 더 나옵니다. <b class='text-white'>새는 틈 하나</b>가 1년 요금을 밀어 올립니다.";
         }
       }
     ];
@@ -358,6 +359,7 @@
       if (c.fixed) {
         box.classList.add("hidden");
         note.classList.remove("hidden");
+        note.textContent = c.fixedNote || "매달 나가는 요금 기준으로 계산합니다.";
         return;
       }
       box.classList.remove("hidden");
@@ -446,6 +448,11 @@
         return c.word + " " + n + "번 참으면 본전";
       }
       var mm = c.unit * (c.fixed ? 1 : c.count);
+      if (c.dayBadge) {
+        var d = Math.ceil(price / (mm / 30));
+        if (d <= 1) return "하루치 요금보다 쌈";
+        return d + "일치 요금이면 본전";
+      }
       var k = Math.ceil(price / mm);
       if (k <= 1) return "이번 달 지출보다 쌈";
       return k + "개월 지출이면 본전";

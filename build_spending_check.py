@@ -35,12 +35,12 @@ PICKS = {
         (434, "세탁소 맡기던 니트 보풀을 집에서"),
         (1017, "세탁세제 100개입 한 통으로 한 학기"),
     ],
-    "gym": [
-        (151, "헬스장 대신 집에서 스트레칭·홈트"),
-        (152, "맨몸 운동 강도 올리는 밴드"),
-        (148, "턱걸이 한 세트는 집에서"),
-        (371, "운동 후 종아리·허벅지 풀기"),
-        (536, "덤벨 대신 무게조절 세트"),
+    "heating": [
+        (338, "창문 틈으로 새는 바람부터 막기"),
+        (230, "창문 단열시트 한 장으로"),
+        (157, "방한 암막커튼으로 열 손실 줄이기"),
+        (52, "보일러 대신 침대만 따뜻하게"),
+        (849, "실내 온도 1도 낮추는 발열내복"),
     ],
 }
 
@@ -211,7 +211,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       </div>
 
       <div id="fixedNote" class="hidden text-[11px] text-zinc-500 bg-stone-50 border border-stone-200 rounded-xl px-3 py-2">
-        매달 자동결제되는 회비 기준으로 계산합니다.
+        매달 나가는 요금 기준으로 계산합니다.
       </div>
     </section>
 
@@ -344,14 +344,15 @@ TEMPLATE = r"""<!DOCTYPE html>
         }
       },
       {
-        id: "gym", emoji: "🏋️", short: "헬스", title: "헬스장·운동",
-        amtLabel: "한 달 회비", amtHint: "등록·PT 포함 월 결제액",
-        amounts: [30000, 50000, 60000, 80000], unit: 60000,
-        period: "month", min: 1, max: 1, count: 1, fixed: true,
+        id: "heating", emoji: "⚡", short: "난방비", title: "겨울 난방비·전기세",
+        amtLabel: "한 달 전기·가스 요금", amtHint: "1년 평균 월 요금",
+        amounts: [80000, 120000, 180000, 250000], unit: 120000,
+        period: "month", min: 1, max: 1, count: 1, fixed: true, dayBadge: true,
+        fixedNote: "매달 나가는 전기·가스 요금(연평균) 기준으로 계산합니다.",
         freqLabel: "", freqTail: ["", "", ""],
-        word: "헬스장",
+        word: "난방비",
         punch: function (c, y) {
-          return "회비가 <b class='text-white'>12번</b> 빠져나갔습니다. 운동은 그만큼 했는지 돌아보세요.";
+          return "겨울엔 이보다 더 나옵니다. <b class='text-white'>새는 틈 하나</b>가 1년 요금을 밀어 올립니다.";
         }
       }
     ];
@@ -435,6 +436,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       if (c.fixed) {
         box.classList.add("hidden");
         note.classList.remove("hidden");
+        note.textContent = c.fixedNote || "매달 나가는 요금 기준으로 계산합니다.";
         return;
       }
       box.classList.remove("hidden");
@@ -523,6 +525,11 @@ TEMPLATE = r"""<!DOCTYPE html>
         return c.word + " " + n + "번 참으면 본전";
       }
       var mm = c.unit * (c.fixed ? 1 : c.count);
+      if (c.dayBadge) {
+        var d = Math.ceil(price / (mm / 30));
+        if (d <= 1) return "하루치 요금보다 쌈";
+        return d + "일치 요금이면 본전";
+      }
       var k = Math.ceil(price / mm);
       if (k <= 1) return "이번 달 지출보다 쌈";
       return k + "개월 지출이면 본전";
