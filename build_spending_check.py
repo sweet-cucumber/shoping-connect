@@ -212,7 +212,7 @@ TEMPLATE = r"""<!DOCTYPE html>
         </div>
         <input id="freq" type="range" min="1" max="7" step="1" value="3" aria-label="빈도" />
         <div class="flex justify-between text-[10px] text-zinc-400 mt-0.5 px-0.5">
-          <span>주 1회</span><span id="freqMid">주 4회</span><span id="freqMax">매일</span>
+          <span id="freqMin">주 1회</span><span id="freqMid">주 4회</span><span id="freqMax">매일</span>
         </div>
       </div>
 
@@ -444,6 +444,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       slider.value = c.count;
       byId("freqLabel").textContent = c.freqLabel;
       byId("freqValue").textContent = (c.period === "week" ? "주 " : "월 ") + c.count + (c.period === "week" ? "회" : "회");
+      byId("freqMin").textContent = c.freqTail[0] || ((c.period === "week" ? "주 " : "월 ") + c.min + "회");
       byId("freqMid").textContent = c.freqTail[0] ? c.freqTail[1] : "";
       byId("freqMax").textContent = c.freqTail[2] || "";
     }
