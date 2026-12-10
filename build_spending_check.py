@@ -17,22 +17,16 @@ DATA = os.path.join(BASE, "data", "products.json")
 # 카테고리별 대체템: (products.json 인덱스, '왜 이게 대체템인지' 한 줄)
 PICKS = {
     "delivery": [
-        (32, "배달 치킨·튀김을 기름 없이 집에서"),
+        (32, "배달 튀김·구이를 기름 없이 집에서"),
         (58, "1인 전골·샤브샤브를 집에서"),
         (1043, "볶음·구이 한 끼는 프라이팬으로"),
-        (118, "배달 찌개 대신 3,990원 밀키트"),
+        (192, "배달 국밥 대신 4,990원 사골탕"),
     ],
     "cafe": [
         (67, "집커피 담아 나가면 카페값은 0원"),
         (835, "드립백·스틱커피 물 끓일 때"),
         (1012, "스틱 100개입 = 카페 2~3잔 값"),
         (354, "원두 1kg로 홈카페 시작"),
-    ],
-    "cvs": [
-        (365, "편의점 훈제란 대신 30구 한 판"),
-        (318, "컵라면 대신 봉지라면 20개"),
-        (117, "편의점 도시락 대신 닭가슴살 한 팩"),
-        (193, "야식 배달 대신 3,990원 밀키트"),
     ],
     "laundry": [
         (37, "빨래방 건조 대신 실내 대형 건조"),
@@ -194,7 +188,7 @@ TEMPLATE = r"""<!DOCTYPE html>
           <span class="text-sm font-extrabold text-zinc-900">뭐에 쓰고 있나</span>
           <span class="text-[11px] text-zinc-400">탭해서 고르기</span>
         </div>
-        <div id="catBtns" class="grid grid-cols-5 gap-1.5"></div>
+        <div id="catBtns" class="grid grid-cols-4 gap-1.5"></div>
       </div>
 
       <div>
@@ -232,9 +226,18 @@ TEMPLATE = r"""<!DOCTYPE html>
 
       <p id="punch" class="mt-4 text-[13px] sm:text-[15px] leading-relaxed text-amber-50"></p>
 
+      <div class="mt-4 rounded-2xl bg-zinc-800/70 border border-amber-300/25 px-3.5 py-3">
+        <div class="text-[10px] font-extrabold tracking-wide text-amber-300">아이폰 신형 155만 원 기준</div>
+        <div id="iphoneBig" class="text-[15px] sm:text-base font-extrabold text-white mt-1 leading-snug">—</div>
+        <div id="iphoneSub" class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 leading-snug">—</div>
+      </div>
+
       <div class="mt-4">
-        <div class="text-[10px] font-bold tracking-wide text-zinc-500 mb-1.5">그 돈이면</div>
-        <div id="equiv" class="grid grid-cols-2 gap-1.5"></div>
+        <div class="flex items-baseline justify-between">
+          <div class="text-[10px] font-bold tracking-wide text-zinc-500">그 돈이면</div>
+          <div class="text-[9px] text-zinc-600">요즘 시세 기준</div>
+        </div>
+        <div id="equiv" class="grid grid-cols-2 gap-1.5 mt-1.5"></div>
       </div>
 
       <div id="tenLine" class="mt-4 pt-3.5 border-t border-zinc-800 text-[11px] sm:text-xs text-zinc-400 leading-relaxed"></div>
@@ -285,7 +288,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       </p>
       <p class="text-[10px] text-zinc-400 leading-relaxed">
         * 누적 지출은 입력한 금액 × 횟수로 단순 환산한 참고치이며, 실제 지출은 사람마다 다릅니다.<br />
-        * '그 돈이면' 비교는 치킨 2.3만 원 · 영화 1.5만 원 · 제주도 왕복 항공권 12만 원 · 최신 아이폰 135만 원 · 원룸 월세 45만 원을 기준으로 한 예시입니다.<br />
+        * 비교 금액은 아이폰 신형 155만 원 · 자취방 월세 45만 원(원룸 한 달) · 2026 최저시급 10,320원 · 오마카세 1인 15만 원 · 에어팟 프로 35.9만 원 · 국밥 한 그릇 1만 원을 기준으로 한 예시입니다.<br />
         * 상품 가격·재고·상세 스펙은 판매처 사정에 따라 변동될 수 있으니 최종 구매 전 상세페이지를 확인해 주세요.
       </p>
     </div>
@@ -296,12 +299,14 @@ TEMPLATE = r"""<!DOCTYPE html>
     var PRODUCTS = @@PRODUCTS@@;
 
     // 비교 기준 금액(아래 푸터에 기준 명시)
+    var IPHONE = 1550000; // 아이폰 신형 기준가(아래 푸터에 기준 명시)
+
     var COMPS = [
-      { emoji: "🍗", name: "치킨 한 마리", price: 23000, unit: "마리" },
-      { emoji: "🎬", name: "영화 관람", price: 15000, unit: "편" },
-      { emoji: "✈️", name: "제주도 왕복 항공권", price: 120000, unit: "번" },
-      { emoji: "📱", name: "최신 아이폰", price: 1350000, unit: "대" },
-      { emoji: "🏠", name: "원룸 월세", price: 450000, unit: "개월" }
+      { emoji: "🏠", name: "자취방 월세", price: 450000, unit: "달치", hint: "원룸 한 달" },
+      { emoji: "⏰", name: "알바", price: 10320, unit: "시간", hint: "2026 최저시급", day8: true },
+      { emoji: "🍣", name: "오마카세", price: 150000, unit: "번", hint: "1인 코스" },
+      { emoji: "🎧", name: "에어팟 프로", price: 359000, unit: "개", hint: "" },
+      { emoji: "🍚", name: "국밥", price: 10000, unit: "그릇", hint: "한 그릇 1만 원" }
     ];
 
     var CATS = [
@@ -325,17 +330,6 @@ TEMPLATE = r"""<!DOCTYPE html>
         word: "카페",
         punch: function (c, y) {
           return "커피를 <b class='text-white'>" + c.ycount + "잔</b> 마셨습니다. 통장에 남은 건 없습니다.";
-        }
-      },
-      {
-        id: "cvs", emoji: "🍜", short: "야식", title: "편의점 야식·간식",
-        amtLabel: "한 번 살 때", amtHint: "편의점 결제액",
-        amounts: [3000, 5000, 8000], unit: 5000,
-        period: "week", min: 1, max: 14, count: 3,
-        freqLabel: "얼마나 자주", freqTail: ["주 1회", "주 7회", "하루 두 번"],
-        word: "편의점",
-        punch: function (c, y) {
-          return "야식을 <b class='text-white'>" + c.ycount + "번</b> 먹었습니다. 기억나는 야식은 손에 꼽습니다.";
         }
       },
       {
@@ -366,7 +360,14 @@ TEMPLATE = r"""<!DOCTYPE html>
     var last = 0;
 
     function byId(id) { return document.getElementById(id); }
-    function fmt(n) { return Math.round(n).toLocaleString("ko-KR"); }
+    function fmt(n) {
+      var sign = n < 0 ? "-" : "";
+      var v = Math.abs(n);
+      var s = String(Math.round(v * 10) / 10);
+      var parts = s.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      return sign + parts.join(".");
+    }
     function won(n) { return fmt(n) + "원"; }
     function manwon(n) {
       if (n >= 10000) {
@@ -467,21 +468,43 @@ TEMPLATE = r"""<!DOCTYPE html>
       byId("monthLine").textContent = "한 달 " + won(m) + " · 하루 " + won(d) + "꼴 · 1년 " + c.ycount + "회";
       byId("punch").innerHTML = c.punch(c, y);
 
-      // 그 돈이면
+      // 아이폰 신형 메인 비교
+      var r = y / IPHONE;
+      var big, sub;
+      if (r >= 1) {
+        big = "아이폰 신형 " + (r >= 10 ? fmt(r) : fmt(Math.round(r * 10) / 10)) + "대 값";
+        sub = (y - IPHONE >= 10000)
+          ? "1대(" + won(IPHONE) + ") 사고도 " + manwon(y - IPHONE) + " 남습니다."
+          : "딱 1대 값입니다. 남는 건 없습니다.";
+      } else if (r >= 0.1) {
+        big = "아이폰 신형 " + (Math.round(r * 10) / 10) + "대 값";
+        sub = "1대 값의 " + Math.round(r * 100) + "%입니다.";
+      } else {
+        big = "아이폰 신형 0.1대도 안 되는 값";
+        sub = "1대 값의 " + Math.max(1, Math.round(r * 100)) + "%입니다.";
+      }
+      byId("iphoneBig").textContent = big;
+      byId("iphoneSub").textContent = sub;
+
+      // 그 돈이면 (자취·알바·한 끼 감각)
       var tiles = [];
       COMPS.forEach(function (cp) {
         var n = Math.floor(y / cp.price);
         if (n >= 1 && tiles.length < 4) {
+          var extra = "";
+          if (cp.day8) extra = "하루 8시간 " + fmt(Math.ceil(n / 8)) + "일";
+          else if (cp.hint) extra = cp.hint;
           tiles.push('<div class="rounded-xl bg-zinc-800/80 border border-zinc-700/60 px-3 py-2.5">' +
             '<div class="text-[10px] text-zinc-400 leading-none">' + cp.emoji + " " + cp.name + '</div>' +
             '<div class="text-lg font-extrabold text-white num-tab mt-1 leading-none">' + fmt(n) + '<span class="text-xs font-bold text-zinc-300">' + cp.unit + '</span></div>' +
+            (extra ? '<div class="text-[9px] text-zinc-500 mt-1 leading-none">' + extra + '</div>' : '') +
             '</div>');
         }
       });
       if (!tiles.length) {
         tiles.push('<div class="rounded-xl bg-zinc-800/80 border border-zinc-700/60 px-3 py-2.5">' +
-          '<div class="text-[10px] text-zinc-400 leading-none">🍗 치킨 한 마리</div>' +
-          '<div class="text-lg font-extrabold text-white num-tab mt-1 leading-none">0<span class="text-xs font-bold text-zinc-300">마리</span></div></div>');
+          '<div class="text-[10px] text-zinc-400 leading-none">🍚 국밥</div>' +
+          '<div class="text-lg font-extrabold text-white num-tab mt-1 leading-none">0<span class="text-xs font-bold text-zinc-300">그릇</span></div></div>');
       }
       byId("equiv").innerHTML = tiles.join("");
 
