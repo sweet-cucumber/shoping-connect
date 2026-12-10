@@ -200,7 +200,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <div>
         <div class="flex items-baseline justify-between mb-2">
           <span id="amtLabel" class="text-sm font-extrabold text-zinc-900">한 번 시킬 때</span>
-          <span class="text-[11px] text-zinc-400">배달비 포함 금액</span>
+          <span id="amtHint" class="text-[11px] text-zinc-400">배달비 포함 금액</span>
         </div>
         <div id="amtBtns" class="flex flex-wrap gap-1.5"></div>
       </div>
@@ -417,6 +417,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     function renderAmounts() {
       var c = state.cat;
       byId("amtLabel").textContent = c.amtLabel;
+      byId("amtHint").textContent = c.amtHint;
       byId("amtBtns").innerHTML = c.amounts.map(function (v) {
         var on = v === c.unit;
         return '<button type="button" data-amt="' + v + '" aria-pressed="' + (on ? "true" : "false") + '" ' +
