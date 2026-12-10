@@ -559,15 +559,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       return "나 1년 " + c.title + "에 " + manwon(yearly(c)) + " 썼네 💸 지출 팩트폭격 결과 보기";
     }
 
-    byId("shareBtn").addEventListener("click", function () {
-      var text = shareText();
-      var url = shareUrl();
-      if (navigator.share) {
-        navigator.share({ title: "지출 팩트폭격기 | Buying sense", text: text, url: url })
-          .catch(function () {});
-        return;
-      }
-      var payload = text + "\n" + url;
+    function copyText(payload) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(payload)
           .then(function () { toast("결과를 복사했어요. 붙여넣기 해보세요!"); })
@@ -575,6 +567,21 @@ TEMPLATE = r"""<!DOCTYPE html>
       } else {
         legacyCopy(payload);
       }
+    }
+
+    byId("shareBtn").addEventListener("click", function () {
+      var text = shareText();
+      var url = shareUrl();
+      var payload = text + "\n" + url;
+      if (navigator.share) {
+        navigator.share({ title: "지출 팩트폭격기 | Buying sense", text: text, url: url })
+          .catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            copyText(payload);
+          });
+        return;
+      }
+      copyText(payload);
     });
 
     function legacyCopy(payload) {
