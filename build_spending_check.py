@@ -150,7 +150,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   </div>
 
   <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+    <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
       <a href="./index.html" class="flex items-center gap-2 min-w-0">
         <img src="./logo.png" alt="Buying sense" class="w-8 h-8 rounded-lg object-cover border border-stone-200" />
         <div class="min-w-0">
@@ -164,7 +164,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </header>
 
-  <main class="max-w-2xl mx-auto w-full px-4 pt-5 pb-16 flex-1 space-y-4">
+  <main class="max-w-3xl mx-auto w-full px-4 pt-5 pb-16 flex-1 space-y-4">
 
     <!-- 히어로 -->
     <section class="relative overflow-hidden rounded-3xl bg-zinc-900 text-white px-5 py-7 sm:px-7 sm:py-9 shadow-xl border border-zinc-800">
@@ -274,7 +274,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   </main>
 
   <footer class="border-t border-stone-200 bg-white px-4 py-8">
-    <div class="max-w-2xl mx-auto space-y-2.5">
+    <div class="max-w-3xl mx-auto space-y-2.5">
       <div class="flex items-center gap-2">
         <span class="font-bold text-zinc-900 text-sm">Buying sense</span>
         <span class="text-xs text-zinc-400">|</span>
