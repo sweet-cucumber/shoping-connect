@@ -1,7 +1,7 @@
 {
  "schema": 3,
- "generated_at": "2026-12-10 07:04:16",
- "generated_label": "12월 10일 7:04",
+ "generated_at": "2026-12-11 07:09:40",
+ "generated_label": "12월 11일 7:09",
  "live": true,
  "total_items": 588,
  "categories": [
@@ -781,6 +781,17 @@
        "widened": false,
        "items": [
         {
+         "i": 631,
+         "n": "실바트 까리노 IH 인덕션 프라이팬 28cm",
+         "s": "실바트",
+         "p": "39,900",
+         "o": "83,790",
+         "rate": 52,
+         "g": "https://shop-phinf.pstatic.net/20240723_257/1721712844823etH7V_JPEG/11094204642020680_1101537279.jpg",
+         "u": "https://naver.me/5T0rcwYB",
+         "clicks": 1
+        },
+        {
          "i": 625,
          "n": "1+1 실바트 벨리나 단조 티타늄 인덕션 IH 프라이팬 20cm",
          "s": "실바트",
@@ -803,17 +814,6 @@
          "clicks": 0
         },
         {
-         "i": 631,
-         "n": "실바트 까리노 IH 인덕션 프라이팬 28cm",
-         "s": "실바트",
-         "p": "39,900",
-         "o": "83,790",
-         "rate": 52,
-         "g": "https://shop-phinf.pstatic.net/20240723_257/1721712844823etH7V_JPEG/11094204642020680_1101537279.jpg",
-         "u": "https://naver.me/5T0rcwYB",
-         "clicks": 0
-        },
-        {
          "i": 94,
          "n": "하루의공간 레터링 인덕션 보호 실리콘 매트 냄비 받침 패드 덮개 가리개 화이트 20cm",
          "s": "하루의공간",
@@ -833,7 +833,7 @@
          "rate": 41,
          "g": "https://shop-phinf.pstatic.net/20260716_248/1784184245175Ke7tH_JPEG/2948032020731760_1667080700.jpg",
          "u": "https://naver.me/FjmWpTmi",
-         "clicks": 1
+         "clicks": 2
         },
         {
          "i": 1043,
@@ -4553,8 +4553,8 @@
    "title": "잠이 잘 안 와요",
    "sub": "누워서 뒤척이는 새벽 두 시",
    "why": "빛·소리·온도를 하나씩 막으면 잠드는 시간이 앞당겨집니다.",
-   "score": 94.4,
-   "signals": 35,
+   "score": 97.6,
+   "signals": 36,
    "people_key": "need_sleep",
    "groups": [
     {
@@ -5452,7 +5452,7 @@
    "title": "목·어깨·손목이 뻐근해요",
    "sub": "하루 종일 앉아 있어 굳은 몸",
    "why": "굳은 곳을 풀어 주는 도구 하나면 매일 10분이 달라집니다.",
-   "score": 94.0,
+   "score": 91.8,
    "signals": 50,
    "people_key": "need_ache",
    "groups": [
@@ -6076,7 +6076,7 @@
    "title": "차 안이 불편해요",
    "sub": "시동 걸 때마다 올라오는 퀴퀴함",
    "why": "냄새는 발생원 청소 + 환기, 먼지는 흡입, 마무리는 은은한 방향으로 잡습니다.",
-   "score": 79.4,
+   "score": 72.8,
    "signals": 31,
    "people_key": "need_car",
    "groups": [
@@ -6473,8 +6473,8 @@
    "title": "너무 추워요",
    "sub": "바람이 새고 손발이 시린 계절",
    "why": "틈을 막고, 몸은 국소적으로 데우는 쪽이 체감이 빠릅니다.",
-   "score": 68.6,
-   "signals": 29,
+   "score": 67.6,
+   "signals": 28,
    "people_key": "need_cold",
    "groups": [
     {
