@@ -468,7 +468,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       yearEl.classList.add("pop");
 
       byId("monthLine").textContent = "한 달 " + won(m) + " · 하루 " + won(d) + "꼴" +
-        (c.fixed ? " · 매달" : " · 1년 " + c.ycount + "회");
+        (c.fixed ? "" : " · 1년 " + c.ycount + "회");
       byId("punch").innerHTML = c.punch(c, y);
 
       // 아이폰 신형 메인 비교
