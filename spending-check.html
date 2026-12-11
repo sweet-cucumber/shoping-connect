@@ -111,7 +111,7 @@
           <span class="text-sm font-extrabold text-zinc-900">뭐에 쓰고 있나</span>
           <span class="text-[11px] text-zinc-400">탭해서 고르기</span>
         </div>
-        <div id="catBtns" class="grid grid-cols-4 gap-1.5"></div>
+        <div id="catBtns" class="grid grid-cols-5 gap-1.5"></div>
       </div>
 
       <div>
@@ -213,7 +213,7 @@
 
   <script>
   (function () {
-    var PRODUCTS = [{"i":32,"n":"자일렉 오븐형 에어프라이어 대용량 18L 광파오븐 에어프라이기 ZL-2514AF","p":"69,900","o":"159,000","u":"https://naver.me/FAA8JXNS","g":"https://shop-phinf.pstatic.net/20241206_267/1733448085531QujYs_PNG/67580921429832061_1939092258.png","why":"배달 튀김·구이를 기름 없이 집에서","c":"delivery"},{"i":58,"n":"보아르 혼요 멀티쿠커 분리형 전기 샤브샤브 전골 냄비 포트 쿠커","p":"54,800","o":"","u":"https://naver.me/xVRDL7Ku","g":"https://shop-phinf.pstatic.net/20221205_121/16702193785617ho7W_JPEG/71355162257913578_1436530611.jpg","why":"1인 전골·샤브샤브를 집에서","c":"delivery"},{"i":1043,"n":"락앤락 하드앤라이트 프라이팬, 28cm, 1개","p":"23,630","o":"73,000","u":"https://link.coupang.com/a/jkbLVEKjvM","g":"https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/186501864921681-4c9f0c80-4a35-4b76-9e29-b7fa6ee0b54e.jpg","why":"볶음·구이 한 끼는 프라이팬으로","c":"delivery"},{"i":192,"n":"극소수 순살 소 갈비탕 1팩 뼈없는 보양식 맑은 사골 소고기 밀키트 간편조리 국밥 우사골","p":"4,990","o":"9,900","u":"https://naver.me/5kPSVbpn","g":"https://shop-phinf.pstatic.net/20250917_120/1758067435559PlJoq_PNG/12724784425256199_1384942866.png","why":"배달 국밥 대신 4,990원 사골탕","c":"delivery"},{"i":67,"n":"각인텀블러 손이들어가는 락앤락 머그컵 뚜껑있는 손잡이텀블러 스탠컵 대용량","p":"20,500","o":"","u":"https://naver.me/xiLzM0WT","g":"https://shop-phinf.pstatic.net/20230905_191/16938993900970TxuR_JPEG/4825507953927150_166566014.jpg","why":"집커피 담아 나가면 카페값은 0원","c":"cafe"},{"i":835,"n":"테팔 전기포트 올레아 1.7L KI160DKR 스텐 무선주전자","p":"38,000","o":"69,000","u":"https://naver.me/GJZyM5YM","g":"https://shop-phinf.pstatic.net/20261001_9/1790829908675GBfdu_JPEG/124962840953941985_780949493.jpg","why":"드립백·스틱커피 물 끓일 때","c":"cafe"},{"i":1012,"n":"곰곰 아메리카노 다크로스트, 1g, 100개입, 1개","p":"10,570","o":"20,060","u":"https://link.coupang.com/a/jkbj3vYrq8","g":"https://thumbnail11.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/239020931555227-00946862-808e-4606-9b89-4b1e82271067.jpg","why":"스틱 100개입 = 카페 2~3잔 값","c":"cafe"},{"i":354,"n":"원두커피 1kg 고소한 베트남 로부스타 G1 홀빈","p":"8,900","o":"13,300","u":"https://naver.me/5ulEZcOG","g":"https://shop-phinf.pstatic.net/20260107_199/1767770850387A9FEa_PNG/17382382878296732_246627996.png","why":"원두 1kg로 홈카페 시작","c":"cafe"},{"i":37,"n":"씨에스리빙 홀직 튼튼한 대형 접이식 빨래건조대 이불건조대","p":"54,900","o":"59,400","u":"https://naver.me/F4WRr7NW","g":"https://shop-phinf.pstatic.net/20261002_71/1790925611756feIWR_JPEG/135837331563349388_16156584.jpg","why":"빨래방 건조 대신 실내 대형 건조","c":"laundry"},{"i":4,"n":"에스틸로 MIDI 미니건조기 5kg 빨래 수건 원룸 아기옷 의류","p":"298,000","o":"519,000","u":"https://naver.me/FXnfOxx2","g":"https://shop-phinf.pstatic.net/20260728_237/1785210183383eibmD_PNG/119343031116260081_1744759459.png","why":"건조까지 집에서 끝내는 미니건조기","c":"laundry"},{"i":54,"n":"보만 살균 25초 퀵 터보 핸디형 스팀다리미 2in1 브러쉬 화이트","p":"49,000","o":"69,900","u":"https://naver.me/xuFXNP7a","g":"https://shop-phinf.pstatic.net/20260205_9/1770259995033YfQgM_JPEG/104392842178253908_2017838210.jpg","why":"세탁소 맡기던 셔츠를 집에서","c":"laundry"},{"i":434,"n":"멜리언스 무선 충전식 가정용 여행용 보풀제거기 LED 6중날 니트 의류 보푸라기 관리","p":"25,900","o":"39,900","u":"https://naver.me/G6ReL5nI","g":"https://shop-phinf.pstatic.net/20260910_73/17890182236794bnh3_JPEG/123150994467320388_1654190323.jpg","why":"세탁소 맡기던 니트 보풀을 집에서","c":"laundry"},{"i":1017,"n":"포그니 [국내생산] 딥 클린 초고농축 캡슐세탁세제, 1개, 100개입","p":"6,700","o":"40,000","u":"https://link.coupang.com/a/jkbqTivIKi","g":"https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/4f87/9e61b47832eaa5659ddbaefbab482da43726581708ebc67cd699f83c9568.png","why":"세탁세제 100개입 한 통으로 한 학기","c":"laundry"},{"i":338,"n":"온데 끼우는 문풍지 창문 틈새막이 벌레 소음 창틀 바람 막이 샷시 틈막이","p":"2,900","o":"5,100","u":"https://naver.me/F1aiNjv4","g":"https://shop-phinf.pstatic.net/20250902_238/1756816767240xtyjf_PNG/90949535349747212_1790872840.png","why":"창문 틈으로 새는 바람부터 막기","c":"heating"},{"i":230,"n":"사계절용 프리미엄 단열뽁뽁이 베란다 창문 단열 시트 에어캡 7중 은나노 100x5M","p":"22,000","o":"24,000","u":"https://naver.me/5OlrfAgs","g":"https://shop-phinf.pstatic.net/20250617_212/17501418927581hx1v_JPEG/84274833854583331_948406478.jpg","why":"창문 단열시트 한 장으로","c":"heating"},{"i":157,"n":"소르르 데일리 형상기억 암막커튼 방한 방풍 거실 맞춤제작 민자형 안방 반창 170","p":"20,900","o":"25,900","u":"https://naver.me/xy7oy3JU","g":"https://shop-phinf.pstatic.net/20261125_79/1795613630364JU4L0_PNG/58602699404608627_405250297.png","why":"방한 암막커튼으로 열 손실 줄이기","c":"heating"},{"i":52,"n":"뜨숨 1인용 전기매트 싱글 전기장판 캠핑 탄소매트 카본 전기요 차콜","p":"45,900","o":"99,000","u":"https://naver.me/xD8XHBlO","g":"https://shop-phinf.pstatic.net/20261123_300/1795427953837SkdHK_PNG/1464417889664590_79683357.png","why":"보일러 대신 침대만 따뜻하게","c":"heating"},{"i":849,"n":"BYC 내복 보디히트 성인 남자 여자 발열내의 기모 히트텍 동내의 상의 하의 세트","p":"15,900","o":"26,500","u":"https://naver.me/FKGo95n3","g":"https://shop-phinf.pstatic.net/20251204_206/1764822954460WivYw_JPEG/98955819606676167_812806665.jpg","why":"실내 온도 1도 낮추는 발열내복","c":"heating"}];
+    var PRODUCTS = [{"i":32,"n":"자일렉 오븐형 에어프라이어 대용량 18L 광파오븐 에어프라이기 ZL-2514AF","p":"69,900","o":"159,000","u":"https://naver.me/FAA8JXNS","g":"https://shop-phinf.pstatic.net/20241206_267/1733448085531QujYs_PNG/67580921429832061_1939092258.png","why":"배달 튀김·구이를 기름 없이 집에서","c":"delivery"},{"i":58,"n":"보아르 혼요 멀티쿠커 분리형 전기 샤브샤브 전골 냄비 포트 쿠커","p":"54,800","o":"","u":"https://naver.me/xVRDL7Ku","g":"https://shop-phinf.pstatic.net/20221205_121/16702193785617ho7W_JPEG/71355162257913578_1436530611.jpg","why":"1인 전골·샤브샤브를 집에서","c":"delivery"},{"i":1043,"n":"락앤락 하드앤라이트 프라이팬, 28cm, 1개","p":"23,630","o":"73,000","u":"https://link.coupang.com/a/jkbLVEKjvM","g":"https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/186501864921681-4c9f0c80-4a35-4b76-9e29-b7fa6ee0b54e.jpg","why":"볶음·구이 한 끼는 프라이팬으로","c":"delivery"},{"i":192,"n":"극소수 순살 소 갈비탕 1팩 뼈없는 보양식 맑은 사골 소고기 밀키트 간편조리 국밥 우사골","p":"4,990","o":"9,900","u":"https://naver.me/5kPSVbpn","g":"https://shop-phinf.pstatic.net/20250917_120/1758067435559PlJoq_PNG/12724784425256199_1384942866.png","why":"배달 국밥 대신 4,990원 사골탕","c":"delivery"},{"i":67,"n":"각인텀블러 손이들어가는 락앤락 머그컵 뚜껑있는 손잡이텀블러 스탠컵 대용량","p":"20,500","o":"","u":"https://naver.me/xiLzM0WT","g":"https://shop-phinf.pstatic.net/20230905_191/16938993900970TxuR_JPEG/4825507953927150_166566014.jpg","why":"집커피 담아 나가면 카페값은 0원","c":"cafe"},{"i":835,"n":"테팔 전기포트 올레아 1.7L KI160DKR 스텐 무선주전자","p":"38,000","o":"69,000","u":"https://naver.me/GJZyM5YM","g":"https://shop-phinf.pstatic.net/20261001_9/1790829908675GBfdu_JPEG/124962840953941985_780949493.jpg","why":"드립백·스틱커피 물 끓일 때","c":"cafe"},{"i":1012,"n":"곰곰 아메리카노 다크로스트, 1g, 100개입, 1개","p":"10,570","o":"20,060","u":"https://link.coupang.com/a/jkbj3vYrq8","g":"https://thumbnail11.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/239020931555227-00946862-808e-4606-9b89-4b1e82271067.jpg","why":"스틱 100개입 = 카페 2~3잔 값","c":"cafe"},{"i":354,"n":"원두커피 1kg 고소한 베트남 로부스타 G1 홀빈","p":"8,900","o":"13,300","u":"https://naver.me/5ulEZcOG","g":"https://shop-phinf.pstatic.net/20260107_199/1767770850387A9FEa_PNG/17382382878296732_246627996.png","why":"원두 1kg로 홈카페 시작","c":"cafe"},{"i":168,"n":"로지텍코리아 공식 G304 LIGHTSPEED 게이밍 마우스 블랙","p":"34,900","o":"59,900","u":"https://naver.me/5t7pYw5x","g":"https://shop-phinf.pstatic.net/20260324_274/17743160763090O9TP_JPEG/4056221593623322_677254832.jpg","why":"PC방 마우스 대신 내 책상에 두는 G304","c":"pcroom"},{"i":716,"n":"다얼유 COOL60 8K 래피드 트리거 자석축 게이밍 키보드","p":"35,000","o":"52,000","u":"https://naver.me/GWWgxriH","g":"https://shop-phinf.pstatic.net/20250729_185/1753779675013zpKQB_JPEG/3473910735191189_1098318432.jpg","why":"PC방 키보드 감각 그대로 집에서","c":"pcroom"},{"i":965,"n":"디알고 RGB LED 패턴 마우스 게이밍 장패드 MP944","p":"19,800","o":"32,900","u":"https://naver.me/xdMNBCrD","g":"https://shop-phinf.pstatic.net/20250331_204/1743421314582wPVTJ_JPEG/23553737445982645_972073486.jpg","why":"PC방 책상처럼 넓게 까는 RGB 장패드","c":"pcroom"},{"i":84,"n":"주연테크 V27FX FHD 100Hz 컴퓨터 모니터 프리싱크 68~69cm(27인치), 무결점","p":"129,000","o":"249,000","u":"https://naver.me/xeFoDCCe","g":"https://shop-phinf.pstatic.net/20230627_29/1687845917844KJwHu_JPEG/38532361870099864_621229770.jpg","why":"PC방 27인치 화면을 내 방에 그대로","c":"pcroom"},{"i":28,"n":"디안트 차량용 청소기 BLDC 자동차 무선 차량 청소기 핸디 에어건","p":"34,900","o":"59,000","u":"https://naver.me/FriU14x9","g":"https://shop-phinf.pstatic.net/20260410_48/1775805363318TMlkN_JPEG/58880828110439793_1178734784.jpg","why":"세차 전에 셀프로 쓸어내는 차량 청소기","c":"carcare"},{"i":98,"n":"[불스원]NEW 레인OK 이지그립 SET 유막 제거제120ml+발수 코팅제120ml","p":"22,900","o":"35,800","u":"https://naver.me/IDkvDOuA","g":"https://shop-phinf.pstatic.net/20250324_85/1742801816778MenT2_JPEG/52276944801239892_1939633027.jpg","why":"유막 제거·발수 코팅을 한 번에 셀프로","c":"carcare"},{"i":337,"n":"불렛 T001 더블랙 유성 타이어 광택제 코팅제 드레싱제 300ml","p":"19,900","o":"24,900","u":"https://naver.me/F6QZNFOg","g":"https://shop-phinf.pstatic.net/20261126_56/1795693401403vsrMA_JPEG/7586613451330072_1173355381.jpg","why":"세차 끝나고 타이어까지 마무리","c":"carcare"},{"i":26,"n":"[불스원]그라스 차량용 방향제 디퓨저 세트 블랙체리, 95ml, 2개","p":"18,900","o":"","u":"https://naver.me/GvWP1DhW","g":"https://shop-phinf.pstatic.net/20250917_261/1758095695348vPLWT_JPEG/20645780453400726_2067838901.jpg","why":"세차해도 남는 차 안 냄새를 잡기","c":"carcare"},{"i":87,"n":"벤딕트 차량용 핸드폰 맥세이프 거치대 휴대폰 충전기 무선 스마트폰 자석 Qi2 루나 에어로","p":"36,900","o":"49,900","u":"https://naver.me/5o0M7tWn","g":"https://shop-phinf.pstatic.net/20250418_10/1744964669590zgVrR_JPEG/79097447131891608_719946342.jpg","why":"차에 올려두면 충전까지 되는 거치대","c":"carcare"},{"i":166,"n":"이어맥 팬톤 빌트인 케이블 22.5W 고속 충전 보조배터리 10000mAh","p":"20,900","o":"31,900","u":"https://naver.me/FjmuGFlI","g":"https://shop-phinf.pstatic.net/20250908_288/1757306799609tnRp4_JPEG/41117731581392771_1233236530.jpg","why":"편의점 케이블 대신 들고 다니는 10000mAh","c":"battery"},{"i":272,"n":"이어맥 팬톤 일체형 고속 무선 충전 맥세이프 보조배터리 10000mAh","p":"27,900","o":"34,900","u":"https://naver.me/FXnBaxoM","g":"https://shop-phinf.pstatic.net/20260422_153/1776825915633Ghsjq_PNG/19840493442921607_1454476520.png","why":"케이스에 붙이면 바로 차는 맥세이프 배터리","c":"battery"},{"i":1027,"n":"구스페리 C타입 to USB 고속충전 케이블, 1.5m, 혼합색상, 5개","p":"4,900","o":"19,700","u":"https://link.coupang.com/a/jkbzkzCTT2","g":"https://t3c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/91486743509048-db4432ba-5e57-4d16-8b67-307f99e69b5b.jpg","why":"편의점에서 5천 원씩 사던 케이블을 한 번에","c":"battery"},{"i":383,"n":"앤커 나노 파워뱅크 10000mAh 45W 고속충전 일체형 보조배터리 A1638","p":"69,990","o":"","u":"https://naver.me/G5k4OZrx","g":"https://shop-phinf.pstatic.net/20260713_147/1783921617362CkmOv_PNG/118054450855047420_1732570032.png","why":"45W 고속 충전이 되는 앤커 파워뱅크","c":"battery"},{"i":27,"n":"맥세이프 qi2 3in1 무선 충전기 거치대 갤럭시 워치 아이폰 애플워치 고속","p":"39,900","o":"50,000","u":"https://naver.me/xYN2g0c5","g":"https://shop-phinf.pstatic.net/20240627_42/1719481423612KGanE_PNG/26001108421292965_272677992.png","why":"폰·워치·이어폰을 한 번에 올려 충전","c":"battery"}];
 
     // 비교 기준 금액(아래 푸터에 기준 명시)
     var IPHONE = 1550000; // 아이폰 신형 기준가(아래 푸터에 기준 명시)
@@ -251,26 +251,36 @@
         }
       },
       {
-        id: "laundry", emoji: "🧺", short: "빨래", title: "빨래방·세탁",
-        amtLabel: "한 번 갈 때", amtHint: "세탁+건조 1회",
-        amounts: [5000, 8000, 12000, 15000], unit: 8000,
-        period: "month", min: 1, max: 12, count: 4,
-        freqLabel: "한 달에", freqTail: ["월 1회", "월 6회", "월 12회"],
-        word: "빨래방",
+        id: "pcroom", emoji: "🎮", short: "PC방", title: "PC방 가는 돈",
+        amtLabel: "한 번 갈 때", amtHint: "이용료 + 라면·음료",
+        amounts: [5000, 8000, 12000, 18000], unit: 8000,
+        period: "week", min: 1, max: 7, count: 2,
+        freqLabel: "얼마나 자주", freqTail: ["주 1회", "주 4회", "매일"],
+        word: "PC방",
         punch: function (c, y) {
-          return "빨래방에 <b class='text-white'>" + c.ycount + "번</b> 다녀갔습니다. 그 돈이면 집에 건조기가 하나 생깁니다.";
+          return "1년에 PC방 문을 <b class='text-white'>" + c.ycount + "번</b> 열었습니다. 그 돈이면 집 책상에 마우스·키보드·모니터 한 세트는 차립니다.";
         }
       },
       {
-        id: "heating", emoji: "⚡", short: "난방비", title: "겨울 난방비·전기세",
-        amtLabel: "한 달 전기·가스 요금", amtHint: "1년 평균 월 요금",
-        amounts: [80000, 120000, 180000, 250000], unit: 120000,
-        period: "month", min: 1, max: 1, count: 1, fixed: true, dayBadge: true,
-        fixedNote: "매달 나가는 전기·가스 요금(연평균) 기준으로 계산합니다.",
-        freqLabel: "", freqTail: ["", "", ""],
-        word: "난방비",
+        id: "carcare", emoji: "🚗", short: "세차", title: "손세차·차량 관리비",
+        amtLabel: "한 번 세차할 때", amtHint: "셀프세차 + 소모품",
+        amounts: [5000, 8000, 12000, 30000], unit: 8000,
+        period: "month", min: 1, max: 8, count: 2,
+        freqLabel: "한 달에", freqTail: ["월 1회", "월 4회", "월 8회"],
+        word: "세차",
         punch: function (c, y) {
-          return "겨울엔 이보다 더 나옵니다. <b class='text-white'>새는 틈 하나</b>가 1년 요금을 밀어 올립니다.";
+          return "1년에 세차에 <b class='text-white'>" + c.ycount + "번</b> 돈을 썼습니다. 차는 한 주 만에 다시 더러워지고, 통장도 그대로입니다.";
+        }
+      },
+      {
+        id: "battery", emoji: "🔋", short: "배터리", title: "배터리 대여·충전기 사 대는 돈",
+        amtLabel: "한 번 빌릴 때", amtHint: "보조배터리 대여 + 케이블",
+        amounts: [1500, 3000, 5000, 8000], unit: 3000,
+        period: "week", min: 1, max: 7, count: 2,
+        freqLabel: "얼마나 자주", freqTail: ["주 1회", "주 4회", "매일"],
+        word: "배터리 대여",
+        punch: function (c, y) {
+          return "1년에 남의 충전기를 <b class='text-white'>" + c.ycount + "번</b> 빌렸습니다. 그 돈이면 내 보조배터리를 사고 케이블까지 남습니다.";
         }
       }
     ];

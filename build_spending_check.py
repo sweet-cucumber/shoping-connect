@@ -28,19 +28,25 @@ PICKS = {
         (1012, "스틱 100개입 = 카페 2~3잔 값"),
         (354, "원두 1kg로 홈카페 시작"),
     ],
-    "laundry": [
-        (37, "빨래방 건조 대신 실내 대형 건조"),
-        (4, "건조까지 집에서 끝내는 미니건조기"),
-        (54, "세탁소 맡기던 셔츠를 집에서"),
-        (434, "세탁소 맡기던 니트 보풀을 집에서"),
-        (1017, "세탁세제 100개입 한 통으로 한 학기"),
+    "pcroom": [
+        (168, "PC방 마우스 대신 내 책상에 두는 G304"),
+        (716, "PC방 키보드 감각 그대로 집에서"),
+        (965, "PC방 책상처럼 넓게 까는 RGB 장패드"),
+        (84, "PC방 27인치 화면을 내 방에 그대로"),
     ],
-    "heating": [
-        (338, "창문 틈으로 새는 바람부터 막기"),
-        (230, "창문 단열시트 한 장으로"),
-        (157, "방한 암막커튼으로 열 손실 줄이기"),
-        (52, "보일러 대신 침대만 따뜻하게"),
-        (849, "실내 온도 1도 낮추는 발열내복"),
+    "carcare": [
+        (28, "세차 전에 셀프로 쓸어내는 차량 청소기"),
+        (98, "유막 제거·발수 코팅을 한 번에 셀프로"),
+        (337, "세차 끝나고 타이어까지 마무리"),
+        (26, "세차해도 남는 차 안 냄새를 잡기"),
+        (87, "차에 올려두면 충전까지 되는 거치대"),
+    ],
+    "battery": [
+        (166, "편의점 케이블 대신 들고 다니는 10000mAh"),
+        (272, "케이스에 붙이면 바로 차는 맥세이프 배터리"),
+        (1027, "편의점에서 5천 원씩 사던 케이블을 한 번에"),
+        (383, "45W 고속 충전이 되는 앤커 파워뱅크"),
+        (27, "폰·워치·이어폰을 한 번에 올려 충전"),
     ],
 }
 
@@ -188,7 +194,7 @@ TEMPLATE = r"""<!DOCTYPE html>
           <span class="text-sm font-extrabold text-zinc-900">뭐에 쓰고 있나</span>
           <span class="text-[11px] text-zinc-400">탭해서 고르기</span>
         </div>
-        <div id="catBtns" class="grid grid-cols-4 gap-1.5"></div>
+        <div id="catBtns" class="grid grid-cols-5 gap-1.5"></div>
       </div>
 
       <div>
@@ -328,26 +334,36 @@ TEMPLATE = r"""<!DOCTYPE html>
         }
       },
       {
-        id: "laundry", emoji: "🧺", short: "빨래", title: "빨래방·세탁",
-        amtLabel: "한 번 갈 때", amtHint: "세탁+건조 1회",
-        amounts: [5000, 8000, 12000, 15000], unit: 8000,
-        period: "month", min: 1, max: 12, count: 4,
-        freqLabel: "한 달에", freqTail: ["월 1회", "월 6회", "월 12회"],
-        word: "빨래방",
+        id: "pcroom", emoji: "🎮", short: "PC방", title: "PC방 가는 돈",
+        amtLabel: "한 번 갈 때", amtHint: "이용료 + 라면·음료",
+        amounts: [5000, 8000, 12000, 18000], unit: 8000,
+        period: "week", min: 1, max: 7, count: 2,
+        freqLabel: "얼마나 자주", freqTail: ["주 1회", "주 4회", "매일"],
+        word: "PC방",
         punch: function (c, y) {
-          return "빨래방에 <b class='text-white'>" + c.ycount + "번</b> 다녀갔습니다. 그 돈이면 집에 건조기가 하나 생깁니다.";
+          return "1년에 PC방 문을 <b class='text-white'>" + c.ycount + "번</b> 열었습니다. 그 돈이면 집 책상에 마우스·키보드·모니터 한 세트는 차립니다.";
         }
       },
       {
-        id: "heating", emoji: "⚡", short: "난방비", title: "겨울 난방비·전기세",
-        amtLabel: "한 달 전기·가스 요금", amtHint: "1년 평균 월 요금",
-        amounts: [80000, 120000, 180000, 250000], unit: 120000,
-        period: "month", min: 1, max: 1, count: 1, fixed: true, dayBadge: true,
-        fixedNote: "매달 나가는 전기·가스 요금(연평균) 기준으로 계산합니다.",
-        freqLabel: "", freqTail: ["", "", ""],
-        word: "난방비",
+        id: "carcare", emoji: "🚗", short: "세차", title: "손세차·차량 관리비",
+        amtLabel: "한 번 세차할 때", amtHint: "셀프세차 + 소모품",
+        amounts: [5000, 8000, 12000, 30000], unit: 8000,
+        period: "month", min: 1, max: 8, count: 2,
+        freqLabel: "한 달에", freqTail: ["월 1회", "월 4회", "월 8회"],
+        word: "세차",
         punch: function (c, y) {
-          return "겨울엔 이보다 더 나옵니다. <b class='text-white'>새는 틈 하나</b>가 1년 요금을 밀어 올립니다.";
+          return "1년에 세차에 <b class='text-white'>" + c.ycount + "번</b> 돈을 썼습니다. 차는 한 주 만에 다시 더러워지고, 통장도 그대로입니다.";
+        }
+      },
+      {
+        id: "battery", emoji: "🔋", short: "배터리", title: "배터리 대여·충전기 사 대는 돈",
+        amtLabel: "한 번 빌릴 때", amtHint: "보조배터리 대여 + 케이블",
+        amounts: [1500, 3000, 5000, 8000], unit: 3000,
+        period: "week", min: 1, max: 7, count: 2,
+        freqLabel: "얼마나 자주", freqTail: ["주 1회", "주 4회", "매일"],
+        word: "배터리 대여",
+        punch: function (c, y) {
+          return "1년에 남의 충전기를 <b class='text-white'>" + c.ycount + "번</b> 빌렸습니다. 그 돈이면 내 보조배터리를 사고 케이블까지 남습니다.";
         }
       }
     ];
