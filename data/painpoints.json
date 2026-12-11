@@ -1,7 +1,7 @@
 {
  "schema": 3,
- "generated_at": "2026-12-11 07:09:40",
- "generated_label": "12월 11일 7:09",
+ "generated_at": "2026-12-12 07:02:19",
+ "generated_label": "12월 12일 7:02",
  "live": true,
  "total_items": 588,
  "categories": [
@@ -2325,8 +2325,8 @@
    "title": "선물 고르기 막막해요",
    "sub": "연말인데 뭘 줘야 할지 모르겠을 때",
    "why": "예산과 대상만 정하면 남는 건 '무난하게 실패 없는' 세트입니다.",
-   "score": 124.8,
-   "signals": 39,
+   "score": 128.0,
+   "signals": 40,
    "people_key": "need_gift",
    "groups": [
     {
@@ -2647,6 +2647,17 @@
          "clicks": 0
         },
         {
+         "i": 159,
+         "n": "아오라 우주빔 우주 무드등 오로라 달 별 은하수 고래 아기 무선 침실 수면등 프로젝터",
+         "s": "AORA",
+         "p": "79,900",
+         "o": "120,000",
+         "rate": 33,
+         "g": "https://shop-phinf.pstatic.net/20241227_64/1735228136678N049D_PNG/49085339464320195_1770781389.png",
+         "u": "https://naver.me/GHL9QP5k",
+         "clicks": 1
+        },
+        {
          "i": 844,
          "n": "풀리오 목 어깨 라이트 마사지기 선물세트 파우치 쇼핑백 M",
          "s": "풀리오",
@@ -2656,17 +2667,6 @@
          "g": "https://shop-phinf.pstatic.net/20260604_225/1780540044958kt9KE_JPEG/103349755618183672_30299314.jpg",
          "u": "https://naver.me/5WUKL9vf",
          "clicks": 0
-        },
-        {
-         "i": 789,
-         "n": "[선물포장] 블코 명품 립밤 선물 세트 NO1 면세점 입술 틀때",
-         "s": "블코 공식스토어",
-         "p": "29,930",
-         "o": "42,500",
-         "rate": 30,
-         "g": "https://shop-phinf.pstatic.net/20261114_268/1794636091556ybs2d_PNG/108571772469971629_1479879529.png",
-         "u": "https://naver.me/Gow0qDrb",
-         "clicks": 1
         }
        ]
       }
@@ -3322,6 +3322,17 @@
          "clicks": 0
         },
         {
+         "i": 159,
+         "n": "아오라 우주빔 우주 무드등 오로라 달 별 은하수 고래 아기 무선 침실 수면등 프로젝터",
+         "s": "AORA",
+         "p": "79,900",
+         "o": "120,000",
+         "rate": 33,
+         "g": "https://shop-phinf.pstatic.net/20241227_64/1735228136678N049D_PNG/49085339464320195_1770781389.png",
+         "u": "https://naver.me/GHL9QP5k",
+         "clicks": 1
+        },
+        {
          "i": 536,
          "n": "스포틀러 무게조절 덤벨 바벨 세트 조립식 아령 20kg, 1개",
          "s": "스포틀러",
@@ -3352,17 +3363,6 @@
          "rate": 38,
          "g": "https://shop-phinf.pstatic.net/20250331_148/1743399891970OQUVr_JPEG/74371185106358611_795064295.jpg",
          "u": "https://naver.me/xm03ntYK",
-         "clicks": 0
-        },
-        {
-         "i": 535,
-         "n": "멜킨 무게조절 덤벨 프레스 24kg 세트 15단계 조립식 아령",
-         "s": "멜킨스포츠",
-         "p": "89,000",
-         "o": "140,000",
-         "rate": 36,
-         "g": "https://shop-phinf.pstatic.net/20260721_255/1784615772086DW1Si_JPEG/69800737883089439_565121148.jpg",
-         "u": "https://naver.me/xk9Yb81r",
          "clicks": 0
         }
        ]
@@ -4548,911 +4548,12 @@
    "leaves": 8
   },
   {
-   "id": "sleep",
-   "emoji": "😴",
-   "title": "잠이 잘 안 와요",
-   "sub": "누워서 뒤척이는 새벽 두 시",
-   "why": "빛·소리·온도를 하나씩 막으면 잠드는 시간이 앞당겨집니다.",
-   "score": 97.6,
-   "signals": 36,
-   "people_key": "need_sleep",
-   "groups": [
-    {
-     "id": "sleep_cant",
-     "emoji": "🌙",
-     "title": "누워도 잠이 안 와요",
-     "count": 3,
-     "leaves": [
-      {
-       "id": "sleep_cant_light",
-       "emoji": "💡",
-       "title": "빛이 신경 쓰여요",
-       "count": 3,
-       "widened": false,
-       "items": [
-        {
-         "i": 414,
-         "n": "뷰하우스 더블레이어 방한 방풍 패딩 암막 커튼 거실 브라운 아일렛 중형 145x240cm",
-         "s": "뷰하우스",
-         "p": "37,800",
-         "o": "49,000",
-         "rate": 23,
-         "g": "https://shop-phinf.pstatic.net/20260917_111/1789604491808Mq6ls_JPEG/5127048928727286_223875317.jpeg",
-         "u": "https://naver.me/FBM84aeZ",
-         "clicks": 0
-        },
-        {
-         "i": 63,
-         "n": "모레아 온열안대 무선 C타입 눈찜질 냉온 안구 아이마스크 수면",
-         "s": "morea life",
-         "p": "36,800",
-         "o": "59,700",
-         "rate": 38,
-         "g": "https://shop-phinf.pstatic.net/20261113_212/1794570845455XaJ9p_PNG/40676017696967734_1344916759.png",
-         "u": "https://naver.me/x2YQUpow",
-         "clicks": 0
-        },
-        {
-         "i": 157,
-         "n": "소르르 데일리 형상기억 암막커튼 방한 방풍 거실 맞춤제작 민자형 안방 반창 170",
-         "s": "소르르 홈데코",
-         "p": "20,900",
-         "o": "25,900",
-         "rate": 19,
-         "g": "https://shop-phinf.pstatic.net/20261125_79/1795613630364JU4L0_PNG/58602699404608627_405250297.png",
-         "u": "https://naver.me/xy7oy3JU",
-         "clicks": 0
-        }
-       ]
-      },
-      {
-       "id": "sleep_cant_mind",
-       "emoji": "🕯️",
-       "title": "머리가 정리되지 않아요",
-       "count": 10,
-       "widened": false,
-       "items": [
-        {
-         "i": 955,
-         "n": "나무 무드등 수유등 수면등 취침등 무선 침실 LED 불멍 집들이 금나무",
-         "s": "빛내는 사람들",
-         "p": "19,800",
-         "o": "109,000",
-         "rate": 82,
-         "g": "https://shop-phinf.pstatic.net/20260415_213/1776221053874aDxGX_PNG/110353976789963286_2026773257.png",
-         "u": "https://naver.me/FtoRk1c5",
-         "clicks": 2
-        },
-        {
-         "i": 1093,
-         "n": "치이카와 모몽가 무드등 LED 수면등 침실 집들이선물, momonga",
-         "s": "치이카와",
-         "p": "18,980",
-         "o": "39,800",
-         "rate": 52,
-         "g": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1329/4bc26f4d6ed51b9597b8b6410e5106190bf30327bc5cfe67a09a7e9ada4f.jpg",
-         "u": "https://link.coupang.com/a/jkrbwWRHKC",
-         "clicks": 0
-        },
-        {
-         "i": 916,
-         "n": "캔들워머세트 라지자 커피 (캔들500g+조명1개) 탈취 냄새제거 향초",
-         "s": "아로니카",
-         "p": "29,900",
-         "o": "49,000",
-         "rate": 39,
-         "g": "https://shop-phinf.pstatic.net/20251226_153/1766711918706URczL_JPEG/5558177812724463_1252305840.jpg",
-         "u": "https://naver.me/GRD6x8dA",
-         "clicks": 0
-        },
-        {
-         "i": 915,
-         "n": "캔들워머 아로니카 밝기조절 무드등(전구1개포함)",
-         "s": "아로니카",
-         "p": "18,900",
-         "o": "30,000",
-         "rate": 37,
-         "g": "https://shop-phinf.pstatic.net/20251015_250/1760501551373Vq7et_JPEG/4141678244930393_2139097573.jpg",
-         "u": "https://naver.me/x9VP4nIb",
-         "clicks": 0
-        },
-        {
-         "i": 23,
-         "n": "아이리버 우주 무드등 오로라 침실 수면등 4K 고화질 달 별 은하수 프로젝터 ISV-100",
-         "s": "브라더커머스",
-         "p": "64,900",
-         "o": "99,000",
-         "rate": 34,
-         "g": "https://shop-phinf.pstatic.net/20260429_208/1777448455012VlbG7_JPEG/111581307141070555_944686261.jpg",
-         "u": "https://naver.me/GM3JLqvF",
-         "clicks": 0
-        },
-        {
-         "i": 918,
-         "n": "양키캔들 워머세트 할로겐 높이조절 향초 워머 전기 램프 MANTIC",
-         "s": "코지마을",
-         "p": "24,900",
-         "o": "96,900",
-         "rate": 74,
-         "g": "https://shop-phinf.pstatic.net/20240801_263/1722512339930vqIM9_PNG/4282111567075440_1637113938.png",
-         "u": "https://naver.me/FvT9J8T6",
-         "clicks": 0
-        },
-        {
-         "i": 919,
-         "n": "더스윗 모노 캔들워머 다이얼 타이머 리모콘+양키캔들 라지자 세트 빛조절 높이조절 전구포함",
-         "s": "더스윗 홈",
-         "p": "45,900",
-         "o": "100,000",
-         "rate": 54,
-         "g": "https://shop-phinf.pstatic.net/20221118_115/16687512532549emhF_JPEG/69887087039640441_1710929019.jpg",
-         "u": "https://naver.me/F4W79oWi",
-         "clicks": 0
-        },
-        {
-         "i": 956,
-         "n": "불멍 무드등 벽난로 불타는 LED 조명 수유등 할로윈 크리스마스 A형",
-         "s": "빛내는 사람들",
-         "p": "14,900",
-         "o": "29,800",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20241008_284/1728379626922x56Jw_JPEG/4866935018007594_723879137.jpg",
-         "u": "https://naver.me/G5k4D2nW",
-         "clicks": 0
-        },
-        {
-         "i": 1084,
-         "n": "치이카와 먼작귀 무드등, 하치와레 무드등",
-         "s": "먼작귀",
-         "p": "9,990",
-         "o": "16,000",
-         "rate": 38,
-         "g": "https://thumbnail15.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/95cf/278a743051542bc71d332dbcf71397aa7c26b5a74dbf8d5f5ac65de928d1.png",
-         "u": "https://link.coupang.com/a/jkgX7zMmVU",
-         "clicks": 0
-        },
-        {
-         "i": 917,
-         "n": "(집들이선물) 하리보캔들 라지자 캔들워머 세트 빛조절 높이조절 레몬프루츠+화이트",
-         "s": "양지앤코",
-         "p": "61,500",
-         "o": "82,000",
-         "rate": 25,
-         "g": "https://shop-phinf.pstatic.net/20250808_114/1754615917646wsuz1_JPEG/92696774745941554_1760432197.jpg",
-         "u": "https://naver.me/xG07effg",
-         "clicks": 0
-        }
-       ]
-      },
-      {
-       "id": "sleep_cant_pose",
-       "emoji": "🛌",
-       "title": "자세가 불편해요",
-       "count": 10,
-       "widened": false,
-       "items": [
-        {
-         "i": 163,
-         "n": "024홈 국민토퍼 매트리스 푹신한 접이식 손님용 바닥 침대 토퍼 5cm 멀티싱글",
-         "s": "024홈",
-         "p": "27,900",
-         "o": "206,000",
-         "rate": 86,
-         "g": "https://shop-phinf.pstatic.net/20260803_27/1785739657094b22Qv_JPEG/41559588190751335_2118017014.jpg",
-         "u": "https://naver.me/G8f2poDr",
-         "clicks": 1
-        },
-        {
-         "i": 154,
-         "n": "집앤콕 베개 거북목 일자목 목디스크 경추베개 원형 메밀 면",
-         "s": "집앤콕",
-         "p": "9,900",
-         "o": "31,900",
-         "rate": 69,
-         "g": "https://shop-phinf.pstatic.net/20241205_2/1733373162361WxMr4_JPEG/5973008090090502_789664028.jpg",
-         "u": "https://naver.me/FTdlsiif",
-         "clicks": 0
-        },
-        {
-         "i": 936,
-         "n": "국내생산 3단 단단한 접이식 매트리스 원룸 바닥 침대 자취 매트릭스 토퍼 6cm MS",
-         "s": "몽스홈",
-         "p": "68,900",
-         "o": "350,000",
-         "rate": 80,
-         "g": "https://shop-phinf.pstatic.net/20260605_119/1780625390098Pjmx5_JPEG/47414938215890170_1399378398.jpg",
-         "u": "https://naver.me/GkISn4FX",
-         "clicks": 0
-        },
-        {
-         "i": 937,
-         "n": "3단 접이식 토퍼 매트리스 원룸 1인용 수면매트 멀티싱글",
-         "s": "완소간소",
-         "p": "54,900",
-         "o": "680,000",
-         "rate": 92,
-         "g": "https://shop-phinf.pstatic.net/20261105_66/1793859444451W0aT7_JPEG/22900015248761371_644909656.jpg",
-         "u": "https://naver.me/FYrHmt0K",
-         "clicks": 0
-        },
-        {
-         "i": 161,
-         "n": "1+1 빨아쓰는 경추베개 경추 목베개 일자목 목디스크 거북목베개 40x60 화이트",
-         "s": "집앤콕",
-         "p": "32,900",
-         "o": "69,900",
-         "rate": 53,
-         "g": "https://shop-phinf.pstatic.net/20250218_42/17398628201576DcKa_JPEG/92634782421752171_386595760.jpeg",
-         "u": "https://naver.me/x9VPRXgD",
-         "clicks": 0
-        },
-        {
-         "i": 418,
-         "n": "올인홈 침대 매트리스 메모리폼 포켓 스프링 바닥매트 22cm, SS 슈퍼싱글",
-         "s": "올인홈 스탠다드",
-         "p": "119,000",
-         "o": "236,000",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20260713_169/1783935621551u6f1M_JPEG/118068453675913504_585845494.jpg",
-         "u": "https://naver.me/GIIgXGl7",
-         "clicks": 0
-        },
-        {
-         "i": 61,
-         "n": "슬립앤슬립 아이유 깊은잠 베개 S+면 베개커버 1P",
-         "s": "슬립앤슬립",
-         "p": "95,000",
-         "o": "186,000",
-         "rate": 49,
-         "g": "https://shop-phinf.pstatic.net/20261023_28/1792727756074wc0XD_PNG/86841979017614900_147614256.png",
-         "u": "https://naver.me/FetRayw5",
-         "clicks": 0
-        },
-        {
-         "i": 162,
-         "n": "파미지오 1+1 진드기차단 방수 베개커버 40x60 2size",
-         "s": "파미지오",
-         "p": "11,900",
-         "o": "17,900",
-         "rate": 34,
-         "g": "https://shop-phinf.pstatic.net/20251014_247/1760407405859A9aph_JPEG/15005765593852050_1885691521.jpg",
-         "u": "https://naver.me/GP21guZL",
-         "clicks": 0
-        },
-        {
-         "i": 158,
-         "n": "[ 안주미 Pick ] ZIP 탄탄한 3단 접이식 매트리스 8cm MS",
-         "s": "센스맘 SENSEMOM",
-         "p": "59,000",
-         "o": "328,000",
-         "rate": 82,
-         "g": "https://shop-phinf.pstatic.net/20260811_221/1786422311128YB4Hz_JPEG/1633147165815468_1631649195.jpg",
-         "u": "https://naver.me/FiPwf0ae",
-         "clicks": 0
-        },
-        {
-         "i": 164,
-         "n": "웰어베드 알러씰 고주파 무봉제 누빔 방수 진드기차단 올인원 매트리스커버 SS",
-         "s": "웰어베드",
-         "p": "29,900",
-         "o": "49,900",
-         "rate": 40,
-         "g": "https://shop-phinf.pstatic.net/20251013_266/1760316297705V1zkR_JPEG/3956424600047607_1239847959.jpg",
-         "u": "https://naver.me/GsBtbkpl",
-         "clicks": 0
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "sleep_wake",
-     "emoji": "🌗",
-     "title": "자다가 자주 깨요",
-     "count": 3,
-     "leaves": [
-      {
-       "id": "sleep_wake_noise",
-       "emoji": "🔇",
-       "title": "소리에 깨요",
-       "count": 5,
-       "widened": false,
-       "items": [
-        {
-         "i": 932,
-         "n": "아이리버 블루투스 무선 이어폰 노이즈캔슬링 ITW-S7 커널형 블랙",
-         "s": "OOMS-Mall",
-         "p": "29,900",
-         "o": "49,900",
-         "rate": 40,
-         "g": "https://shop-phinf.pstatic.net/20250512_76/1747013110211ID2iO_JPEG/81145887748151344_863642015.jpg",
-         "u": "https://naver.me/FRoS0CdM",
-         "clicks": 0
-        },
-        {
-         "i": 935,
-         "n": "필립스 커널형 무선 블루투스 이어폰 TAT1109 블랙",
-         "s": "필립스 오디오 공식몰",
-         "p": "19,900",
-         "o": "99,000",
-         "rate": 80,
-         "g": "https://shop-phinf.pstatic.net/20241204_10/1733292031798o8lSI_JPEG/67424966933815799_368112890.jpg",
-         "u": "https://naver.me/FBM8OKRY",
-         "clicks": 0
-        },
-        {
-         "i": 239,
-         "n": "애플 에어팟 프로 3 블루투스 무선 이어폰 MFHP4KH/A",
-         "s": "애플 공식 브랜드스토어",
-         "p": "332,100",
-         "o": "369,000",
-         "rate": 10,
-         "g": "https://shop-phinf.pstatic.net/20260618_192/1781741458616yqw47_JPEG/115874292756815109_416523526.jpg",
-         "u": "https://naver.me/FkaoOQIy",
-         "clicks": 0
-        },
-        {
-         "i": 934,
-         "n": "앤커 사운드코어 슬립 A30 수면용 무선 블루투스 이어폰 D1301",
-         "s": "앤커 공식스토어",
-         "p": "169,900",
-         "o": "279,990",
-         "rate": 39,
-         "g": "https://shop-phinf.pstatic.net/20260701_39/17829038802935V4tB_JPEG/117036856399251120_1218278257.jpg",
-         "u": "https://naver.me/x4lgmRoK",
-         "clicks": 0
-        },
-        {
-         "i": 933,
-         "n": "블라우풍트 무선 블루투스이어폰 AAC ENC노이즈캔슬링 오픈형",
-         "s": "블라우풍트",
-         "p": "29,800",
-         "o": "42,900",
-         "rate": 31,
-         "g": "https://shop-phinf.pstatic.net/20260827_118/178781231665608bGC_JPEG/42378564611480592_30515355.jpg",
-         "u": "https://naver.me/xwo1ruUk",
-         "clicks": 0
-        }
-       ]
-      },
-      {
-       "id": "sleep_wake_body",
-       "emoji": "🦴",
-       "title": "몸이 아파 깨요",
-       "count": 10,
-       "widened": false,
-       "items": [
-        {
-         "i": 938,
-         "n": "탑토퍼 매트리스 단단한 딱딱한 바닥 허리에좋은 침대 원룸 디스크 하드 싱글 베이지",
-         "s": "탑토퍼",
-         "p": "159,000",
-         "o": "429,000",
-         "rate": 63,
-         "g": "https://shop-phinf.pstatic.net/20250311_14/17416411668637Oldk_JPEG/10149183846717907_538898699.jpg",
-         "u": "https://naver.me/xEXEON9D",
-         "clicks": 0
-        },
-        {
-         "i": 163,
-         "n": "024홈 국민토퍼 매트리스 푹신한 접이식 손님용 바닥 침대 토퍼 5cm 멀티싱글",
-         "s": "024홈",
-         "p": "27,900",
-         "o": "206,000",
-         "rate": 86,
-         "g": "https://shop-phinf.pstatic.net/20260803_27/1785739657094b22Qv_JPEG/41559588190751335_2118017014.jpg",
-         "u": "https://naver.me/G8f2poDr",
-         "clicks": 1
-        },
-        {
-         "i": 936,
-         "n": "국내생산 3단 단단한 접이식 매트리스 원룸 바닥 침대 자취 매트릭스 토퍼 6cm MS",
-         "s": "몽스홈",
-         "p": "68,900",
-         "o": "350,000",
-         "rate": 80,
-         "g": "https://shop-phinf.pstatic.net/20260605_119/1780625390098Pjmx5_JPEG/47414938215890170_1399378398.jpg",
-         "u": "https://naver.me/GkISn4FX",
-         "clicks": 0
-        },
-        {
-         "i": 937,
-         "n": "3단 접이식 토퍼 매트리스 원룸 1인용 수면매트 멀티싱글",
-         "s": "완소간소",
-         "p": "54,900",
-         "o": "680,000",
-         "rate": 92,
-         "g": "https://shop-phinf.pstatic.net/20261105_66/1793859444451W0aT7_JPEG/22900015248761371_644909656.jpg",
-         "u": "https://naver.me/FYrHmt0K",
-         "clicks": 0
-        },
-        {
-         "i": 154,
-         "n": "집앤콕 베개 거북목 일자목 목디스크 경추베개 원형 메밀 면",
-         "s": "집앤콕",
-         "p": "9,900",
-         "o": "31,900",
-         "rate": 69,
-         "g": "https://shop-phinf.pstatic.net/20241205_2/1733373162361WxMr4_JPEG/5973008090090502_789664028.jpg",
-         "u": "https://naver.me/FTdlsiif",
-         "clicks": 0
-        },
-        {
-         "i": 418,
-         "n": "올인홈 침대 매트리스 메모리폼 포켓 스프링 바닥매트 22cm, SS 슈퍼싱글",
-         "s": "올인홈 스탠다드",
-         "p": "119,000",
-         "o": "236,000",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20260713_169/1783935621551u6f1M_JPEG/118068453675913504_585845494.jpg",
-         "u": "https://naver.me/GIIgXGl7",
-         "clicks": 0
-        },
-        {
-         "i": 61,
-         "n": "슬립앤슬립 아이유 깊은잠 베개 S+면 베개커버 1P",
-         "s": "슬립앤슬립",
-         "p": "95,000",
-         "o": "186,000",
-         "rate": 49,
-         "g": "https://shop-phinf.pstatic.net/20261023_28/1792727756074wc0XD_PNG/86841979017614900_147614256.png",
-         "u": "https://naver.me/FetRayw5",
-         "clicks": 0
-        },
-        {
-         "i": 162,
-         "n": "파미지오 1+1 진드기차단 방수 베개커버 40x60 2size",
-         "s": "파미지오",
-         "p": "11,900",
-         "o": "17,900",
-         "rate": 34,
-         "g": "https://shop-phinf.pstatic.net/20251014_247/1760407405859A9aph_JPEG/15005765593852050_1885691521.jpg",
-         "u": "https://naver.me/GP21guZL",
-         "clicks": 0
-        },
-        {
-         "i": 158,
-         "n": "[ 안주미 Pick ] ZIP 탄탄한 3단 접이식 매트리스 8cm MS",
-         "s": "센스맘 SENSEMOM",
-         "p": "59,000",
-         "o": "328,000",
-         "rate": 82,
-         "g": "https://shop-phinf.pstatic.net/20260811_221/1786422311128YB4Hz_JPEG/1633147165815468_1631649195.jpg",
-         "u": "https://naver.me/FiPwf0ae",
-         "clicks": 0
-        },
-        {
-         "i": 341,
-         "n": "인버브 근육 관절 패치 24매 1세트 종아리 손가락 손목 목 어깨 허리 발목 붙이는 무릎 다리 동전 원적외선 패치",
-         "s": "인버브",
-         "p": "14,900",
-         "o": "30,000",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20250227_80/1740630254721bA7j4_JPEG/16401160828141105_297809683.jpg",
-         "u": "https://naver.me/IGsgnWNH",
-         "clicks": 0
-        }
-       ]
-      },
-      {
-       "id": "sleep_wake_air",
-       "emoji": "🌫️",
-       "title": "건조해서 깨요",
-       "count": 3,
-       "widened": false,
-       "items": [
-        {
-         "i": 1003,
-         "n": "Rotima 대용량 초음파 가습기 4L 무소음 무드등 간편 통세척 사무실 탁상용 가정용 가습기, 화이트, J6",
-         "s": "Rotima",
-         "p": "26,900",
-         "o": "198,000",
-         "rate": 86,
-         "g": "https://thumbnail11.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1324/f88329eecb87e91da64d4b7546ca76cf803bf1df0800046d27b67bb588f7.jpg",
-         "u": "https://link.coupang.com/a/jkbcm844Bw",
-         "clicks": 0
-        },
-        {
-         "i": 1004,
-         "n": "Elfcity 대용량 가습기 초음파식 저소음 타이머 간편조작 무드등 가정용 사무실 탁상용 4L 가습기, 화이트, J3",
-         "s": "Elfcity",
-         "p": "24,900",
-         "o": "119,900",
-         "rate": 79,
-         "g": "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/58cc/dca76c7d9768bee84a76a2bc8f1d86b513d2171ad4ed671cb237c3efd59a.jpg",
-         "u": "https://link.coupang.com/a/jkbdFnBi8a",
-         "clicks": 0
-        },
-        {
-         "i": 48,
-         "n": "듀플렉스 이지클린 복합식 가습기 6L DP-AG60WH",
-         "s": "듀플렉스몰",
-         "p": "59,800",
-         "o": "139,800",
-         "rate": 57,
-         "g": "https://shop-phinf.pstatic.net/20241029_140/1730163445057CYJqr_JPEG/14618805826627247_516603747.jpg",
-         "u": "https://naver.me/GUTqMLsi",
-         "clicks": 0
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "sleep_morning",
-     "emoji": "☀️",
-     "title": "아침에 개운하지 않아요",
-     "count": 3,
-     "leaves": [
-      {
-       "id": "sleep_morning_deep",
-       "emoji": "😴",
-       "title": "숙면을 돕는 게 필요해요",
-       "count": 10,
-       "widened": false,
-       "items": [
-        {
-         "i": 955,
-         "n": "나무 무드등 수유등 수면등 취침등 무선 침실 LED 불멍 집들이 금나무",
-         "s": "빛내는 사람들",
-         "p": "19,800",
-         "o": "109,000",
-         "rate": 82,
-         "g": "https://shop-phinf.pstatic.net/20260415_213/1776221053874aDxGX_PNG/110353976789963286_2026773257.png",
-         "u": "https://naver.me/FtoRk1c5",
-         "clicks": 2
-        },
-        {
-         "i": 1093,
-         "n": "치이카와 모몽가 무드등 LED 수면등 침실 집들이선물, momonga",
-         "s": "치이카와",
-         "p": "18,980",
-         "o": "39,800",
-         "rate": 52,
-         "g": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1329/4bc26f4d6ed51b9597b8b6410e5106190bf30327bc5cfe67a09a7e9ada4f.jpg",
-         "u": "https://link.coupang.com/a/jkrbwWRHKC",
-         "clicks": 0
-        },
-        {
-         "i": 23,
-         "n": "아이리버 우주 무드등 오로라 침실 수면등 4K 고화질 달 별 은하수 프로젝터 ISV-100",
-         "s": "브라더커머스",
-         "p": "64,900",
-         "o": "99,000",
-         "rate": 34,
-         "g": "https://shop-phinf.pstatic.net/20260429_208/1777448455012VlbG7_JPEG/111581307141070555_944686261.jpg",
-         "u": "https://naver.me/GM3JLqvF",
-         "clicks": 0
-        },
-        {
-         "i": 937,
-         "n": "3단 접이식 토퍼 매트리스 원룸 1인용 수면매트 멀티싱글",
-         "s": "완소간소",
-         "p": "54,900",
-         "o": "680,000",
-         "rate": 92,
-         "g": "https://shop-phinf.pstatic.net/20261105_66/1793859444451W0aT7_JPEG/22900015248761371_644909656.jpg",
-         "u": "https://naver.me/FYrHmt0K",
-         "clicks": 0
-        },
-        {
-         "i": 63,
-         "n": "모레아 온열안대 무선 C타입 눈찜질 냉온 안구 아이마스크 수면",
-         "s": "morea life",
-         "p": "36,800",
-         "o": "59,700",
-         "rate": 38,
-         "g": "https://shop-phinf.pstatic.net/20261113_212/1794570845455XaJ9p_PNG/40676017696967734_1344916759.png",
-         "u": "https://naver.me/x2YQUpow",
-         "clicks": 0
-        },
-        {
-         "i": 956,
-         "n": "불멍 무드등 벽난로 불타는 LED 조명 수유등 할로윈 크리스마스 A형",
-         "s": "빛내는 사람들",
-         "p": "14,900",
-         "o": "29,800",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20241008_284/1728379626922x56Jw_JPEG/4866935018007594_723879137.jpg",
-         "u": "https://naver.me/G5k4D2nW",
-         "clicks": 0
-        },
-        {
-         "i": 934,
-         "n": "앤커 사운드코어 슬립 A30 수면용 무선 블루투스 이어폰 D1301",
-         "s": "앤커 공식스토어",
-         "p": "169,900",
-         "o": "279,990",
-         "rate": 39,
-         "g": "https://shop-phinf.pstatic.net/20260701_39/17829038802935V4tB_JPEG/117036856399251120_1218278257.jpg",
-         "u": "https://naver.me/x4lgmRoK",
-         "clicks": 0
-        },
-        {
-         "i": 1084,
-         "n": "치이카와 먼작귀 무드등, 하치와레 무드등",
-         "s": "먼작귀",
-         "p": "9,990",
-         "o": "16,000",
-         "rate": 38,
-         "g": "https://thumbnail15.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/95cf/278a743051542bc71d332dbcf71397aa7c26b5a74dbf8d5f5ac65de928d1.png",
-         "u": "https://link.coupang.com/a/jkgX7zMmVU",
-         "clicks": 0
-        },
-        {
-         "i": 915,
-         "n": "캔들워머 아로니카 밝기조절 무드등(전구1개포함)",
-         "s": "아로니카",
-         "p": "18,900",
-         "o": "30,000",
-         "rate": 37,
-         "g": "https://shop-phinf.pstatic.net/20251015_250/1760501551373Vq7et_JPEG/4141678244930393_2139097573.jpg",
-         "u": "https://naver.me/x9VP4nIb",
-         "clicks": 0
-        },
-        {
-         "i": 989,
-         "n": "[리뷰좋은순No1] 비티일렉스 배김방지 온수매트 숙면 특허 자연순환식 침대형 바닥형 싱글",
-         "s": "비티일렉스",
-         "p": "144,000",
-         "o": "269,000",
-         "rate": 46,
-         "g": "https://shop-phinf.pstatic.net/20250924_260/1758695183872IMpq7_JPEG/44539522822116328_613238430.jpg",
-         "u": "https://naver.me/FFqUyla1",
-         "clicks": 0
-        }
-       ]
-      },
-      {
-       "id": "sleep_morning_bedding",
-       "emoji": "🧺",
-       "title": "침구를 바꾸고 싶어요",
-       "count": 10,
-       "widened": false,
-       "items": [
-        {
-         "i": 163,
-         "n": "024홈 국민토퍼 매트리스 푹신한 접이식 손님용 바닥 침대 토퍼 5cm 멀티싱글",
-         "s": "024홈",
-         "p": "27,900",
-         "o": "206,000",
-         "rate": 86,
-         "g": "https://shop-phinf.pstatic.net/20260803_27/1785739657094b22Qv_JPEG/41559588190751335_2118017014.jpg",
-         "u": "https://naver.me/G8f2poDr",
-         "clicks": 1
-        },
-        {
-         "i": 936,
-         "n": "국내생산 3단 단단한 접이식 매트리스 원룸 바닥 침대 자취 매트릭스 토퍼 6cm MS",
-         "s": "몽스홈",
-         "p": "68,900",
-         "o": "350,000",
-         "rate": 80,
-         "g": "https://shop-phinf.pstatic.net/20260605_119/1780625390098Pjmx5_JPEG/47414938215890170_1399378398.jpg",
-         "u": "https://naver.me/GkISn4FX",
-         "clicks": 0
-        },
-        {
-         "i": 940,
-         "n": "024홈 국민토퍼 3단 접이식 토퍼 매트리스 푹신한 바닥 침대 8cm 멀티싱글",
-         "s": "024홈",
-         "p": "51,900",
-         "o": "230,000",
-         "rate": 77,
-         "g": "https://shop-phinf.pstatic.net/20260803_175/1785739600075vBGKk_JPEG/38452483190616207_99603799.jpg",
-         "u": "https://naver.me/GkISn4MY",
-         "clicks": 0
-        },
-        {
-         "i": 856,
-         "n": "누블 깅엄 체크 워싱 광목천 순면 극세사 겨울 알러지케어 침구 차렵 이불 SS",
-         "s": "누블",
-         "p": "64,800",
-         "o": "169,900",
-         "rate": 62,
-         "g": "https://shop-phinf.pstatic.net/20231026_241/1698250996229Ijfxc_JPEG/6624675081102509_1550560026.jpg",
-         "u": "https://naver.me/GfrIcC3d",
-         "clicks": 0
-        },
-        {
-         "i": 418,
-         "n": "올인홈 침대 매트리스 메모리폼 포켓 스프링 바닥매트 22cm, SS 슈퍼싱글",
-         "s": "올인홈 스탠다드",
-         "p": "119,000",
-         "o": "236,000",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20260713_169/1783935621551u6f1M_JPEG/118068453675913504_585845494.jpg",
-         "u": "https://naver.me/GIIgXGl7",
-         "clicks": 0
-        },
-        {
-         "i": 83,
-         "n": "[네이버단독] 바자르 이불 냉감 썸머빌리지 먼지없는 양면 여름 차렵이불 SS",
-         "s": "바자르",
-         "p": "34,900",
-         "o": "68,900",
-         "rate": 49,
-         "g": "https://shop-phinf.pstatic.net/20260619_83/178185594361241L52_PNG/67378715417965046_863200167.png",
-         "u": "https://naver.me/FAAHBsuc",
-         "clicks": 0
-        },
-        {
-         "i": 854,
-         "n": "알러지케어 차렵이불 모달 사계절 봄 가을 겨울 먼지없는 이불 종류 소미ss",
-         "s": "달콤한하루 대림침장",
-         "p": "47,900",
-         "o": "93,800",
-         "rate": 49,
-         "g": "https://shop-phinf.pstatic.net/20241025_205/17298430826155go5I_JPEG/13616903129066134_256877149.jpg",
-         "u": "https://naver.me/xwo1rmz9",
-         "clicks": 0
-        },
-        {
-         "i": 857,
-         "n": "베이직톤 차렵이불 겨울 고밀도 순면 80수 클래식 사계절 호텔식 이불 SS",
-         "s": "베이직톤",
-         "p": "79,900",
-         "o": "149,900",
-         "rate": 47,
-         "g": "https://shop-phinf.pstatic.net/20241024_61/1729725503040Ko1d5_JPEG/63858304145019148_1606313754.jpg",
-         "u": "https://naver.me/Fz8YCSUt",
-         "clicks": 0
-        },
-        {
-         "i": 158,
-         "n": "[ 안주미 Pick ] ZIP 탄탄한 3단 접이식 매트리스 8cm MS",
-         "s": "센스맘 SENSEMOM",
-         "p": "59,000",
-         "o": "328,000",
-         "rate": 82,
-         "g": "https://shop-phinf.pstatic.net/20260811_221/1786422311128YB4Hz_JPEG/1633147165815468_1631649195.jpg",
-         "u": "https://naver.me/FiPwf0ae",
-         "clicks": 0
-        },
-        {
-         "i": 164,
-         "n": "웰어베드 알러씰 고주파 무봉제 누빔 방수 진드기차단 올인원 매트리스커버 SS",
-         "s": "웰어베드",
-         "p": "29,900",
-         "o": "49,900",
-         "rate": 40,
-         "g": "https://shop-phinf.pstatic.net/20251013_266/1760316297705V1zkR_JPEG/3956424600047607_1239847959.jpg",
-         "u": "https://naver.me/GsBtbkpl",
-         "clicks": 0
-        }
-       ]
-      },
-      {
-       "id": "sleep_morning_routine",
-       "emoji": "🕯️",
-       "title": "잠드는 루틴을 만들고 싶어요",
-       "count": 10,
-       "widened": false,
-       "items": [
-        {
-         "i": 159,
-         "n": "아오라 우주빔 우주 무드등 오로라 달 별 은하수 고래 아기 무선 침실 수면등 프로젝터",
-         "s": "AORA",
-         "p": "79,900",
-         "o": "120,000",
-         "rate": 33,
-         "g": "https://shop-phinf.pstatic.net/20241227_64/1735228136678N049D_PNG/49085339464320195_1770781389.png",
-         "u": "https://naver.me/GHL9QP5k",
-         "clicks": 0
-        },
-        {
-         "i": 1181,
-         "n": "먼작귀 미니 구름 무드등 캐릭터 수면등 3종 택1, 하치와레",
-         "s": "하치와레",
-         "p": "20,910",
-         "o": "",
-         "rate": 0,
-         "g": "https://thumbnail1.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/cec3/bcc1324e766201c0c7dcda3d9f8ca6feb57c07492d242bc5eb9c6eab5e88.png",
-         "u": "https://link.coupang.com/a/jktFblUDe0",
-         "clicks": 0
-        },
-        {
-         "i": 919,
-         "n": "더스윗 모노 캔들워머 다이얼 타이머 리모콘+양키캔들 라지자 세트 빛조절 높이조절 전구포함",
-         "s": "더스윗 홈",
-         "p": "45,900",
-         "o": "100,000",
-         "rate": 54,
-         "g": "https://shop-phinf.pstatic.net/20221118_115/16687512532549emhF_JPEG/69887087039640441_1710929019.jpg",
-         "u": "https://naver.me/F4W79oWi",
-         "clicks": 0
-        },
-        {
-         "i": 916,
-         "n": "캔들워머세트 라지자 커피 (캔들500g+조명1개) 탈취 냄새제거 향초",
-         "s": "아로니카",
-         "p": "29,900",
-         "o": "49,000",
-         "rate": 39,
-         "g": "https://shop-phinf.pstatic.net/20251226_153/1766711918706URczL_JPEG/5558177812724463_1252305840.jpg",
-         "u": "https://naver.me/GRD6x8dA",
-         "clicks": 0
-        },
-        {
-         "i": 917,
-         "n": "(집들이선물) 하리보캔들 라지자 캔들워머 세트 빛조절 높이조절 레몬프루츠+화이트",
-         "s": "양지앤코",
-         "p": "61,500",
-         "o": "82,000",
-         "rate": 25,
-         "g": "https://shop-phinf.pstatic.net/20250808_114/1754615917646wsuz1_JPEG/92696774745941554_1760432197.jpg",
-         "u": "https://naver.me/xG07effg",
-         "clicks": 0
-        },
-        {
-         "i": 24,
-         "n": "원목 플랜테리어 식물 LED 무선 무드등 집들이선물 네추럴베이지 이오난사기본",
-         "s": "모던포인트",
-         "p": "59,800",
-         "o": "",
-         "rate": 0,
-         "g": "https://shop-phinf.pstatic.net/20250213_295/1739421803694BIfBV_JPEG/15386477842923391_832965451.jpg",
-         "u": "https://naver.me/x4lj6tBg",
-         "clicks": 0
-        },
-        {
-         "i": 955,
-         "n": "나무 무드등 수유등 수면등 취침등 무선 침실 LED 불멍 집들이 금나무",
-         "s": "빛내는 사람들",
-         "p": "19,800",
-         "o": "109,000",
-         "rate": 82,
-         "g": "https://shop-phinf.pstatic.net/20260415_213/1776221053874aDxGX_PNG/110353976789963286_2026773257.png",
-         "u": "https://naver.me/FtoRk1c5",
-         "clicks": 2
-        },
-        {
-         "i": 915,
-         "n": "캔들워머 아로니카 밝기조절 무드등(전구1개포함)",
-         "s": "아로니카",
-         "p": "18,900",
-         "o": "30,000",
-         "rate": 37,
-         "g": "https://shop-phinf.pstatic.net/20251015_250/1760501551373Vq7et_JPEG/4141678244930393_2139097573.jpg",
-         "u": "https://naver.me/x9VP4nIb",
-         "clicks": 0
-        },
-        {
-         "i": 956,
-         "n": "불멍 무드등 벽난로 불타는 LED 조명 수유등 할로윈 크리스마스 A형",
-         "s": "빛내는 사람들",
-         "p": "14,900",
-         "o": "29,800",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20241008_284/1728379626922x56Jw_JPEG/4866935018007594_723879137.jpg",
-         "u": "https://naver.me/G5k4D2nW",
-         "clicks": 0
-        },
-        {
-         "i": 1084,
-         "n": "치이카와 먼작귀 무드등, 하치와레 무드등",
-         "s": "먼작귀",
-         "p": "9,990",
-         "o": "16,000",
-         "rate": 38,
-         "g": "https://thumbnail15.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/95cf/278a743051542bc71d332dbcf71397aa7c26b5a74dbf8d5f5ac65de928d1.png",
-         "u": "https://link.coupang.com/a/jkgX7zMmVU",
-         "clicks": 0
-        }
-       ]
-      }
-     ]
-    }
-   ],
-   "leaves": 9
-  },
-  {
    "id": "ache",
    "emoji": "🦴",
    "title": "목·어깨·손목이 뻐근해요",
    "sub": "하루 종일 앉아 있어 굳은 몸",
    "why": "굳은 곳을 풀어 주는 도구 하나면 매일 10분이 달라집니다.",
-   "score": 91.8,
+   "score": 98.4,
    "signals": 50,
    "people_key": "need_ache",
    "groups": [
@@ -6071,12 +5172,911 @@
    "leaves": 9
   },
   {
+   "id": "sleep",
+   "emoji": "😴",
+   "title": "잠이 잘 안 와요",
+   "sub": "누워서 뒤척이는 새벽 두 시",
+   "why": "빛·소리·온도를 하나씩 막으면 잠드는 시간이 앞당겨집니다.",
+   "score": 95.4,
+   "signals": 36,
+   "people_key": "need_sleep",
+   "groups": [
+    {
+     "id": "sleep_cant",
+     "emoji": "🌙",
+     "title": "누워도 잠이 안 와요",
+     "count": 3,
+     "leaves": [
+      {
+       "id": "sleep_cant_light",
+       "emoji": "💡",
+       "title": "빛이 신경 쓰여요",
+       "count": 3,
+       "widened": false,
+       "items": [
+        {
+         "i": 414,
+         "n": "뷰하우스 더블레이어 방한 방풍 패딩 암막 커튼 거실 브라운 아일렛 중형 145x240cm",
+         "s": "뷰하우스",
+         "p": "37,800",
+         "o": "49,000",
+         "rate": 23,
+         "g": "https://shop-phinf.pstatic.net/20260917_111/1789604491808Mq6ls_JPEG/5127048928727286_223875317.jpeg",
+         "u": "https://naver.me/FBM84aeZ",
+         "clicks": 0
+        },
+        {
+         "i": 63,
+         "n": "모레아 온열안대 무선 C타입 눈찜질 냉온 안구 아이마스크 수면",
+         "s": "morea life",
+         "p": "36,800",
+         "o": "59,700",
+         "rate": 38,
+         "g": "https://shop-phinf.pstatic.net/20261113_212/1794570845455XaJ9p_PNG/40676017696967734_1344916759.png",
+         "u": "https://naver.me/x2YQUpow",
+         "clicks": 0
+        },
+        {
+         "i": 157,
+         "n": "소르르 데일리 형상기억 암막커튼 방한 방풍 거실 맞춤제작 민자형 안방 반창 170",
+         "s": "소르르 홈데코",
+         "p": "20,900",
+         "o": "25,900",
+         "rate": 19,
+         "g": "https://shop-phinf.pstatic.net/20261125_79/1795613630364JU4L0_PNG/58602699404608627_405250297.png",
+         "u": "https://naver.me/xy7oy3JU",
+         "clicks": 0
+        }
+       ]
+      },
+      {
+       "id": "sleep_cant_mind",
+       "emoji": "🕯️",
+       "title": "머리가 정리되지 않아요",
+       "count": 10,
+       "widened": false,
+       "items": [
+        {
+         "i": 955,
+         "n": "나무 무드등 수유등 수면등 취침등 무선 침실 LED 불멍 집들이 금나무",
+         "s": "빛내는 사람들",
+         "p": "19,800",
+         "o": "109,000",
+         "rate": 82,
+         "g": "https://shop-phinf.pstatic.net/20260415_213/1776221053874aDxGX_PNG/110353976789963286_2026773257.png",
+         "u": "https://naver.me/FtoRk1c5",
+         "clicks": 2
+        },
+        {
+         "i": 1093,
+         "n": "치이카와 모몽가 무드등 LED 수면등 침실 집들이선물, momonga",
+         "s": "치이카와",
+         "p": "18,980",
+         "o": "39,800",
+         "rate": 52,
+         "g": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1329/4bc26f4d6ed51b9597b8b6410e5106190bf30327bc5cfe67a09a7e9ada4f.jpg",
+         "u": "https://link.coupang.com/a/jkrbwWRHKC",
+         "clicks": 0
+        },
+        {
+         "i": 159,
+         "n": "아오라 우주빔 우주 무드등 오로라 달 별 은하수 고래 아기 무선 침실 수면등 프로젝터",
+         "s": "AORA",
+         "p": "79,900",
+         "o": "120,000",
+         "rate": 33,
+         "g": "https://shop-phinf.pstatic.net/20241227_64/1735228136678N049D_PNG/49085339464320195_1770781389.png",
+         "u": "https://naver.me/GHL9QP5k",
+         "clicks": 1
+        },
+        {
+         "i": 916,
+         "n": "캔들워머세트 라지자 커피 (캔들500g+조명1개) 탈취 냄새제거 향초",
+         "s": "아로니카",
+         "p": "29,900",
+         "o": "49,000",
+         "rate": 39,
+         "g": "https://shop-phinf.pstatic.net/20251226_153/1766711918706URczL_JPEG/5558177812724463_1252305840.jpg",
+         "u": "https://naver.me/GRD6x8dA",
+         "clicks": 0
+        },
+        {
+         "i": 915,
+         "n": "캔들워머 아로니카 밝기조절 무드등(전구1개포함)",
+         "s": "아로니카",
+         "p": "18,900",
+         "o": "30,000",
+         "rate": 37,
+         "g": "https://shop-phinf.pstatic.net/20251015_250/1760501551373Vq7et_JPEG/4141678244930393_2139097573.jpg",
+         "u": "https://naver.me/x9VP4nIb",
+         "clicks": 0
+        },
+        {
+         "i": 918,
+         "n": "양키캔들 워머세트 할로겐 높이조절 향초 워머 전기 램프 MANTIC",
+         "s": "코지마을",
+         "p": "24,900",
+         "o": "96,900",
+         "rate": 74,
+         "g": "https://shop-phinf.pstatic.net/20240801_263/1722512339930vqIM9_PNG/4282111567075440_1637113938.png",
+         "u": "https://naver.me/FvT9J8T6",
+         "clicks": 0
+        },
+        {
+         "i": 919,
+         "n": "더스윗 모노 캔들워머 다이얼 타이머 리모콘+양키캔들 라지자 세트 빛조절 높이조절 전구포함",
+         "s": "더스윗 홈",
+         "p": "45,900",
+         "o": "100,000",
+         "rate": 54,
+         "g": "https://shop-phinf.pstatic.net/20221118_115/16687512532549emhF_JPEG/69887087039640441_1710929019.jpg",
+         "u": "https://naver.me/F4W79oWi",
+         "clicks": 0
+        },
+        {
+         "i": 956,
+         "n": "불멍 무드등 벽난로 불타는 LED 조명 수유등 할로윈 크리스마스 A형",
+         "s": "빛내는 사람들",
+         "p": "14,900",
+         "o": "29,800",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20241008_284/1728379626922x56Jw_JPEG/4866935018007594_723879137.jpg",
+         "u": "https://naver.me/G5k4D2nW",
+         "clicks": 0
+        },
+        {
+         "i": 1084,
+         "n": "치이카와 먼작귀 무드등, 하치와레 무드등",
+         "s": "먼작귀",
+         "p": "9,990",
+         "o": "16,000",
+         "rate": 38,
+         "g": "https://thumbnail15.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/95cf/278a743051542bc71d332dbcf71397aa7c26b5a74dbf8d5f5ac65de928d1.png",
+         "u": "https://link.coupang.com/a/jkgX7zMmVU",
+         "clicks": 0
+        },
+        {
+         "i": 917,
+         "n": "(집들이선물) 하리보캔들 라지자 캔들워머 세트 빛조절 높이조절 레몬프루츠+화이트",
+         "s": "양지앤코",
+         "p": "61,500",
+         "o": "82,000",
+         "rate": 25,
+         "g": "https://shop-phinf.pstatic.net/20250808_114/1754615917646wsuz1_JPEG/92696774745941554_1760432197.jpg",
+         "u": "https://naver.me/xG07effg",
+         "clicks": 0
+        }
+       ]
+      },
+      {
+       "id": "sleep_cant_pose",
+       "emoji": "🛌",
+       "title": "자세가 불편해요",
+       "count": 10,
+       "widened": false,
+       "items": [
+        {
+         "i": 163,
+         "n": "024홈 국민토퍼 매트리스 푹신한 접이식 손님용 바닥 침대 토퍼 5cm 멀티싱글",
+         "s": "024홈",
+         "p": "27,900",
+         "o": "206,000",
+         "rate": 86,
+         "g": "https://shop-phinf.pstatic.net/20260803_27/1785739657094b22Qv_JPEG/41559588190751335_2118017014.jpg",
+         "u": "https://naver.me/G8f2poDr",
+         "clicks": 1
+        },
+        {
+         "i": 154,
+         "n": "집앤콕 베개 거북목 일자목 목디스크 경추베개 원형 메밀 면",
+         "s": "집앤콕",
+         "p": "9,900",
+         "o": "31,900",
+         "rate": 69,
+         "g": "https://shop-phinf.pstatic.net/20241205_2/1733373162361WxMr4_JPEG/5973008090090502_789664028.jpg",
+         "u": "https://naver.me/FTdlsiif",
+         "clicks": 0
+        },
+        {
+         "i": 936,
+         "n": "국내생산 3단 단단한 접이식 매트리스 원룸 바닥 침대 자취 매트릭스 토퍼 6cm MS",
+         "s": "몽스홈",
+         "p": "68,900",
+         "o": "350,000",
+         "rate": 80,
+         "g": "https://shop-phinf.pstatic.net/20260605_119/1780625390098Pjmx5_JPEG/47414938215890170_1399378398.jpg",
+         "u": "https://naver.me/GkISn4FX",
+         "clicks": 0
+        },
+        {
+         "i": 937,
+         "n": "3단 접이식 토퍼 매트리스 원룸 1인용 수면매트 멀티싱글",
+         "s": "완소간소",
+         "p": "54,900",
+         "o": "680,000",
+         "rate": 92,
+         "g": "https://shop-phinf.pstatic.net/20261105_66/1793859444451W0aT7_JPEG/22900015248761371_644909656.jpg",
+         "u": "https://naver.me/FYrHmt0K",
+         "clicks": 0
+        },
+        {
+         "i": 161,
+         "n": "1+1 빨아쓰는 경추베개 경추 목베개 일자목 목디스크 거북목베개 40x60 화이트",
+         "s": "집앤콕",
+         "p": "32,900",
+         "o": "69,900",
+         "rate": 53,
+         "g": "https://shop-phinf.pstatic.net/20250218_42/17398628201576DcKa_JPEG/92634782421752171_386595760.jpeg",
+         "u": "https://naver.me/x9VPRXgD",
+         "clicks": 0
+        },
+        {
+         "i": 418,
+         "n": "올인홈 침대 매트리스 메모리폼 포켓 스프링 바닥매트 22cm, SS 슈퍼싱글",
+         "s": "올인홈 스탠다드",
+         "p": "119,000",
+         "o": "236,000",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20260713_169/1783935621551u6f1M_JPEG/118068453675913504_585845494.jpg",
+         "u": "https://naver.me/GIIgXGl7",
+         "clicks": 0
+        },
+        {
+         "i": 61,
+         "n": "슬립앤슬립 아이유 깊은잠 베개 S+면 베개커버 1P",
+         "s": "슬립앤슬립",
+         "p": "95,000",
+         "o": "186,000",
+         "rate": 49,
+         "g": "https://shop-phinf.pstatic.net/20261023_28/1792727756074wc0XD_PNG/86841979017614900_147614256.png",
+         "u": "https://naver.me/FetRayw5",
+         "clicks": 0
+        },
+        {
+         "i": 162,
+         "n": "파미지오 1+1 진드기차단 방수 베개커버 40x60 2size",
+         "s": "파미지오",
+         "p": "11,900",
+         "o": "17,900",
+         "rate": 34,
+         "g": "https://shop-phinf.pstatic.net/20251014_247/1760407405859A9aph_JPEG/15005765593852050_1885691521.jpg",
+         "u": "https://naver.me/GP21guZL",
+         "clicks": 0
+        },
+        {
+         "i": 158,
+         "n": "[ 안주미 Pick ] ZIP 탄탄한 3단 접이식 매트리스 8cm MS",
+         "s": "센스맘 SENSEMOM",
+         "p": "59,000",
+         "o": "328,000",
+         "rate": 82,
+         "g": "https://shop-phinf.pstatic.net/20260811_221/1786422311128YB4Hz_JPEG/1633147165815468_1631649195.jpg",
+         "u": "https://naver.me/FiPwf0ae",
+         "clicks": 0
+        },
+        {
+         "i": 164,
+         "n": "웰어베드 알러씰 고주파 무봉제 누빔 방수 진드기차단 올인원 매트리스커버 SS",
+         "s": "웰어베드",
+         "p": "29,900",
+         "o": "49,900",
+         "rate": 40,
+         "g": "https://shop-phinf.pstatic.net/20251013_266/1760316297705V1zkR_JPEG/3956424600047607_1239847959.jpg",
+         "u": "https://naver.me/GsBtbkpl",
+         "clicks": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sleep_wake",
+     "emoji": "🌗",
+     "title": "자다가 자주 깨요",
+     "count": 3,
+     "leaves": [
+      {
+       "id": "sleep_wake_noise",
+       "emoji": "🔇",
+       "title": "소리에 깨요",
+       "count": 5,
+       "widened": false,
+       "items": [
+        {
+         "i": 932,
+         "n": "아이리버 블루투스 무선 이어폰 노이즈캔슬링 ITW-S7 커널형 블랙",
+         "s": "OOMS-Mall",
+         "p": "29,900",
+         "o": "49,900",
+         "rate": 40,
+         "g": "https://shop-phinf.pstatic.net/20250512_76/1747013110211ID2iO_JPEG/81145887748151344_863642015.jpg",
+         "u": "https://naver.me/FRoS0CdM",
+         "clicks": 0
+        },
+        {
+         "i": 935,
+         "n": "필립스 커널형 무선 블루투스 이어폰 TAT1109 블랙",
+         "s": "필립스 오디오 공식몰",
+         "p": "19,900",
+         "o": "99,000",
+         "rate": 80,
+         "g": "https://shop-phinf.pstatic.net/20241204_10/1733292031798o8lSI_JPEG/67424966933815799_368112890.jpg",
+         "u": "https://naver.me/FBM8OKRY",
+         "clicks": 0
+        },
+        {
+         "i": 239,
+         "n": "애플 에어팟 프로 3 블루투스 무선 이어폰 MFHP4KH/A",
+         "s": "애플 공식 브랜드스토어",
+         "p": "332,100",
+         "o": "369,000",
+         "rate": 10,
+         "g": "https://shop-phinf.pstatic.net/20260618_192/1781741458616yqw47_JPEG/115874292756815109_416523526.jpg",
+         "u": "https://naver.me/FkaoOQIy",
+         "clicks": 0
+        },
+        {
+         "i": 934,
+         "n": "앤커 사운드코어 슬립 A30 수면용 무선 블루투스 이어폰 D1301",
+         "s": "앤커 공식스토어",
+         "p": "169,900",
+         "o": "279,990",
+         "rate": 39,
+         "g": "https://shop-phinf.pstatic.net/20260701_39/17829038802935V4tB_JPEG/117036856399251120_1218278257.jpg",
+         "u": "https://naver.me/x4lgmRoK",
+         "clicks": 0
+        },
+        {
+         "i": 933,
+         "n": "블라우풍트 무선 블루투스이어폰 AAC ENC노이즈캔슬링 오픈형",
+         "s": "블라우풍트",
+         "p": "29,800",
+         "o": "42,900",
+         "rate": 31,
+         "g": "https://shop-phinf.pstatic.net/20260827_118/178781231665608bGC_JPEG/42378564611480592_30515355.jpg",
+         "u": "https://naver.me/xwo1ruUk",
+         "clicks": 0
+        }
+       ]
+      },
+      {
+       "id": "sleep_wake_body",
+       "emoji": "🦴",
+       "title": "몸이 아파 깨요",
+       "count": 10,
+       "widened": false,
+       "items": [
+        {
+         "i": 938,
+         "n": "탑토퍼 매트리스 단단한 딱딱한 바닥 허리에좋은 침대 원룸 디스크 하드 싱글 베이지",
+         "s": "탑토퍼",
+         "p": "159,000",
+         "o": "429,000",
+         "rate": 63,
+         "g": "https://shop-phinf.pstatic.net/20250311_14/17416411668637Oldk_JPEG/10149183846717907_538898699.jpg",
+         "u": "https://naver.me/xEXEON9D",
+         "clicks": 0
+        },
+        {
+         "i": 163,
+         "n": "024홈 국민토퍼 매트리스 푹신한 접이식 손님용 바닥 침대 토퍼 5cm 멀티싱글",
+         "s": "024홈",
+         "p": "27,900",
+         "o": "206,000",
+         "rate": 86,
+         "g": "https://shop-phinf.pstatic.net/20260803_27/1785739657094b22Qv_JPEG/41559588190751335_2118017014.jpg",
+         "u": "https://naver.me/G8f2poDr",
+         "clicks": 1
+        },
+        {
+         "i": 936,
+         "n": "국내생산 3단 단단한 접이식 매트리스 원룸 바닥 침대 자취 매트릭스 토퍼 6cm MS",
+         "s": "몽스홈",
+         "p": "68,900",
+         "o": "350,000",
+         "rate": 80,
+         "g": "https://shop-phinf.pstatic.net/20260605_119/1780625390098Pjmx5_JPEG/47414938215890170_1399378398.jpg",
+         "u": "https://naver.me/GkISn4FX",
+         "clicks": 0
+        },
+        {
+         "i": 937,
+         "n": "3단 접이식 토퍼 매트리스 원룸 1인용 수면매트 멀티싱글",
+         "s": "완소간소",
+         "p": "54,900",
+         "o": "680,000",
+         "rate": 92,
+         "g": "https://shop-phinf.pstatic.net/20261105_66/1793859444451W0aT7_JPEG/22900015248761371_644909656.jpg",
+         "u": "https://naver.me/FYrHmt0K",
+         "clicks": 0
+        },
+        {
+         "i": 154,
+         "n": "집앤콕 베개 거북목 일자목 목디스크 경추베개 원형 메밀 면",
+         "s": "집앤콕",
+         "p": "9,900",
+         "o": "31,900",
+         "rate": 69,
+         "g": "https://shop-phinf.pstatic.net/20241205_2/1733373162361WxMr4_JPEG/5973008090090502_789664028.jpg",
+         "u": "https://naver.me/FTdlsiif",
+         "clicks": 0
+        },
+        {
+         "i": 418,
+         "n": "올인홈 침대 매트리스 메모리폼 포켓 스프링 바닥매트 22cm, SS 슈퍼싱글",
+         "s": "올인홈 스탠다드",
+         "p": "119,000",
+         "o": "236,000",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20260713_169/1783935621551u6f1M_JPEG/118068453675913504_585845494.jpg",
+         "u": "https://naver.me/GIIgXGl7",
+         "clicks": 0
+        },
+        {
+         "i": 61,
+         "n": "슬립앤슬립 아이유 깊은잠 베개 S+면 베개커버 1P",
+         "s": "슬립앤슬립",
+         "p": "95,000",
+         "o": "186,000",
+         "rate": 49,
+         "g": "https://shop-phinf.pstatic.net/20261023_28/1792727756074wc0XD_PNG/86841979017614900_147614256.png",
+         "u": "https://naver.me/FetRayw5",
+         "clicks": 0
+        },
+        {
+         "i": 162,
+         "n": "파미지오 1+1 진드기차단 방수 베개커버 40x60 2size",
+         "s": "파미지오",
+         "p": "11,900",
+         "o": "17,900",
+         "rate": 34,
+         "g": "https://shop-phinf.pstatic.net/20251014_247/1760407405859A9aph_JPEG/15005765593852050_1885691521.jpg",
+         "u": "https://naver.me/GP21guZL",
+         "clicks": 0
+        },
+        {
+         "i": 158,
+         "n": "[ 안주미 Pick ] ZIP 탄탄한 3단 접이식 매트리스 8cm MS",
+         "s": "센스맘 SENSEMOM",
+         "p": "59,000",
+         "o": "328,000",
+         "rate": 82,
+         "g": "https://shop-phinf.pstatic.net/20260811_221/1786422311128YB4Hz_JPEG/1633147165815468_1631649195.jpg",
+         "u": "https://naver.me/FiPwf0ae",
+         "clicks": 0
+        },
+        {
+         "i": 341,
+         "n": "인버브 근육 관절 패치 24매 1세트 종아리 손가락 손목 목 어깨 허리 발목 붙이는 무릎 다리 동전 원적외선 패치",
+         "s": "인버브",
+         "p": "14,900",
+         "o": "30,000",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20250227_80/1740630254721bA7j4_JPEG/16401160828141105_297809683.jpg",
+         "u": "https://naver.me/IGsgnWNH",
+         "clicks": 0
+        }
+       ]
+      },
+      {
+       "id": "sleep_wake_air",
+       "emoji": "🌫️",
+       "title": "건조해서 깨요",
+       "count": 3,
+       "widened": false,
+       "items": [
+        {
+         "i": 1003,
+         "n": "Rotima 대용량 초음파 가습기 4L 무소음 무드등 간편 통세척 사무실 탁상용 가정용 가습기, 화이트, J6",
+         "s": "Rotima",
+         "p": "26,900",
+         "o": "198,000",
+         "rate": 86,
+         "g": "https://thumbnail11.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1324/f88329eecb87e91da64d4b7546ca76cf803bf1df0800046d27b67bb588f7.jpg",
+         "u": "https://link.coupang.com/a/jkbcm844Bw",
+         "clicks": 0
+        },
+        {
+         "i": 1004,
+         "n": "Elfcity 대용량 가습기 초음파식 저소음 타이머 간편조작 무드등 가정용 사무실 탁상용 4L 가습기, 화이트, J3",
+         "s": "Elfcity",
+         "p": "24,900",
+         "o": "119,900",
+         "rate": 79,
+         "g": "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/58cc/dca76c7d9768bee84a76a2bc8f1d86b513d2171ad4ed671cb237c3efd59a.jpg",
+         "u": "https://link.coupang.com/a/jkbdFnBi8a",
+         "clicks": 0
+        },
+        {
+         "i": 48,
+         "n": "듀플렉스 이지클린 복합식 가습기 6L DP-AG60WH",
+         "s": "듀플렉스몰",
+         "p": "59,800",
+         "o": "139,800",
+         "rate": 57,
+         "g": "https://shop-phinf.pstatic.net/20241029_140/1730163445057CYJqr_JPEG/14618805826627247_516603747.jpg",
+         "u": "https://naver.me/GUTqMLsi",
+         "clicks": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sleep_morning",
+     "emoji": "☀️",
+     "title": "아침에 개운하지 않아요",
+     "count": 3,
+     "leaves": [
+      {
+       "id": "sleep_morning_deep",
+       "emoji": "😴",
+       "title": "숙면을 돕는 게 필요해요",
+       "count": 10,
+       "widened": false,
+       "items": [
+        {
+         "i": 955,
+         "n": "나무 무드등 수유등 수면등 취침등 무선 침실 LED 불멍 집들이 금나무",
+         "s": "빛내는 사람들",
+         "p": "19,800",
+         "o": "109,000",
+         "rate": 82,
+         "g": "https://shop-phinf.pstatic.net/20260415_213/1776221053874aDxGX_PNG/110353976789963286_2026773257.png",
+         "u": "https://naver.me/FtoRk1c5",
+         "clicks": 2
+        },
+        {
+         "i": 1093,
+         "n": "치이카와 모몽가 무드등 LED 수면등 침실 집들이선물, momonga",
+         "s": "치이카와",
+         "p": "18,980",
+         "o": "39,800",
+         "rate": 52,
+         "g": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1329/4bc26f4d6ed51b9597b8b6410e5106190bf30327bc5cfe67a09a7e9ada4f.jpg",
+         "u": "https://link.coupang.com/a/jkrbwWRHKC",
+         "clicks": 0
+        },
+        {
+         "i": 159,
+         "n": "아오라 우주빔 우주 무드등 오로라 달 별 은하수 고래 아기 무선 침실 수면등 프로젝터",
+         "s": "AORA",
+         "p": "79,900",
+         "o": "120,000",
+         "rate": 33,
+         "g": "https://shop-phinf.pstatic.net/20241227_64/1735228136678N049D_PNG/49085339464320195_1770781389.png",
+         "u": "https://naver.me/GHL9QP5k",
+         "clicks": 1
+        },
+        {
+         "i": 937,
+         "n": "3단 접이식 토퍼 매트리스 원룸 1인용 수면매트 멀티싱글",
+         "s": "완소간소",
+         "p": "54,900",
+         "o": "680,000",
+         "rate": 92,
+         "g": "https://shop-phinf.pstatic.net/20261105_66/1793859444451W0aT7_JPEG/22900015248761371_644909656.jpg",
+         "u": "https://naver.me/FYrHmt0K",
+         "clicks": 0
+        },
+        {
+         "i": 63,
+         "n": "모레아 온열안대 무선 C타입 눈찜질 냉온 안구 아이마스크 수면",
+         "s": "morea life",
+         "p": "36,800",
+         "o": "59,700",
+         "rate": 38,
+         "g": "https://shop-phinf.pstatic.net/20261113_212/1794570845455XaJ9p_PNG/40676017696967734_1344916759.png",
+         "u": "https://naver.me/x2YQUpow",
+         "clicks": 0
+        },
+        {
+         "i": 956,
+         "n": "불멍 무드등 벽난로 불타는 LED 조명 수유등 할로윈 크리스마스 A형",
+         "s": "빛내는 사람들",
+         "p": "14,900",
+         "o": "29,800",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20241008_284/1728379626922x56Jw_JPEG/4866935018007594_723879137.jpg",
+         "u": "https://naver.me/G5k4D2nW",
+         "clicks": 0
+        },
+        {
+         "i": 934,
+         "n": "앤커 사운드코어 슬립 A30 수면용 무선 블루투스 이어폰 D1301",
+         "s": "앤커 공식스토어",
+         "p": "169,900",
+         "o": "279,990",
+         "rate": 39,
+         "g": "https://shop-phinf.pstatic.net/20260701_39/17829038802935V4tB_JPEG/117036856399251120_1218278257.jpg",
+         "u": "https://naver.me/x4lgmRoK",
+         "clicks": 0
+        },
+        {
+         "i": 1084,
+         "n": "치이카와 먼작귀 무드등, 하치와레 무드등",
+         "s": "먼작귀",
+         "p": "9,990",
+         "o": "16,000",
+         "rate": 38,
+         "g": "https://thumbnail15.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/95cf/278a743051542bc71d332dbcf71397aa7c26b5a74dbf8d5f5ac65de928d1.png",
+         "u": "https://link.coupang.com/a/jkgX7zMmVU",
+         "clicks": 0
+        },
+        {
+         "i": 915,
+         "n": "캔들워머 아로니카 밝기조절 무드등(전구1개포함)",
+         "s": "아로니카",
+         "p": "18,900",
+         "o": "30,000",
+         "rate": 37,
+         "g": "https://shop-phinf.pstatic.net/20251015_250/1760501551373Vq7et_JPEG/4141678244930393_2139097573.jpg",
+         "u": "https://naver.me/x9VP4nIb",
+         "clicks": 0
+        },
+        {
+         "i": 989,
+         "n": "[리뷰좋은순No1] 비티일렉스 배김방지 온수매트 숙면 특허 자연순환식 침대형 바닥형 싱글",
+         "s": "비티일렉스",
+         "p": "144,000",
+         "o": "269,000",
+         "rate": 46,
+         "g": "https://shop-phinf.pstatic.net/20250924_260/1758695183872IMpq7_JPEG/44539522822116328_613238430.jpg",
+         "u": "https://naver.me/FFqUyla1",
+         "clicks": 0
+        }
+       ]
+      },
+      {
+       "id": "sleep_morning_bedding",
+       "emoji": "🧺",
+       "title": "침구를 바꾸고 싶어요",
+       "count": 10,
+       "widened": false,
+       "items": [
+        {
+         "i": 163,
+         "n": "024홈 국민토퍼 매트리스 푹신한 접이식 손님용 바닥 침대 토퍼 5cm 멀티싱글",
+         "s": "024홈",
+         "p": "27,900",
+         "o": "206,000",
+         "rate": 86,
+         "g": "https://shop-phinf.pstatic.net/20260803_27/1785739657094b22Qv_JPEG/41559588190751335_2118017014.jpg",
+         "u": "https://naver.me/G8f2poDr",
+         "clicks": 1
+        },
+        {
+         "i": 936,
+         "n": "국내생산 3단 단단한 접이식 매트리스 원룸 바닥 침대 자취 매트릭스 토퍼 6cm MS",
+         "s": "몽스홈",
+         "p": "68,900",
+         "o": "350,000",
+         "rate": 80,
+         "g": "https://shop-phinf.pstatic.net/20260605_119/1780625390098Pjmx5_JPEG/47414938215890170_1399378398.jpg",
+         "u": "https://naver.me/GkISn4FX",
+         "clicks": 0
+        },
+        {
+         "i": 940,
+         "n": "024홈 국민토퍼 3단 접이식 토퍼 매트리스 푹신한 바닥 침대 8cm 멀티싱글",
+         "s": "024홈",
+         "p": "51,900",
+         "o": "230,000",
+         "rate": 77,
+         "g": "https://shop-phinf.pstatic.net/20260803_175/1785739600075vBGKk_JPEG/38452483190616207_99603799.jpg",
+         "u": "https://naver.me/GkISn4MY",
+         "clicks": 0
+        },
+        {
+         "i": 856,
+         "n": "누블 깅엄 체크 워싱 광목천 순면 극세사 겨울 알러지케어 침구 차렵 이불 SS",
+         "s": "누블",
+         "p": "64,800",
+         "o": "169,900",
+         "rate": 62,
+         "g": "https://shop-phinf.pstatic.net/20231026_241/1698250996229Ijfxc_JPEG/6624675081102509_1550560026.jpg",
+         "u": "https://naver.me/GfrIcC3d",
+         "clicks": 0
+        },
+        {
+         "i": 418,
+         "n": "올인홈 침대 매트리스 메모리폼 포켓 스프링 바닥매트 22cm, SS 슈퍼싱글",
+         "s": "올인홈 스탠다드",
+         "p": "119,000",
+         "o": "236,000",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20260713_169/1783935621551u6f1M_JPEG/118068453675913504_585845494.jpg",
+         "u": "https://naver.me/GIIgXGl7",
+         "clicks": 0
+        },
+        {
+         "i": 83,
+         "n": "[네이버단독] 바자르 이불 냉감 썸머빌리지 먼지없는 양면 여름 차렵이불 SS",
+         "s": "바자르",
+         "p": "34,900",
+         "o": "68,900",
+         "rate": 49,
+         "g": "https://shop-phinf.pstatic.net/20260619_83/178185594361241L52_PNG/67378715417965046_863200167.png",
+         "u": "https://naver.me/FAAHBsuc",
+         "clicks": 0
+        },
+        {
+         "i": 854,
+         "n": "알러지케어 차렵이불 모달 사계절 봄 가을 겨울 먼지없는 이불 종류 소미ss",
+         "s": "달콤한하루 대림침장",
+         "p": "47,900",
+         "o": "93,800",
+         "rate": 49,
+         "g": "https://shop-phinf.pstatic.net/20241025_205/17298430826155go5I_JPEG/13616903129066134_256877149.jpg",
+         "u": "https://naver.me/xwo1rmz9",
+         "clicks": 0
+        },
+        {
+         "i": 857,
+         "n": "베이직톤 차렵이불 겨울 고밀도 순면 80수 클래식 사계절 호텔식 이불 SS",
+         "s": "베이직톤",
+         "p": "79,900",
+         "o": "149,900",
+         "rate": 47,
+         "g": "https://shop-phinf.pstatic.net/20241024_61/1729725503040Ko1d5_JPEG/63858304145019148_1606313754.jpg",
+         "u": "https://naver.me/Fz8YCSUt",
+         "clicks": 0
+        },
+        {
+         "i": 158,
+         "n": "[ 안주미 Pick ] ZIP 탄탄한 3단 접이식 매트리스 8cm MS",
+         "s": "센스맘 SENSEMOM",
+         "p": "59,000",
+         "o": "328,000",
+         "rate": 82,
+         "g": "https://shop-phinf.pstatic.net/20260811_221/1786422311128YB4Hz_JPEG/1633147165815468_1631649195.jpg",
+         "u": "https://naver.me/FiPwf0ae",
+         "clicks": 0
+        },
+        {
+         "i": 164,
+         "n": "웰어베드 알러씰 고주파 무봉제 누빔 방수 진드기차단 올인원 매트리스커버 SS",
+         "s": "웰어베드",
+         "p": "29,900",
+         "o": "49,900",
+         "rate": 40,
+         "g": "https://shop-phinf.pstatic.net/20251013_266/1760316297705V1zkR_JPEG/3956424600047607_1239847959.jpg",
+         "u": "https://naver.me/GsBtbkpl",
+         "clicks": 0
+        }
+       ]
+      },
+      {
+       "id": "sleep_morning_routine",
+       "emoji": "🕯️",
+       "title": "잠드는 루틴을 만들고 싶어요",
+       "count": 10,
+       "widened": false,
+       "items": [
+        {
+         "i": 23,
+         "n": "아이리버 우주 무드등 오로라 침실 수면등 4K 고화질 달 별 은하수 프로젝터 ISV-100",
+         "s": "브라더커머스",
+         "p": "64,900",
+         "o": "99,000",
+         "rate": 34,
+         "g": "https://shop-phinf.pstatic.net/20260429_208/1777448455012VlbG7_JPEG/111581307141070555_944686261.jpg",
+         "u": "https://naver.me/GM3JLqvF",
+         "clicks": 0
+        },
+        {
+         "i": 1181,
+         "n": "먼작귀 미니 구름 무드등 캐릭터 수면등 3종 택1, 하치와레",
+         "s": "하치와레",
+         "p": "20,910",
+         "o": "",
+         "rate": 0,
+         "g": "https://thumbnail1.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/cec3/bcc1324e766201c0c7dcda3d9f8ca6feb57c07492d242bc5eb9c6eab5e88.png",
+         "u": "https://link.coupang.com/a/jktFblUDe0",
+         "clicks": 0
+        },
+        {
+         "i": 919,
+         "n": "더스윗 모노 캔들워머 다이얼 타이머 리모콘+양키캔들 라지자 세트 빛조절 높이조절 전구포함",
+         "s": "더스윗 홈",
+         "p": "45,900",
+         "o": "100,000",
+         "rate": 54,
+         "g": "https://shop-phinf.pstatic.net/20221118_115/16687512532549emhF_JPEG/69887087039640441_1710929019.jpg",
+         "u": "https://naver.me/F4W79oWi",
+         "clicks": 0
+        },
+        {
+         "i": 916,
+         "n": "캔들워머세트 라지자 커피 (캔들500g+조명1개) 탈취 냄새제거 향초",
+         "s": "아로니카",
+         "p": "29,900",
+         "o": "49,000",
+         "rate": 39,
+         "g": "https://shop-phinf.pstatic.net/20251226_153/1766711918706URczL_JPEG/5558177812724463_1252305840.jpg",
+         "u": "https://naver.me/GRD6x8dA",
+         "clicks": 0
+        },
+        {
+         "i": 917,
+         "n": "(집들이선물) 하리보캔들 라지자 캔들워머 세트 빛조절 높이조절 레몬프루츠+화이트",
+         "s": "양지앤코",
+         "p": "61,500",
+         "o": "82,000",
+         "rate": 25,
+         "g": "https://shop-phinf.pstatic.net/20250808_114/1754615917646wsuz1_JPEG/92696774745941554_1760432197.jpg",
+         "u": "https://naver.me/xG07effg",
+         "clicks": 0
+        },
+        {
+         "i": 24,
+         "n": "원목 플랜테리어 식물 LED 무선 무드등 집들이선물 네추럴베이지 이오난사기본",
+         "s": "모던포인트",
+         "p": "59,800",
+         "o": "",
+         "rate": 0,
+         "g": "https://shop-phinf.pstatic.net/20250213_295/1739421803694BIfBV_JPEG/15386477842923391_832965451.jpg",
+         "u": "https://naver.me/x4lj6tBg",
+         "clicks": 0
+        },
+        {
+         "i": 955,
+         "n": "나무 무드등 수유등 수면등 취침등 무선 침실 LED 불멍 집들이 금나무",
+         "s": "빛내는 사람들",
+         "p": "19,800",
+         "o": "109,000",
+         "rate": 82,
+         "g": "https://shop-phinf.pstatic.net/20260415_213/1776221053874aDxGX_PNG/110353976789963286_2026773257.png",
+         "u": "https://naver.me/FtoRk1c5",
+         "clicks": 2
+        },
+        {
+         "i": 915,
+         "n": "캔들워머 아로니카 밝기조절 무드등(전구1개포함)",
+         "s": "아로니카",
+         "p": "18,900",
+         "o": "30,000",
+         "rate": 37,
+         "g": "https://shop-phinf.pstatic.net/20251015_250/1760501551373Vq7et_JPEG/4141678244930393_2139097573.jpg",
+         "u": "https://naver.me/x9VP4nIb",
+         "clicks": 0
+        },
+        {
+         "i": 956,
+         "n": "불멍 무드등 벽난로 불타는 LED 조명 수유등 할로윈 크리스마스 A형",
+         "s": "빛내는 사람들",
+         "p": "14,900",
+         "o": "29,800",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20241008_284/1728379626922x56Jw_JPEG/4866935018007594_723879137.jpg",
+         "u": "https://naver.me/G5k4D2nW",
+         "clicks": 0
+        },
+        {
+         "i": 1084,
+         "n": "치이카와 먼작귀 무드등, 하치와레 무드등",
+         "s": "먼작귀",
+         "p": "9,990",
+         "o": "16,000",
+         "rate": 38,
+         "g": "https://thumbnail15.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/95cf/278a743051542bc71d332dbcf71397aa7c26b5a74dbf8d5f5ac65de928d1.png",
+         "u": "https://link.coupang.com/a/jkgX7zMmVU",
+         "clicks": 0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "leaves": 9
+  },
+  {
    "id": "car",
    "emoji": "🚗",
    "title": "차 안이 불편해요",
    "sub": "시동 걸 때마다 올라오는 퀴퀴함",
    "why": "냄새는 발생원 청소 + 환기, 먼지는 흡입, 마무리는 은은한 방향으로 잡습니다.",
-   "score": 72.8,
+   "score": 77.2,
    "signals": 31,
    "people_key": "need_car",
    "groups": [
