@@ -226,12 +226,6 @@ TEMPLATE = r"""<!DOCTYPE html>
 
       <p id="punch" class="mt-4 text-[13px] sm:text-[15px] leading-relaxed text-amber-50"></p>
 
-      <div class="mt-4 rounded-2xl bg-zinc-800/70 border border-amber-300/25 px-3.5 py-3">
-        <div class="text-[10px] font-extrabold tracking-wide text-amber-300">아이폰 신형 155만 원 기준</div>
-        <div id="iphoneBig" class="text-[15px] sm:text-base font-extrabold text-white mt-1 leading-snug">—</div>
-        <div id="iphoneSub" class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 leading-snug">—</div>
-      </div>
-
       <div class="mt-4">
         <div class="flex items-baseline justify-between">
           <div class="text-[10px] font-bold tracking-wide text-zinc-500">그 돈이면</div>
@@ -302,6 +296,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     var IPHONE = 1550000; // 아이폰 신형 기준가(아래 푸터에 기준 명시)
 
     var COMPS = [
+      { emoji: "📱", name: "아이폰 신형", price: IPHONE, unit: "대", hint: "155만 원 기준", dec: true },
       { emoji: "🏠", name: "자취방 월세", price: 450000, unit: "달치", hint: "원룸 한 달" },
       { emoji: "⏰", name: "알바", price: 10320, unit: "시간", hint: "2026 최저시급", day8: true },
       { emoji: "🍣", name: "오마카세", price: 150000, unit: "번", hint: "1인 코스" },
@@ -471,41 +466,21 @@ TEMPLATE = r"""<!DOCTYPE html>
         (c.fixed ? "" : " · 1년 " + c.ycount + "회");
       byId("punch").innerHTML = c.punch(c, y);
 
-      // 아이폰 신형 메인 비교
-      var r = y / IPHONE;
-      var big, sub;
-      if (r >= 1) {
-        big = "아이폰 신형 " + (r >= 10 ? fmt(r) : fmt(Math.round(r * 10) / 10)) + "대 값";
-        sub = (y - IPHONE >= 10000)
-          ? "1대(" + won(IPHONE) + ") 사고도 " + manwon(y - IPHONE) + " 남습니다."
-          : "딱 1대 값입니다. 남는 건 없습니다.";
-      } else if (r >= 0.5) {
-        big = "아이폰 신형 " + (Math.round(r * 10) / 10) + "대 값";
-        sub = "1대 값의 " + Math.round(r * 100) + "% — 그 돈은 이미 사라졌습니다.";
-      } else if (r >= 0.1) {
-        big = "아이폰 신형 " + (Math.round(r * 10) / 10) + "대 값";
-        sub = "1대 값의 " + Math.round(r * 100) + "% — 아이폰 반값도 안 됩니다.";
-      } else {
-        big = "아이폰 신형 0.1대도 안 되는 값";
-        sub = "1대 값의 " + Math.max(1, Math.round(r * 100)) + "%입니다.";
-      }
-      byId("iphoneBig").textContent = big;
-      byId("iphoneSub").textContent = sub;
-
-      // 그 돈이면 (자취·알바·한 끼 감각)
+      // 그 돈이면 (아이폰·자취·알바·한 끼 감각 — 전부 같은 크기 타일)
       var tiles = [];
       COMPS.forEach(function (cp) {
-        var n = Math.floor(y / cp.price);
-        if (n >= 1 && tiles.length < 4) {
-          var extra = "";
-          if (cp.day8) extra = "하루 8시간 " + fmt(Math.ceil(n / 8)) + "일";
-          else if (cp.hint) extra = cp.hint;
-          tiles.push('<div class="rounded-xl bg-zinc-800/80 border border-zinc-700/60 px-3 py-2.5">' +
-            '<div class="text-[10px] text-zinc-400 leading-none">' + cp.emoji + " " + cp.name + '</div>' +
-            '<div class="text-lg font-extrabold text-white num-tab mt-1 leading-none">' + fmt(n) + '<span class="text-xs font-bold text-zinc-300">' + cp.unit + '</span></div>' +
-            (extra ? '<div class="text-[9px] text-zinc-500 mt-1 leading-none">' + extra + '</div>' : '') +
-            '</div>');
-        }
+        if (tiles.length >= 4) return;
+        var n = cp.dec ? y / cp.price : Math.floor(y / cp.price);
+        if (!cp.dec && n < 1) return;
+        var shown = cp.dec ? (n < 0.05 ? "<0.1" : fmt(n)) : fmt(n);
+        var extra = "";
+        if (cp.day8) extra = "하루 8시간 " + fmt(Math.ceil(n / 8)) + "일";
+        else if (cp.hint) extra = cp.hint;
+        tiles.push('<div class="rounded-xl bg-zinc-800/80 border border-zinc-700/60 px-3 py-2.5">' +
+          '<div class="text-[10px] text-zinc-400 leading-none">' + cp.emoji + " " + cp.name + '</div>' +
+          '<div class="text-lg font-extrabold text-white num-tab mt-1 leading-none">' + shown + '<span class="text-xs font-bold text-zinc-300">' + cp.unit + '</span></div>' +
+          (extra ? '<div class="text-[9px] text-zinc-500 mt-1 leading-none">' + extra + '</div>' : '') +
+          '</div>');
       });
       if (!tiles.length) {
         tiles.push('<div class="rounded-xl bg-zinc-800/80 border border-zinc-700/60 px-3 py-2.5">' +
