@@ -390,7 +390,8 @@
       void yearEl.offsetWidth;
       yearEl.classList.add("pop");
 
-      byId("monthLine").textContent = "한 달 " + won(m) + " · 하루 " + won(d) + "꼴 · 1년 " + c.ycount + "회";
+      byId("monthLine").textContent = "한 달 " + won(m) + " · 하루 " + won(d) + "꼴" +
+        (c.fixed ? " · 매달" : " · 1년 " + c.ycount + "회");
       byId("punch").innerHTML = c.punch(c, y);
 
       // 아이폰 신형 메인 비교
@@ -401,9 +402,12 @@
         sub = (y - IPHONE >= 10000)
           ? "1대(" + won(IPHONE) + ") 사고도 " + manwon(y - IPHONE) + " 남습니다."
           : "딱 1대 값입니다. 남는 건 없습니다.";
+      } else if (r >= 0.5) {
+        big = "아이폰 신형 " + (Math.round(r * 10) / 10) + "대 값";
+        sub = "1대 값의 " + Math.round(r * 100) + "% — 그 돈은 이미 사라졌습니다.";
       } else if (r >= 0.1) {
         big = "아이폰 신형 " + (Math.round(r * 10) / 10) + "대 값";
-        sub = "1대 값의 " + Math.round(r * 100) + "%입니다.";
+        sub = "1대 값의 " + Math.round(r * 100) + "% — 아이폰 반값도 안 됩니다.";
       } else {
         big = "아이폰 신형 0.1대도 안 되는 값";
         sub = "1대 값의 " + Math.max(1, Math.round(r * 100)) + "%입니다.";
@@ -509,7 +513,7 @@
     }
     function shareText() {
       var c = state.cat;
-      return "나 1년 " + c.title + "에 " + manwon(yearly(c)) + " 썼네 💸 지출 팩트폭격 결과 보기";
+      return "나 " + c.title + "에 1년 " + manwon(yearly(c)) + " 썼네 💸 지출 팩트폭격 결과 보기";
     }
 
     function copyText(payload) {
