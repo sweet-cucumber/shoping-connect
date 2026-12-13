@@ -1,7 +1,7 @@
 {
  "schema": 3,
- "generated_at": "2026-12-13 07:07:03",
- "generated_label": "12월 13일 7:07",
+ "generated_at": "2026-12-14 07:06:00",
+ "generated_label": "12월 14일 7:06",
  "live": true,
  "total_items": 588,
  "categories": [
@@ -5090,7 +5090,7 @@
    "title": "소음 때문에 집중이 안 돼요",
    "sub": "윗집 발소리, 옆방 통화 소리",
    "why": "소리는 '막는 것'과 '덮는 것' 두 갈래로 나눠 접근하면 답이 빨리 나옵니다.",
-   "score": 99.6,
+   "score": 97.4,
    "signals": 38,
    "people_key": "need_noise",
    "groups": [
@@ -5452,8 +5452,8 @@
    "title": "목·어깨·손목이 뻐근해요",
    "sub": "하루 종일 앉아 있어 굳은 몸",
    "why": "굳은 곳을 풀어 주는 도구 하나면 매일 10분이 달라집니다.",
-   "score": 94.0,
-   "signals": 50,
+   "score": 93.0,
+   "signals": 49,
    "people_key": "need_ache",
    "groups": [
     {
@@ -6076,7 +6076,7 @@
    "title": "차 안이 불편해요",
    "sub": "시동 걸 때마다 올라오는 퀴퀴함",
    "why": "냄새는 발생원 청소 + 환기, 먼지는 흡입, 마무리는 은은한 방향으로 잡습니다.",
-   "score": 76.0,
+   "score": 80.4,
    "signals": 32,
    "people_key": "need_car",
    "groups": [
