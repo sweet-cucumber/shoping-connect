@@ -1,7 +1,7 @@
 {
  "schema": 3,
- "generated_at": "2026-12-17 07:09:18",
- "generated_label": "12월 17일 7:09",
+ "generated_at": "2026-12-18 07:04:43",
+ "generated_label": "12월 18일 7:04",
  "live": true,
  "total_items": 588,
  "categories": [
@@ -2325,8 +2325,8 @@
    "title": "선물 고르기 막막해요",
    "sub": "연말인데 뭘 줘야 할지 모르겠을 때",
    "why": "예산과 대상만 정하면 남는 건 '무난하게 실패 없는' 세트입니다.",
-   "score": 124.8,
-   "signals": 39,
+   "score": 128.0,
+   "signals": 40,
    "people_key": "need_gift",
    "groups": [
     {
@@ -6473,8 +6473,8 @@
    "title": "너무 추워요",
    "sub": "바람이 새고 손발이 시린 계절",
    "why": "틈을 막고, 몸은 국소적으로 데우는 쪽이 체감이 빠릅니다.",
-   "score": 70.8,
-   "signals": 29,
+   "score": 71.8,
+   "signals": 30,
    "people_key": "need_cold",
    "groups": [
     {
