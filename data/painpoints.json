@@ -1,7 +1,7 @@
 {
  "schema": 3,
- "generated_at": "2026-12-18 07:04:43",
- "generated_label": "12월 18일 7:04",
+ "generated_at": "2026-12-19 07:04:57",
+ "generated_label": "12월 19일 7:04",
  "live": true,
  "total_items": 588,
  "categories": [
@@ -2325,8 +2325,8 @@
    "title": "선물 고르기 막막해요",
    "sub": "연말인데 뭘 줘야 할지 모르겠을 때",
    "why": "예산과 대상만 정하면 남는 건 '무난하게 실패 없는' 세트입니다.",
-   "score": 128.0,
-   "signals": 40,
+   "score": 124.8,
+   "signals": 39,
    "people_key": "need_gift",
    "groups": [
     {
@@ -6076,8 +6076,8 @@
    "title": "차 안이 불편해요",
    "sub": "시동 걸 때마다 올라오는 퀴퀴함",
    "why": "냄새는 발생원 청소 + 환기, 먼지는 흡입, 마무리는 은은한 방향으로 잡습니다.",
-   "score": 85.8,
-   "signals": 33,
+   "score": 72.8,
+   "signals": 31,
    "people_key": "need_car",
    "groups": [
     {
