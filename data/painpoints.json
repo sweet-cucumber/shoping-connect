@@ -1,7 +1,7 @@
 {
  "schema": 3,
- "generated_at": "2026-12-19 07:04:57",
- "generated_label": "12월 19일 7:04",
+ "generated_at": "2026-12-20 07:04:30",
+ "generated_label": "12월 20일 7:04",
  "live": true,
  "total_items": 588,
  "categories": [
@@ -4186,368 +4186,6 @@
    "leaves": 8
   },
   {
-   "id": "noise",
-   "emoji": "🎧",
-   "title": "소음 때문에 집중이 안 돼요",
-   "sub": "윗집 발소리, 옆방 통화 소리",
-   "why": "소리는 '막는 것'과 '덮는 것' 두 갈래로 나눠 접근하면 답이 빨리 나옵니다.",
-   "score": 96.4,
-   "signals": 37,
-   "people_key": "need_noise",
-   "groups": [
-    {
-     "id": "noise_neighbor",
-     "emoji": "🏢",
-     "title": "윗집·옆집 소리가 들려요",
-     "count": 3,
-     "leaves": [
-      {
-       "id": "noise_neighbor_mat",
-       "emoji": "🧘",
-       "title": "층간소음 매트를 깔고 싶어요",
-       "count": 2,
-       "widened": false,
-       "items": [
-        {
-         "i": 151,
-         "n": "멜킨 TPE 요가매트 스탠다드 6mm 논슬립 층간소음 필라테스 운동 홈트 스트레칭 매트",
-         "s": "멜킨스포츠",
-         "p": "15,800",
-         "o": "30,800",
-         "rate": 49,
-         "g": "https://shop-phinf.pstatic.net/20261127_101/1795744519758I901V_JPEG/129877338890988694_866081216.jpg",
-         "u": "https://naver.me/GRD6nRDh",
-         "clicks": 0
-        },
-        {
-         "i": 412,
-         "n": "워셔블 방수러그 거실카페트 식탁 대형 제작 사이잘룩 고양이러그 170x230",
-         "s": "체고케어",
-         "p": "110,800",
-         "o": "188,800",
-         "rate": 41,
-         "g": "https://shop-phinf.pstatic.net/20261021_300/1792590631558DDyNz_PNG/10800050318341780_1714560048.png",
-         "u": "https://naver.me/5XcsFpGZ",
-         "clicks": 0
-        }
-       ]
-      },
-      {
-       "id": "noise_neighbor_step",
-       "emoji": "🩴",
-       "title": "발소리를 줄이고 싶어요",
-       "count": 4,
-       "widened": false,
-       "items": [
-        {
-         "i": 42,
-         "n": "우사기 슬리퍼 치이카와 먼작귀 하치와레 쿠션 따뜻한 털슬리퍼 양털 실내 층간소음",
-         "s": "도토리우체국",
-         "p": "21,900",
-         "o": "31,300",
-         "rate": 30,
-         "g": "https://shop-phinf.pstatic.net/20260917_48/1789637427788xynin_JPEG/36629243981612817_1528755231.jpeg",
-         "u": "https://naver.me/GGGbpLD0",
-         "clicks": 0
-        },
-        {
-         "i": 1039,
-         "n": "크누브 발편한 족저근막 아치 사무실 슬리퍼",
-         "s": "크누브",
-         "p": "11,990",
-         "o": "50,090",
-         "rate": 76,
-         "g": "https://thumbnail2.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/8a59/b7a1a33d6755ff37c32bda1545ca0340c95b181ed6c203a6eb6d6e2231f0.png",
-         "u": "https://link.coupang.com/a/jkbIHMr7wi",
-         "clicks": 0
-        },
-        {
-         "i": 1040,
-         "n": "Jeep 지프 아웃라인 슬리퍼",
-         "s": "지프",
-         "p": "21,900",
-         "o": "49,900",
-         "rate": 56,
-         "g": "https://thumbnail15.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/prod/128052b7-2793-4acf-8f46-b18be9170ddf_fixing_v2.png",
-         "u": "https://link.coupang.com/a/jkbJsUQJ1o",
-         "clicks": 0
-        },
-        {
-         "i": 1079,
-         "n": "GOYES 치이카와 귀여운 여성 털 슬리퍼 겨울 편하게 슬리퍼",
-         "s": "GOYES",
-         "p": "17,360",
-         "o": "29,900",
-         "rate": 42,
-         "g": "https://thumbnail7.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/bf56/7b53d4bf719bc576d75c82cba8aa497f509cc0baedbde8703dd588bf2090.jpg",
-         "u": "https://link.coupang.com/a/jkgSsUml8m",
-         "clicks": 0
-        }
-       ]
-      },
-      {
-       "id": "noise_neighbor_ear",
-       "emoji": "👂",
-       "title": "그냥 귀를 막고 싶어요",
-       "count": 2,
-       "widened": false,
-       "items": [
-        {
-         "i": 932,
-         "n": "아이리버 블루투스 무선 이어폰 노이즈캔슬링 ITW-S7 커널형 블랙",
-         "s": "OOMS-Mall",
-         "p": "29,900",
-         "o": "49,900",
-         "rate": 40,
-         "g": "https://shop-phinf.pstatic.net/20250512_76/1747013110211ID2iO_JPEG/81145887748151344_863642015.jpg",
-         "u": "https://naver.me/FRoS0CdM",
-         "clicks": 0
-        },
-        {
-         "i": 933,
-         "n": "블라우풍트 무선 블루투스이어폰 AAC ENC노이즈캔슬링 오픈형",
-         "s": "블라우풍트",
-         "p": "29,800",
-         "o": "42,900",
-         "rate": 31,
-         "g": "https://shop-phinf.pstatic.net/20260827_118/178781231665608bGC_JPEG/42378564611480592_30515355.jpg",
-         "u": "https://naver.me/xwo1ruUk",
-         "clicks": 0
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "noise_focus",
-     "emoji": "📚",
-     "title": "일·공부에 집중이 안 돼요",
-     "count": 2,
-     "leaves": [
-      {
-       "id": "noise_focus_anc",
-       "emoji": "🎧",
-       "title": "노이즈캔슬링이 필요해요",
-       "count": 6,
-       "widened": false,
-       "items": [
-        {
-         "i": 932,
-         "n": "아이리버 블루투스 무선 이어폰 노이즈캔슬링 ITW-S7 커널형 블랙",
-         "s": "OOMS-Mall",
-         "p": "29,900",
-         "o": "49,900",
-         "rate": 40,
-         "g": "https://shop-phinf.pstatic.net/20250512_76/1747013110211ID2iO_JPEG/81145887748151344_863642015.jpg",
-         "u": "https://naver.me/FRoS0CdM",
-         "clicks": 0
-        },
-        {
-         "i": 935,
-         "n": "필립스 커널형 무선 블루투스 이어폰 TAT1109 블랙",
-         "s": "필립스 오디오 공식몰",
-         "p": "19,900",
-         "o": "99,000",
-         "rate": 80,
-         "g": "https://shop-phinf.pstatic.net/20241204_10/1733292031798o8lSI_JPEG/67424966933815799_368112890.jpg",
-         "u": "https://naver.me/FBM8OKRY",
-         "clicks": 0
-        },
-        {
-         "i": 933,
-         "n": "블라우풍트 무선 블루투스이어폰 AAC ENC노이즈캔슬링 오픈형",
-         "s": "블라우풍트",
-         "p": "29,800",
-         "o": "42,900",
-         "rate": 31,
-         "g": "https://shop-phinf.pstatic.net/20260827_118/178781231665608bGC_JPEG/42378564611480592_30515355.jpg",
-         "u": "https://naver.me/xwo1ruUk",
-         "clicks": 0
-        },
-        {
-         "i": 239,
-         "n": "애플 에어팟 프로 3 블루투스 무선 이어폰 MFHP4KH/A",
-         "s": "애플 공식 브랜드스토어",
-         "p": "332,100",
-         "o": "369,000",
-         "rate": 10,
-         "g": "https://shop-phinf.pstatic.net/20260618_192/1781741458616yqw47_JPEG/115874292756815109_416523526.jpg",
-         "u": "https://naver.me/FkaoOQIy",
-         "clicks": 0
-        },
-        {
-         "i": 934,
-         "n": "앤커 사운드코어 슬립 A30 수면용 무선 블루투스 이어폰 D1301",
-         "s": "앤커 공식스토어",
-         "p": "169,900",
-         "o": "279,990",
-         "rate": 39,
-         "g": "https://shop-phinf.pstatic.net/20260701_39/17829038802935V4tB_JPEG/117036856399251120_1218278257.jpg",
-         "u": "https://naver.me/x4lgmRoK",
-         "clicks": 0
-        },
-        {
-         "i": 930,
-         "n": "[런칭 프로모션] 필립스 무빙사운드 더 버즈 레트로 ANC 무선 블루투스 이어폰 TAMS3 옐로우",
-         "s": "그린파워테크",
-         "p": "69,800",
-         "o": "99,000",
-         "rate": 29,
-         "g": "https://shop-phinf.pstatic.net/20261006_36/1791263530141CGh9o_JPEG/24448275072977739_660100382.jpg",
-         "u": "https://naver.me/5sueyx5s",
-         "clicks": 0
-        }
-       ]
-      },
-      {
-       "id": "noise_focus_room",
-       "emoji": "🚪",
-       "title": "방 소리를 줄이고 싶어요",
-       "count": 3,
-       "widened": false,
-       "items": [
-        {
-         "i": 151,
-         "n": "멜킨 TPE 요가매트 스탠다드 6mm 논슬립 층간소음 필라테스 운동 홈트 스트레칭 매트",
-         "s": "멜킨스포츠",
-         "p": "15,800",
-         "o": "30,800",
-         "rate": 49,
-         "g": "https://shop-phinf.pstatic.net/20261127_101/1795744519758I901V_JPEG/129877338890988694_866081216.jpg",
-         "u": "https://naver.me/GRD6nRDh",
-         "clicks": 0
-        },
-        {
-         "i": 414,
-         "n": "뷰하우스 더블레이어 방한 방풍 패딩 암막 커튼 거실 브라운 아일렛 중형 145x240cm",
-         "s": "뷰하우스",
-         "p": "37,800",
-         "o": "49,000",
-         "rate": 23,
-         "g": "https://shop-phinf.pstatic.net/20260917_111/1789604491808Mq6ls_JPEG/5127048928727286_223875317.jpeg",
-         "u": "https://naver.me/FBM84aeZ",
-         "clicks": 0
-        },
-        {
-         "i": 157,
-         "n": "소르르 데일리 형상기억 암막커튼 방한 방풍 거실 맞춤제작 민자형 안방 반창 170",
-         "s": "소르르 홈데코",
-         "p": "20,900",
-         "o": "25,900",
-         "rate": 19,
-         "g": "https://shop-phinf.pstatic.net/20261125_79/1795613630364JU4L0_PNG/58602699404608627_405250297.png",
-         "u": "https://naver.me/xy7oy3JU",
-         "clicks": 0
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "noise_night",
-     "emoji": "🌙",
-     "title": "잘 때 시끄러워요",
-     "count": 3,
-     "leaves": [
-      {
-       "id": "noise_night_ear",
-       "emoji": "😴",
-       "title": "귀마개를 끼고 자고 싶어요",
-       "count": 2,
-       "widened": false,
-       "items": [
-        {
-         "i": 932,
-         "n": "아이리버 블루투스 무선 이어폰 노이즈캔슬링 ITW-S7 커널형 블랙",
-         "s": "OOMS-Mall",
-         "p": "29,900",
-         "o": "49,900",
-         "rate": 40,
-         "g": "https://shop-phinf.pstatic.net/20250512_76/1747013110211ID2iO_JPEG/81145887748151344_863642015.jpg",
-         "u": "https://naver.me/FRoS0CdM",
-         "clicks": 0
-        },
-        {
-         "i": 933,
-         "n": "블라우풍트 무선 블루투스이어폰 AAC ENC노이즈캔슬링 오픈형",
-         "s": "블라우풍트",
-         "p": "29,800",
-         "o": "42,900",
-         "rate": 31,
-         "g": "https://shop-phinf.pstatic.net/20260827_118/178781231665608bGC_JPEG/42378564611480592_30515355.jpg",
-         "u": "https://naver.me/xwo1ruUk",
-         "clicks": 0
-        }
-       ]
-      },
-      {
-       "id": "noise_night_curtain",
-       "emoji": "🪟",
-       "title": "커튼·창문으로 막고 싶어요",
-       "count": 2,
-       "widened": false,
-       "items": [
-        {
-         "i": 414,
-         "n": "뷰하우스 더블레이어 방한 방풍 패딩 암막 커튼 거실 브라운 아일렛 중형 145x240cm",
-         "s": "뷰하우스",
-         "p": "37,800",
-         "o": "49,000",
-         "rate": 23,
-         "g": "https://shop-phinf.pstatic.net/20260917_111/1789604491808Mq6ls_JPEG/5127048928727286_223875317.jpeg",
-         "u": "https://naver.me/FBM84aeZ",
-         "clicks": 0
-        },
-        {
-         "i": 157,
-         "n": "소르르 데일리 형상기억 암막커튼 방한 방풍 거실 맞춤제작 민자형 안방 반창 170",
-         "s": "소르르 홈데코",
-         "p": "20,900",
-         "o": "25,900",
-         "rate": 19,
-         "g": "https://shop-phinf.pstatic.net/20261125_79/1795613630364JU4L0_PNG/58602699404608627_405250297.png",
-         "u": "https://naver.me/xy7oy3JU",
-         "clicks": 0
-        }
-       ]
-      },
-      {
-       "id": "noise_night_rug",
-       "emoji": "🧶",
-       "title": "바닥 소리를 줄이고 싶어요",
-       "count": 2,
-       "widened": false,
-       "items": [
-        {
-         "i": 151,
-         "n": "멜킨 TPE 요가매트 스탠다드 6mm 논슬립 층간소음 필라테스 운동 홈트 스트레칭 매트",
-         "s": "멜킨스포츠",
-         "p": "15,800",
-         "o": "30,800",
-         "rate": 49,
-         "g": "https://shop-phinf.pstatic.net/20261127_101/1795744519758I901V_JPEG/129877338890988694_866081216.jpg",
-         "u": "https://naver.me/GRD6nRDh",
-         "clicks": 0
-        },
-        {
-         "i": 412,
-         "n": "워셔블 방수러그 거실카페트 식탁 대형 제작 사이잘룩 고양이러그 170x230",
-         "s": "체고케어",
-         "p": "110,800",
-         "o": "188,800",
-         "rate": 41,
-         "g": "https://shop-phinf.pstatic.net/20261021_300/1792590631558DDyNz_PNG/10800050318341780_1714560048.png",
-         "u": "https://naver.me/5XcsFpGZ",
-         "clicks": 0
-        }
-       ]
-      }
-     ]
-    }
-   ],
-   "leaves": 8
-  },
-  {
    "id": "ache",
    "emoji": "🦴",
    "title": "목·어깨·손목이 뻐근해요",
@@ -6071,13 +5709,375 @@
    "leaves": 9
   },
   {
+   "id": "noise",
+   "emoji": "🎧",
+   "title": "소음 때문에 집중이 안 돼요",
+   "sub": "윗집 발소리, 옆방 통화 소리",
+   "why": "소리는 '막는 것'과 '덮는 것' 두 갈래로 나눠 접근하면 답이 빨리 나옵니다.",
+   "score": 93.2,
+   "signals": 36,
+   "people_key": "need_noise",
+   "groups": [
+    {
+     "id": "noise_neighbor",
+     "emoji": "🏢",
+     "title": "윗집·옆집 소리가 들려요",
+     "count": 3,
+     "leaves": [
+      {
+       "id": "noise_neighbor_mat",
+       "emoji": "🧘",
+       "title": "층간소음 매트를 깔고 싶어요",
+       "count": 2,
+       "widened": false,
+       "items": [
+        {
+         "i": 151,
+         "n": "멜킨 TPE 요가매트 스탠다드 6mm 논슬립 층간소음 필라테스 운동 홈트 스트레칭 매트",
+         "s": "멜킨스포츠",
+         "p": "15,800",
+         "o": "30,800",
+         "rate": 49,
+         "g": "https://shop-phinf.pstatic.net/20261127_101/1795744519758I901V_JPEG/129877338890988694_866081216.jpg",
+         "u": "https://naver.me/GRD6nRDh",
+         "clicks": 0
+        },
+        {
+         "i": 412,
+         "n": "워셔블 방수러그 거실카페트 식탁 대형 제작 사이잘룩 고양이러그 170x230",
+         "s": "체고케어",
+         "p": "110,800",
+         "o": "188,800",
+         "rate": 41,
+         "g": "https://shop-phinf.pstatic.net/20261021_300/1792590631558DDyNz_PNG/10800050318341780_1714560048.png",
+         "u": "https://naver.me/5XcsFpGZ",
+         "clicks": 0
+        }
+       ]
+      },
+      {
+       "id": "noise_neighbor_step",
+       "emoji": "🩴",
+       "title": "발소리를 줄이고 싶어요",
+       "count": 4,
+       "widened": false,
+       "items": [
+        {
+         "i": 42,
+         "n": "우사기 슬리퍼 치이카와 먼작귀 하치와레 쿠션 따뜻한 털슬리퍼 양털 실내 층간소음",
+         "s": "도토리우체국",
+         "p": "21,900",
+         "o": "31,300",
+         "rate": 30,
+         "g": "https://shop-phinf.pstatic.net/20260917_48/1789637427788xynin_JPEG/36629243981612817_1528755231.jpeg",
+         "u": "https://naver.me/GGGbpLD0",
+         "clicks": 0
+        },
+        {
+         "i": 1039,
+         "n": "크누브 발편한 족저근막 아치 사무실 슬리퍼",
+         "s": "크누브",
+         "p": "11,990",
+         "o": "50,090",
+         "rate": 76,
+         "g": "https://thumbnail2.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/8a59/b7a1a33d6755ff37c32bda1545ca0340c95b181ed6c203a6eb6d6e2231f0.png",
+         "u": "https://link.coupang.com/a/jkbIHMr7wi",
+         "clicks": 0
+        },
+        {
+         "i": 1040,
+         "n": "Jeep 지프 아웃라인 슬리퍼",
+         "s": "지프",
+         "p": "21,900",
+         "o": "49,900",
+         "rate": 56,
+         "g": "https://thumbnail15.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/prod/128052b7-2793-4acf-8f46-b18be9170ddf_fixing_v2.png",
+         "u": "https://link.coupang.com/a/jkbJsUQJ1o",
+         "clicks": 0
+        },
+        {
+         "i": 1079,
+         "n": "GOYES 치이카와 귀여운 여성 털 슬리퍼 겨울 편하게 슬리퍼",
+         "s": "GOYES",
+         "p": "17,360",
+         "o": "29,900",
+         "rate": 42,
+         "g": "https://thumbnail7.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/bf56/7b53d4bf719bc576d75c82cba8aa497f509cc0baedbde8703dd588bf2090.jpg",
+         "u": "https://link.coupang.com/a/jkgSsUml8m",
+         "clicks": 0
+        }
+       ]
+      },
+      {
+       "id": "noise_neighbor_ear",
+       "emoji": "👂",
+       "title": "그냥 귀를 막고 싶어요",
+       "count": 2,
+       "widened": false,
+       "items": [
+        {
+         "i": 932,
+         "n": "아이리버 블루투스 무선 이어폰 노이즈캔슬링 ITW-S7 커널형 블랙",
+         "s": "OOMS-Mall",
+         "p": "29,900",
+         "o": "49,900",
+         "rate": 40,
+         "g": "https://shop-phinf.pstatic.net/20250512_76/1747013110211ID2iO_JPEG/81145887748151344_863642015.jpg",
+         "u": "https://naver.me/FRoS0CdM",
+         "clicks": 0
+        },
+        {
+         "i": 933,
+         "n": "블라우풍트 무선 블루투스이어폰 AAC ENC노이즈캔슬링 오픈형",
+         "s": "블라우풍트",
+         "p": "29,800",
+         "o": "42,900",
+         "rate": 31,
+         "g": "https://shop-phinf.pstatic.net/20260827_118/178781231665608bGC_JPEG/42378564611480592_30515355.jpg",
+         "u": "https://naver.me/xwo1ruUk",
+         "clicks": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "noise_focus",
+     "emoji": "📚",
+     "title": "일·공부에 집중이 안 돼요",
+     "count": 2,
+     "leaves": [
+      {
+       "id": "noise_focus_anc",
+       "emoji": "🎧",
+       "title": "노이즈캔슬링이 필요해요",
+       "count": 6,
+       "widened": false,
+       "items": [
+        {
+         "i": 932,
+         "n": "아이리버 블루투스 무선 이어폰 노이즈캔슬링 ITW-S7 커널형 블랙",
+         "s": "OOMS-Mall",
+         "p": "29,900",
+         "o": "49,900",
+         "rate": 40,
+         "g": "https://shop-phinf.pstatic.net/20250512_76/1747013110211ID2iO_JPEG/81145887748151344_863642015.jpg",
+         "u": "https://naver.me/FRoS0CdM",
+         "clicks": 0
+        },
+        {
+         "i": 935,
+         "n": "필립스 커널형 무선 블루투스 이어폰 TAT1109 블랙",
+         "s": "필립스 오디오 공식몰",
+         "p": "19,900",
+         "o": "99,000",
+         "rate": 80,
+         "g": "https://shop-phinf.pstatic.net/20241204_10/1733292031798o8lSI_JPEG/67424966933815799_368112890.jpg",
+         "u": "https://naver.me/FBM8OKRY",
+         "clicks": 0
+        },
+        {
+         "i": 933,
+         "n": "블라우풍트 무선 블루투스이어폰 AAC ENC노이즈캔슬링 오픈형",
+         "s": "블라우풍트",
+         "p": "29,800",
+         "o": "42,900",
+         "rate": 31,
+         "g": "https://shop-phinf.pstatic.net/20260827_118/178781231665608bGC_JPEG/42378564611480592_30515355.jpg",
+         "u": "https://naver.me/xwo1ruUk",
+         "clicks": 0
+        },
+        {
+         "i": 239,
+         "n": "애플 에어팟 프로 3 블루투스 무선 이어폰 MFHP4KH/A",
+         "s": "애플 공식 브랜드스토어",
+         "p": "332,100",
+         "o": "369,000",
+         "rate": 10,
+         "g": "https://shop-phinf.pstatic.net/20260618_192/1781741458616yqw47_JPEG/115874292756815109_416523526.jpg",
+         "u": "https://naver.me/FkaoOQIy",
+         "clicks": 0
+        },
+        {
+         "i": 934,
+         "n": "앤커 사운드코어 슬립 A30 수면용 무선 블루투스 이어폰 D1301",
+         "s": "앤커 공식스토어",
+         "p": "169,900",
+         "o": "279,990",
+         "rate": 39,
+         "g": "https://shop-phinf.pstatic.net/20260701_39/17829038802935V4tB_JPEG/117036856399251120_1218278257.jpg",
+         "u": "https://naver.me/x4lgmRoK",
+         "clicks": 0
+        },
+        {
+         "i": 930,
+         "n": "[런칭 프로모션] 필립스 무빙사운드 더 버즈 레트로 ANC 무선 블루투스 이어폰 TAMS3 옐로우",
+         "s": "그린파워테크",
+         "p": "69,800",
+         "o": "99,000",
+         "rate": 29,
+         "g": "https://shop-phinf.pstatic.net/20261006_36/1791263530141CGh9o_JPEG/24448275072977739_660100382.jpg",
+         "u": "https://naver.me/5sueyx5s",
+         "clicks": 0
+        }
+       ]
+      },
+      {
+       "id": "noise_focus_room",
+       "emoji": "🚪",
+       "title": "방 소리를 줄이고 싶어요",
+       "count": 3,
+       "widened": false,
+       "items": [
+        {
+         "i": 151,
+         "n": "멜킨 TPE 요가매트 스탠다드 6mm 논슬립 층간소음 필라테스 운동 홈트 스트레칭 매트",
+         "s": "멜킨스포츠",
+         "p": "15,800",
+         "o": "30,800",
+         "rate": 49,
+         "g": "https://shop-phinf.pstatic.net/20261127_101/1795744519758I901V_JPEG/129877338890988694_866081216.jpg",
+         "u": "https://naver.me/GRD6nRDh",
+         "clicks": 0
+        },
+        {
+         "i": 414,
+         "n": "뷰하우스 더블레이어 방한 방풍 패딩 암막 커튼 거실 브라운 아일렛 중형 145x240cm",
+         "s": "뷰하우스",
+         "p": "37,800",
+         "o": "49,000",
+         "rate": 23,
+         "g": "https://shop-phinf.pstatic.net/20260917_111/1789604491808Mq6ls_JPEG/5127048928727286_223875317.jpeg",
+         "u": "https://naver.me/FBM84aeZ",
+         "clicks": 0
+        },
+        {
+         "i": 157,
+         "n": "소르르 데일리 형상기억 암막커튼 방한 방풍 거실 맞춤제작 민자형 안방 반창 170",
+         "s": "소르르 홈데코",
+         "p": "20,900",
+         "o": "25,900",
+         "rate": 19,
+         "g": "https://shop-phinf.pstatic.net/20261125_79/1795613630364JU4L0_PNG/58602699404608627_405250297.png",
+         "u": "https://naver.me/xy7oy3JU",
+         "clicks": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "noise_night",
+     "emoji": "🌙",
+     "title": "잘 때 시끄러워요",
+     "count": 3,
+     "leaves": [
+      {
+       "id": "noise_night_ear",
+       "emoji": "😴",
+       "title": "귀마개를 끼고 자고 싶어요",
+       "count": 2,
+       "widened": false,
+       "items": [
+        {
+         "i": 932,
+         "n": "아이리버 블루투스 무선 이어폰 노이즈캔슬링 ITW-S7 커널형 블랙",
+         "s": "OOMS-Mall",
+         "p": "29,900",
+         "o": "49,900",
+         "rate": 40,
+         "g": "https://shop-phinf.pstatic.net/20250512_76/1747013110211ID2iO_JPEG/81145887748151344_863642015.jpg",
+         "u": "https://naver.me/FRoS0CdM",
+         "clicks": 0
+        },
+        {
+         "i": 933,
+         "n": "블라우풍트 무선 블루투스이어폰 AAC ENC노이즈캔슬링 오픈형",
+         "s": "블라우풍트",
+         "p": "29,800",
+         "o": "42,900",
+         "rate": 31,
+         "g": "https://shop-phinf.pstatic.net/20260827_118/178781231665608bGC_JPEG/42378564611480592_30515355.jpg",
+         "u": "https://naver.me/xwo1ruUk",
+         "clicks": 0
+        }
+       ]
+      },
+      {
+       "id": "noise_night_curtain",
+       "emoji": "🪟",
+       "title": "커튼·창문으로 막고 싶어요",
+       "count": 2,
+       "widened": false,
+       "items": [
+        {
+         "i": 414,
+         "n": "뷰하우스 더블레이어 방한 방풍 패딩 암막 커튼 거실 브라운 아일렛 중형 145x240cm",
+         "s": "뷰하우스",
+         "p": "37,800",
+         "o": "49,000",
+         "rate": 23,
+         "g": "https://shop-phinf.pstatic.net/20260917_111/1789604491808Mq6ls_JPEG/5127048928727286_223875317.jpeg",
+         "u": "https://naver.me/FBM84aeZ",
+         "clicks": 0
+        },
+        {
+         "i": 157,
+         "n": "소르르 데일리 형상기억 암막커튼 방한 방풍 거실 맞춤제작 민자형 안방 반창 170",
+         "s": "소르르 홈데코",
+         "p": "20,900",
+         "o": "25,900",
+         "rate": 19,
+         "g": "https://shop-phinf.pstatic.net/20261125_79/1795613630364JU4L0_PNG/58602699404608627_405250297.png",
+         "u": "https://naver.me/xy7oy3JU",
+         "clicks": 0
+        }
+       ]
+      },
+      {
+       "id": "noise_night_rug",
+       "emoji": "🧶",
+       "title": "바닥 소리를 줄이고 싶어요",
+       "count": 2,
+       "widened": false,
+       "items": [
+        {
+         "i": 151,
+         "n": "멜킨 TPE 요가매트 스탠다드 6mm 논슬립 층간소음 필라테스 운동 홈트 스트레칭 매트",
+         "s": "멜킨스포츠",
+         "p": "15,800",
+         "o": "30,800",
+         "rate": 49,
+         "g": "https://shop-phinf.pstatic.net/20261127_101/1795744519758I901V_JPEG/129877338890988694_866081216.jpg",
+         "u": "https://naver.me/GRD6nRDh",
+         "clicks": 0
+        },
+        {
+         "i": 412,
+         "n": "워셔블 방수러그 거실카페트 식탁 대형 제작 사이잘룩 고양이러그 170x230",
+         "s": "체고케어",
+         "p": "110,800",
+         "o": "188,800",
+         "rate": 41,
+         "g": "https://shop-phinf.pstatic.net/20261021_300/1792590631558DDyNz_PNG/10800050318341780_1714560048.png",
+         "u": "https://naver.me/5XcsFpGZ",
+         "clicks": 0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "leaves": 8
+  },
+  {
    "id": "car",
    "emoji": "🚗",
    "title": "차 안이 불편해요",
    "sub": "시동 걸 때마다 올라오는 퀴퀴함",
    "why": "냄새는 발생원 청소 + 환기, 먼지는 흡입, 마무리는 은은한 방향으로 잡습니다.",
-   "score": 72.8,
-   "signals": 31,
+   "score": 80.4,
+   "signals": 32,
    "people_key": "need_car",
    "groups": [
     {
