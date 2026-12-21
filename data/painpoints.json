@@ -1,7 +1,7 @@
 {
  "schema": 3,
- "generated_at": "2026-12-21 07:05:42",
- "generated_label": "12월 21일 7:05",
+ "generated_at": "2026-12-22 07:08:16",
+ "generated_label": "12월 22일 7:08",
  "live": true,
  "total_items": 588,
  "categories": [
@@ -4191,7 +4191,7 @@
    "title": "잠이 잘 안 와요",
    "sub": "누워서 뒤척이는 새벽 두 시",
    "why": "빛·소리·온도를 하나씩 막으면 잠드는 시간이 앞당겨집니다.",
-   "score": 98.6,
+   "score": 100.8,
    "signals": 37,
    "people_key": "need_sleep",
    "groups": [
@@ -5090,7 +5090,7 @@
    "title": "목·어깨·손목이 뻐근해요",
    "sub": "하루 종일 앉아 있어 굳은 몸",
    "why": "굳은 곳을 풀어 주는 도구 하나면 매일 10분이 달라집니다.",
-   "score": 94.0,
+   "score": 96.2,
    "signals": 50,
    "people_key": "need_ache",
    "groups": [
@@ -6076,8 +6076,8 @@
    "title": "차 안이 불편해요",
    "sub": "시동 걸 때마다 올라오는 퀴퀴함",
    "why": "냄새는 발생원 청소 + 환기, 먼지는 흡입, 마무리는 은은한 방향으로 잡습니다.",
-   "score": 76.0,
-   "signals": 32,
+   "score": 79.4,
+   "signals": 31,
    "people_key": "need_car",
    "groups": [
     {
