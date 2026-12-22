@@ -1,7 +1,7 @@
 {
  "schema": 3,
- "generated_at": "2026-12-22 07:08:16",
- "generated_label": "12월 22일 7:08",
+ "generated_at": "2026-12-23 07:04:07",
+ "generated_label": "12월 23일 7:04",
  "live": true,
  "total_items": 588,
  "categories": [
@@ -5090,7 +5090,7 @@
    "title": "목·어깨·손목이 뻐근해요",
    "sub": "하루 종일 앉아 있어 굳은 몸",
    "why": "굳은 곳을 풀어 주는 도구 하나면 매일 10분이 달라집니다.",
-   "score": 96.2,
+   "score": 98.4,
    "signals": 50,
    "people_key": "need_ache",
    "groups": [
@@ -5714,8 +5714,8 @@
    "title": "소음 때문에 집중이 안 돼요",
    "sub": "윗집 발소리, 옆방 통화 소리",
    "why": "소리는 '막는 것'과 '덮는 것' 두 갈래로 나눠 접근하면 답이 빨리 나옵니다.",
-   "score": 93.2,
-   "signals": 36,
+   "score": 92.2,
+   "signals": 35,
    "people_key": "need_noise",
    "groups": [
     {
@@ -6071,410 +6071,13 @@
    "leaves": 8
   },
   {
-   "id": "car",
-   "emoji": "🚗",
-   "title": "차 안이 불편해요",
-   "sub": "시동 걸 때마다 올라오는 퀴퀴함",
-   "why": "냄새는 발생원 청소 + 환기, 먼지는 흡입, 마무리는 은은한 방향으로 잡습니다.",
-   "score": 79.4,
-   "signals": 31,
-   "people_key": "need_car",
-   "groups": [
-    {
-     "id": "car_smell",
-     "emoji": "👃",
-     "title": "차 안 냄새가 신경 쓰여요",
-     "count": 3,
-     "leaves": [
-      {
-       "id": "car_smell_diffuser",
-       "emoji": "🌸",
-       "title": "은은한 방향제를 두고 싶어요",
-       "count": 5,
-       "widened": false,
-       "items": [
-        {
-         "i": 795,
-         "n": "벨르아망 시그니쳐 메탈 차량용 방향제 명품 자동차 송풍구 디퓨저 새차 선물 블랙 블랙체리",
-         "s": "BELLE AMANT",
-         "p": "24,800",
-         "o": "",
-         "rate": 0,
-         "g": "https://shop-phinf.pstatic.net/20221003_78/1664797944472yTvM5_JPEG/65933778227988181_422074897.jpg",
-         "u": "https://naver.me/xSBXoFud",
-         "clicks": 0
-        },
-        {
-         "i": 798,
-         "n": "[1+1이벤트]불스원 그라스 디퓨저 블루 차량용 방향제 100ml 블랙베리",
-         "s": "Bullsone공식몰",
-         "p": "16,900",
-         "o": "49,800",
-         "rate": 66,
-         "g": "https://shop-phinf.pstatic.net/20260130_215/1769735389300P99eu_JPEG/28112857426674650_393752648.jpg",
-         "u": "https://naver.me/FhuZtUoa",
-         "clicks": 0
-        },
-        {
-         "i": 797,
-         "n": "1+1 헤트라스 차량용 방향제 디퓨저 77ml 플라워파크 선물세트 자동차 고급 차량 명품",
-         "s": "헤트라스",
-         "p": "9,900",
-         "o": "21,000",
-         "rate": 53,
-         "g": "https://shop-phinf.pstatic.net/20251022_97/1761126654332d2Mfb_PNG/14721566477662320_862374576.png",
-         "u": "https://naver.me/GUT4HwEU",
-         "clicks": 0
-        },
-        {
-         "i": 108,
-         "n": "1+1 더클래스 차량용 방향제 피치바흐 20g 자동차 디퓨저 걸이형 퍼퓸 사쉐 새차선물",
-         "s": "THECLASS 더 클래스",
-         "p": "10,900",
-         "o": "21,800",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20260813_127/1786607874243a5RgU_JPEG/114814013035371313_1026029394.jpg",
-         "u": "https://naver.me/xnO7ppVZ",
-         "clicks": 0
-        },
-        {
-         "i": 799,
-         "n": "캘리포니아센트 캔 차량용방향제 코로나도 체리x6개",
-         "s": "캘리포니아센트 본사직영몰",
-         "p": "21,900",
-         "o": "39,000",
-         "rate": 44,
-         "g": "https://shop-phinf.pstatic.net/20240314_235/1710380505830rHPY8_JPEG/111516339638411679_1345919982.jpg",
-         "u": "https://naver.me/xPY6s8ja",
-         "clicks": 0
-        }
-       ]
-      },
-      {
-       "id": "car_smell_new",
-       "emoji": "🚙",
-       "title": "새차 냄새·퀴퀴함을 잡고 싶어요",
-       "count": 5,
-       "widened": false,
-       "items": [
-        {
-         "i": 796,
-         "n": "1+1 살림백서 차량용 방향제 디퓨저 80ml 포레스트가든 고급 자동차 차량 명품",
-         "s": "살림백서",
-         "p": "11,900",
-         "o": "19,800",
-         "rate": 40,
-         "g": "https://shop-phinf.pstatic.net/20261015_178/1792053156201rMrx2_JPEG/13595504006550751_1701799285.jpg",
-         "u": "https://naver.me/5Jq8Epsx",
-         "clicks": 0
-        },
-        {
-         "i": 26,
-         "n": "[불스원]그라스 차량용 방향제 디퓨저 세트 블랙체리, 95ml, 2개",
-         "s": "Bullsone공식몰",
-         "p": "18,900",
-         "o": "",
-         "rate": 0,
-         "g": "https://shop-phinf.pstatic.net/20250917_261/1758095695348vPLWT_JPEG/20645780453400726_2067838901.jpg",
-         "u": "https://naver.me/GvWP1DhW",
-         "clicks": 0
-        },
-        {
-         "i": 108,
-         "n": "1+1 더클래스 차량용 방향제 피치바흐 20g 자동차 디퓨저 걸이형 퍼퓸 사쉐 새차선물",
-         "s": "THECLASS 더 클래스",
-         "p": "10,900",
-         "o": "21,800",
-         "rate": 50,
-         "g": "https://shop-phinf.pstatic.net/20260813_127/1786607874243a5RgU_JPEG/114814013035371313_1026029394.jpg",
-         "u": "https://naver.me/xnO7ppVZ",
-         "clicks": 0
-        },
-        {
-         "i": 795,
-         "n": "벨르아망 시그니쳐 메탈 차량용 방향제 명품 자동차 송풍구 디퓨저 새차 선물 블랙 블랙체리",
-         "s": "BELLE AMANT",
-         "p": "24,800",
-         "o": "",
-         "rate": 0,
-         "g": "https://shop-phinf.pstatic.net/20221003_78/1664797944472yTvM5_JPEG/65933778227988181_422074897.jpg",
-         "u": "https://naver.me/xSBXoFud",
-         "clicks": 0
-        },
-        {
-         "i": 797,
-         "n": "1+1 헤트라스 차량용 방향제 디퓨저 77ml 플라워파크 선물세트 자동차 고급 차량 명품",
-         "s": "헤트라스",
-         "p": "9,900",
-         "o": "21,000",
-         "rate": 53,
-         "g": "https://shop-phinf.pstatic.net/20251022_97/1761126654332d2Mfb_PNG/14721566477662320_862374576.png",
-         "u": "https://naver.me/GUT4HwEU",
-         "clicks": 0
-        }
-       ]
-      },
-      {
-       "id": "car_smell_clean",
-       "emoji": "🧽",
-       "title": "실내 청소까지 하고 싶어요",
-       "count": 4,
-       "widened": false,
-       "items": [
-        {
-         "i": 88,
-         "n": "에어르 차량용 청소기 에어건 무선 자동차 휴대용 강력 진공 핸디 차 미니 베놈",
-         "s": "에어르",
-         "p": "89,900",
-         "o": "299,000",
-         "rate": 70,
-         "g": "https://shop-phinf.pstatic.net/20260609_216/1780987290983kAcPl_PNG/61186904873572126_69801588.png",
-         "u": "https://naver.me/GbysIWpR",
-         "clicks": 1
-        },
-        {
-         "i": 73,
-         "n": "벤딕트 차량용 청소기 무선 에어건 자동차 휴대용 진공 미니 실내 핸디 더스트픽",
-         "s": "벤딕트 공식몰",
-         "p": "49,900",
-         "o": "119,000",
-         "rate": 58,
-         "g": "https://shop-phinf.pstatic.net/20250711_279/1752194958524Xuech_JPEG/72819887541534607_1709386944.jpg",
-         "u": "https://naver.me/GzdRR7NU",
-         "clicks": 0
-        },
-        {
-         "i": 28,
-         "n": "디안트 차량용 청소기 BLDC 자동차 무선 차량 청소기 핸디 에어건",
-         "s": "Diante",
-         "p": "34,900",
-         "o": "59,000",
-         "rate": 41,
-         "g": "https://shop-phinf.pstatic.net/20260410_48/1775805363318TMlkN_JPEG/58880828110439793_1178734784.jpg",
-         "u": "https://naver.me/FriU14x9",
-         "clicks": 0
-        },
-        {
-         "i": 65,
-         "n": "더클래스 클린앤코트 자동차 실내 세정 가죽 플라스틱 보호 코팅제 500ml, 2개",
-         "s": "THECLASS 더 클래스",
-         "p": "46,600",
-         "o": "51,800",
-         "rate": 10,
-         "g": "https://shop-phinf.pstatic.net/20260409_200/1775726031689IiAD8_JPEG/109858954669986243_1115039079.jpg",
-         "u": "https://naver.me/5CCYatra",
-         "clicks": 0
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "car_dirty",
-     "emoji": "🧹",
-     "title": "차 안이 지저분해요",
-     "count": 2,
-     "leaves": [
-      {
-       "id": "car_dirty_dust",
-       "emoji": "🌪️",
-       "title": "먼지·틈새를 털고 싶어요",
-       "count": 3,
-       "widened": false,
-       "items": [
-        {
-         "i": 88,
-         "n": "에어르 차량용 청소기 에어건 무선 자동차 휴대용 강력 진공 핸디 차 미니 베놈",
-         "s": "에어르",
-         "p": "89,900",
-         "o": "299,000",
-         "rate": 70,
-         "g": "https://shop-phinf.pstatic.net/20260609_216/1780987290983kAcPl_PNG/61186904873572126_69801588.png",
-         "u": "https://naver.me/GbysIWpR",
-         "clicks": 1
-        },
-        {
-         "i": 73,
-         "n": "벤딕트 차량용 청소기 무선 에어건 자동차 휴대용 진공 미니 실내 핸디 더스트픽",
-         "s": "벤딕트 공식몰",
-         "p": "49,900",
-         "o": "119,000",
-         "rate": 58,
-         "g": "https://shop-phinf.pstatic.net/20250711_279/1752194958524Xuech_JPEG/72819887541534607_1709386944.jpg",
-         "u": "https://naver.me/GzdRR7NU",
-         "clicks": 0
-        },
-        {
-         "i": 28,
-         "n": "디안트 차량용 청소기 BLDC 자동차 무선 차량 청소기 핸디 에어건",
-         "s": "Diante",
-         "p": "34,900",
-         "o": "59,000",
-         "rate": 41,
-         "g": "https://shop-phinf.pstatic.net/20260410_48/1775805363318TMlkN_JPEG/58880828110439793_1178734784.jpg",
-         "u": "https://naver.me/FriU14x9",
-         "clicks": 0
-        }
-       ]
-      },
-      {
-       "id": "car_dirty_glass",
-       "emoji": "🪟",
-       "title": "유리 김서림·얼룩이 신경 쓰여요",
-       "count": 4,
-       "widened": false,
-       "items": [
-        {
-         "i": 107,
-         "n": "더클래스 안티포그 김서림방지제 120ml, 2개",
-         "s": "THECLASS 더 클래스",
-         "p": "16,900",
-         "o": "29,800",
-         "rate": 43,
-         "g": "https://shop-phinf.pstatic.net/20261119_81/1795078583378JkwNj_JPEG/144562196436982283_1254177743.jpg",
-         "u": "https://naver.me/xTyoZMgn",
-         "clicks": 0
-        },
-        {
-         "i": 43,
-         "n": "[전차종] 럭스블레이드 PRO 실리콘 발수코팅 고성능 와이퍼 국산차 수입차 호환 01/350mm",
-         "s": "럭스mall",
-         "p": "26,280",
-         "o": "38,800",
-         "rate": 32,
-         "g": "https://shop-phinf.pstatic.net/20250529_237/1748502674923lHujN_JPEG/42329045722885005_684299819.jpg",
-         "u": "https://naver.me/GuC1WH6D",
-         "clicks": 0
-        },
-        {
-         "i": 333,
-         "n": "웁시 와이퍼 자동차 발수코팅 실리콘 날교체형",
-         "s": "블레이드신",
-         "p": "19,900",
-         "o": "24,900",
-         "rate": 20,
-         "g": "https://shop-phinf.pstatic.net/20251205_274/1764899912699iEHeY_PNG/37434356978911677_250437491.png",
-         "u": "https://naver.me/xzHq0kFC",
-         "clicks": 0
-        },
-        {
-         "i": 98,
-         "n": "[불스원]NEW 레인OK 이지그립 SET 유막 제거제120ml+발수 코팅제120ml",
-         "s": "Bullsone공식몰",
-         "p": "22,900",
-         "o": "35,800",
-         "rate": 36,
-         "g": "https://shop-phinf.pstatic.net/20250324_85/1742801816778MenT2_JPEG/52276944801239892_1939633027.jpg",
-         "u": "https://naver.me/IDkvDOuA",
-         "clicks": 0
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "car_drive",
-     "emoji": "🚦",
-     "title": "운전이 불편해요",
-     "count": 2,
-     "leaves": [
-      {
-       "id": "car_drive_mount",
-       "emoji": "📱",
-       "title": "휴대폰 둘 곳이 마땅치 않아요",
-       "count": 1,
-       "widened": false,
-       "items": [
-        {
-         "i": 87,
-         "n": "벤딕트 차량용 핸드폰 맥세이프 거치대 휴대폰 충전기 무선 스마트폰 자석 Qi2 루나 에어로",
-         "s": "벤딕트 공식몰",
-         "p": "36,900",
-         "o": "49,900",
-         "rate": 26,
-         "g": "https://shop-phinf.pstatic.net/20250418_10/1744964669590zgVrR_JPEG/79097447131891608_719946342.jpg",
-         "u": "https://naver.me/5o0M7tWn",
-         "clicks": 0
-        }
-       ]
-      },
-      {
-       "id": "car_drive_care",
-       "emoji": "🧴",
-       "title": "차를 관리하고 싶어요",
-       "count": 5,
-       "widened": false,
-       "items": [
-        {
-         "i": 337,
-         "n": "불렛 T001 더블랙 유성 타이어 광택제 코팅제 드레싱제 300ml",
-         "s": "THECLASS 더 클래스",
-         "p": "19,900",
-         "o": "24,900",
-         "rate": 20,
-         "g": "https://shop-phinf.pstatic.net/20261126_56/1795693401403vsrMA_JPEG/7586613451330072_1173355381.jpg",
-         "u": "https://naver.me/F6QZNFOg",
-         "clicks": 0
-        },
-        {
-         "i": 43,
-         "n": "[전차종] 럭스블레이드 PRO 실리콘 발수코팅 고성능 와이퍼 국산차 수입차 호환 01/350mm",
-         "s": "럭스mall",
-         "p": "26,280",
-         "o": "38,800",
-         "rate": 32,
-         "g": "https://shop-phinf.pstatic.net/20250529_237/1748502674923lHujN_JPEG/42329045722885005_684299819.jpg",
-         "u": "https://naver.me/GuC1WH6D",
-         "clicks": 0
-        },
-        {
-         "i": 333,
-         "n": "웁시 와이퍼 자동차 발수코팅 실리콘 날교체형",
-         "s": "블레이드신",
-         "p": "19,900",
-         "o": "24,900",
-         "rate": 20,
-         "g": "https://shop-phinf.pstatic.net/20251205_274/1764899912699iEHeY_PNG/37434356978911677_250437491.png",
-         "u": "https://naver.me/xzHq0kFC",
-         "clicks": 0
-        },
-        {
-         "i": 98,
-         "n": "[불스원]NEW 레인OK 이지그립 SET 유막 제거제120ml+발수 코팅제120ml",
-         "s": "Bullsone공식몰",
-         "p": "22,900",
-         "o": "35,800",
-         "rate": 36,
-         "g": "https://shop-phinf.pstatic.net/20250324_85/1742801816778MenT2_JPEG/52276944801239892_1939633027.jpg",
-         "u": "https://naver.me/IDkvDOuA",
-         "clicks": 0
-        },
-        {
-         "i": 65,
-         "n": "더클래스 클린앤코트 자동차 실내 세정 가죽 플라스틱 보호 코팅제 500ml, 2개",
-         "s": "THECLASS 더 클래스",
-         "p": "46,600",
-         "o": "51,800",
-         "rate": 10,
-         "g": "https://shop-phinf.pstatic.net/20260409_200/1775726031689IiAD8_JPEG/109858954669986243_1115039079.jpg",
-         "u": "https://naver.me/5CCYatra",
-         "clicks": 0
-        }
-       ]
-      }
-     ]
-    }
-   ],
-   "leaves": 7
-  },
-  {
    "id": "cold",
    "emoji": "🥶",
    "title": "너무 추워요",
    "sub": "바람이 새고 손발이 시린 계절",
    "why": "틈을 막고, 몸은 국소적으로 데우는 쪽이 체감이 빠릅니다.",
-   "score": 71.8,
-   "signals": 30,
+   "score": 84.6,
+   "signals": 34,
    "people_key": "need_cold",
    "groups": [
     {
@@ -7642,6 +7245,403 @@
     }
    ],
    "leaves": 12
+  },
+  {
+   "id": "car",
+   "emoji": "🚗",
+   "title": "차 안이 불편해요",
+   "sub": "시동 걸 때마다 올라오는 퀴퀴함",
+   "why": "냄새는 발생원 청소 + 환기, 먼지는 흡입, 마무리는 은은한 방향으로 잡습니다.",
+   "score": 79.2,
+   "signals": 33,
+   "people_key": "need_car",
+   "groups": [
+    {
+     "id": "car_smell",
+     "emoji": "👃",
+     "title": "차 안 냄새가 신경 쓰여요",
+     "count": 3,
+     "leaves": [
+      {
+       "id": "car_smell_diffuser",
+       "emoji": "🌸",
+       "title": "은은한 방향제를 두고 싶어요",
+       "count": 5,
+       "widened": false,
+       "items": [
+        {
+         "i": 795,
+         "n": "벨르아망 시그니쳐 메탈 차량용 방향제 명품 자동차 송풍구 디퓨저 새차 선물 블랙 블랙체리",
+         "s": "BELLE AMANT",
+         "p": "24,800",
+         "o": "",
+         "rate": 0,
+         "g": "https://shop-phinf.pstatic.net/20221003_78/1664797944472yTvM5_JPEG/65933778227988181_422074897.jpg",
+         "u": "https://naver.me/xSBXoFud",
+         "clicks": 0
+        },
+        {
+         "i": 798,
+         "n": "[1+1이벤트]불스원 그라스 디퓨저 블루 차량용 방향제 100ml 블랙베리",
+         "s": "Bullsone공식몰",
+         "p": "16,900",
+         "o": "49,800",
+         "rate": 66,
+         "g": "https://shop-phinf.pstatic.net/20260130_215/1769735389300P99eu_JPEG/28112857426674650_393752648.jpg",
+         "u": "https://naver.me/FhuZtUoa",
+         "clicks": 0
+        },
+        {
+         "i": 797,
+         "n": "1+1 헤트라스 차량용 방향제 디퓨저 77ml 플라워파크 선물세트 자동차 고급 차량 명품",
+         "s": "헤트라스",
+         "p": "9,900",
+         "o": "21,000",
+         "rate": 53,
+         "g": "https://shop-phinf.pstatic.net/20251022_97/1761126654332d2Mfb_PNG/14721566477662320_862374576.png",
+         "u": "https://naver.me/GUT4HwEU",
+         "clicks": 0
+        },
+        {
+         "i": 108,
+         "n": "1+1 더클래스 차량용 방향제 피치바흐 20g 자동차 디퓨저 걸이형 퍼퓸 사쉐 새차선물",
+         "s": "THECLASS 더 클래스",
+         "p": "10,900",
+         "o": "21,800",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20260813_127/1786607874243a5RgU_JPEG/114814013035371313_1026029394.jpg",
+         "u": "https://naver.me/xnO7ppVZ",
+         "clicks": 0
+        },
+        {
+         "i": 799,
+         "n": "캘리포니아센트 캔 차량용방향제 코로나도 체리x6개",
+         "s": "캘리포니아센트 본사직영몰",
+         "p": "21,900",
+         "o": "39,000",
+         "rate": 44,
+         "g": "https://shop-phinf.pstatic.net/20240314_235/1710380505830rHPY8_JPEG/111516339638411679_1345919982.jpg",
+         "u": "https://naver.me/xPY6s8ja",
+         "clicks": 0
+        }
+       ]
+      },
+      {
+       "id": "car_smell_new",
+       "emoji": "🚙",
+       "title": "새차 냄새·퀴퀴함을 잡고 싶어요",
+       "count": 5,
+       "widened": false,
+       "items": [
+        {
+         "i": 796,
+         "n": "1+1 살림백서 차량용 방향제 디퓨저 80ml 포레스트가든 고급 자동차 차량 명품",
+         "s": "살림백서",
+         "p": "11,900",
+         "o": "19,800",
+         "rate": 40,
+         "g": "https://shop-phinf.pstatic.net/20261015_178/1792053156201rMrx2_JPEG/13595504006550751_1701799285.jpg",
+         "u": "https://naver.me/5Jq8Epsx",
+         "clicks": 0
+        },
+        {
+         "i": 26,
+         "n": "[불스원]그라스 차량용 방향제 디퓨저 세트 블랙체리, 95ml, 2개",
+         "s": "Bullsone공식몰",
+         "p": "18,900",
+         "o": "",
+         "rate": 0,
+         "g": "https://shop-phinf.pstatic.net/20250917_261/1758095695348vPLWT_JPEG/20645780453400726_2067838901.jpg",
+         "u": "https://naver.me/GvWP1DhW",
+         "clicks": 0
+        },
+        {
+         "i": 108,
+         "n": "1+1 더클래스 차량용 방향제 피치바흐 20g 자동차 디퓨저 걸이형 퍼퓸 사쉐 새차선물",
+         "s": "THECLASS 더 클래스",
+         "p": "10,900",
+         "o": "21,800",
+         "rate": 50,
+         "g": "https://shop-phinf.pstatic.net/20260813_127/1786607874243a5RgU_JPEG/114814013035371313_1026029394.jpg",
+         "u": "https://naver.me/xnO7ppVZ",
+         "clicks": 0
+        },
+        {
+         "i": 795,
+         "n": "벨르아망 시그니쳐 메탈 차량용 방향제 명품 자동차 송풍구 디퓨저 새차 선물 블랙 블랙체리",
+         "s": "BELLE AMANT",
+         "p": "24,800",
+         "o": "",
+         "rate": 0,
+         "g": "https://shop-phinf.pstatic.net/20221003_78/1664797944472yTvM5_JPEG/65933778227988181_422074897.jpg",
+         "u": "https://naver.me/xSBXoFud",
+         "clicks": 0
+        },
+        {
+         "i": 797,
+         "n": "1+1 헤트라스 차량용 방향제 디퓨저 77ml 플라워파크 선물세트 자동차 고급 차량 명품",
+         "s": "헤트라스",
+         "p": "9,900",
+         "o": "21,000",
+         "rate": 53,
+         "g": "https://shop-phinf.pstatic.net/20251022_97/1761126654332d2Mfb_PNG/14721566477662320_862374576.png",
+         "u": "https://naver.me/GUT4HwEU",
+         "clicks": 0
+        }
+       ]
+      },
+      {
+       "id": "car_smell_clean",
+       "emoji": "🧽",
+       "title": "실내 청소까지 하고 싶어요",
+       "count": 4,
+       "widened": false,
+       "items": [
+        {
+         "i": 88,
+         "n": "에어르 차량용 청소기 에어건 무선 자동차 휴대용 강력 진공 핸디 차 미니 베놈",
+         "s": "에어르",
+         "p": "89,900",
+         "o": "299,000",
+         "rate": 70,
+         "g": "https://shop-phinf.pstatic.net/20260609_216/1780987290983kAcPl_PNG/61186904873572126_69801588.png",
+         "u": "https://naver.me/GbysIWpR",
+         "clicks": 1
+        },
+        {
+         "i": 73,
+         "n": "벤딕트 차량용 청소기 무선 에어건 자동차 휴대용 진공 미니 실내 핸디 더스트픽",
+         "s": "벤딕트 공식몰",
+         "p": "49,900",
+         "o": "119,000",
+         "rate": 58,
+         "g": "https://shop-phinf.pstatic.net/20250711_279/1752194958524Xuech_JPEG/72819887541534607_1709386944.jpg",
+         "u": "https://naver.me/GzdRR7NU",
+         "clicks": 0
+        },
+        {
+         "i": 28,
+         "n": "디안트 차량용 청소기 BLDC 자동차 무선 차량 청소기 핸디 에어건",
+         "s": "Diante",
+         "p": "34,900",
+         "o": "59,000",
+         "rate": 41,
+         "g": "https://shop-phinf.pstatic.net/20260410_48/1775805363318TMlkN_JPEG/58880828110439793_1178734784.jpg",
+         "u": "https://naver.me/FriU14x9",
+         "clicks": 0
+        },
+        {
+         "i": 65,
+         "n": "더클래스 클린앤코트 자동차 실내 세정 가죽 플라스틱 보호 코팅제 500ml, 2개",
+         "s": "THECLASS 더 클래스",
+         "p": "46,600",
+         "o": "51,800",
+         "rate": 10,
+         "g": "https://shop-phinf.pstatic.net/20260409_200/1775726031689IiAD8_JPEG/109858954669986243_1115039079.jpg",
+         "u": "https://naver.me/5CCYatra",
+         "clicks": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "car_dirty",
+     "emoji": "🧹",
+     "title": "차 안이 지저분해요",
+     "count": 2,
+     "leaves": [
+      {
+       "id": "car_dirty_dust",
+       "emoji": "🌪️",
+       "title": "먼지·틈새를 털고 싶어요",
+       "count": 3,
+       "widened": false,
+       "items": [
+        {
+         "i": 88,
+         "n": "에어르 차량용 청소기 에어건 무선 자동차 휴대용 강력 진공 핸디 차 미니 베놈",
+         "s": "에어르",
+         "p": "89,900",
+         "o": "299,000",
+         "rate": 70,
+         "g": "https://shop-phinf.pstatic.net/20260609_216/1780987290983kAcPl_PNG/61186904873572126_69801588.png",
+         "u": "https://naver.me/GbysIWpR",
+         "clicks": 1
+        },
+        {
+         "i": 73,
+         "n": "벤딕트 차량용 청소기 무선 에어건 자동차 휴대용 진공 미니 실내 핸디 더스트픽",
+         "s": "벤딕트 공식몰",
+         "p": "49,900",
+         "o": "119,000",
+         "rate": 58,
+         "g": "https://shop-phinf.pstatic.net/20250711_279/1752194958524Xuech_JPEG/72819887541534607_1709386944.jpg",
+         "u": "https://naver.me/GzdRR7NU",
+         "clicks": 0
+        },
+        {
+         "i": 28,
+         "n": "디안트 차량용 청소기 BLDC 자동차 무선 차량 청소기 핸디 에어건",
+         "s": "Diante",
+         "p": "34,900",
+         "o": "59,000",
+         "rate": 41,
+         "g": "https://shop-phinf.pstatic.net/20260410_48/1775805363318TMlkN_JPEG/58880828110439793_1178734784.jpg",
+         "u": "https://naver.me/FriU14x9",
+         "clicks": 0
+        }
+       ]
+      },
+      {
+       "id": "car_dirty_glass",
+       "emoji": "🪟",
+       "title": "유리 김서림·얼룩이 신경 쓰여요",
+       "count": 4,
+       "widened": false,
+       "items": [
+        {
+         "i": 107,
+         "n": "더클래스 안티포그 김서림방지제 120ml, 2개",
+         "s": "THECLASS 더 클래스",
+         "p": "16,900",
+         "o": "29,800",
+         "rate": 43,
+         "g": "https://shop-phinf.pstatic.net/20261119_81/1795078583378JkwNj_JPEG/144562196436982283_1254177743.jpg",
+         "u": "https://naver.me/xTyoZMgn",
+         "clicks": 0
+        },
+        {
+         "i": 43,
+         "n": "[전차종] 럭스블레이드 PRO 실리콘 발수코팅 고성능 와이퍼 국산차 수입차 호환 01/350mm",
+         "s": "럭스mall",
+         "p": "26,280",
+         "o": "38,800",
+         "rate": 32,
+         "g": "https://shop-phinf.pstatic.net/20250529_237/1748502674923lHujN_JPEG/42329045722885005_684299819.jpg",
+         "u": "https://naver.me/GuC1WH6D",
+         "clicks": 0
+        },
+        {
+         "i": 333,
+         "n": "웁시 와이퍼 자동차 발수코팅 실리콘 날교체형",
+         "s": "블레이드신",
+         "p": "19,900",
+         "o": "24,900",
+         "rate": 20,
+         "g": "https://shop-phinf.pstatic.net/20251205_274/1764899912699iEHeY_PNG/37434356978911677_250437491.png",
+         "u": "https://naver.me/xzHq0kFC",
+         "clicks": 0
+        },
+        {
+         "i": 98,
+         "n": "[불스원]NEW 레인OK 이지그립 SET 유막 제거제120ml+발수 코팅제120ml",
+         "s": "Bullsone공식몰",
+         "p": "22,900",
+         "o": "35,800",
+         "rate": 36,
+         "g": "https://shop-phinf.pstatic.net/20250324_85/1742801816778MenT2_JPEG/52276944801239892_1939633027.jpg",
+         "u": "https://naver.me/IDkvDOuA",
+         "clicks": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "car_drive",
+     "emoji": "🚦",
+     "title": "운전이 불편해요",
+     "count": 2,
+     "leaves": [
+      {
+       "id": "car_drive_mount",
+       "emoji": "📱",
+       "title": "휴대폰 둘 곳이 마땅치 않아요",
+       "count": 1,
+       "widened": false,
+       "items": [
+        {
+         "i": 87,
+         "n": "벤딕트 차량용 핸드폰 맥세이프 거치대 휴대폰 충전기 무선 스마트폰 자석 Qi2 루나 에어로",
+         "s": "벤딕트 공식몰",
+         "p": "36,900",
+         "o": "49,900",
+         "rate": 26,
+         "g": "https://shop-phinf.pstatic.net/20250418_10/1744964669590zgVrR_JPEG/79097447131891608_719946342.jpg",
+         "u": "https://naver.me/5o0M7tWn",
+         "clicks": 0
+        }
+       ]
+      },
+      {
+       "id": "car_drive_care",
+       "emoji": "🧴",
+       "title": "차를 관리하고 싶어요",
+       "count": 5,
+       "widened": false,
+       "items": [
+        {
+         "i": 337,
+         "n": "불렛 T001 더블랙 유성 타이어 광택제 코팅제 드레싱제 300ml",
+         "s": "THECLASS 더 클래스",
+         "p": "19,900",
+         "o": "24,900",
+         "rate": 20,
+         "g": "https://shop-phinf.pstatic.net/20261126_56/1795693401403vsrMA_JPEG/7586613451330072_1173355381.jpg",
+         "u": "https://naver.me/F6QZNFOg",
+         "clicks": 0
+        },
+        {
+         "i": 43,
+         "n": "[전차종] 럭스블레이드 PRO 실리콘 발수코팅 고성능 와이퍼 국산차 수입차 호환 01/350mm",
+         "s": "럭스mall",
+         "p": "26,280",
+         "o": "38,800",
+         "rate": 32,
+         "g": "https://shop-phinf.pstatic.net/20250529_237/1748502674923lHujN_JPEG/42329045722885005_684299819.jpg",
+         "u": "https://naver.me/GuC1WH6D",
+         "clicks": 0
+        },
+        {
+         "i": 333,
+         "n": "웁시 와이퍼 자동차 발수코팅 실리콘 날교체형",
+         "s": "블레이드신",
+         "p": "19,900",
+         "o": "24,900",
+         "rate": 20,
+         "g": "https://shop-phinf.pstatic.net/20251205_274/1764899912699iEHeY_PNG/37434356978911677_250437491.png",
+         "u": "https://naver.me/xzHq0kFC",
+         "clicks": 0
+        },
+        {
+         "i": 98,
+         "n": "[불스원]NEW 레인OK 이지그립 SET 유막 제거제120ml+발수 코팅제120ml",
+         "s": "Bullsone공식몰",
+         "p": "22,900",
+         "o": "35,800",
+         "rate": 36,
+         "g": "https://shop-phinf.pstatic.net/20250324_85/1742801816778MenT2_JPEG/52276944801239892_1939633027.jpg",
+         "u": "https://naver.me/IDkvDOuA",
+         "clicks": 0
+        },
+        {
+         "i": 65,
+         "n": "더클래스 클린앤코트 자동차 실내 세정 가죽 플라스틱 보호 코팅제 500ml, 2개",
+         "s": "THECLASS 더 클래스",
+         "p": "46,600",
+         "o": "51,800",
+         "rate": 10,
+         "g": "https://shop-phinf.pstatic.net/20260409_200/1775726031689IiAD8_JPEG/109858954669986243_1115039079.jpg",
+         "u": "https://naver.me/5CCYatra",
+         "clicks": 0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "leaves": 7
   }
  ]
 }
