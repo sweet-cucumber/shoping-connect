@@ -1,9 +1,9 @@
 {
- "scanned_at": "2026-12-23 06:42:25",
+ "scanned_at": "2026-12-24 06:44:02",
  "total": 1187,
  "done": 1187,
- "full": false,
- "pass_started": 1797975209.9968376,
+ "full": true,
+ "pass_started": 1798061708.05852,
  "nonzero": {
   "8": {
    "raw": 4,
