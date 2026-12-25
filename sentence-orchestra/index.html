@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>문장 오케스트라 — 글을 쓰면 음악이 된다</title>
+<meta name="description" content="한 문장을 적으면 그 문장의 리듬과 기분이 멜로디와 움직이는 그림이 되는 앱.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%239b8cff'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='700' text-anchor='middle' fill='%230b1020'%3E♪%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="head">
+    <h1>문장 오케스트라</h1>
+    <p class="sub">글을 쓰면, 그 글이 음악이 된다.</p>
+  </header>
+
+  <section class="panel">
+    <label class="sr-only" for="text">문장을 적어 주세요</label>
+    <textarea id="text" rows="3" spellcheck="false"
+      placeholder="한 문장을 적어 봐. 예) 오늘 하늘은 너무 파랗고, 아무 일도 없었다.">오늘 하늘은 너무 파랗고, 아무 일도 없었다.</textarea>
+    <div class="row">
+      <button id="play" class="btn primary" type="button">♪ 연주하기</button>
+      <button id="stop" class="btn ghost" type="button" disabled>■ 멈춤</button>
+      <span id="mood" class="mood" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="stage-wrap">
+    <canvas id="stage" class="stage" aria-label="문장이 연주되는 그림"></canvas>
+    <div id="now" class="now" aria-live="polite"></div>
+  </section>
+
+  <section class="panel saved">
+    <div class="saved-head">
+      <h2>오늘의 플레이리스트</h2>
+      <span id="count" class="count"></span>
+    </div>
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="empty">연주한 문장이 여기에 쌓여.</p>
+    <button id="clear" class="btn small ghost" type="button">전체 지우기</button>
+  </section>
+
+  <p class="foot">모든 소리와 그림은 이 기기 안에서만 만들어져요 · 업로드 없음 · 오프라인 동작</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
