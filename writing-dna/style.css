@@ -135,3 +135,10 @@ input[type="password"] { -webkit-text-security: disc; }
 @media (prefers-reduced-motion: reduce) {
   .blob, .fp, .card { animation: none; }
 }
+
+.input-wrap { position: relative; }
+.input-wrap .input { padding-right: 56px; }
+.mic-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--stroke); background: rgba(255,255,255,.07); color: #e6ebff; font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.mic-btn.listening, .btn.mic.listening { background: var(--grad); color: #05060d; border-color: transparent; animation: micPulse 1.2s ease-in-out infinite; }
+.btn.mic { padding: 14px 16px; }
+@keyframes micPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(124,92,255,.55); } 50% { box-shadow: 0 0 0 10px rgba(124,92,255,0); } }

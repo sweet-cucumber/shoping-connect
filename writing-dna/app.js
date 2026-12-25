@@ -9,7 +9,8 @@
     writeSection: $('#writeSection'), topic: $('#topic'), purposeChips: $('#purposeChips'),
     apiKey: $('#apiKey'), saveKey: $('#saveKey'), keyState: $('#keyState'), writeBtn: $('#writeBtn'), err2: $('#err2'),
     resultSection: $('#resultSection'), result: $('#result'), copyBtn: $('#copyBtn'), regenBtn: $('#regenBtn'), copyMsg: $('#copyMsg'),
-    modeChips: $('#modeChips'), pasteBox: $('#pasteBox'), pickBox: $('#pickBox'), pickBtn: $('#pickBtn')
+    modeChips: $('#modeChips'), pasteBox: $('#pasteBox'), pickBox: $('#pickBox'), pickBtn: $('#pickBtn'),
+    micSampleBtn: $('#micSampleBtn'), micTopicBtn: $('#micTopicBtn')
   };
 
   var EMOJI_RE = /\p{Extended_Pictographic}/gu;
@@ -560,6 +561,54 @@
     try { document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(ta);
   }
+
+  /* ---------------- 음성 인식 (말로 입력) ---------------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null, recBtn = null, recBase = '';
+
+  function stopRec() {
+    if (rec) { try { rec.stop(); } catch (e) {} }
+    if (recBtn) recBtn.classList.remove('listening');
+    rec = null; recBtn = null;
+  }
+
+  function startRec(btn, target, errEl) {
+    if (!SR) {
+      errEl.textContent = '이 브라우저는 음성인식을 지원하지 않아. 아이폰 키보드의 🎤 버튼을 눌러 써 봐.';
+      return;
+    }
+    var same = recBtn === btn;
+    stopRec();
+    if (same) return;
+    try { rec = new SR(); } catch (e) { errEl.textContent = '음성인식을 시작하지 못했어.'; return; }
+    rec.lang = 'ko-KR';
+    rec.continuous = true;
+    rec.interimResults = true;
+    recBtn = btn;
+    recBase = target.value || '';
+    btn.classList.add('listening');
+    errEl.textContent = '듣고 있어… 말해 줘';
+
+    rec.onresult = function (e) {
+      var text = '';
+      for (var i = 0; i < e.results.length; i++) text += e.results[i][0].transcript;
+      var base = recBase.trim();
+      target.value = base ? base + ' ' + text : text;
+    };
+    rec.onerror = function (e) {
+      var map = { 'not-allowed': '마이크 권한이 필요해.', 'no-speech': '소리가 안 들렸어. 다시 해 봐.', 'service-not-allowed': '음성인식을 쓸 수 없어.' };
+      errEl.textContent = map[e.error] || ('음성인식 오류: ' + e.error);
+    };
+    rec.onend = function () {
+      if (recBtn) recBtn.classList.remove('listening');
+      rec = null; recBtn = null;
+      if (errEl.textContent === '듣고 있어… 말해 줘') errEl.textContent = '';
+    };
+    try { rec.start(); } catch (e) { errEl.textContent = '음성인식을 시작하지 못했어.'; }
+  }
+
+  if (els.micSampleBtn) els.micSampleBtn.addEventListener('click', function () { startRec(els.micSampleBtn, els.text, els.err1); });
+  if (els.micTopicBtn) els.micTopicBtn.addEventListener('click', function () { startRec(els.micTopicBtn, els.topic, els.err2); });
 
   refreshKeyState();
   applyResultStyle();

@@ -44,6 +44,7 @@
       <div class="row">
         <button id="analyzeBtn" class="btn primary" type="button">내 글 분석하기</button>
         <button id="sampleBtn" class="btn ghost" type="button">샘플 넣어 보기</button>
+        <button id="micSampleBtn" class="btn ghost mic" type="button" aria-label="말로 입력">🎤 말로 쓰기</button>
       </div>
     </div>
 
@@ -126,8 +127,11 @@
   <section id="writeSection" class="card hidden">
     <h2><span class="num">3</span> 주제 넣고 글 쓰기</h2>
     <label class="sr-only" for="topic">주제</label>
-    <input id="topic" class="input" type="text" maxlength="120"
-      placeholder="주제를 적어 줘. 예) 크리스마스에 혼자 보낸 하루">
+    <div class="input-wrap">
+      <input id="topic" class="input" type="text" maxlength="120"
+        placeholder="주제를 적어 줘. 예) 크리스마스에 혼자 보낸 하루">
+      <button id="micTopicBtn" class="mic-btn" type="button" aria-label="주제 말로 입력" title="말로 입력">🎤</button>
+    </div>
     <div class="seg" id="purposeChips" role="group" aria-label="글 종류">
       <button class="chip on" data-purpose="blog" type="button">블로그</button>
       <button class="chip" data-purpose="thread" type="button">스레드</button>
