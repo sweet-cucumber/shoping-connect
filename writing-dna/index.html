@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내 글 DNA — 내 말투 그대로 써주는 앱</title>
+<meta name="description" content="내가 쓴 글 한 편을 분석해 문체 유형과 이모지 습관을 뽑고, 같은 말투로 새 글을 써 줍니다.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c7bd9'/%3E%3Ctext x='32' y='44' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3EDNA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="head">
+    <h1>내 글 DNA</h1>
+    <p class="sub">내가 쓴 글 한 편이면, 내 말투를 분석해서 같은 말투로 써 준다.</p>
+  </header>
+
+  <section class="card">
+    <h2><span class="num">1</span> 내 글 넣기</h2>
+    <label class="sr-only" for="sampleText">기존에 쓴 글 붙여넣기</label>
+    <textarea id="sampleText" rows="7" spellcheck="false"
+      placeholder="블로그 글 1편, 또는 스레드에 올린 글 몇 개를 그대로 붙여넣어 줘."></textarea>
+    <div class="row">
+      <button id="analyzeBtn" class="btn primary" type="button">내 글 분석하기</button>
+      <button id="sampleBtn" class="btn ghost" type="button">샘플 넣어 보기</button>
+    </div>
+    <p id="err1" class="err"></p>
+  </section>
+
+  <section id="dnaSection" class="card hidden">
+    <h2><span class="num">2</span> 내 글 DNA</h2>
+    <div class="dna-top">
+      <canvas id="fp" class="fp" aria-label="문체 지문 무늬"></canvas>
+      <div class="dna-info">
+        <span id="dnaCode" class="code"></span>
+        <strong id="typeName"></strong>
+        <p id="typeDesc" class="desc"></p>
+      </div>
+    </div>
+    <ul id="metrics" class="metrics"></ul>
+
+    <div class="pref">
+      <div class="pref-row">
+        <span class="pref-label">글꼴</span>
+        <button class="chip on" data-font="gothic" type="button">고딕</button>
+        <button class="chip" data-font="myungjo" type="button">명조</button>
+      </div>
+      <div class="pref-row">
+        <span class="pref-label">글자 크기</span>
+        <button class="chip" data-size="s" type="button">작게</button>
+        <button class="chip on" data-size="m" type="button">보통</button>
+        <button class="chip" data-size="l" type="button">크게</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="writeSection" class="card hidden">
+    <h2><span class="num">3</span> 주제 넣고 글 쓰기</h2>
+    <label class="sr-only" for="topic">주제</label>
+    <input id="topic" class="input" type="text" maxlength="120"
+      placeholder="주제를 적어 줘. 예) 크리스마스에 혼자 보낸 하루">
+    <div class="chips" id="purposeChips" role="group" aria-label="글 종류">
+      <button class="chip on" data-purpose="blog" type="button">블로그</button>
+      <button class="chip" data-purpose="thread" type="button">스레드</button>
+    </div>
+
+    <div class="key-box">
+      <label class="pref-label" for="apiKey">제미나이 무료 API 키</label>
+      <div class="key-row">
+        <input id="apiKey" class="input" type="password" autocomplete="off" placeholder="AIza...">
+        <button id="saveKey" class="btn small ghost" type="button">저장</button>
+      </div>
+      <p id="keyState" class="hint"></p>
+    </div>
+
+    <div class="row">
+      <button id="writeBtn" class="btn primary" type="button">이 말투로 써줘</button>
+    </div>
+    <p id="err2" class="err"></p>
+  </section>
+
+  <section id="resultSection" class="card hidden">
+    <h2><span class="num">4</span> 결과</h2>
+    <div id="result" class="result" aria-live="polite"></div>
+    <div class="row">
+      <button id="copyBtn" class="btn primary" type="button">복사</button>
+      <button id="regenBtn" class="btn ghost" type="button">다시 쓰기</button>
+    </div>
+    <p id="copyMsg" class="hint"></p>
+  </section>
+
+  <p class="foot">분석은 전부 이 기기 안에서만 · 글은 내 제미나이 키로만 전송 · 업로드 없음</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
