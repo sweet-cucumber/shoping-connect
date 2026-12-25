@@ -9,6 +9,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } from 'expo-speech-recognition';
 import Svg, { Path, Circle } from 'react-native-svg';
 
 /* ------------------------------------------------------------------ */
@@ -443,6 +444,46 @@ function Main() {
 
   const scrollRef = useRef(null);
 
+  // 음성 입력
+  const [micTarget, setMicTarget] = useState(null); // null | 'sample' | 'topic'
+  const voiceRef = useRef({ target: null, base: '' });
+
+  useSpeechRecognitionEvent('start', () => {});
+  useSpeechRecognitionEvent('end', () => { setMicTarget(null); voiceRef.current.target = null; });
+  useSpeechRecognitionEvent('error', (e) => {
+    setMicTarget(null); voiceRef.current.target = null;
+    setMsg('음성인식: ' + ((e && e.message) || '잠시 후 다시 해 봐.'));
+  });
+  useSpeechRecognitionEvent('result', (e) => {
+    const transcript = (e && e.results && e.results[0] && e.results[0].transcript) || '';
+    const tgt = voiceRef.current.target;
+    if (!tgt || !transcript) return;
+    const base = voiceRef.current.base.trim();
+    const next = base ? base + ' ' + transcript : transcript;
+    if (tgt === 'topic') setTopic(next); else setSampleText(next);
+  });
+
+  const toggleVoice = async (which) => {
+    tap();
+    if (micTarget) { try { ExpoSpeechRecognitionModule.stop(); } catch (e) {} return; }
+    try {
+      const perm = await ExpoSpeechRecognitionModule.requestPermissionsAsync();
+      if (!perm || !perm.granted) { setMsg('마이크·음성인식 권한이 필요해.'); return; }
+      voiceRef.current = { target: which, base: which === 'topic' ? topic : sampleText };
+      setMicTarget(which);
+      ExpoSpeechRecognitionModule.start({
+        lang: 'ko-KR',
+        interimResults: true,
+        continuous: true,
+        requiresOnDeviceRecognition: true,
+        addsPunctuation: true
+      });
+    } catch (err) {
+      setMicTarget(null);
+      setMsg('음성인식을 시작하지 못했어. ' + (err && err.message ? err.message : ''));
+    }
+  };
+
   useEffect(() => {
     (async () => {
       try {
@@ -591,6 +632,7 @@ function Main() {
               <View style={styles.row}>
                 <GradientButton label="내 글 분석하기" onPress={runAnalyze} />
                 <GhostButton label="샘플 넣어 보기" onPress={() => { tap(); setSampleText(SAMPLE); setErr1(''); }} />
+                <GhostButton label={micTarget === 'sample' ? '● 듣는 중' : '🎤 말로 쓰기'} onPress={() => toggleVoice('sample')} />
               </View>
             </>
           ) : (
@@ -654,14 +696,20 @@ function Main() {
         {/* 3. 주제 넣고 글 쓰기 */}
         {profile && (
           <SectionCard num="3" title="주제 넣고 글 쓰기">
-            <TextInput
-              style={styles.input}
-              placeholder="주제를 적어 줘. 예) 크리스마스에 혼자 보낸 하루"
-              placeholderTextColor={C.dim}
-              value={topic}
-              onChangeText={setTopic}
-              maxLength={120}
-            />
+            <View style={styles.topicRow}>
+              <TextInput
+                style={[styles.input, { flex: 1 }]}
+                placeholder="주제를 적어 줘. 예) 크리스마스에 혼자 보낸 하루"
+                placeholderTextColor={C.dim}
+                value={topic}
+                onChangeText={setTopic}
+                maxLength={120}
+              />
+              <TouchableOpacity activeOpacity={0.8} onPress={() => toggleVoice('topic')}
+                style={[styles.micBtn, micTarget === 'topic' && styles.micBtnOn]}>
+                <Text style={{ fontSize: 20 }}>🎤</Text>
+              </TouchableOpacity>
+            </View>
             <View style={[styles.chipsRow, { marginTop: 10 }]}>
               <Chip label="블로그" active={purpose === 'blog'} onPress={() => { tap(); setPurpose('blog'); }} />
               <Chip label="스레드" active={purpose === 'thread'} onPress={() => { tap(); setPurpose('thread'); }} />
@@ -798,6 +846,9 @@ const styles = StyleSheet.create({
   prefWrap: { marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: C.border, borderStyle: 'dashed' },
   prefRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 6 },
 
+  topicRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  micBtn: { width: 48, height: 48, borderRadius: 24, backgroundColor: 'rgba(255,255,255,0.07)', borderWidth: 1, borderColor: C.border2, alignItems: 'center', justifyContent: 'center' },
+  micBtnOn: { backgroundColor: '#7c5cff', borderColor: '#7c5cff' },
   keyBox: { marginTop: 12 },
   keyRow: { flexDirection: 'row', gap: 8, alignItems: 'center' },
 
