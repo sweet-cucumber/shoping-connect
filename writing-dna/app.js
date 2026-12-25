@@ -182,7 +182,7 @@
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, w, h);
 
-    c.fillStyle = '#0b1020';
+    c.fillStyle = '#fffcf5';
     c.fillRect(0, 0, w, h);
 
     var cx = w / 2, cy = h / 2;
@@ -230,7 +230,7 @@
     c.arc(cx, cy, 9, 0, Math.PI * 2);
     c.fillStyle = 'hsla(' + hue + ', 90%, 62%, 0.95)';
     c.fill();
-    c.fillStyle = '#0b1020';
+    c.fillStyle = '#fffcf5';
     c.font = '700 8px -apple-system, sans-serif';
     c.textAlign = 'center';
     c.textBaseline = 'middle';
