@@ -1,6 +1,6 @@
 {
-  "name": "WDNA",
-  "short_name": "WDNA",
+  "name": "Writing DNA",
+  "short_name": "Writing DNA",
   "description": "내가 쓴 글 한 편을 분석해 문체 유형과 이모지 습관을 뽑고, 같은 말투로 새 글을 써 줍니다.",
   "lang": "ko",
   "start_url": "./",

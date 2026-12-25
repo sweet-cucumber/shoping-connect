@@ -566,7 +566,7 @@ function Main() {
         {/* 헤더 */}
         <View style={styles.header}>
           <Text style={styles.kicker}>WRITE YOUR VOICE</Text>
-          <Text style={styles.title}>WDNA</Text>
+          <Text style={styles.title}>Writing DNA</Text>
           <Text style={styles.subtitle}>내가 쓴 글 한 편이면, 내 말투를 분석해서 같은 말투로 써 준다.</Text>
         </View>
 
