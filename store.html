@@ -65,6 +65,149 @@
     .animate-fade-up {
       animation: slideUp 0.25s ease-out forwards;
     }
+
+    /* ===== Magic UI style upgrade (2026-12-25) — 순수 CSS, 기존 구조·기능 100% 유지 ===== */
+    @property --bs-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      -webkit-tap-highlight-color: transparent;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    img { max-width: 100%; }
+    ::selection { background: #03C75A; color: #fff; }
+    :focus-visible { outline: 2px solid #03C75A; outline-offset: 2px; }
+
+    /* 1) 히어로 타이틀: Animated Gradient / Shiny Text */
+    @keyframes bs-pan {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    .bs-title-gradient { color: #065f46; }
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .bs-title-gradient {
+        background-image: linear-gradient(100deg, #065f46 0%, #0f766e 18%, #059669 28%, #0f766e 38%, #065f46 55%, #0f766e 72%, #059669 82%, #065f46 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        animation: bs-pan 7s linear infinite;
+      }
+    }
+    /* 히어로 배경: 은은한 Dot Pattern + Green Aurora Glow */
+    .bs-hero { position: relative; isolation: isolate; }
+    .bs-hero::before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: -6px;
+      width: min(320px, 70%);
+      height: 150px;
+      background: radial-gradient(closest-side, rgba(3, 199, 90, 0.16), rgba(16, 185, 129, 0.05) 55%, transparent 100%);
+      filter: blur(18px);
+      z-index: -2;
+      pointer-events: none;
+    }
+    .bs-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(rgba(24, 24, 27, 0.09) 1px, transparent 1px);
+      background-size: 18px 18px;
+      -webkit-mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.16) 45%, transparent 70%);
+      mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.16) 45%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* 2) 상품 카드: Magic Card Spotlight + Border Beam + Hover Lift */
+    .bs-card { position: relative; isolation: isolate; }
+    .bs-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      padding: 1.5px;
+      border-radius: 1rem;
+      background: conic-gradient(from var(--bs-angle), transparent 0deg, transparent 215deg, rgba(3, 199, 90, 0.9) 290deg, rgba(52, 211, 153, 0.95) 325deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .bs-card:hover::before, .bs-card:focus-within::before {
+      opacity: 1;
+      animation: bs-border-spin 3.2s linear infinite;
+    }
+    @keyframes bs-border-spin { to { --bs-angle: 360deg; } }
+    .bs-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 1rem;
+      background: radial-gradient(340px circle at var(--bs-mx, 50%) var(--bs-my, 0px), rgba(3, 199, 90, 0.10), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+    @media (hover: hover) {
+      .bs-card:hover::after { opacity: 1; }
+    }
+
+    /* 3) 스크롤 리빌 (IntersectionObserver와 함께 동작, JS/모션 최소화 시 그대로 보임) */
+    .bs-reveal.bs-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--bs-delay, 0ms), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--bs-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    .bs-reveal.bs-reveal.bs-in { opacity: 1; transform: translateY(0); }
+
+    /* 4) CTA Shimmer 버튼 + 탭/터치 피드백 */
+    .bs-cta { position: relative; overflow: hidden; }
+    .bs-cta::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 15%, rgba(255, 255, 255, 0.42) 50%, transparent 85%);
+      transform: skewX(-18deg);
+      pointer-events: none;
+    }
+    @keyframes bs-sheen { from { left: -130%; } to { left: 170%; } }
+    @media (hover: hover) {
+      .bs-cta:hover::after { animation: bs-sheen 0.85s ease-out; }
+    }
+    .bs-tab {
+      min-height: 44px;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    @media (hover: hover) {
+      .bs-tab:hover { transform: translateY(-1px); }
+    }
+    .bs-tab:active { transform: scale(0.97); }
+    .bs-tap:active { transform: scale(0.97); }
+
+    /* 5) 모션 최소화 설정 존중 */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .bs-title-gradient, .bs-card:hover::before, .bs-card:focus-within::before { animation: none !important; }
+      .bs-reveal.bs-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .bs-card::before, .bs-card::after, .bs-cta::after { display: none !important; }
+      .bs-tab, .bs-tap { transition: none !important; }
+      .bs-tab:hover, .bs-tab:active, .bs-tap:active { transform: none !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -107,7 +250,7 @@
               type="text"
               placeholder="제품명, 브랜드, 고민 키워드 검색 (예: 에어프라이어, 가습기, 매트)"
               oninput="handleSearch(this.value)"
-              class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-stone-200 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-naver focus:ring-2 focus:ring-naver/15 transition"
+              class="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-xl bg-white border border-stone-200 text-sm text-zinc-900 placeholder:text-zinc-500 focus:outline-none focus:border-naver focus:ring-2 focus:ring-naver/15 transition"
             />
             <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
@@ -115,8 +258,9 @@
             <button
               id="clearSearchBtn"
               onclick="clearSearch()"
-              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 p-1"
+              class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-800 hover:bg-stone-100 transition"
               title="검색어 지우기"
+              aria-label="검색어 지우기"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -131,11 +275,11 @@
   </header>
 
   <!-- 스토어 타이틀 -->
-  <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-6 pb-3">
+  <section class="bs-hero max-w-6xl mx-auto w-full px-4 sm:px-6 pt-6 pb-3">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <a href="./index.html" class="text-xs font-bold text-naver-dark hover:underline">← Buying sense 홈</a>
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 mt-1.5">🛒 전체 특가 상품관</h1>
+        <a href="./index.html" class="inline-flex items-center min-h-[44px] -mt-2 px-2 -ml-2 rounded-lg text-xs font-bold text-naver-dark hover:underline hover:bg-naver-light/60 transition">← Buying sense 홈</a>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 mt-0.5">🛒 <span class="bs-title-gradient">전체 특가 상품관</span></h1>
         <p class="text-sm text-zinc-600 mt-1">
           제휴 링크를 발급받은 꿀템 상품 <strong class="text-zinc-900">1,187개</strong>를 카테고리별로 정리했습니다.
         </p>
@@ -153,15 +297,15 @@
   <!-- 카테고리 탭 & 정렬 필터 바 -->
   <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-4">
     <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <span class="text-xs font-extrabold text-zinc-900">📂 카테고리별 보기</span>
-        <div class="flex items-center gap-2.5 shrink-0">
-          <span id="resultCountText" class="text-xs font-medium text-zinc-500">총 1187개의 추천 상품</span>
+      <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
+        <span class="text-xs font-extrabold text-zinc-900 whitespace-nowrap">📂 카테고리별 보기</span>
+        <div class="flex items-center gap-2.5 shrink-0 ml-auto">
+          <span id="resultCountText" class="text-xs font-medium text-zinc-600 whitespace-nowrap">총 1187개의 추천 상품</span>
           <select
             id="sortSelect"
           onchange="handleSort(this.value)"
           aria-label="정렬 기준 선택"
-          class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-xs font-semibold text-zinc-700 focus:outline-none focus:border-naver cursor-pointer"
+          class="min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-xs font-semibold text-zinc-700 focus:outline-none focus:border-naver cursor-pointer transition hover:border-stone-300"
         >
           <option value="recommended">추천순</option>
           <option value="popular">클릭 인기순</option>
@@ -219,7 +363,7 @@
         <p class="text-xs text-zinc-600 bg-cream border border-stone-200/80 rounded-lg px-3 py-2 inline-block">
           ※ 본 사이트는 <strong>네이버 쇼핑커넥트</strong> 및 <strong>쿠팡 파트너스</strong> 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다.
         </p>
-        <p class="text-[11px] text-zinc-400">
+        <p class="text-[11px] text-zinc-500">
           상품의 가격, 재고 및 상세 스펙은 판매처 사정에 따라 변동될 수 있으므로 최종 구매 전 네이버 쇼핑 상세페이지를 확인해 주세요.
         </p>
       </div>
@@ -24364,7 +24508,7 @@
         return `
           <button
             onclick="selectCategory('${cat}')"
-            class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
+            class="bs-tab px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
               isActive
                 ? 'bg-[#03C75A] text-white shadow-sm border border-[#02B150]'
                 : 'bg-stone-50 text-zinc-800 border border-stone-200 hover:border-[#03C75A] hover:bg-[#E8F9F0]'
@@ -24527,7 +24671,7 @@
         `).join('');
 
         return `
-          <article class="group bg-white rounded-2xl border border-stone-200/90 overflow-hidden shadow-xs hover:shadow-md hover:border-stone-300 transition-all duration-200 flex flex-col">
+          <article class="bs-card group relative bg-white rounded-2xl border border-stone-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:shadow-naver/10 hover:border-naver/40 hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col motion-reduce:transform-none motion-reduce:transition-none">
             <!-- 상단 비주얼 영역 -->
             ${buildVisualCardHTML(product)}
 
@@ -24538,7 +24682,7 @@
                 <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md border ${theme.tagBg}">
                   ${escapeHtml(product.category)}
                 </span>
-                <span class="text-[11px] text-zinc-400 flex items-center gap-1" title="네이버 쇼핑 이동 클릭 수">
+                <span class="text-[11px] text-zinc-500 flex items-center gap-1" title="네이버 쇼핑 이동 클릭 수">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -24556,7 +24700,7 @@
               <!-- 판매가 -->
               <div class="mt-2.5 pb-3 border-b border-stone-100 flex items-baseline justify-between">
                 <span class="text-lg font-bold text-zinc-900">${escapeHtml(product.price)}</span>
-                <span class="text-[11px] text-zinc-400">네이버 공식/인증 판매처</span>
+                <span class="text-[11px] text-zinc-500">네이버 공식/인증 판매처</span>
               </div>
 
               <!-- 핵심 추천 포인트 3줄 -->
@@ -24571,13 +24715,13 @@
               <div class="grid grid-cols-5 gap-2 pt-1 mt-auto">
                 <button
                   onclick="openDetailModal('${product.id}')"
-                  class="col-span-2 py-2.5 px-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-zinc-800 text-xs font-semibold transition cursor-pointer"
+                  class="bs-tap col-span-2 min-h-[44px] py-2.5 px-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-zinc-800 text-xs font-semibold transition cursor-pointer"
                 >
                   상세 리뷰
                 </button>
                 <button
                   onclick="handleAffiliateClick('${product.id}')"
-                  class="col-span-3 py-2.5 px-3 rounded-xl ${isCoupangLink(product.affiliateUrl) ? 'bg-[#E52528] hover:bg-[#C81E22]' : 'bg-naver hover:bg-naver-dark'} text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1 cursor-pointer"
+                  class="bs-cta bs-tap col-span-3 min-h-[44px] py-2.5 px-3 rounded-xl ${isCoupangLink(product.affiliateUrl) ? 'bg-[#E52528] hover:bg-[#C81E22]' : 'bg-naver hover:bg-naver-dark'} text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1 cursor-pointer"
                 >
                   <span>${isCoupangLink(product.affiliateUrl) ? '쿠팡에서 보기' : '네이버 쇼핑에서 보기'}</span>
                   <span aria-hidden="true">↗</span>
@@ -24589,6 +24733,7 @@
       }).join('');
 
       renderPager(totalPages);
+      if (typeof window.bsReveal === 'function') window.bsReveal();
     }
 
     function pageNumbers(current, total) {
@@ -24615,7 +24760,7 @@
         pager.innerHTML = '';
         return;
       }
-      const btnBase = 'min-w-[42px] h-[42px] px-2 rounded-xl border text-[13px] font-bold transition flex items-center justify-center';
+      const btnBase = 'bs-tap min-w-[44px] h-[44px] px-2 rounded-xl border text-[13px] font-bold transition flex items-center justify-center';
       const idle = 'bg-white border-stone-200 text-zinc-700 hover:bg-stone-50 active:scale-95';
       const active = 'bg-naver border-naver text-white shadow-sm';
       const disabled = 'bg-stone-50 border-stone-200 text-zinc-300 cursor-not-allowed';
@@ -24624,7 +24769,7 @@
         class="${btnBase} ${currentPage <= 1 ? disabled : idle}" aria-label="이전 페이지">‹ 이전</button>`);
       pageNumbers(currentPage, totalPages).forEach(p => {
         if (p === '…') {
-          parts.push('<span class="min-w-[22px] h-[42px] flex items-end justify-center pb-2.5 text-xs font-bold text-zinc-400">…</span>');
+          parts.push('<span class="min-w-[22px] h-[44px] flex items-end justify-center pb-2.5 text-xs font-bold text-zinc-500">…</span>');
         } else {
           parts.push(`<button type="button" data-page="${p}" class="${btnBase} ${p === currentPage ? active : idle}" ${p === currentPage ? 'aria-current="page"' : ''}>${p}</button>`);
         }
@@ -24792,7 +24937,7 @@
             </div>
             <button
               onclick="closeDetailModal()"
-              class="p-2 rounded-xl text-zinc-400 hover:text-zinc-800 hover:bg-stone-100 transition shrink-0"
+              class="w-11 h-11 flex items-center justify-center rounded-xl text-zinc-500 hover:text-zinc-800 hover:bg-stone-100 transition shrink-0"
               aria-label="닫기"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -24836,12 +24981,12 @@
           <div class="pt-2 space-y-2.5">
             <button
               onclick="handleAffiliateClick('${product.id}')"
-              class="w-full py-3.5 px-4 rounded-xl ${isCoupangLink(product.affiliateUrl) ? 'bg-[#E52528] hover:bg-[#C81E22]' : 'bg-naver hover:bg-naver-dark'} text-white text-sm font-bold shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer"
+              class="bs-cta bs-tap w-full min-h-[44px] py-3.5 px-4 rounded-xl ${isCoupangLink(product.affiliateUrl) ? 'bg-[#E52528] hover:bg-[#C81E22]' : 'bg-naver hover:bg-naver-dark'} text-white text-sm font-bold shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <span>${isCoupangLink(product.affiliateUrl) ? '쿠팡에서 최저가 · 후기 확인하기' : '네이버 쇼핑에서 최저가 · 후기 확인하기'}</span>
               <span>↗</span>
             </button>
-            <p class="text-[11px] text-center text-zinc-400">
+            <p class="text-[11px] text-center text-zinc-500">
               ${isCoupangLink(product.affiliateUrl) ? '본 링크는 쿠팡 파트너스 제휴 링크로, 구매 시 크리에이터에게 일정 수수료가 지급될 수 있습니다.' : '본 링크는 네이버 쇼핑커넥트 제휴 링크로, 구매 시 크리에이터에게 일정 수수료가 지급될 수 있습니다.'}
             </p>
           </div>
@@ -25175,6 +25320,64 @@
       renderProductGrid();
     });
   </script>
+<script>
+/* ===== Magic UI style upgrade (2026-12-25): Magic Card Spotlight + Scroll Reveal ===== */
+(function(){
+  try {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    /* 1) Magic Card: 포인터를 따라 카드 내부에 은은한 그린 스포트라이트 */
+    if (fineHover && !reduced) {
+      var raf = 0, px = 0, py = 0, lastCard = null;
+      document.addEventListener('pointermove', function(e){
+        var card = e.target && e.target.closest ? e.target.closest('.bs-card') : null;
+        if (!card) return;
+        px = e.clientX; py = e.clientY; lastCard = card;
+        if (raf) return;
+        raf = requestAnimationFrame(function(){
+          raf = 0;
+          if (!lastCard || !lastCard.isConnected) return;
+          var r = lastCard.getBoundingClientRect();
+          lastCard.style.setProperty('--bs-mx', (px - r.left) + 'px');
+          lastCard.style.setProperty('--bs-my', (py - r.top) + 'px');
+        });
+      }, { passive: true });
+    }
+
+    /* 2) Scroll Reveal: 상품 카드가 뷰포트에 들어올 때 부드럽게 등장 (모션 최소화 시 비활성) */
+    var io = null;
+    if (!reduced && 'IntersectionObserver' in window) {
+      io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (!en.isIntersecting) return;
+          var el = en.target;
+          el.classList.add('bs-in');
+          io.unobserve(el);
+          var delay = parseInt(el.style.getPropertyValue('--bs-delay'), 10) || 0;
+          setTimeout(function(){
+            el.classList.remove('bs-reveal', 'bs-in');
+            el.style.removeProperty('--bs-delay');
+          }, 620 + delay);
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    }
+
+    window.bsReveal = function(){
+      if (reduced || !io) return;
+      var grid = document.getElementById('productGrid');
+      if (!grid) return;
+      var cards = grid.querySelectorAll('article');
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        card.style.setProperty('--bs-delay', Math.min(i, 8) * 45 + 'ms');
+        card.classList.add('bs-reveal');
+        io.observe(card);
+      }
+    };
+  } catch (e) {}
+})();
+</script>
 <script>
 (function(){
   try {
