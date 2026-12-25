@@ -73,3 +73,6 @@ input[type="password"] { -webkit-text-security: disc; }
 
 .foot { color: #7883a8; font-size: .76rem; text-align: center; margin-top: 18px; line-height: 1.5; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.opt-group { margin-top: 10px; }
+.opt-group .chips { margin-top: 5px; }

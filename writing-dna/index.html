@@ -18,13 +18,68 @@
 
   <section class="card">
     <h2><span class="num">1</span> 내 글 넣기</h2>
-    <label class="sr-only" for="sampleText">기존에 쓴 글 붙여넣기</label>
-    <textarea id="sampleText" rows="7" spellcheck="false"
-      placeholder="블로그 글 1편, 또는 스레드에 올린 글 몇 개를 그대로 붙여넣어 줘."></textarea>
-    <div class="row">
-      <button id="analyzeBtn" class="btn primary" type="button">내 글 분석하기</button>
-      <button id="sampleBtn" class="btn ghost" type="button">샘플 넣어 보기</button>
+
+    <div class="chips" id="modeChips" role="group" aria-label="시작 방식">
+      <button class="chip on" data-mode="paste" type="button">기존 글 붙여넣기</button>
+      <button class="chip" data-mode="pick" type="button">직접 고르기</button>
     </div>
+
+    <div id="pasteBox">
+      <label class="sr-only" for="sampleText">기존에 쓴 글 붙여넣기</label>
+      <textarea id="sampleText" rows="7" spellcheck="false"
+        placeholder="블로그 글 1편, 또는 스레드에 올린 글 몇 개를 그대로 붙여넣어 줘."></textarea>
+      <div class="row">
+        <button id="analyzeBtn" class="btn primary" type="button">내 글 분석하기</button>
+        <button id="sampleBtn" class="btn ghost" type="button">샘플 넣어 보기</button>
+      </div>
+    </div>
+
+    <div id="pickBox" class="hidden">
+      <p class="hint">기존 글이 없어도 괜찮아. 몇 가지만 고르면 그 취향으로 써 줄게.</p>
+      <div class="opt-group">
+        <span class="pref-label">말투</span>
+        <div class="chips" data-pick="end">
+          <button class="chip on" data-v="해요체" type="button">해요체 (다정)</button>
+          <button class="chip" data-v="반말" type="button">반말 (털털)</button>
+          <button class="chip" data-v="합쇼체" type="button">합쇼체 (단정)</button>
+          <button class="chip" data-v="음슴체" type="button">음슴체 (건조)</button>
+        </div>
+      </div>
+      <div class="opt-group">
+        <span class="pref-label">문장 길이</span>
+        <div class="chips" data-pick="len">
+          <button class="chip" data-v="short" type="button">짧게 끊기</button>
+          <button class="chip on" data-v="mid" type="button">보통</button>
+          <button class="chip" data-v="long" type="button">길게 술술</button>
+        </div>
+      </div>
+      <div class="opt-group">
+        <span class="pref-label">이모지</span>
+        <div class="chips" data-pick="emoji">
+          <button class="chip" data-v="many" type="button">많이</button>
+          <button class="chip on" data-v="some" type="button">가끔</button>
+          <button class="chip" data-v="none" type="button">안 씀</button>
+        </div>
+      </div>
+      <div class="opt-group">
+        <span class="pref-label">문단</span>
+        <div class="chips" data-pick="para">
+          <button class="chip on" data-v="short" type="button">짧게 끊기</button>
+          <button class="chip" data-v="long" type="button">길게</button>
+        </div>
+      </div>
+      <div class="opt-group">
+        <span class="pref-label">해시태그</span>
+        <div class="chips" data-pick="tags">
+          <button class="chip on" data-v="yes" type="button">붙임</button>
+          <button class="chip" data-v="no" type="button">안 붙임</button>
+        </div>
+      </div>
+      <div class="row">
+        <button id="pickBtn" class="btn primary" type="button">이 스타일로 시작</button>
+      </div>
+    </div>
+
     <p id="err1" class="err"></p>
   </section>
 

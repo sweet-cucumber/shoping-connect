@@ -8,7 +8,8 @@
     metrics: $('#metrics'),
     writeSection: $('#writeSection'), topic: $('#topic'), purposeChips: $('#purposeChips'),
     apiKey: $('#apiKey'), saveKey: $('#saveKey'), keyState: $('#keyState'), writeBtn: $('#writeBtn'), err2: $('#err2'),
-    resultSection: $('#resultSection'), result: $('#result'), copyBtn: $('#copyBtn'), regenBtn: $('#regenBtn'), copyMsg: $('#copyMsg')
+    resultSection: $('#resultSection'), result: $('#result'), copyBtn: $('#copyBtn'), regenBtn: $('#regenBtn'), copyMsg: $('#copyMsg'),
+    modeChips: $('#modeChips'), pasteBox: $('#pasteBox'), pickBox: $('#pickBox'), pickBtn: $('#pickBtn')
   };
 
   var EMOJI_RE = /\p{Extended_Pictographic}/gu;
@@ -137,6 +138,27 @@
         : '이모지를 거의 안 쓰는 타입') +
       (tags.length ? ' · 해시태그 ' + tags.length + '개를 다는 편' : ' · 해시태그는 잘 안 씀') + '.';
 
+    var emojiLine = emojiCount
+      ? '100자당 ' + emojiPer100.toFixed(1) + '개, 문장의 ' + emojiSentPct + '%에 사용' + (topEmojis.length ? ' / 자주 쓰는 이모지: ' + topEmojis.map(function (x) { return x[0]; }).join(' ') : '')
+      : '거의 안 씀';
+    var emojiPosLine = emojiCount ? (emojiAtEndRatio >= 0.5 ? '문장 끝에 붙이는 편' : '문장 중간에 섞는 편') : '안 씀';
+    var paraLine = '평균 ' + avgPara + '자, 문단 ' + paras.length + '개';
+    var tagLine = tags.length ? tags.slice(0, 5).join(' ') : '없음';
+
+    var metricItems = [];
+    metricItems.push(['문장 길이', '평균 ' + avgLen + '자 · 문장 ' + sentenceCount + '개 (' + (avgLen < 16 ? '짧음' : avgLen < 30 ? '보통' : '긺') + ')']);
+    metricItems.push(['종결어미', ending + ' ' + endingPct + '%']);
+    metricItems.push(['이모지', emojiLine]);
+    if (emojiCount) metricItems.push(['이모지 위치', emojiPosLine]);
+    metricItems.push(['문단', paraLine]);
+    metricItems.push(['해시태그', tags.length ? tags.length + '개 (' + tags.slice(0, 4).join(' ') + ')' : '없음']);
+    if (laughs || topWords.length) {
+      var bits = [];
+      if (laughs) bits.push('ㅋㅋ/ㅎㅎ ' + laughs + '회');
+      if (topWords.length) bits.push('자주 쓰는 말: ' + topWords.map(function (x) { return x[0] + '(' + x[1] + ')'; }).join(', '));
+      metricItems.push(['말버릇', bits.join(' · ')]);
+    }
+
     return {
       raw: raw, chars: chars, sentenceCount: sentenceCount, avgLen: avgLen,
       endings: endings, ending: ending, endingPct: endingPct,
@@ -144,7 +166,9 @@
       emojiSentPct: emojiSentPct, emojiAtEndRatio: emojiAtEndRatio,
       tags: tags, commas: commas, questions: questions, excls: excls, laughs: laughs,
       paraCount: paras.length, avgPara: avgPara, topWords: topWords,
-      typeName: typeName, dnaCode: dnaCode, hue: hue, desc: desc
+      typeName: typeName, dnaCode: dnaCode, hue: hue, desc: desc,
+      emojiLine: emojiLine, emojiPosLine: emojiPosLine, paraLine: paraLine, tagLine: tagLine,
+      metricItems: metricItems
     };
   }
 
@@ -219,23 +243,7 @@
     els.typeName.textContent = p.typeName;
     els.typeDesc.textContent = p.desc;
 
-    var items = [];
-    items.push(['문장 길이', '평균 ' + p.avgLen + '자 · 문장 ' + p.sentenceCount + '개 (' + (p.avgLen < 16 ? '짧음' : p.avgLen < 30 ? '보통' : '긺') + ')']);
-    items.push(['종결어미', p.ending + ' ' + p.endingPct + '%']);
-    if (p.emojiCount) {
-      items.push(['이모지', '100자당 ' + p.emojiPer100.toFixed(1) + '개 · 문장의 ' + p.emojiSentPct + '% / 자주 쓰는: ' + p.topEmojis.map(function (x) { return x[0]; }).join(' ')]);
-      items.push(['이모지 위치', p.emojiAtEndRatio >= 0.5 ? '문장 끝에 붙이는 편' : '문장 중간에 섞는 편']);
-    } else {
-      items.push(['이모지', '거의 안 씀']);
-    }
-    items.push(['문단', '평균 ' + p.avgPara + '자 · 문단 ' + p.paraCount + '개']);
-    items.push(['해시태그', p.tags.length ? p.tags.length + '개 (' + p.tags.slice(0, 4).join(' ') + ')' : '없음']);
-    if (p.laughs || p.topWords.length) {
-      var bits = [];
-      if (p.laughs) bits.push('ㅋㅋ/ㅎㅎ ' + p.laughs + '회');
-      if (p.topWords.length) bits.push('자주 쓰는 말: ' + p.topWords.map(function (x) { return x[0] + '(' + x[1] + ')'; }).join(', '));
-      items.push(['말버릇', bits.join(' · ')]);
-    }
+    var items = p.metricItems || [];
 
     els.metrics.innerHTML = '';
     items.forEach(function (it) {
@@ -270,6 +278,54 @@
     els.result.classList.add('size-' + prefs.size);
   }
 
+  /* ---------------- 직접 고르기 ---------------- */
+  var pick = { end: '해요체', len: 'mid', emoji: 'some', para: 'short', tags: 'yes' };
+  var PICK_LEN = { short: 12, mid: 20, long: 34 };
+
+  function buildPickedProfile() {
+    var avgLen = PICK_LEN[pick.len] || 20;
+    var emojiPer100 = { many: 2.4, some: 0.6, none: 0 }[pick.emoji] || 0;
+    var emojiSentPct = { many: 55, some: 20, none: 0 }[pick.emoji] || 0;
+    var lengthTag = { short: '짧게 끊는', mid: '리듬 타는', long: '길게 흐르는' }[pick.len];
+    var emojiTag = { many: '이모지 뿌리는', some: '이모지 얹는', none: '이모지 절제하는' }[pick.emoji];
+    var endingTag = { '해요체': '다정한', '합쇼체': '단정한', '평서체': '차분한', '반말': '털털한', '음슴체': '건조한' }[pick.end] || '담백한';
+    var hue = { '해요체': 32, '합쇼체': 215, '평서체': 190, '반말': 150, '음슴체': 270 }[pick.end] || 200;
+    var key = 'pick:' + pick.end + '|' + pick.len + '|' + pick.emoji + '|' + pick.para + '|' + pick.tags;
+
+    var emojiLine = pick.emoji === 'many'
+      ? '이모지를 자주 씀 (문장의 절반 정도에 1~2개)'
+      : pick.emoji === 'some' ? '가끔 포인트로 씀 (다섯 문장에 한 번꼴)' : '거의 안 씀';
+    var emojiPosLine = pick.emoji === 'none' ? '안 씀' : '문장 끝에 붙이는 편';
+    var paraLine = pick.para === 'short' ? '2~3문장씩 짧게 끊어 씀' : '한 문단을 길게(5문장 이상) 씀';
+    var tagLine = pick.tags === 'yes' ? '글 끝에 해시태그 3~5개 붙임' : '없음';
+
+    var metricItems = [
+      ['문장 길이', '평균 약 ' + avgLen + '자 (' + lengthTag + ')'],
+      ['종결어미', pick.end],
+      ['이모지', emojiLine],
+      ['문단', paraLine],
+      ['해시태그', tagLine]
+    ];
+
+    return {
+      raw: key, chars: 0, sentenceCount: 0, avgLen: avgLen,
+      endings: {}, ending: pick.end, endingPct: 80,
+      emojiCount: emojiPer100 ? Math.max(1, Math.round(emojiPer100)) : 0,
+      emojiPer100: emojiPer100, topEmojis: [],
+      emojiSentPct: emojiSentPct, emojiAtEndRatio: 1,
+      tags: [], commas: 0, questions: 0, excls: 0, laughs: 0,
+      paraCount: 0, avgPara: pick.para === 'short' ? 60 : 180,
+      topWords: [],
+      typeName: lengthTag + ' ' + emojiTag + ' ' + endingTag + ' 수다형',
+      dnaCode: 'DNA-' + (hashString(key) % 9000 + 1000),
+      hue: hue,
+      desc: pick.end + '로 ' + (pick.len === 'short' ? '짧게 끊어' : pick.len === 'mid' ? '적당한 길이로' : '길게') + ' 말하고, ' + emojiLine + ' · ' + paraLine + '.',
+      emojiLine: emojiLine, emojiPosLine: emojiPosLine, paraLine: paraLine, tagLine: tagLine,
+      metricItems: metricItems,
+      synthetic: true
+    };
+  }
+
   /* ---------------- 상태 ---------------- */
   var profile = null;
   var purpose = 'blog';
@@ -295,12 +351,10 @@
     out += '- 유형: ' + p.typeName + '\n';
     out += '- 평균 문장 길이: ' + p.avgLen + '자\n';
     out += '- 종결어미: ' + p.ending + ' (' + p.endingPct + '%)\n';
-    out += '- 이모지: 100자당 ' + p.emojiPer100.toFixed(1) + '개, 문장의 ' + p.emojiSentPct + '%에 사용';
-    if (p.topEmojis.length) out += ' / 자주 쓰는 이모지: ' + p.topEmojis.map(function (x) { return x[0]; }).join(' ');
-    out += '\n';
-    out += '- 이모지 위치: ' + (p.emojiCount ? (p.emojiAtEndRatio >= 0.5 ? '문장 끝에 붙이는 편' : '문장 중간에 섞는 편') : '거의 안 씀') + '\n';
-    out += '- 문단: 평균 ' + p.avgPara + '자, 문단 ' + p.paraCount + '개\n';
-    out += '- 해시태그: ' + (p.tags.length ? p.tags.slice(0, 5).join(' ') : '없음') + '\n';
+    out += '- 이모지: ' + p.emojiLine + '\n';
+    out += '- 이모지 위치: ' + p.emojiPosLine + '\n';
+    out += '- 문단: ' + p.paraLine + '\n';
+    out += '- 해시태그: ' + p.tagLine + '\n';
     out += '- 자주 쓰는 표현: ' + (p.topWords.length ? p.topWords.map(function (x) { return x[0]; }).join(', ') : '없음') + '\n';
     out += '- 웃음 표현(ㅋㅋ/ㅎㅎ): ' + p.laughs + '회\n\n';
     out += '[샘플 글]\n"""\n' + sample + '\n"""\n\n';
@@ -330,7 +384,7 @@
     }[p.ending] || ('오늘은 ' + topic + '에 대해 쓴다.');
 
     if (kind === 'thread') {
-      return '[훅] ' + topic + ' — 여기 한 줄로 궁금하게\n\n---\n\n' + intro + ' [첫 번째 내용]\n\n---\n\n[두 번째 내용: 겪은 일이나 생각]\n\n---\n\n[세 번째 내용: 꿀팁이나 결론]\n\n---\n\n마무리 한 줄 ' + (p.emojiCount ? p.topEmojis[0][0] : '');
+      return '[훅] ' + topic + ' — 여기 한 줄로 궁금하게\n\n---\n\n' + intro + ' [첫 번째 내용]\n\n---\n\n[두 번째 내용: 겪은 일이나 생각]\n\n---\n\n[세 번째 내용: 꿀팁이나 결론]\n\n---\n\n마무리 한 줄 ' + (p.emojiCount ? (p.topEmojis.length ? p.topEmojis[0][0] : '😊') : '');
     }
     return '제목: ' + topic + '\n\n' + intro + '\n\n[도입: 왜 이 글을 쓰게 됐는지 한두 문단]\n\n' +
       '소제목 1\n[내용]\n\n소제목 2\n[내용]\n\n소제목 3\n[내용]\n\n[마무리: 오늘의 한 줄]';
@@ -424,6 +478,31 @@
   els.sampleBtn.addEventListener('click', function () {
     els.text.value = SAMPLE;
     els.err1.textContent = '';
+  });
+
+  els.modeChips.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mode]');
+    if (!b) return;
+    els.modeChips.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === b); });
+    var mode = b.getAttribute('data-mode');
+    els.pasteBox.classList.toggle('hidden', mode !== 'paste');
+    els.pickBox.classList.toggle('hidden', mode !== 'pick');
+    els.err1.textContent = '';
+  });
+
+  els.pickBox.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-v]');
+    if (!b) return;
+    var group = b.closest('[data-pick]');
+    if (!group) return;
+    pick[group.getAttribute('data-pick')] = b.getAttribute('data-v');
+    group.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === b); });
+  });
+
+  els.pickBtn.addEventListener('click', function () {
+    profile = buildPickedProfile();
+    renderProfile(profile);
+    els.writeSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   els.analyzeBtn.addEventListener('click', function () {
