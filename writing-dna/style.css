@@ -53,6 +53,7 @@ body {
   animation: rise .5s cubic-bezier(.2, .75, .25, 1) both;
 }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.hidden { display: none !important; }
 .card.hidden { display: none !important; }
 .card h2 { font-size: .95rem; font-weight: 700; letter-spacing: -.01em; margin: 0 0 13px; display: flex; align-items: center; gap: 9px; color: #d7deff; }
 .num { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--grad); color: #06070f; font-size: .76rem; font-weight: 800; align-items: center; justify-content: center; flex: 0 0 auto; box-shadow: 0 4px 14px -4px rgba(90, 120, 255, .8); }
