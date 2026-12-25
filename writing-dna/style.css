@@ -142,3 +142,7 @@ input[type="password"] { -webkit-text-security: disc; }
 .mic-btn.listening, .btn.mic.listening { background: var(--grad); color: #05060d; border-color: transparent; animation: micPulse 1.2s ease-in-out infinite; }
 .btn.mic { padding: 14px 16px; }
 @keyframes micPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(124,92,255,.55); } 50% { box-shadow: 0 0 0 10px rgba(124,92,255,0); } }
+
+.modal { position: fixed; inset: 0; z-index: 50; background: rgba(2, 3, 8, .78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal-sheet { width: min(92vw, 380px); background: #10142a; border: 1px solid rgba(255,255,255,.14); border-radius: 24px; padding: 14px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.9); }
+.card-preview { display: block; width: 100%; height: auto; border-radius: 16px; margin-bottom: 4px; }

@@ -10,7 +10,8 @@
     apiKey: $('#apiKey'), saveKey: $('#saveKey'), keyState: $('#keyState'), writeBtn: $('#writeBtn'), err2: $('#err2'),
     resultSection: $('#resultSection'), result: $('#result'), copyBtn: $('#copyBtn'), regenBtn: $('#regenBtn'), copyMsg: $('#copyMsg'),
     modeChips: $('#modeChips'), pasteBox: $('#pasteBox'), pickBox: $('#pickBox'), pickBtn: $('#pickBtn'),
-    micSampleBtn: $('#micSampleBtn'), micTopicBtn: $('#micTopicBtn')
+    micSampleBtn: $('#micSampleBtn'), micTopicBtn: $('#micTopicBtn'),
+    cardBtn: $('#cardBtn'), cardModal: $('#cardModal'), cardCanvas: $('#cardCanvas'), cardSave: $('#cardSave'), cardShare: $('#cardShare'), cardClose: $('#cardClose')
   };
 
   var EMOJI_RE = /\p{Extended_Pictographic}/gu;
@@ -609,6 +610,135 @@
 
   if (els.micSampleBtn) els.micSampleBtn.addEventListener('click', function () { startRec(els.micSampleBtn, els.text, els.err1); });
   if (els.micTopicBtn) els.micTopicBtn.addEventListener('click', function () { startRec(els.micTopicBtn, els.topic, els.err2); });
+
+
+  /* ---------------- 공유 카드 ---------------- */
+  function wrapLines(c, text, maxWidth) {
+    var lines = [], line = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (ch === '\n') { lines.push(line); line = ''; continue; }
+      if (c.measureText(line + ch).width > maxWidth && line) { lines.push(line); line = ch; }
+      else line += ch;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function drawCard() {
+    if (!profile) return;
+    var cv = els.cardCanvas, c = cv.getContext('2d');
+    var W = 1080, H = 1350, p = profile;
+    c.clearRect(0, 0, W, H);
+
+    var bg = c.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#0a0d1e'); bg.addColorStop(0.55, '#141a3d'); bg.addColorStop(1, '#06070f');
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+
+    var g1 = c.createRadialGradient(W * 0.15, H * 0.1, 10, W * 0.15, H * 0.1, W * 0.8);
+    g1.addColorStop(0, 'rgba(124,92,255,0.55)'); g1.addColorStop(1, 'rgba(124,92,255,0)');
+    c.fillStyle = g1; c.fillRect(0, 0, W, H);
+    var g2 = c.createRadialGradient(W * 0.9, H * 0.85, 10, W * 0.9, H * 0.85, W * 0.8);
+    g2.addColorStop(0, 'rgba(34,211,238,0.35)'); g2.addColorStop(1, 'rgba(34,211,238,0)');
+    c.fillStyle = g2; c.fillRect(0, 0, W, H);
+
+    // brand
+    c.fillStyle = 'rgba(242,245,255,0.92)';
+    c.font = '800 34px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+    c.fillText('Writing DNA', 72, 104);
+    c.font = '700 26px -apple-system, sans-serif';
+    c.fillStyle = '#22d3ee';
+    c.textAlign = 'right';
+    c.fillText(p.dnaCode, W - 72, 104);
+
+    // fingerprint rings
+    var cx = W / 2, cy = 470, radius = 300;
+    var rings = Math.max(14, Math.min(26, 28 - Math.round(p.avgLen / 4)));
+    var seed = hashString(p.raw) % 9973;
+    var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    for (var i = rings; i >= 1; i--) {
+      var rr = radius * (i / rings);
+      c.beginPath();
+      var start = rnd() * Math.PI * 2, sweep = Math.PI * (1.2 + rnd() * 0.8), drawn = 0, a = start, first = true;
+      while (drawn < sweep) {
+        var step = 0.07;
+        var wob = 1 + 0.055 * Math.sin(a * 3 + i * 0.6 + p.avgLen * 0.12) + 0.04 * Math.sin(a * 5 - i * 0.4);
+        var x = cx + Math.cos(a) * rr * wob, y = cy + Math.sin(a) * rr * wob;
+        if (first) { c.moveTo(x, y); first = false; } else c.lineTo(x, y);
+        a += step; drawn += step;
+      }
+      c.strokeStyle = 'hsla(' + ((p.hue + i * 3) % 360) + ', 85%, ' + (66 - Math.round(i * 1.1)) + '%, ' + (0.4 + 0.45 * (i / rings)) + ')';
+      c.lineWidth = i % 4 === 0 ? 7 : 4;
+      c.lineCap = 'round';
+      c.stroke();
+    }
+    var dots = Math.min(10, p.emojiCount || 0);
+    for (var d = 0; d < dots; d++) {
+      var ang = (d / Math.max(1, dots)) * Math.PI * 2 + 0.4;
+      var dr = 110 + (d % 3) * 34;
+      c.beginPath();
+      c.arc(cx + Math.cos(ang) * dr, cy + Math.sin(ang) * dr, 11, 0, Math.PI * 2);
+      c.fillStyle = 'hsla(' + ((p.hue + d * 14) % 360) + ', 95%, 72%, 0.95)';
+      c.fill();
+    }
+    c.beginPath(); c.arc(cx, cy, 40, 0, Math.PI * 2);
+    c.fillStyle = 'hsla(' + p.hue + ', 90%, 62%, 1)'; c.fill();
+    c.fillStyle = '#06070f'; c.font = '800 26px -apple-system, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('DNA', cx, cy + 1);
+
+    // type name
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    c.fillStyle = '#ffffff';
+    c.font = '800 78px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    var lines = wrapLines(c, p.typeName, W - 160);
+    var ty = 900;
+    lines.slice(0, 2).forEach(function (ln) { c.fillText(ln, cx, ty); ty += 92; });
+
+    // metric line
+    c.fillStyle = 'rgba(210,220,255,0.85)';
+    c.font = '600 32px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    var bits = ['문장 평균 ' + p.avgLen + '자', '이모지 ' + p.emojiSentPct + '%', p.tags.length ? '해시태그 ' + p.tags.length + '개' : '해시태그 없음'];
+    c.fillText(bits.join('  ·  '), cx, Math.min(H - 170, ty + 24));
+
+    // footer
+    c.fillStyle = 'rgba(160,172,214,0.85)';
+    c.font = '600 28px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    c.fillText('당신의 글쓰기 DNA는?', cx, H - 76);
+
+    els.cardModal.classList.remove('hidden');
+  }
+
+  function cardBlob() {
+    return new Promise(function (resolve) { els.cardCanvas.toBlob(resolve, 'image/png'); });
+  }
+
+  if (els.cardBtn) els.cardBtn.addEventListener('click', drawCard);
+  if (els.cardClose) els.cardClose.addEventListener('click', function () { els.cardModal.classList.add('hidden'); });
+  if (els.cardModal) els.cardModal.addEventListener('click', function (e) { if (e.target === els.cardModal) els.cardModal.classList.add('hidden'); });
+  if (els.cardSave) els.cardSave.addEventListener('click', function () {
+    cardBlob().then(function (blob) {
+      if (!blob) return;
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'writing-dna-card.png';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    });
+  });
+  if (els.cardShare) els.cardShare.addEventListener('click', function () {
+    if (!navigator.share) { els.cardSave.click(); return; }
+    cardBlob().then(function (blob) {
+      if (!blob) return;
+      var file = new File([blob], 'writing-dna-card.png', { type: 'image/png' });
+      var nav = navigator;
+      if (nav.canShare && nav.canShare({ files: [file] })) {
+        nav.share({ files: [file], title: 'Writing DNA', text: '내 글쓰기 DNA는 ' + (profile ? profile.typeName : '') }).catch(function () {});
+      } else {
+        nav.share({ title: 'Writing DNA', text: '내 글쓰기 DNA는 ' + (profile ? profile.typeName : '') + ' — Writing DNA' }).catch(function () {});
+      }
+    });
+  });
 
   refreshKeyState();
   applyResultStyle();
