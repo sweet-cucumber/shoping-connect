@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://sweet-cucumber.github.io/shoping-connect/srt-builder/sitemap.xml

@@ -2,7 +2,7 @@
 
 A free, browser-only tool that turns a written script into an `.srt` subtitle file with **estimated** timings for YouTube Shorts, TikTok and Reels.
 
-Live: https://sweet-cucumber.github.io/shoping-connect/srt-builder/
+Live: https://sweet-cucumber.github.io/shoping-connect/shortform-srt-builder/
 
 ## What it does
 
