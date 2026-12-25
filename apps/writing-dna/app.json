@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "내 글 DNA",
+    "name": "WDNA",
     "slug": "writing-dna",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -13,7 +13,7 @@
       "bundleIdentifier": "com.sweetcucumber.writingdna",
       "buildNumber": "1",
       "infoPlist": {
-        "CFBundleDisplayName": "내 글 DNA",
+        "CFBundleDisplayName": "WDNA",
         "ITSAppUsesNonExemptEncryption": false,
         "UIUserInterfaceStyle": "Dark"
       }
