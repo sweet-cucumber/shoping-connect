@@ -182,7 +182,7 @@
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, w, h);
 
-    c.fillStyle = '#fffcf5';
+    c.fillStyle = '#06070f';
     c.fillRect(0, 0, w, h);
 
     var cx = w / 2, cy = h / 2;
@@ -230,8 +230,8 @@
     c.arc(cx, cy, 9, 0, Math.PI * 2);
     c.fillStyle = 'hsla(' + hue + ', 90%, 62%, 0.95)';
     c.fill();
-    c.fillStyle = '#fffcf5';
-    c.font = '700 8px -apple-system, sans-serif';
+    c.fillStyle = '#f2f5ff';
+    c.font = '800 8px -apple-system, sans-serif';
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     c.fillText('DNA', cx, cy + 0.5);
@@ -248,6 +248,7 @@
     els.metrics.innerHTML = '';
     items.forEach(function (it) {
       var li = document.createElement('li');
+      if (String(it[1]).length > 18) li.classList.add('wide');
       var k = document.createElement('span');
       k.className = 'k'; k.textContent = it[0];
       var v = document.createElement('span');
