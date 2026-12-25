@@ -11,7 +11,8 @@
     resultSection: $('#resultSection'), result: $('#result'), copyBtn: $('#copyBtn'), regenBtn: $('#regenBtn'), copyMsg: $('#copyMsg'),
     modeChips: $('#modeChips'), pasteBox: $('#pasteBox'), pickBox: $('#pickBox'), pickBtn: $('#pickBtn'),
     micSampleBtn: $('#micSampleBtn'), micTopicBtn: $('#micTopicBtn'),
-    cardBtn: $('#cardBtn'), cardModal: $('#cardModal'), cardCanvas: $('#cardCanvas'), cardSave: $('#cardSave'), cardShare: $('#cardShare'), cardClose: $('#cardClose')
+    cardBtn: $('#cardBtn'), cardModal: $('#cardModal'), cardCanvas: $('#cardCanvas'), cardSave: $('#cardSave'), cardShare: $('#cardShare'), cardClose: $('#cardClose'),
+    shareBtn: $('#shareBtn'), shareModal: $('#shareModal'), shareText: $('#shareText'), shareGo: $('#shareGo'), shareCancel: $('#shareCancel')
   };
 
   var EMOJI_RE = /\p{Extended_Pictographic}/gu;
@@ -616,7 +617,7 @@
       target.value = base ? base + ' ' + text : text;
     };
     rec.onerror = function (e) {
-      var map = { 'not-allowed': '마이크 권한이 필요해.', 'no-speech': '소리가 안 들렸어. 다시 해 봐.', 'service-not-allowed': '음성인식을 쓸 수 없어.' };
+      var map = { 'not-allowed': '마이크 권한이 필요해요. 직접 입력해 주세요.', 'no-speech': '잘 못 들었어요. 다시 말하거나, 직접 입력해 주세요.', 'service-not-allowed': '지금은 음성인식을 쓸 수 없어요. 직접 입력해 주세요.' };
       errEl.textContent = map[e.error] || ('음성인식 오류: ' + e.error);
     };
     rec.onend = function () {
@@ -757,6 +758,31 @@
         nav.share({ title: 'Writing DNA', text: '내 글쓰기 DNA는 ' + (profile ? profile.typeName : '') + ' — Writing DNA' }).catch(function () {});
       }
     });
+  });
+
+
+  /* ---------------- 초안 공유 미리보기 ---------------- */
+  if (els.shareBtn) els.shareBtn.addEventListener('click', function () {
+    if (!lastResult) return;
+    els.shareText.value = lastResult;
+    els.shareModal.classList.remove('hidden');
+  });
+  if (els.shareCancel) els.shareCancel.addEventListener('click', function () { els.shareModal.classList.add('hidden'); });
+  if (els.shareModal) els.shareModal.addEventListener('click', function (e) { if (e.target === els.shareModal) els.shareModal.classList.add('hidden'); });
+  if (els.shareGo) els.shareGo.addEventListener('click', function () {
+    var text = (els.shareText.value || '').trim();
+    if (!text) return;
+    els.shareModal.classList.add('hidden');
+    if (navigator.share) {
+      navigator.share({ title: 'Writing DNA', text: text }).then(function () {
+        els.copyMsg.textContent = '공유했어요. 내 말투로 쓴 새 글이 나갔어요.';
+      }).catch(function () {
+        els.copyMsg.textContent = '괜찮아요. 초안은 그대로 남아 있어요.';
+      });
+    } else {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () {});
+      els.copyMsg.textContent = '복사했어요! 어디든 붙여넣어 보내면 돼.';
+    }
   });
 
   refreshKeyState();

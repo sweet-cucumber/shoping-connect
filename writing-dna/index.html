@@ -161,6 +161,7 @@
     <div id="result" class="result" aria-live="polite"></div>
     <div class="row">
       <button id="copyBtn" class="btn primary" type="button">복사</button>
+      <button id="shareBtn" class="btn ghost" type="button">공유</button>
       <button id="regenBtn" class="btn ghost" type="button">다시 쓰기</button>
     </div>
     <p id="copyMsg" class="hint"></p>
@@ -180,6 +181,19 @@
     <p class="hint">사진 앱에 저장되면 스토리에 올리기 좋아.</p>
   </div>
 </div>
+
+<div id="shareModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="공유 미리보기">
+  <div class="modal-sheet">
+    <h3 class="modal-title">보내기 전에, 한 번만 확인해요</h3>
+    <p class="hint">고른 초안만 공유돼요. 원본 글과 문체 분석은 포함되지 않아요.</p>
+    <textarea id="shareText" rows="8" class="input" aria-label="공유할 글"></textarea>
+    <div class="row">
+      <button id="shareGo" class="btn primary" type="button">초안만 공유하기</button>
+      <button id="shareCancel" class="btn ghost" type="button">취소</button>
+    </div>
+  </div>
+</div>
+
 <script src="app.js"></script>
 </body>
 </html>
