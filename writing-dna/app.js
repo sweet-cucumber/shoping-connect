@@ -111,6 +111,18 @@
     var excls = (raw.match(/!/g) || []).length;
     var laughs = (raw.match(/ㅋ/g) || []).length + (raw.match(/ㅎ/g) || []).length;
 
+    // 접속사 빈도
+    var CONJ = ['그리고', '그런데', '그래서', '하지만', '근데', '그러니까', '그래도', '왜냐하면', '즉', '또는', '및'];
+    var conjCount = 0, conjTop = [];
+    CONJ.forEach(function (w) {
+      var n = raw.split(w).length - 1;
+      if (n > 0) { conjCount += n; conjTop.push([w, n]); }
+    });
+    conjTop.sort(function (a, b) { return b[1] - a[1]; });
+    var conjPerSent = sentenceCount ? conjCount / sentenceCount : 0;
+    var specRaw = (raw.match(/[!?~…]/g) || []).length + laughs;
+    var specPct = chars ? Math.round(specRaw / chars * 1000) / 10 : 0;
+
     // 문단
     var paras = raw.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
     var avgPara = paras.length ? Math.round(mean(paras.map(function (p) { return p.replace(/\s/g, '').length; }))) : chars;
@@ -160,6 +172,8 @@
       if (topWords.length) bits.push('자주 쓰는 말: ' + topWords.map(function (x) { return x[0] + '(' + x[1] + ')'; }).join(', '));
       metricItems.push(['말버릇', bits.join(' · ')]);
     }
+    metricItems.push(['접속사', '문장당 ' + conjPerSent.toFixed(1) + '회' + (conjTop.length ? ' (' + conjTop.slice(0, 2).map(function (x) { return x[0]; }).join(', ') + ')' : '')]);
+    metricItems.push(['특수문자', '비율 ' + specPct + '% (ㅋㅋ/ㅎㅎ ' + laughs + ' · ! ' + excls + ' · ? ' + questions + ' · ~ ' + (raw.match(/~/g) || []).length + ')']);
 
     return {
       raw: raw, chars: chars, sentenceCount: sentenceCount, avgLen: avgLen,
@@ -170,6 +184,7 @@
       paraCount: paras.length, avgPara: avgPara, topWords: topWords,
       typeName: typeName, dnaCode: dnaCode, hue: hue, desc: desc,
       emojiLine: emojiLine, emojiPosLine: emojiPosLine, paraLine: paraLine, tagLine: tagLine,
+      conjPerSent: conjPerSent, conjTop: conjTop, specPct: specPct,
       metricItems: metricItems
     };
   }
@@ -359,7 +374,10 @@
     out += '- 문단: ' + p.paraLine + '\n';
     out += '- 해시태그: ' + p.tagLine + '\n';
     out += '- 자주 쓰는 표현: ' + (p.topWords.length ? p.topWords.map(function (x) { return x[0]; }).join(', ') : '없음') + '\n';
-    out += '- 웃음 표현(ㅋㅋ/ㅎㅎ): ' + p.laughs + '회\n\n';
+    out += '- 웃음 표현(ㅋㅋ/ㅎㅎ): ' + p.laughs + '회\n';
+    if (typeof p.conjPerSent === 'number') out += '- 접속사: 문장당 ' + p.conjPerSent.toFixed(1) + '회' + (p.conjTop && p.conjTop.length ? ' (' + p.conjTop.slice(0, 3).map(function (x) { return x[0]; }).join(', ') + ')' : '') + '\n';
+    if (typeof p.specPct === 'number') out += '- 특수문자 비율: ' + p.specPct + '% (ㅋㅋ/ㅎㅎ ' + p.laughs + '회, 느낌표 ' + p.excls + ', 물음표 ' + p.questions + ')\n';
+    out += '\n';
     out += '[샘플 글]\n"""\n' + sample + '\n"""\n\n';
     out += '[요청]\n';
     out += '주제: ' + topic + '\n';
@@ -371,7 +389,8 @@
     } else {
       out += '- 맨 앞에 제목 한 줄, 빈 줄, 도입 문단, 소제목 2~3개와 본문, 마무리 문단 순서로 쓴다.\n';
     }
-    out += '- 샘플의 말투·문장 길이·이모지 습관·줄바꿈을 그대로 따라간다. 샘플 문장을 그대로 베끼지 말고 새 내용을 그 말투로 쓴다.\n';
+    out += '- 샘플의 말투·문장 길이·줄바꿈을 그대로 따라간다. 특히 샘플 첫 2~3문장의 리듬(문장 길이·쉼표 위치·종결어미)을 기준 삼아 새 내용을 그 말투로 쓴다.\n';
+    out += '- 샘플의 이모지 개수·위치, ㅋㅋ/ㅎㅎ 사용 빈도, 해시태그 습관을 같은 비율로 맞춘다. 샘플 문장을 그대로 베끼지는 않는다.\n';
     out += '- 모르는 사실·경험·수치를 지어내지 말고, 사용자가 채워야 할 자리는 [ ]로 남겨 둔다.\n';
     out += '- 설명이나 머리말 없이 결과 글만 출력한다.';
     return out;
