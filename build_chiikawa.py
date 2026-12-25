@@ -183,8 +183,8 @@ def to_int(v):
 def cta(url):
     u = str(url or '')
     if 'naver.me' in u:
-        return '네이버 쇼핑에서 보기', '#03C75A'
-    return '쿠팡에서 보기', '#E52528'
+        return '구매하러 가기', '#03C75A'
+    return '구매하러 가기', '#E52528'
 
 
 def build():

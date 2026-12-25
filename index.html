@@ -45,6 +45,7 @@
     };
   </script>
   <style>
+    html { scroll-behavior: smooth; }
     body {
       background-color: #FAF9F6;
       color: #18181B;
@@ -55,7 +56,20 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-up { animation: slideUp 0.3s ease-out forwards; }
+    .animate-fade-up { animation: slideUp 0.35s ease-out forwards; }
+    .menu-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(24, 24, 27, 0.12);
+      border-color: rgba(3, 199, 90, 0.45);
+    }
+    .menu-card:active {
+      transform: translateY(0) scale(0.99);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -88,151 +102,173 @@
           </div>
         </a>
       </div>
-      <a href="./store.html" class="px-3.5 py-2 rounded-xl bg-naver hover:bg-naver-dark text-white text-xs sm:text-sm font-extrabold transition shrink-0">
+      <a href="./store.html" class="px-3.5 py-2 rounded-xl bg-naver hover:bg-naver-dark text-white text-xs sm:text-sm font-extrabold transition shrink-0 shadow-sm">
         전체 상품관 →
       </a>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-6 pb-14 flex-1 space-y-4">
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-5 pb-14 flex-1 space-y-8">
 
-    <!-- ★ 히어로: 전체 특가 상품관 (가장 큰 배너) -->
-    <a href="./store.html"
-       class="block relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 text-white shadow-xl border border-emerald-500/40 px-6 py-9 sm:px-10 sm:py-14 animate-fade-up">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] sm:text-xs font-extrabold tracking-wide">
-        ALL PRODUCTS
-      </span>
-      <h1 class="mt-3.5 text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-        🛒 전체 특가 상품관
-      </h1>
-      <p class="mt-2.5 text-sm sm:text-lg text-emerald-50 leading-relaxed">
-        제휴 링크를 발급받은 꿀템 <strong class="font-extrabold text-white"><span id="homeProductCount">1,187</span>개</strong> 상품을
-        카테고리·정렬·검색으로 한 번에 훑어보세요.
-      </p>
-      <div class="mt-6 flex flex-wrap items-center gap-2.5">
-        <span class="inline-flex items-center gap-1.5 px-5 py-3 rounded-2xl bg-white text-emerald-800 text-sm sm:text-base font-extrabold shadow-md">
-          전체 상품 보기 <span aria-hidden="true">→</span>
+    <!-- ★ 히어로: 전체 특가 상품관 -->
+    <section class="space-y-3 animate-fade-up">
+      <a href="./store.html"
+         class="group block relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 text-white shadow-lg border border-emerald-500/40 px-6 py-7 sm:px-10 sm:py-11 transition hover:shadow-xl">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-extrabold tracking-wide">
+          ALL PRODUCTS
         </span>
-        <span class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/25 text-[11px] sm:text-xs font-bold">
-          카테고리 10종 · 실시간 클릭 인기순
-        </span>
-      </div>
-      <span aria-hidden="true" class="pointer-events-none absolute -right-10 -bottom-14 text-[180px] sm:text-[240px] opacity-15 select-none">🛒</span>
-    </a>
+        <h1 class="mt-3 text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+          🛒 전체 특가 상품관
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-emerald-50 leading-relaxed max-w-xl">
+          꿀템 <strong class="font-extrabold text-white"><span id="homeProductCount">1,187</span>개</strong>를 카테고리·정렬·검색으로 한 번에 훑어보세요.
+        </p>
+        <div class="mt-5 flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white text-emerald-800 text-sm font-extrabold shadow-sm group-hover:bg-emerald-50 transition">
+            전체 상품 보기 <span aria-hidden="true" class="group-hover:translate-x-0.5 transition-transform">→</span>
+          </span>
+          <span class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/20 text-[11px] sm:text-xs font-bold">
+            카테고리 10종 · 클릭 인기순
+          </span>
+        </div>
+        <span aria-hidden="true" class="pointer-events-none absolute -right-8 -bottom-10 text-[150px] sm:text-[210px] opacity-15 select-none">🛒</span>
+      </a>
 
-    <!-- ★ 결핍 처방전 배너 -->
-    <a href="./need-finder.html"
-       class="group flex items-center justify-between gap-4 bg-white hover:bg-emerald-50/60 rounded-2xl px-5 py-4 sm:px-6 sm:py-5 border-2 border-dashed border-emerald-300 shadow-sm transition">
-      <div class="flex items-center gap-3.5 min-w-0">
-        <span class="shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-600 text-white grid place-items-center text-xl sm:text-2xl shadow-sm">🩺</span>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wide text-emerald-700">DAILY PRESCRIPTION</span>
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          </div>
-          <div class="text-sm sm:text-base font-extrabold text-zinc-900 mt-0.5 truncate">🩺 오늘의 결핍 처방전</div>
-          <div class="text-[11px] sm:text-xs text-zinc-600 mt-0.5 leading-relaxed">
-            원룸 외풍·목 어깨·차 안 냄새·자취 밥까지 — 지금 제일 불편한 것 고르면 꿀템 3~5개 바로 처방
-          </div>
-        </div>
-      </div>
-      <span class="shrink-0 text-emerald-700 font-extrabold text-sm group-hover:translate-x-0.5 transition-transform">처방받기 →</span>
-    </a>
+      <!-- 빠른 메뉴 점프 바 -->
+      <nav aria-label="메뉴 바로가기" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <a href="./store.html" class="shrink-0 px-3 sm:px-3.5 py-1.5 rounded-full bg-zinc-900 text-white text-[11px] sm:text-xs font-bold hover:bg-zinc-800 transition">전체 상품관</a>
+        <a href="#sec-deals" class="shrink-0 px-3 sm:px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-zinc-700 text-[11px] sm:text-xs font-bold hover:border-naver hover:text-zinc-900 transition">특가 · 기획전</a>
+        <a href="#sec-tools" class="shrink-0 px-3 sm:px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-zinc-700 text-[11px] sm:text-xs font-bold hover:border-naver hover:text-zinc-900 transition">진단 · 계산기</a>
+        <a href="#sec-games" class="shrink-0 px-3 sm:px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-zinc-700 text-[11px] sm:text-xs font-bold hover:border-naver hover:text-zinc-900 transition">테스트 · 게임</a>
+      </nav>
+    </section>
 
-    <!-- ★ 지출 팩트폭격기 배너 -->
-    <a href="./spending-check.html"
-       class="group flex items-center justify-between gap-4 bg-zinc-900 hover:bg-zinc-800 rounded-2xl px-5 py-4 sm:px-6 sm:py-5 border border-zinc-800 shadow-md transition text-white">
-      <div class="flex items-center gap-3.5 min-w-0">
-        <span class="shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-400 text-zinc-900 grid place-items-center text-xl sm:text-2xl shadow-sm">💸</span>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wide text-amber-300">SPENDING REALITY CHECK</span>
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-          </div>
-          <div class="text-sm sm:text-base font-extrabold text-white mt-0.5 truncate">💸 지출 팩트폭격기</div>
-          <div class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 leading-relaxed">
-            주 3회 배달이면 1년 281만 원 — 내 습관 지출 5초 계산, 끊으면 본전인 대체템까지
-          </div>
-        </div>
+    <!-- 섹션 1: 특가 · 기획전 -->
+    <section id="sec-deals" class="space-y-3 scroll-mt-24">
+      <div class="flex items-baseline justify-between px-1">
+        <h2 class="text-base sm:text-lg font-extrabold text-zinc-900 tracking-tight">특가 · 기획전</h2>
+        <span class="text-xs font-semibold text-zinc-400">3개</span>
       </div>
-      <span class="shrink-0 text-amber-300 font-extrabold text-sm group-hover:translate-x-0.5 transition-transform">계산 →</span>
-    </a>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <a href="./hot-deals.html" class="menu-card group flex items-center gap-3.5 bg-white rounded-2xl p-4 border border-stone-200/90 shadow-sm">
+          <span class="shrink-0 w-11 h-11 rounded-xl bg-red-50 border border-red-100 grid place-items-center text-xl">🔥</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm font-extrabold text-zinc-900 truncate">50%↑ 반값 특가</span>
+              <span class="shrink-0 px-1.5 py-0.5 rounded bg-red-50 text-red-600 text-[10px] font-extrabold">HOT</span>
+            </div>
+            <p class="text-xs text-zinc-500 mt-0.5 truncate">할인율 50% 이상 상품만 모아보기</p>
+          </div>
+          <span class="shrink-0 text-zinc-300 group-hover:text-red-500 group-hover:translate-x-0.5 transition text-sm font-bold">→</span>
+        </a>
 
-    <!-- 테마 기획전 / 무료 도구 -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-      <div class="sm:col-span-2 lg:col-span-3 grid grid-cols-2 rounded-2xl overflow-hidden border border-orange-200 shadow-sm">
-        <a href="./chiikawa-game.html" class="flex flex-col justify-between p-4 sm:p-5 bg-gradient-to-br from-pink-100 via-fuchsia-50 to-sky-100 hover:from-pink-200 hover:via-fuchsia-100 hover:to-sky-200 text-zinc-900 border-r border-orange-200 transition">
-          <div>
-            <div class="text-[11px] font-bold text-pink-600">MINI GAME · 5초 완결</div>
-            <div class="text-sm font-bold mt-0.5">🕹️ 치이카와 굿즈뽑기</div>
-            <div class="text-[11px] text-zinc-600 mt-0.5">집게로 오늘의 굿즈 뽑아보기</div>
+        <a href="./gift-picker.html" class="menu-card group flex items-center gap-3.5 bg-white rounded-2xl p-4 border border-stone-200/90 shadow-sm">
+          <span class="shrink-0 w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-100 grid place-items-center text-xl">🎁</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-extrabold text-zinc-900 truncate">연말·크리스마스 선물 자판기</div>
+            <p class="text-xs text-zinc-500 mt-0.5 truncate">예산·대상별 3초 선물 3개 뽑기</p>
           </div>
-          <span class="text-pink-600 font-bold text-xs mt-2">뽑기 →</span>
+          <span class="shrink-0 text-zinc-300 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition text-sm font-bold">→</span>
         </a>
-        <a href="./chiikawa.html" class="flex flex-col justify-between p-4 sm:p-5 bg-gradient-to-br from-amber-50 to-rose-100 hover:from-amber-100 hover:to-rose-200 text-zinc-900 transition">
-          <div>
-            <div class="text-[11px] font-bold text-orange-700">GOODS EXHIBITION</div>
-            <div class="text-sm font-bold mt-0.5">🐹 치이카와 굿즈 기획전</div>
-            <div class="text-[11px] text-zinc-600 mt-0.5">인형·키링·문구·홈웨어 <span id="homeChiikawaCount">142</span>개</div>
+
+        <a href="./chiikawa.html" class="menu-card group flex items-center gap-3.5 bg-white rounded-2xl p-4 border border-stone-200/90 shadow-sm">
+          <span class="shrink-0 w-11 h-11 rounded-xl bg-amber-50 border border-amber-100 grid place-items-center text-xl">🐹</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm font-extrabold text-zinc-900 truncate">치이카와 굿즈 기획전</span>
+              <span class="shrink-0 text-[11px] font-bold text-amber-600"><span id="homeChiikawaCount">142</span>개</span>
+            </div>
+            <p class="text-xs text-zinc-500 mt-0.5 truncate">인형·키링·문구·홈웨어 모음</p>
           </div>
-          <span class="text-orange-700 font-bold text-xs mt-2">구경 →</span>
-        </a>
-      </div>
-      <a href="./gift-picker.html" class="flex items-center justify-between gap-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-2xl px-5 py-4 border border-emerald-600 shadow-sm transition">
-        <div>
-          <div class="text-[11px] font-bold text-emerald-100">GIFT PICKER</div>
-          <div class="text-sm font-bold mt-0.5">🎁 연말·크리스마스 선물 자판기</div>
-          <div class="text-xs text-emerald-100 mt-0.5">예산·대상 고르면 3초 만에 선물 3개 뽑기</div>
-        </div>
-        <span class="text-white font-bold text-sm shrink-0">뽑기 →</span>
-      </a>
-      <a href="./hot-deals.html" class="flex items-center justify-between gap-3 bg-red-600 hover:bg-red-700 text-white rounded-2xl px-5 py-4 border border-red-500 shadow-sm transition">
-        <div>
-          <div class="text-[11px] font-bold text-rose-100">HOT DEAL</div>
-          <div class="text-sm font-bold mt-0.5">🔥 50%↑ 반값 특가 기획전</div>
-          <div class="text-xs text-rose-100 mt-0.5">할인율 50% 이상 상품만 모아보기</div>
-        </div>
-        <span class="text-white font-bold text-sm shrink-0">보기 →</span>
-      </a>
-      <div class="grid grid-cols-2 bg-zinc-900 text-white rounded-2xl border border-zinc-800 shadow-sm overflow-hidden">
-        <a href="./lol-test.html" class="flex flex-col justify-between p-4 hover:bg-zinc-800 transition border-r border-zinc-800">
-          <div>
-            <div class="text-[11px] font-bold text-indigo-300">MBTI TEST</div>
-            <div class="text-sm font-bold mt-0.5">🎮 롤 소비 테스트</div>
-            <div class="text-[11px] text-zinc-400 mt-0.5">8문항으로 내 챔프 찾기</div>
-          </div>
-          <span class="text-indigo-300 font-bold text-xs mt-2">테스트 →</span>
-        </a>
-        <a href="./lol-pick.html" class="flex flex-col justify-between p-4 hover:bg-zinc-800 transition">
-          <div>
-            <div class="text-[11px] font-bold text-amber-400">SPECIAL THEME</div>
-            <div class="text-sm font-bold mt-0.5">⚔️ 롤 현실상점</div>
-            <div class="text-[11px] text-zinc-400 mt-0.5">전 챔피언 173명 상점</div>
-          </div>
-          <span class="text-amber-400 font-bold text-xs mt-2">열기 →</span>
+          <span class="shrink-0 text-zinc-300 group-hover:text-amber-600 group-hover:translate-x-0.5 transition text-sm font-bold">→</span>
         </a>
       </div>
-      <a href="./heating-calc.html" class="flex items-center justify-between gap-3 bg-white hover:bg-stone-50 text-zinc-900 rounded-2xl px-5 py-4 border border-stone-200 shadow-sm transition">
-        <div>
-          <div class="text-[11px] font-bold text-naver-dark">FREE TOOL</div>
-          <div class="text-sm font-bold mt-0.5">🔥 자취방 겨울 난방비·전기세 계산기</div>
-          <div class="text-xs text-zinc-500 mt-0.5">우리 집 예상 난방비 계산하고 절약 팁 보기</div>
-        </div>
-        <span class="text-naver-dark font-bold text-sm shrink-0">계산 →</span>
-      </a>
-      <a href="./living-test.html" class="flex items-center justify-between gap-3 bg-teal-700 hover:bg-teal-800 text-white rounded-2xl px-5 py-4 border border-teal-600 shadow-sm transition">
-        <div>
-          <div class="text-[11px] font-bold text-teal-100">SELF TEST</div>
-          <div class="text-sm font-bold mt-0.5">🏠 자취력 생존 등급 테스트</div>
-          <div class="text-xs text-teal-100 mt-0.5">6문항으로 자취 티어 판정 + 시급한 자취템 추천</div>
-        </div>
-        <span class="text-white font-bold text-sm shrink-0">측정 →</span>
-      </a>
-    </div>
+    </section>
+
+    <!-- 섹션 2: 진단 · 계산기 -->
+    <section id="sec-tools" class="space-y-3 scroll-mt-24">
+      <div class="flex items-baseline justify-between px-1">
+        <h2 class="text-base sm:text-lg font-extrabold text-zinc-900 tracking-tight">진단 · 계산기</h2>
+        <span class="text-xs font-semibold text-zinc-400">3개</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <a href="./need-finder.html" class="menu-card group flex items-center gap-3.5 bg-white rounded-2xl p-4 border border-stone-200/90 shadow-sm">
+          <span class="shrink-0 w-11 h-11 rounded-xl bg-teal-50 border border-teal-100 grid place-items-center text-xl">🩺</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-extrabold text-zinc-900 truncate">오늘의 결핍 처방전</div>
+            <p class="text-xs text-zinc-500 mt-0.5 truncate">불편한 점 고르면 꿀템 바로 처방</p>
+          </div>
+          <span class="shrink-0 text-zinc-300 group-hover:text-teal-600 group-hover:translate-x-0.5 transition text-sm font-bold">→</span>
+        </a>
+
+        <a href="./spending-check.html" class="menu-card group flex items-center gap-3.5 bg-white rounded-2xl p-4 border border-stone-200/90 shadow-sm">
+          <span class="shrink-0 w-11 h-11 rounded-xl bg-zinc-100 border border-zinc-200 grid place-items-center text-xl">💸</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-extrabold text-zinc-900 truncate">지출 팩트폭격기</div>
+            <p class="text-xs text-zinc-500 mt-0.5 truncate">습관 지출 1년 계산 + 대체템 추천</p>
+          </div>
+          <span class="shrink-0 text-zinc-300 group-hover:text-zinc-900 group-hover:translate-x-0.5 transition text-sm font-bold">→</span>
+        </a>
+
+        <a href="./heating-calc.html" class="menu-card group flex items-center gap-3.5 bg-white rounded-2xl p-4 border border-stone-200/90 shadow-sm">
+          <span class="shrink-0 w-11 h-11 rounded-xl bg-orange-50 border border-orange-100 grid place-items-center text-xl">🔥</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-extrabold text-zinc-900 truncate">겨울 난방비·전기세 계산기</div>
+            <p class="text-xs text-zinc-500 mt-0.5 truncate">예상 난방비 계산 + 절약 팁</p>
+          </div>
+          <span class="shrink-0 text-zinc-300 group-hover:text-orange-500 group-hover:translate-x-0.5 transition text-sm font-bold">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 섹션 3: 테스트 · 미니게임 -->
+    <section id="sec-games" class="space-y-3 scroll-mt-24">
+      <div class="flex items-baseline justify-between px-1">
+        <h2 class="text-base sm:text-lg font-extrabold text-zinc-900 tracking-tight">테스트 · 미니게임</h2>
+        <span class="text-xs font-semibold text-zinc-400">4개</span>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="./chiikawa-game.html" class="menu-card group flex flex-col justify-between bg-white rounded-2xl p-4 border border-stone-200/90 shadow-sm">
+          <div>
+            <span class="w-10 h-10 rounded-xl bg-pink-50 border border-pink-100 grid place-items-center text-lg">🕹️</span>
+            <div class="text-sm font-extrabold text-zinc-900 mt-3 leading-snug">치이카와 굿즈뽑기</div>
+            <p class="text-[11px] text-zinc-500 mt-1 leading-relaxed">5초 크레인 인형뽑기</p>
+          </div>
+          <span class="text-[11px] font-bold text-pink-600 mt-3 inline-flex items-center gap-0.5">뽑기 <span class="group-hover:translate-x-0.5 transition-transform">→</span></span>
+        </a>
+
+        <a href="./living-test.html" class="menu-card group flex flex-col justify-between bg-white rounded-2xl p-4 border border-stone-200/90 shadow-sm">
+          <div>
+            <span class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 grid place-items-center text-lg">🏠</span>
+            <div class="text-sm font-extrabold text-zinc-900 mt-3 leading-snug">자취력 생존 테스트</div>
+            <p class="text-[11px] text-zinc-500 mt-1 leading-relaxed">6문항 티어 판정 + 추천템</p>
+          </div>
+          <span class="text-[11px] font-bold text-sky-600 mt-3 inline-flex items-center gap-0.5">측정 <span class="group-hover:translate-x-0.5 transition-transform">→</span></span>
+        </a>
+
+        <a href="./lol-test.html" class="menu-card group flex flex-col justify-between bg-white rounded-2xl p-4 border border-stone-200/90 shadow-sm">
+          <div>
+            <span class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 grid place-items-center text-lg">🎮</span>
+            <div class="text-sm font-extrabold text-zinc-900 mt-3 leading-snug">롤 소비 테스트</div>
+            <p class="text-[11px] text-zinc-500 mt-1 leading-relaxed">8문항으로 내 챔프 찾기</p>
+          </div>
+          <span class="text-[11px] font-bold text-indigo-600 mt-3 inline-flex items-center gap-0.5">테스트 <span class="group-hover:translate-x-0.5 transition-transform">→</span></span>
+        </a>
+
+        <a href="./lol-pick.html" class="menu-card group flex flex-col justify-between bg-white rounded-2xl p-4 border border-stone-200/90 shadow-sm">
+          <div>
+            <span class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 grid place-items-center text-lg">⚔️</span>
+            <div class="text-sm font-extrabold text-zinc-900 mt-3 leading-snug">롤 현실상점</div>
+            <p class="text-[11px] text-zinc-500 mt-1 leading-relaxed">전 챔피언 173명 상점</p>
+          </div>
+          <span class="text-[11px] font-bold text-amber-600 mt-3 inline-flex items-center gap-0.5">열기 <span class="group-hover:translate-x-0.5 transition-transform">→</span></span>
+        </a>
+      </div>
+    </section>
 
     <!-- 📲 홈 화면에 추가 (앱처럼 설치) — 이미 앱으로 실행 중이면 스크립트가 숨김 -->
     <section id="pwa-install-card"
-             class="mt-6 flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl bg-white border border-stone-200 shadow-sm px-5 py-4 sm:px-6 sm:py-5">
+             class="flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl bg-white border border-stone-200/90 shadow-sm px-5 py-4 sm:px-6 sm:py-5">
       <span class="shrink-0 w-11 h-11 rounded-2xl bg-zinc-900 text-cream grid place-items-center text-xl shadow-sm">📲</span>
       <div class="min-w-0 flex-1">
         <div class="text-[11px] font-extrabold tracking-wide text-naver-dark">ADD TO HOME SCREEN</div>

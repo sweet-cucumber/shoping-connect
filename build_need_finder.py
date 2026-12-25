@@ -789,7 +789,7 @@ window.__PP = __PP_JSON__;
         (tip ? '<div class="it-use">' + esc(tip) + '</div>' : '') +
         '<div class="it-price"><b>' + won(it.p) + '</b>' + orig + off + pop + '</div>' +
         '<a class="it-go" href="' + esc(it.u) + '" target="_blank" rel="noopener sponsored nofollow" ' +
-           'data-idx="' + esc(it.i) + '">' + (isCoupang ? "쿠팡에서 바로 보기" : "제휴링크로 바로 보기") + ' ↗</a>' +
+           'data-idx="' + esc(it.i) + '">' + "구매하러 가기" + ' ↗</a>' +
       '</div></div>';
   }
 
