@@ -117,6 +117,35 @@
     </section>
   </div>
 
+  <section class="panel pack-panel" id="pack-panel" aria-labelledby="pack-heading">
+    <div class="panel-head">
+      <h2 id="pack-heading">4. Hook &amp; Caption Pack <span class="badge" id="pro-badge">PRO</span></h2>
+      <button id="pro-unlock" class="btn small ghost" type="button">Enter Pro code</button>
+    </div>
+    <p class="fineprint">First-3-second hooks, description and hashtags picked from your script. A Pro extra — unlock with a code.</p>
+    <div class="pack-body">
+      <div id="pack-locked" class="pack-locked" hidden>
+        <p><strong>Pro feature.</strong> Hook &amp; Caption Pack is locked.</p>
+        <p class="fineprint">Get a Pro code (9,900 KRW) and enter it here to unlock on this device.</p>
+      </div>
+      <div id="pack-content" class="pack-content">
+        <div class="pack-block">
+          <h3>First 3-second hooks</h3>
+          <ol id="hook-list" class="hook-list"><li class="empty">Generate subtitles, then press the button below.</li></ol>
+        </div>
+        <div class="pack-block">
+          <h3>Description &amp; hashtags</h3>
+          <textarea id="pack-desc" rows="4" readonly placeholder="Your description and hashtags will appear here."></textarea>
+          <button id="copy-desc" class="btn small ghost" type="button">Copy description</button>
+        </div>
+        <div class="pack-actions">
+          <button id="gen-pack" class="btn primary" type="button">Generate hook &amp; caption pack</button>
+          <span id="pack-note" class="message" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="guide" class="guide" aria-labelledby="guide-heading">
     <h2 id="guide-heading">How to make SRT subtitles for Shorts, TikTok and Reels</h2>
     <ol>

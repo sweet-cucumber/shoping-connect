@@ -770,4 +770,196 @@
     // keep scrub max in sync if there are no cues yet
     if (!cues.length) updatePreviewMax();
   });
+
+  /* ---------- Hook & Caption Pack (Pro) ---------- */
+
+  var pack = {
+    locked: $('#pack-locked'),
+    content: $('#pack-content'),
+    badge: $('#pro-badge'),
+    unlock: $('#pro-unlock'),
+    gen: $('#gen-pack'),
+    hooks: $('#hook-list'),
+    desc: $('#pack-desc'),
+    copy: $('#copy-desc'),
+    note: $('#pack-note')
+  };
+
+  var PRO_KEY = 'srtb_pro_code';
+  var proMemory = '';
+
+  function storageGet(key) {
+    try { return window.localStorage.getItem(key) || ''; } catch (e) { return proMemory; }
+  }
+
+  function storageSet(key, value) {
+    proMemory = value;
+    try { window.localStorage.setItem(key, value); } catch (e) { /* private mode */ }
+  }
+
+  function validProCode(raw) {
+    var code = String(raw || '').trim().toUpperCase();
+    var m = code.match(/^SRTB-([0-9A-Z]{4})-([0-9A-Z]{4})$/);
+    if (!m) return false;
+    var s = m[1] + m[2];
+    var sum = 0;
+    for (var i = 0; i < s.length; i++) sum += s.charCodeAt(i);
+    return sum % 36 === 0;
+  }
+
+  function isPro() {
+    return validProCode(storageGet(PRO_KEY));
+  }
+
+  function refreshProUi() {
+    var unlocked = isPro();
+    if (pack.locked) pack.locked.hidden = unlocked;
+    if (pack.content) pack.content.hidden = !unlocked;
+    if (pack.badge) {
+      pack.badge.textContent = unlocked ? 'PRO ✓' : 'PRO';
+      pack.badge.classList.toggle('unlocked', unlocked);
+    }
+    if (pack.unlock) pack.unlock.textContent = unlocked ? 'Pro unlocked' : 'Enter Pro code';
+  }
+
+  var STOP_KO = ['그리고', '그러면', '그래서', '하지만', '그래도', '이거', '저거', '그거', '이런', '그런', '저런', '우리', '여러분', '정말', '진짜', '근데', '아니', '그냥', '너무', '제가', '내가', '당신', '오늘', '지금', '때문', '위해', '하는', '하고', '하면', '해서', '있어요', '없어요', '합니다', '입니다', '같은', '모든', '다시', '한번', '오늘', '내일', '어제', '여기', '거기', '이것', '그것', '저것', '사람', '때문']; 
+  var STOP_EN = ['the', 'and', 'that', 'this', 'with', 'have', 'your', 'from', 'they', 'what', 'when', 'where', 'which', 'will', 'would', 'there', 'their', 'about', 'just', 'like', 'into', 'than', 'then', 'them', 'some', 'more', 'very', 'much', 'make', 'makes', 'does', 'doing', 'done', 'been', 'being', 'were', 'was', 'are', 'for', 'but', 'not', 'you', 'can', 'how', 'why', 'who', 'all', 'any', 'one', 'two', 'out', 'get', 'got', 'its', 'his', 'her', 'our', 'off', 'too', 'also'];
+
+  var KO_PARTICLES = ['에서', '으로', '에게', '까지', '부터', '라도', '은', '는', '이', '가', '을', '를', '의', '에', '로', '와', '과', '도', '만'];
+  var KO_VERB_ENDING = /(요|다|까|죠|니다|습니다|합니다|됩니다|세요|하며|하면|하여|해서|이지|면|며)$/;
+
+  function stripKoParticle(w) {
+    for (var i = 0; i < KO_PARTICLES.length; i++) {
+      var p = KO_PARTICLES[i];
+      if (w.length > p.length + 1 && w.slice(-p.length) === p) {
+        return w.slice(0, -p.length);
+      }
+    }
+    return w;
+  }
+
+  function extractKeywords(text) {
+    var words = String(text || '').toLowerCase().match(/[가-힣]{2,}|[a-z]{3,}/g) || [];
+    var freq = {};
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (/[가-힣]/.test(w)) {
+        if (KO_VERB_ENDING.test(w)) continue;
+        w = stripKoParticle(w);
+        if (w.length < 2) continue;
+      }
+      if (STOP_KO.indexOf(w) >= 0 || STOP_EN.indexOf(w) >= 0) continue;
+      freq[w] = (freq[w] || 0) + 1;
+    }
+    return Object.keys(freq).sort(function (a, b) {
+      return freq[b] - freq[a] || b.length - a.length;
+    }).slice(0, 5);
+  }
+
+  function buildHooks(korean, topic, text) {
+    var t = topic || (korean ? '이 주제' : 'this');
+    var ko = [
+      t + ', 아직도 이렇게 하세요?',
+      t + ' 30초 만에 끝내는 법',
+      t + ' 하나로 조회수가 달라집니다',
+      '사람들이 ' + t + '에서 가장 많이 하는 실수',
+      t + ', 이거 모르면 무조건 손해입니다',
+      t + ' 할 때 첫 3초가 전부입니다'
+    ];
+    var en = [
+      'Stop doing ' + t + ' like this.',
+      t.charAt(0).toUpperCase() + t.slice(1) + ' in 30 seconds.',
+      'The ' + t + ' mistake nobody tells you about.',
+      'This ' + t + ' trick changes everything.',
+      '3 things to know before you try ' + t + '.',
+      'If you care about ' + t + ', watch the first 3 seconds.'
+    ];
+    var pool = korean ? ko : en;
+    var seed = text.length % pool.length;
+    var out = [];
+    for (var i = 0; i < 3; i++) out.push(pool[(seed + i) % pool.length]);
+    return out;
+  }
+
+  function buildDescription(korean, hook, text, kws) {
+    var firstLine = String(text).split(/\r?\n/)[0].trim();
+    var summary = firstLine.length > 90 ? firstLine.slice(0, 88) + '…' : firstLine;
+    var tags = ['#shorts', '#reels', '#fyp'];
+    for (var i = 0; i < kws.length; i++) {
+      tags.push('#' + kws[i].replace(/\s+/g, ''));
+    }
+    if (korean) {
+      return hook + '\n\n' + summary + '\n\n더 많은 팁은 프로필 링크에서 확인하세요.\n' + tags.join(' ');
+    }
+    return hook + '\n\n' + summary + '\n\nMore tips in the profile link.\n' + tags.join(' ');
+  }
+
+  function generatePack() {
+    var text = els.script.value.trim();
+    if (!text) {
+      if (pack.note) {
+        pack.note.textContent = 'Paste a script first.';
+        pack.note.className = 'message error';
+      }
+      return;
+    }
+    var kws = extractKeywords(text);
+    var topic = kws[0] || '';
+    var korean = /[가-힣]/.test(text);
+    var hooks = buildHooks(korean, topic, text);
+
+    pack.hooks.innerHTML = '';
+    for (var i = 0; i < hooks.length; i++) {
+      var li = document.createElement('li');
+      li.textContent = hooks[i];
+      pack.hooks.appendChild(li);
+    }
+    pack.desc.value = buildDescription(korean, hooks[0], text, kws);
+    if (pack.note) {
+      pack.note.textContent = 'Hook & caption pack generated.';
+      pack.note.className = 'message ok';
+    }
+  }
+
+  if (pack.unlock) {
+    pack.unlock.addEventListener('click', function () {
+      if (isPro()) {
+        if (pack.note) {
+          pack.note.textContent = 'Pro is already unlocked on this device.';
+          pack.note.className = 'message ok';
+        }
+        return;
+      }
+      var code = window.prompt('Enter your Pro code (SRTB-XXXX-XXXX)');
+      if (code === null) return;
+      if (validProCode(code)) {
+        storageSet(PRO_KEY, code.trim().toUpperCase());
+        refreshProUi();
+        if (pack.note) {
+          pack.note.textContent = 'Pro unlocked on this device.';
+          pack.note.className = 'message ok';
+        }
+      } else {
+        window.alert('That code is not valid. Check the code from your purchase.');
+      }
+    });
+  }
+
+  if (pack.gen) pack.gen.addEventListener('click', generatePack);
+
+  if (pack.copy) {
+    pack.copy.addEventListener('click', function () {
+      if (!pack.desc.value) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pack.desc.value).then(function () {
+          if (pack.note) {
+            pack.note.textContent = 'Description copied.';
+            pack.note.className = 'message ok';
+          }
+        }, function () {});
+      }
+    });
+  }
+
+  refreshProUi();
 })();
